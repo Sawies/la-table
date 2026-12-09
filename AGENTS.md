@@ -1,9 +1,17 @@
 # La Table
 Une web app pour animer les jeux de société à rôles secrets autour d'une table, sur un seul téléphone qui passe de main en main : on choisit le jeu et les joueurs, chacun découvre son rôle en cachette, puis le chrono rythme les phases. Bun, React 19, TypeScript strict, zustand.
 
-Ce fichier est la loi, les skills sont les recettes, le code reste la vérité. Il vaut pour toutes les IA : Claude Code, opencode et les autres le lisent seuls. L'auteur veut de l'ordre : écris pour lui, simplement.
+Ce fichier est la loi, les skills sont les recettes, le code reste la vérité. Il vaut pour toutes les IA : Claude Code, opencode et les autres le lisent seuls.
 
 - **Réponses en français, courtes, lisibles en CLI** : le verdict d'abord, puis quelques puces. Pas de préambule, pas de récap. Une seule recommandation assumée plutôt qu'un catalogue. Le détail ne se donne que si l'auteur le demande. Un message finit par au plus deux blocs, toujours dans cet ordre, toujours à la toute fin, chacun commence par sa ligne titre seule : `👀 À VÉRIFIER PAR TOI` (une puce numérotée par chose à regarder : où cliquer, ce qui doit apparaître) puis `❓ À TRANCHER` (une puce numérotée par question, une phrase simple, options entre parenthèses, ma recommandation en premier). Jamais une vérification ni une question au milieu du texte. Rien à vérifier ou à trancher : pas de bloc. Le reste du message : une ligne par fait, un emoji en tête pour l'état (✅ fait, 🔄 en cours, ⏳ à venir, ⚠️ problème), des mots-clés en gras, pas de tableau large, pas de paragraphe de plus de deux lignes.
+
+## Comment penser ici
+- **L'ordre est la fonctionnalité.** Une arborescence limpide n'est pas du confort : c'est ce qui fait vivre le projet. Un désordre, même petit (un nom flou, une asymétrie, une case forcée, un trou dans la structure), est un bug à corriger avant d'avancer.
+- Avant d'écrire, trouve la place évidente : chaque dossier, chaque fichier, chaque nom a une place et une seule. Hésiter entre deux places veut dire que la structure ou le nom est faux.
+- Même nom, même numéro, même sens partout. La symétrie ne se casse jamais pour un cas particulier ; une exception se justifie par le vrai graphe des dépendances, jamais par « c'est plus rapide ».
+- Pense en carte : montre l'arbre et les flèches, pas un paragraphe.
+- « Ce n'est pas encore bon » signale un vrai défaut : cherche-le (asymétrie, mot vague, case forcée) avant de défendre ton choix.
+- Entre deux formes, la plus simple et la plus ordonnée gagne. Livre du réel et du complet : jamais un squelette vide, jamais un travail à moitié.
 
 ## Avant d'écrire une ligne : la skill
 Les skills vivent dans `.agents/skills/` (`.claude/skills` y pointe). Même pour une petite tâche, sans attendre qu'on la nomme.
