@@ -1,0 +1,30 @@
+{
+  "name": "la-table",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --port=50003 src/index.html",
+    "dev-phone": "bun --port=50003 src/index.html --host=0.0.0.0",
+    "build": "bun build src/index.html --outdir=dist --minify --sourcemap=linked",
+    "format": "prettier --write .",
+    "verify": "tsc -p tsconfig.json && prettier --check . && bun test"
+  },
+  "prettier": {
+    "printWidth": 120,
+    "singleQuote": true,
+    "trailingComma": "es5",
+    "bracketSameLine": true
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,97 @@
+# Dépendances
+node_modules/
+.pnp
+.pnp.*
+
+# Sorties de build
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+.bun/
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+
+# Un seul gestionnaire de paquets : Bun (bun.lock est le seul verrou commité)
+package-lock.json
+npm-shrinkwrap.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+.yarn/
+.pnpm-store/
+
+# Secrets et environnement
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cert
+*.crt
+
+# Journaux
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun-debug.log*
+
+# Système
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Éditeurs
+.idea/
+.vscode/
+.zed/
+.fleet/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# IA : seul le partagé est commité (AGENTS.md, CLAUDE.md, opencode.json, .agents/, .claude/settings.json)
+.claude/settings.local.json
+.claude/*.lock
+.claude/worktrees/
+CLAUDE.local.md
+AGENTS.local.md
+AGENTS.override.md
+.opencode/node_modules/
+.opencode/package-lock.json
+.aider*
+
+# Brouillons, jamais commités
+/archive/
+/archives/
+/scratch/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# Archives et binaires
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.7z
+*.rar
+*.dmg
+*.pkg
+*.exe

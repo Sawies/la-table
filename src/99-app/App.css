@@ -1,0 +1,26 @@
+:root {
+  --color-background: #0f172a;
+  --color-surface: #1e293b;
+  --color-border: #334155;
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-accent: #38bdf8;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  color: var(--color-text);
+  background: var(--color-background);
+}

@@ -1,0 +1,97 @@
+# La Table
+
+Une web app pour animer les jeux de société à rôles secrets autour d'une table, sur un seul téléphone qui passe de main en main : on choisit le jeu et les joueurs, chacun découvre son rôle en cachette, puis le chrono rythme les phases. Bun, React 19, TypeScript strict, zustand.
+
+Ce fichier est la loi, les skills sont les recettes, le code reste la vérité. Il vaut pour toutes les IA : Claude Code et opencode le lisent seuls (Claude par `CLAUDE.md`, qui l'importe). L'auteur veut de l'ordre : écris pour lui, simplement. Le code doit se lire dans cent ans.
+
+- **Réponses en français, courtes, lisibles en CLI** : le verdict d'abord, puis quelques puces. Pas de préambule, pas de récap. Une seule recommandation assumée plutôt qu'un catalogue. Le détail ne se donne que si l'auteur le demande. Un message finit par au plus deux blocs, toujours dans cet ordre, toujours à la toute fin, chacun commence par sa ligne titre seule : `👀 À VÉRIFIER PAR TOI` (une puce numérotée par chose à regarder : où cliquer, ce qui doit apparaître) puis `❓ À TRANCHER` (une puce numérotée par question, une phrase simple, options entre parenthèses, ma recommandation en premier). Jamais une vérification ni une question au milieu du texte. Rien à vérifier ou à trancher : pas de bloc. Le reste du message : une ligne par fait, un emoji en tête pour l'état (✅ fait, 🔄 en cours, ⏳ à venir, ⚠️ problème), des mots-clés en gras, pas de tableau large, pas de paragraphe de plus de deux lignes.
+
+## Avant d'écrire une ligne : la skill
+Les skills vivent dans `.agents/skills/` (`.claude/skills` y pointe). Même pour une petite tâche, sans attendre qu'on la nomme.
+
+| L'intention | La skill |
+|---|---|
+| « où je mets ça », quelle case, quel groupe, un import refusé, deux règles qui se battent | `principes` |
+| une doc ou une skill fausse, redondante, trop longue ; après un changement d'arborescence ou de règle | `hygiene-contexte` |
+
+## L'état
+- ✅ **Repartie de zéro** le 2026-12-09 : `main` ne contient que le squelette (une carte « La Table »).
+- ✅ **Le prototype d'origine** vit sur la branche `vybe-origine` : un seul `index.html` (Insider, Fake Artist avec Undercover, Linq ; écrans configuration → passe le téléphone → rôle → fin et chrono). Le lire : `git show vybe-origine:index.html`. C'est une source d'idées, jamais du code à recopier tel quel.
+- ⏳ La refonte : chaque jeu devient un groupe `01-group-<jeu>`, l'enchaînement des écrans vit dans `99-app`.
+
+## Les chemins : toujours relatifs
+- Tout chemin s'écrit depuis la racine du dépôt : dans les commandes, les docs, les skills, les réponses (`src/99-app/App.tsx`, `.agents/skills/principes/SKILL.md`).
+- Jamais de chemin absolu (`/Users/…`, `~/…`), jamais de `cd` hors du dépôt, jamais de fichier écrit hors du dépôt. Un brouillon va dans `scratch/` (ignoré par git).
+- Dans le code, un import part de `src` par l'alias `@/` (`@/00-shared/05-components/Card.tsx`). Jamais `../`. Seul `./` permis : le `.css` du composant, à côté de lui.
+
+## Les groupes et les cases
+```
+src/
+├── index.html              la page, charge 99-app/main.tsx
+├── manifest.json           l'app installable sur téléphone
+├── architecture.test.ts    vérifie la carte pendant bun test
+├── 00-shared/              ce que deux groupes utilisent déjà
+│   └── 05-components/      Card
+└── 99-app/                 main.tsx monte React, App.tsx choisit l'écran, App.css le thème
+```
+
+| Case | Ce qu'elle contient (ce qui se vérifie) | Côté |
+|---|---|---|
+| `00-meta` | les noms écrits ailleurs que dans le code : clés de `localStorage`, adresses | moteur |
+| `01-types` | des types, aucun code qui s'exécute | moteur |
+| `02-constants` | des constantes écrites dans le code : listes de mots, durées, bornes | moteur |
+| `03-functions-pure` | même entrée, même sortie ; ni hasard, ni horloge, ni DOM, ni stockage, ni réseau | moteur |
+| `04-functions-external` | un effet : hasard, horloge, `localStorage`, vibration, réseau | moteur |
+| `05-components` | du React sans état : des props entrent, du JSX sort, et son `.css` à côté | écran |
+| `06-stores` | l'état vivant : un store zustand par sujet | état |
+| `07-screens` | du React avec état : lit les stores, compose les components | écran |
+
+- Premier niveau : `00-shared`, des groupes `NN-group-<nom>` (01 à 98), `99-app`. Dans un groupe, seulement des cases ; seul `99-app` garde à sa racine `main.tsx`, `App.tsx`, `App.css`.
+- Une case vide n'existe pas sur le disque. Un numéro de case a toujours le même sens, dans tous les groupes.
+- Moteur (00 à 04) : jamais `react`, `react-dom`, `zustand`, et des `.ts` seulement. `.tsx` : seulement dans `05` et `07`.
+- `00-shared` ne reçoit que ce que deux groupes utilisent **déjà**. « Un autre pourrait » ne suffit pas.
+
+## Le DAG strict
+- **Au premier dossier où les deux chemins se séparent, la cible porte un numéro plus petit.** C'est toute la règle : une case lit les cases plus petites de son groupe, un groupe lit les groupes plus petits, un fichier numéroté (`00-a.ts` → `01-b.ts`) lit ses frères plus petits.
+- Deux exceptions : dans `01-types`, les types se lisent librement ; un fichier à la racine de `99-app` lit tout son groupe (jamais `main.tsx`).
+- Les groupes de même numéro ne se connaissent pas. `99-app` est le dernier.
+- `src/architecture.test.ts` vérifie tout cela pendant `bun test`. Un import refusé n'est pas une règle à contourner : le code est au mauvais endroit.
+
+## Les quatre principes
+Conflit : 1 > 2 > 3. Le 4 ne se négocie pas mais ne casse jamais les trois autres. Deux règles qui se battent : propose un compromis, ne défends jamais une règle pour la règle.
+
+1. **Tout se comprend du premier coup.** Le code se lit comme une histoire, seul, sans ouvrir un autre fichier. À résultat égal, la forme la plus explicite gagne, même un peu plus lente.
+2. **L'arborescence est une carte.** Les numéros disent qui utilise le code de qui : on lit les dépendances dans l'explorateur de fichiers.
+3. **Une donnée, un propriétaire, un sens.** Un store possède un état ; un écran le lit et lui envoie des actions ; un composant ne reçoit que des props. Jamais de copie qui dérive.
+4. **Léger comme une plume.** Ça tourne sur un vieux téléphone, hors ligne, au milieu d'une partie : rien ne se recalcule ni ne se redessine sans raison.
+
+## Le nommage (règle absolue)
+- Aucune abréviation : des mots anglais complets. Interdits entre autres : `props`, `idx`, `ctx`, `btn`, `msg`, `info`, `tmp`, `img`, `el`, `fn`, `cb`, `util`, `helper`. Le test refuse ceux des noms de fichiers ; dans le code, c'est à toi.
+- Le premier mot répond à « c'est quoi ? », les suivants à « de quoi ? » ou « pour quoi ? » : `PropertiesOfCard`, `durationOfPhase`, `elementOfApp`.
+- Dossiers en `kebab-case`, numérotés `NN-` si ordonnés. Composant React : `PascalCase.tsx` (et son `PascalCase.css`). Tout autre `.ts` : `camelCase.ts`.
+- Une fonction qui agit commence par un verbe (`readSavedPlayers`, `startTimer`, `shuffle`). Une fonction pure peut porter le nom de la valeur qu'elle rend (`roleOfPlayer`).
+- Un nom qui laisse une question ouverte se renomme, jamais un commentaire à la place. Le texte affiché est en français ; le code est en anglais.
+- Une chaîne écrite sur disque (clé de `localStorage`) ne change jamais : elle vit dans `00-meta`.
+
+## Le style
+- `for … of`, pas de chaîne `.map().filter().reduce()`. Pas de ternaire imbriqué. Bottom-up : la fonction qui ne dépend de rien d'abord, le point d'entrée exporté en dernier.
+- Exports nommés seulement, jamais `export default`. Imports avec leur extension (`.ts`, `.tsx`). `import type` pour un type.
+- Une fonction qui peut échouer le dit dans son type de retour (`Result` maison ou `null`), jamais `throw` hors de `04`.
+- Le hasard entre en paramètre d'une fonction pure (`shuffle(players, random)`) : la partie se rejoue dans un test.
+- Zéro commentaire écrit par une IA ; ne supprime jamais celui de l'auteur. Le code mort se supprime.
+- Couleurs : seulement les variables du thème (`var(--color-…)` de `src/99-app/App.css`), jamais un hexadécimal dans un composant.
+- Un fichier = un morceau ; au-delà de 300 lignes (le test le refuse), il devient un dossier.
+
+## Collaboration
+- Aucune nouvelle dépendance sans l'accord explicite de l'auteur. Aujourd'hui : `react`, `react-dom`, `zustand` ; pour le développement `typescript`, `prettier`, `@types/bun`, `@types/react`, `@types/react-dom`. `bunfig.toml` fige les versions exactes et impose 3 jours d'âge minimal à toute nouvelle version.
+- Bun est le seul outil : jamais `npm`, `npx`, `yarn`, `pnpm`, `node`. Toute installation sur la machine passe par Homebrew, après accord.
+- « Tes yeux, c'est moi » : jamais de capture d'écran. `bun run dev` vérifie seulement que la page se sert ; le rendu, c'est l'auteur qui le décrit.
+- Avant de coder : explique en mots simples le concept en jeu (un hook, un store, le JSX) si l'auteur ne l'a pas encore croisé ici.
+- Jamais de retour à la ligne manuel au milieu d'un paragraphe ou d'une puce.
+- Git : commite seul chaque étape verte, directement sur `main`, sans branche (`vybe-origine` ne se touche jamais). Message en français, court et humain, comme écrit à la main (« Écran de révélation des rôles »).
+- **Commits et push au nom de l'auteur, toujours** : sa config git, jamais `--author`, jamais de ligne `Co-Authored-By`, jamais de signature ni de mention d'une IA, dans un commit comme dans une pull request. Jamais `git push --force`, jamais `git reset --hard`. Si le push échoue, donne `! git push` à l'auteur sans réessayer.
+
+## Build et vérification
+- `bun install` une fois, puis `bun run dev` : `http://localhost:50003`, rechargé à chaque sauvegarde (`bun run dev-phone` l'ouvre au Wi-Fi pour un vrai téléphone). `bun run build` écrit le site dans `dist/`.
+- Tout calcul pur a son test, à côté de lui (`roleOfPlayer.test.ts`).
+- Après chaque modification, et avant de finir : `bun run verify` (types, format, tests), jusqu'à zéro erreur. Format cassé : `bun run format`.
