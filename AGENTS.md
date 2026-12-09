@@ -29,7 +29,7 @@ Les skills vivent dans `.agents/skills/` (`.claude/skills` y pointe). Même pour
 ## Les chemins : toujours relatifs
 - Tout chemin s'écrit depuis la racine du dépôt : dans les commandes, les docs, les skills, les réponses (`src/00_shared/05_components/Card.tsx`).
 - Jamais de chemin absolu (`/Users/…`, `~/…`), jamais de `cd` hors du dépôt, jamais de fichier écrit hors du dépôt. Un brouillon va dans `scratch/` (ignoré par git).
-- Dans le code, TypeScript comme CSS, un chemin part de `src` par l'alias `@/` (`@/00_shared/05_components/Card.tsx`, `url('@/00_shared/05_components/assets/fonts/lexend-deca.ttf')`). Jamais `../`. Seul `./` permis : le `.css` d'un composant, importé par lui.
+- Dans le code, TypeScript comme CSS, un chemin part de `src` par l'alias `@/` (`@/00_shared/05_components/Card.tsx`, `url('@/00_shared/05_components/assets/fonts/lexend_deca.ttf')`). Jamais `../`. Seul `./` permis : le `.css` d'un composant, importé par lui.
 
 ## La carte
 ```
@@ -87,7 +87,7 @@ Conflit : 1 > 2 > 3. Le 4 ne se négocie pas mais ne casse jamais les trois autr
 ## Le nommage (règle absolue)
 - Aucune abréviation : des mots anglais complets. Interdits entre autres : `props`, `idx`, `ctx`, `btn`, `msg`, `info`, `tmp`, `img`, `el`, `fn`, `cb`, `util`, `helper`. Le test refuse ceux des noms de fichiers ; dans le code, c'est à toi.
 - Le premier mot répond à « c'est quoi ? », les suivants à « de quoi ? » : `PropertiesOfCard`, `roundOfInsider`, `storeOfTable`, `wordsOfLinq`.
-- Dossiers en `snake_case`, numérotés `NN_`. Composant React : `PascalCase.tsx` et son `PascalCase.css`. Tout autre `.ts`, `.json`, style global : `camelCase`. Asset : `kebab-case.svg`.
+- Dossiers en `snake_case`, numérotés `NN_`. Composant React : `PascalCase.tsx` et son `PascalCase.css`. Tout autre `.ts`, `.json`, style global : `camelCase`. Asset : `snake_case.svg`.
 - Une fonction qui agit commence par un verbe (`readSavedNamesOfPlayers`, `startTickingEverySecond`, `shuffle`). Une fonction pure peut porter le nom de la valeur qu'elle rend (`clockOfSeconds`).
 - Un nom qui laisse une question ouverte se renomme, jamais un commentaire à la place.
 - Une chaîne écrite sur disque (clé de `localStorage`) ne change jamais : elle vit dans `00_meta`.

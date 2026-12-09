@@ -38,7 +38,6 @@ const ABBREVIATIONS =
 
 const NAME_OF_GROUP = /^[0-9]{2}_[a-z]+(_[a-z]+)*$/;
 const NAME_IN_SNAKE_CASE = /^[a-z0-9]+(_[a-z0-9]+)*$/;
-const NAME_IN_KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const NAME_IN_CAMEL_CASE = /^[a-z][A-Za-z0-9]*$/;
 const NAME_IN_PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/;
 const NUMBER_OF_NAME = /^([0-9]{2})_/;
@@ -113,7 +112,7 @@ function problemOfStyle(path: string[], stem: string): string | null {
 
 function problemOfAsset(path: string[], stem: string): string | null {
   if (!path.includes('assets')) return 'a picture, a font or a sound lives in an assets/ folder';
-  return NAME_IN_KEBAB_CASE.test(stem) ? null : 'an asset is named in kebab-case';
+  return NAME_IN_SNAKE_CASE.test(stem) ? null : 'an asset is named in snake_case';
 }
 
 function problemOfFileInCase(path: string[]): string | null {

@@ -30,7 +30,7 @@ Puis à l'œil : la carte de `AGENTS.md` correspond-elle à `find src -type f` (
 
 ## Passe 2 : zéro redite
 
-Cherche la même règle dans deux fichiers (`grep -l "kebab-case" AGENTS.md README.md .agents/skills/*/SKILL.md`). Un mot présent partout n'est pas fautif ; la même règle expliquée deux fois l'est. Deux skills qui se déclencheraient sur la même phrase : sépare leurs déclencheurs ou fusionne-les.
+Cherche la même règle dans deux fichiers (`grep -l "snake_case" AGENTS.md README.md .agents/skills/*/SKILL.md`). Un mot présent partout n'est pas fautif ; la même règle expliquée deux fois l'est. Deux skills qui se déclencheraient sur la même phrase : sépare leurs déclencheurs ou fusionne-les.
 
 ## Passe 3 : le coût
 
