@@ -1,0 +1,35 @@
+import { expect, test } from 'bun:test';
+import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
+
+test('a round goes from player to player, then ends', () => {
+  const store = useStoreOfTable.getState();
+  const countOfPlayers = store.namesOfPlayers.length;
+  store.startRound(roundOfInsider(countOfPlayers, store.language, () => 0.5));
+  expect(useStoreOfTable.getState().screen).toBe('pass');
+
+  for (let position = 0; position < countOfPlayers; position += 1) {
+    expect(useStoreOfTable.getState().indexOfPlayer).toBe(position);
+    useStoreOfTable.getState().revealCard();
+    expect(useStoreOfTable.getState().screen).toBe('reveal');
+    useStoreOfTable.getState().passToNextPlayer();
+  }
+  expect(useStoreOfTable.getState().screen).toBe('end');
+
+  useStoreOfTable.getState().backToSetup();
+  expect(useStoreOfTable.getState().screen).toBe('setup');
+});
+
+test('the table never goes below 4 players', () => {
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    useStoreOfTable.getState().removePlayer(0);
+  }
+  expect(useStoreOfTable.getState().namesOfPlayers.length).toBe(4);
+});
+
+test('the chosen language stays chosen', () => {
+  useStoreOfTable.getState().chooseLanguage('french');
+  expect(useStoreOfTable.getState().language).toBe('french');
+  useStoreOfTable.getState().chooseLanguage('english');
+  expect(useStoreOfTable.getState().language).toBe('english');
+});

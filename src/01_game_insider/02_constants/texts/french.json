@@ -1,0 +1,10 @@
+{
+  "name": "Insider",
+  "roleOfMaster": "Maître du jeu",
+  "roleOfInsider": "Insider",
+  "roleOfCitizen": "Citoyen",
+  "sentenceOfSecretWord": "Mot secret :",
+  "sentenceOfCitizen": "Tu ne sais rien.",
+  "summary": "Le maître du jeu lance le chrono et répond par oui, non ou je ne sais pas.",
+  "nameOfPhaseOfQuestions": "⏱️ Questions"
+}

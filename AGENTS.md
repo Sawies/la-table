@@ -23,55 +23,57 @@ Les skills vivent dans `.agents/skills/` (`.claude/skills` y pointe). Même pour
 
 ## L'état
 - ✅ **Le site vybe est reconstruit** : Insider, Fake Artist avec Undercover, Linq ; écrans réglages → passe le téléphone → rôle → fin de manche et chrono en phases. Les noms des joueurs restent d'une partie à l'autre.
+- ✅ **Multilingue** : anglais et français, choisis sur l'écran de réglages ; un fichier par langue, prêt pour en ajouter d'autres.
 - ✅ **Le prototype d'origine** vit sur la branche `vybe-origine` (`git show vybe-origine:index.html`). Une source d'idées, jamais du code à recopier.
 
 ## Les chemins : toujours relatifs
-- Tout chemin s'écrit depuis la racine du dépôt : dans les commandes, les docs, les skills, les réponses (`src/00-shared/05-components/Card.tsx`).
+- Tout chemin s'écrit depuis la racine du dépôt : dans les commandes, les docs, les skills, les réponses (`src/00_shared/05_components/Card.tsx`).
 - Jamais de chemin absolu (`/Users/…`, `~/…`), jamais de `cd` hors du dépôt, jamais de fichier écrit hors du dépôt. Un brouillon va dans `scratch/` (ignoré par git).
-- Dans le code, TypeScript comme CSS, un chemin part de `src` par l'alias `@/` (`@/00-shared/05-components/Card.tsx`, `url('@/00-shared/05-components/assets/fonts/lexend-deca.ttf')`). Jamais `../`. Seul `./` permis : le `.css` d'un composant, importé par lui.
+- Dans le code, TypeScript comme CSS, un chemin part de `src` par l'alias `@/` (`@/00_shared/05_components/Card.tsx`, `url('@/00_shared/05_components/assets/fonts/lexend-deca.ttf')`). Jamais `../`. Seul `./` permis : le `.css` d'un composant, importé par lui.
 
 ## La carte
 ```
 src/
-├── index.html                 la page, charge 99-app/main.tsx
+├── index.html                 la page, charge 99_app/main.tsx
 ├── manifest.json              l'app installable sur téléphone
 ├── architecture.test.ts       vérifie la carte pendant bun test
-├── 00-shared/                 la boîte à outils : les 8 cases, toujours
-│   ├── 00-meta/               keysOfStorage
-│   ├── 01-types/              Game, Round, RoleCard, PhaseOfTimer, StateOfTimer, NameOfScreen
-│   ├── 02-constants/          players, ticking
-│   ├── 03-functions-pure/     shuffle, pickOne, namesOfPlayers, clockOfSeconds, timerOfPhases
-│   ├── 04-functions-external/ randomNumber, startTickingEverySecond, storageOfPlayers
-│   ├── 05-components/         Button, Card, ChoiceField, TextField, Icon, BoxOfRole, ClockOfPhases, ListOfOrder
+├── translations.test.ts       vérifie que chaque langue a ses fichiers, avec les mêmes clés
+├── 00_shared/                 la boîte à outils : les 8 cases, toujours
+│   ├── 00_meta/               keysOfStorage
+│   ├── 01_types/              Game, Round, RoleCard, PhaseOfTimer, StateOfTimer, NameOfScreen, Language, TextsOfTable, TextsOfGame
+│   ├── 02_constants/          players, ticking, languages, texts/ (english.json, french.json), textsOfTable
+│   ├── 03_functions_pure/     shuffle, pickOne, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases
+│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, storageOfPlayers, storageOfLanguage, languageOfPage
+│   ├── 05_components/         Button, Card, ChoiceField, TextField, Icon, BoxOfRole, ClockOfPhases, ListOfOrder
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, basics
-│   ├── 06-stores/             storeOfTable (joueurs, manche, écran), storeOfTimer
-│   └── 07-screens/            ScreenSetup, ScreenPass, ScreenReveal, ScreenEnd
-├── 01-game-insider/           02-constants (mots en JSON, règles), 03-functions-pure (roundOfInsider)
-├── 01-game-fake-artist/       01-types, 02-constants, 03-functions-pure (roundOfFakeArtist)
-├── 01-game-linq/              02-constants, 03-functions-pure (roundOfLinq)
-└── 99-app/                    main.tsx monte React ; 02-constants/gamesOfTable ; 07-screens/App choisit l'écran
+│   ├── 06_stores/             storeOfTable (langue, joueurs, manche, écran), storeOfTimer
+│   └── 07_screens/            ScreenSetup, ScreenPass, ScreenReveal, ScreenEnd
+├── 01_game_insider/           01_types (textsOfInsider), 02_constants (texts/, words/, textsOfInsider, wordsOfInsider, rulesOfInsider), 03_functions_pure (roundOfInsider)
+├── 01_game_fake_artist/       les mêmes cases ; themes/ et ThemeOfFakeArtist à la place des mots
+├── 01_game_linq/              les mêmes cases
+└── 99_app/                    main.tsx monte React ; 02_constants/gamesOfTable ; 07_screens/App choisit l'écran
 ```
 
 | Case | Ce qu'elle contient (ce qui se vérifie) | Côté |
 |---|---|---|
-| `00-meta` | les noms écrits ailleurs que dans le code : clés de `localStorage`, adresses | moteur |
-| `01-types` | des types, aucun code qui s'exécute ; les `.d.ts` | moteur |
-| `02-constants` | des constantes écrites dans le code ; les listes de données en `.json` | moteur |
-| `03-functions-pure` | même entrée, même sortie ; ni hasard, ni horloge, ni DOM, ni stockage, ni réseau | moteur |
-| `04-functions-external` | un effet : hasard, horloge, `localStorage`, vibration, réseau | moteur |
-| `05-components` | du React sans état : des props entrent, du JSX sort ; son `.css` à côté ; `assets/` et `styles/` | écran |
-| `06-stores` | l'état vivant : un store zustand par sujet | état |
-| `07-screens` | du React avec état : lit les stores, compose les components | écran |
+| `00_meta` | les noms écrits ailleurs que dans le code : clés de `localStorage`, adresses | moteur |
+| `01_types` | des types, aucun code qui s'exécute ; les `.d.ts` | moteur |
+| `02_constants` | des constantes écrites dans le code ; les listes de données en `.json` | moteur |
+| `03_functions_pure` | même entrée, même sortie ; ni hasard, ni horloge, ni DOM, ni stockage, ni réseau | moteur |
+| `04_functions_external` | un effet : hasard, horloge, `localStorage`, vibration, réseau | moteur |
+| `05_components` | du React sans état : des props entrent, du JSX sort ; son `.css` à côté ; `assets/` et `styles/` | écran |
+| `06_stores` | l'état vivant : un store zustand par sujet | état |
+| `07_screens` | du React avec état : lit les stores, compose les components | écran |
 
-- **`00-shared` a ses 8 cases, toujours, même vides** : c'est le modèle et la boîte à outils de tous les jeux. Ce qui sert à plus d'un jeu y va.
-- **Un jeu = un groupe `01-game-<jeu>`**, avec seulement les cases dont il a besoin. Un jeu ne connaît que `00-shared`, jamais un autre jeu.
-- `99-app` assemble : la liste des jeux, l'écran affiché. À sa racine, seulement `main.tsx`.
+- **`00_shared` a ses 8 cases, toujours, même vides** : c'est le modèle et la boîte à outils de tous les jeux. Ce qui sert à plus d'un jeu y va.
+- **Un jeu = un groupe `01_game_<game>`**, avec seulement les cases dont il a besoin. Un jeu ne connaît que `00_shared`, jamais un autre jeu.
+- `99_app` assemble : la liste des jeux, l'écran affiché. À sa racine, seulement `main.tsx`.
 - Moteur (00 à 04) : jamais `react`, `react-dom`, `zustand`. `.tsx` : seulement dans `05` et `07`.
 
 ## Le DAG strict
 - **Un groupe lit les groupes de numéro plus petit. Dans son groupe, une case lit les cases de numéro plus petit et elle-même.** Jamais vers le haut, jamais entre groupes de même numéro.
-- Seule exception : `99-app/main.tsx` lit tout son groupe.
+- Seule exception : `99_app/main.tsx` lit tout son groupe.
 - `src/architecture.test.ts` vérifie tout cela pendant `bun test`. Un import refusé n'est pas une règle à contourner : le code est au mauvais endroit.
 
 ## Les quatre principes
@@ -84,11 +86,25 @@ Conflit : 1 > 2 > 3. Le 4 ne se négocie pas mais ne casse jamais les trois autr
 
 ## Le nommage (règle absolue)
 - Aucune abréviation : des mots anglais complets. Interdits entre autres : `props`, `idx`, `ctx`, `btn`, `msg`, `info`, `tmp`, `img`, `el`, `fn`, `cb`, `util`, `helper`. Le test refuse ceux des noms de fichiers ; dans le code, c'est à toi.
-- Le premier mot répond à « c'est quoi ? », les suivants à « de quoi ? » : `PropertiesOfCard`, `roundOfInsider`, `storeOfTable`, `wordsOfLinq.json`.
-- Dossiers en `kebab-case`, numérotés `NN-`. Composant React : `PascalCase.tsx` et son `PascalCase.css`. Tout autre `.ts`, `.json`, style global : `camelCase`. Asset : `kebab-case.svg`.
+- Le premier mot répond à « c'est quoi ? », les suivants à « de quoi ? » : `PropertiesOfCard`, `roundOfInsider`, `storeOfTable`, `wordsOfLinq`.
+- Dossiers en `snake_case`, numérotés `NN_`. Composant React : `PascalCase.tsx` et son `PascalCase.css`. Tout autre `.ts`, `.json`, style global : `camelCase`. Asset : `kebab-case.svg`.
 - Une fonction qui agit commence par un verbe (`readSavedNamesOfPlayers`, `startTickingEverySecond`, `shuffle`). Une fonction pure peut porter le nom de la valeur qu'elle rend (`clockOfSeconds`).
-- Un nom qui laisse une question ouverte se renomme, jamais un commentaire à la place. Le texte affiché est en français ; le code est en anglais.
-- Une chaîne écrite sur disque (clé de `localStorage`) ne change jamais : elle vit dans `00-meta`.
+- Un nom qui laisse une question ouverte se renomme, jamais un commentaire à la place.
+- Une chaîne écrite sur disque (clé de `localStorage`) ne change jamais : elle vit dans `00_meta`.
+
+## Les langues
+- **Tout est en anglais** : dossiers, fichiers, noms, titres des tests, messages des tests. Seul le texte affiché parle d'autres langues.
+- **Un fichier par langue, jamais deux langues dans un fichier.** Chaque module a ses dossiers de traductions dans `02_constants` : `texts/` (ce qu'affiche l'interface), `words/` ou `themes/` (le contenu d'un jeu), avec `english.json`, `french.json`…
+```
+02_constants/texts/english.json   ──┐
+02_constants/texts/french.json    ──┼─→ 02_constants/textsOfInsider.ts : Record<Language, TextsOfInsider>
+01_types/textsOfInsider.ts        ──┘   (une clé oubliée dans une langue = erreur TypeScript)
+```
+- Jamais un texte écrit dans un écran, un composant ou une fonction : il se lit dans `TEXTS_OF_…[language]`. Un texte avec une valeur est un modèle (`"Turn: {position} / {count}"`) rempli par `fillTemplate` : chaque langue place les valeurs dans son propre ordre.
+- **Les listes de mots sont natives, pas traduites** : chaque langue a sa liste, choisie pour jouer dans cette langue (double sens, culture), de la longueur qu'il faut.
+- `src/translations.test.ts` vérifie : un fichier par langue dans chaque dossier de traductions, les mêmes clés partout, aucune liste vide, aucun mot en double.
+- **Ajouter une langue** : son nom dans `Language` (`01_types/language.ts`), dans `LANGUAGES` et `TAGS_OF_LANGUAGES` (`02_constants/languages.ts`), puis un `<langue>.json` dans chaque dossier de traductions et une ligne dans chaque `Record<Language, …>` ; TypeScript et le test montrent chaque oubli.
+- La langue vit dans `storeOfTable`, gardée dans `localStorage` ; au premier lancement, la première langue connue du navigateur. Une manche est distribuée dans la langue choisie.
 
 ## Le style
 - `for … of`, pas de chaîne `.map().filter().reduce()` (un seul `.map` pour rendre une liste en JSX). Pas de ternaire imbriqué. Bottom-up : la fonction qui ne dépend de rien d'abord, le point d'entrée exporté en dernier.
@@ -96,7 +112,7 @@ Conflit : 1 > 2 > 3. Le 4 ne se négocie pas mais ne casse jamais les trois autr
 - Une fonction qui peut échouer le dit dans son type de retour (`null`), jamais `throw`. Seule `04` attrape les erreurs du navigateur.
 - Le hasard entre en paramètre (`shuffle(cards, random)`) : une manche se rejoue à l'identique dans un test.
 - Zéro commentaire écrit par une IA ; ne supprime jamais celui de l'auteur. Le code mort se supprime.
-- Couleurs, espaces, arrondis : seulement les variables de `src/00-shared/05-components/styles/`, jamais un hexadécimal dans un composant.
+- Couleurs, espaces, arrondis : seulement les variables de `src/00_shared/05_components/styles/`, jamais un hexadécimal dans un composant.
 - Un fichier = un morceau ; au-delà de 300 lignes (le test le refuse), il devient un dossier.
 
 ## Collaboration

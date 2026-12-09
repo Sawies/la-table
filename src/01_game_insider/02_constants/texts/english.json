@@ -1,0 +1,10 @@
+{
+  "name": "Insider",
+  "roleOfMaster": "Game master",
+  "roleOfInsider": "Insider",
+  "roleOfCitizen": "Citizen",
+  "sentenceOfSecretWord": "Secret word:",
+  "sentenceOfCitizen": "You know nothing.",
+  "summary": "The game master starts the timer and answers with yes, no or I do not know.",
+  "nameOfPhaseOfQuestions": "⏱️ Questions"
+}

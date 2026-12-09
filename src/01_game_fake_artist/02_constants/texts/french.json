@@ -1,0 +1,12 @@
+{
+  "name": "Fake Artist (avec Undercover)",
+  "roleOfFake": "Fake Artist",
+  "roleOfUndercover": "Undercover",
+  "roleOfArtist": "Artiste",
+  "sentenceOfFake": "Tu n'as pas de mot.",
+  "sentenceOfUndercover": "Mot proche :",
+  "sentenceOfArtist": "Mot à dessiner :",
+  "summary": "Thème : {theme}. Un Fake Artist et un Undercover sont en jeu.",
+  "nameOfPhaseOfDrawing": "🎨 Dessin, tour {turn} ({count} × {seconds} s)",
+  "nameOfPhaseOfDebate": "🗣️ Débat et vote"
+}

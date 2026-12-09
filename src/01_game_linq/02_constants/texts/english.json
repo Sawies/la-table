@@ -1,0 +1,8 @@
+{
+  "name": "Linq",
+  "roleOfSpy": "Spy",
+  "roleOfCounterSpy": "Counter-spy",
+  "sentenceOfSpy": "Secret word:",
+  "sentenceOfCounterSpy": "Neutral card.",
+  "summary": "The players give their clue words in this order."
+}

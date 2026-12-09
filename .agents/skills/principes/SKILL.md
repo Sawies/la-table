@@ -9,20 +9,21 @@ La loi est dans `AGENTS.md`. Ici : la procédure.
 
 ## 1. Trouve la case en cinq questions, dans l'ordre
 
-1. C'est un **nom écrit ailleurs que dans le code** (clé de `localStorage`, adresse) ? → `00-meta`.
-2. Ça **touche React** (JSX, hook) ? Oui → `05-components` (sans état : props en entrée, JSX en sortie) ou `07-screens` (lit un store, garde un état). Non → la suite.
-3. Ça **garde un état qui vit entre deux rendus** et que plusieurs écrans lisent ? → `06-stores`.
-4. Ça **fait un effet** (hasard, horloge, stockage, vibration, réseau) ? → `04-functions-external`. Sinon, ça calcule → `03-functions-pure`.
-5. Une **constante écrite dans le code** → `02-constants`. Un **type** → `01-types`.
+1. C'est un **nom écrit ailleurs que dans le code** (clé de `localStorage`, adresse) ? → `00_meta`.
+2. Ça **touche React** (JSX, hook) ? Oui → `05_components` (sans état : props en entrée, JSX en sortie) ou `07_screens` (lit un store, garde un état). Non → la suite.
+3. Ça **garde un état qui vit entre deux rendus** et que plusieurs écrans lisent ? → `06_stores`.
+4. Ça **fait un effet** (hasard, horloge, stockage, vibration, réseau) ? → `04_functions_external`. Sinon, ça calcule → `03_functions_pure`.
+5. Une **constante écrite dans le code** → `02_constants`. Un **type** → `01_types`.
 
-Puis le dossier de premier niveau : propre à un seul jeu (ses mots, ses règles, sa distribution) → `01-game-<jeu>` ; utile à plus d'un jeu → `00-shared` ; la liste des jeux, le choix de l'écran, le montage → `99-app`.
+Puis le dossier de premier niveau : propre à un seul jeu (ses mots, ses règles, sa distribution) → `01_game_<game>` ; utile à plus d'un jeu → `00_shared` ; la liste des jeux, le choix de l'écran, le montage → `99_app`.
 
 ## 1 bis. Ajouter un jeu
 
-1. `src/01-game-<jeu>/02-constants/` : ses mots en `.json` (`wordsOf<Jeu>.json`), son nom et ses durées dans `rulesOf<Jeu>.ts`.
-2. `src/01-game-<jeu>/03-functions-pure/roundOf<Jeu>.ts` : reçoit le nombre de joueurs et le hasard, rend une `Round` (cartes mélangées par `shuffle`, résumé, phases du chrono). Son test à côté, avec un hasard fixe (`() => 0.5`).
-3. Une ligne dans `src/99-app/02-constants/gamesOfTable.ts`. Rien d'autre : les écrans de `00-shared` savent déjà tout afficher.
-4. Un jeu a besoin d'un écran à lui ? D'abord vérifier qu'un composant de `00-shared/05-components` ne suffit pas ; sinon, ses cases `05` et `07` dans son dossier.
+1. `src/01_game_<game>/01_types/textsOf<Game>.ts` : l'interface de ses textes, qui étend `TextsOfGame` (donc a un `name`).
+2. `src/01_game_<game>/02_constants/` : `texts/<langue>.json` et `words/<langue>.json`, un fichier par langue (la liste de mots est native, pas traduite) ; `textsOf<Game>.ts` et `wordsOf<Game>.ts` les rassemblent en `Record<Language, …>` ; `rulesOf<Game>.ts` garde ses durées et ses nombres.
+3. `src/01_game_<game>/03_functions_pure/roundOf<Game>.ts` : reçoit le nombre de joueurs, la langue et le hasard, lit `TEXTS_OF_<GAME>[language]`, rend une `Round` (cartes mélangées par `shuffle`, résumé, phases du chrono). Son test à côté, avec un hasard fixe (`() => 0.5`).
+4. Une ligne dans `src/99_app/02_constants/gamesOfTable.ts`. Rien d'autre : les écrans de `00_shared` savent déjà tout afficher.
+5. Un jeu a besoin d'un écran à lui ? D'abord vérifier qu'un composant de `00_shared/05_components` ne suffit pas ; sinon, ses cases `05` et `07` dans son dossier.
 
 ## 2. Vérifie l'import avant de l'écrire
 
@@ -54,4 +55,4 @@ Dis non, avec la raison et une meilleure option, devant : une abstraction, un g�
 
 ## Vérifier
 
-`bun run verify`. `src/architecture.test.ts` prouve que le placement est légal.
+`bun run verify`. `src/architecture.test.ts` prouve que le placement est légal, `src/translations.test.ts` que chaque langue est complète.

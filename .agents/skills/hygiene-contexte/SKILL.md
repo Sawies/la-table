@@ -26,7 +26,7 @@ grep -nE '/Users/|~/' AGENTS.md README.md .agents/skills/*/SKILL.md
 bun run verify
 ```
 
-Puis à l'œil : la carte de `AGENTS.md` correspond-elle à `find src -type f` (chaque fichier de `00-shared` y est nommé) ? Les dépendances citées sont-elles celles de `package.json` ? Les commandes citées existent-elles dans ses `scripts` ? « L'état » est-il encore vrai ?
+Puis à l'œil : la carte de `AGENTS.md` correspond-elle à `find src -type f` (chaque fichier de `00_shared` y est nommé) ? Les dépendances citées sont-elles celles de `package.json` ? Les commandes citées existent-elles dans ses `scripts` ? « L'état » est-il encore vrai ?
 
 ## Passe 2 : zéro redite
 

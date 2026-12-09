@@ -11,19 +11,19 @@ const FOLDER_OF_SOURCES = import.meta.dir;
 const MAXIMUM_LINES_OF_FILE = 300;
 
 const CASES = [
-  '00-meta',
-  '01-types',
-  '02-constants',
-  '03-functions-pure',
-  '04-functions-external',
-  '05-components',
-  '06-stores',
-  '07-screens',
+  '00_meta',
+  '01_types',
+  '02_constants',
+  '03_functions_pure',
+  '04_functions_external',
+  '05_components',
+  '06_stores',
+  '07_screens',
 ];
-const CASES_OF_ENGINE = ['00-meta', '01-types', '02-constants', '03-functions-pure', '04-functions-external'];
-const CASES_OF_REACT = ['05-components', '07-screens'];
+const CASES_OF_ENGINE = ['00_meta', '01_types', '02_constants', '03_functions_pure', '04_functions_external'];
+const CASES_OF_REACT = ['05_components', '07_screens'];
 
-const FILES_AT_ROOT_OF_SOURCES = ['index.html', 'manifest.json', 'architecture.test.ts'];
+const FILES_AT_ROOT_OF_SOURCES = ['index.html', 'manifest.json', 'architecture.test.ts', 'translations.test.ts'];
 const FILES_AT_ROOT_OF_APP = ['main.tsx'];
 
 const EXTENSIONS_OF_ASSETS = ['svg', 'png', 'webp', 'ttf', 'woff2', 'mp3', 'ogg'];
@@ -36,11 +36,12 @@ const PACKAGES_OF_TESTS = ['bun:test', 'node:fs', 'node:path'];
 const ABBREVIATIONS =
   'arr btn cb cfg ctx el fn helper idx img info misc msg num obj pos props str tmp util utils val'.split(' ');
 
-const NAME_OF_GROUP = /^[0-9]{2}-[a-z]+(-[a-z]+)*$/;
-const NAME_IN_KEBAB_CASE = /^([0-9]{2}-)?[a-z0-9]+(-[a-z0-9]+)*$/;
-const NAME_IN_CAMEL_CASE = /^([0-9]{2}-)?[a-z][A-Za-z0-9]*$/;
-const NAME_IN_PASCAL_CASE = /^([0-9]{2}-)?[A-Z][A-Za-z0-9]*$/;
-const NUMBER_OF_NAME = /^([0-9]{2})-/;
+const NAME_OF_GROUP = /^[0-9]{2}_[a-z]+(_[a-z]+)*$/;
+const NAME_IN_SNAKE_CASE = /^[a-z0-9]+(_[a-z0-9]+)*$/;
+const NAME_IN_KEBAB_CASE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const NAME_IN_CAMEL_CASE = /^[a-z][A-Za-z0-9]*$/;
+const NAME_IN_PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/;
+const NUMBER_OF_NAME = /^([0-9]{2})_/;
 
 const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 const CODE_THAT_RUNS = /^\s*(export\s+)?(default\s+)?(const|let|var|function|class|enum)\b/m;
@@ -104,15 +105,15 @@ function importsOf(text: string): string[] {
 }
 
 function problemOfStyle(path: string[], stem: string): string | null {
-  if (path.at(-2) === 'styles') return NAME_IN_CAMEL_CASE.test(stem) ? null : 'un style global se nomme en camelCase';
-  if (!NAME_IN_PASCAL_CASE.test(stem)) return 'un .css porte le nom de son composant';
+  if (path.at(-2) === 'styles') return NAME_IN_CAMEL_CASE.test(stem) ? null : 'a global style is named in camelCase';
+  if (!NAME_IN_PASCAL_CASE.test(stem)) return 'a .css file carries the name of its component';
   const component = [...path.slice(0, -1), stem + '.tsx'];
-  return exists(component) ? null : 'un .css vit à côté de son composant, ou dans styles/';
+  return exists(component) ? null : 'a .css file lives next to its component, or in styles/';
 }
 
 function problemOfAsset(path: string[], stem: string): string | null {
-  if (!path.includes('assets')) return 'une image, une police ou un son vit dans un dossier assets/';
-  return NAME_IN_KEBAB_CASE.test(stem) ? null : 'un asset se nomme en kebab-case';
+  if (!path.includes('assets')) return 'a picture, a font or a sound lives in an assets/ folder';
+  return NAME_IN_KEBAB_CASE.test(stem) ? null : 'an asset is named in kebab-case';
 }
 
 function problemOfFileInCase(path: string[]): string | null {
@@ -121,43 +122,43 @@ function problemOfFileInCase(path: string[]): string | null {
   const extension = extensionOf(name);
   const nameOfCase = path[1] ?? '';
   if (extension === 'tsx') {
-    if (!NAME_IN_PASCAL_CASE.test(stem)) return 'un composant React se nomme en PascalCase';
-    return CASES_OF_REACT.includes(nameOfCase) ? null : 'un .tsx vit seulement dans 05-components ou 07-screens';
+    if (!NAME_IN_PASCAL_CASE.test(stem)) return 'a React component is named in PascalCase';
+    return CASES_OF_REACT.includes(nameOfCase) ? null : 'a .tsx file lives only in 05_components or 07_screens';
   }
   if (extension === 'ts' || extension === 'test.ts') {
-    return NAME_IN_CAMEL_CASE.test(stem) ? null : 'un .ts se nomme en camelCase';
+    return NAME_IN_CAMEL_CASE.test(stem) ? null : 'a .ts file is named in camelCase';
   }
   if (extension === 'd.ts') {
-    return nameOfCase === '01-types' && NAME_IN_CAMEL_CASE.test(stem) ? null : 'un .d.ts vit dans 01-types';
+    return nameOfCase === '01_types' && NAME_IN_CAMEL_CASE.test(stem) ? null : 'a .d.ts file lives in 01_types';
   }
   if (extension === 'json') {
-    return nameOfCase === '02-constants' && NAME_IN_CAMEL_CASE.test(stem) ? null : 'un .json vit dans 02-constants';
+    return nameOfCase === '02_constants' && NAME_IN_CAMEL_CASE.test(stem) ? null : 'a .json file lives in 02_constants';
   }
   if (extension === 'css') return problemOfStyle(path, stem);
   if (EXTENSIONS_OF_ASSETS.includes(extension)) return problemOfAsset(path, stem);
-  return 'extension inconnue';
+  return 'unknown extension';
 }
 
 function problemOfPlace(entry: Entry): string | null {
   const name = nameOf(entry.path);
   const depth = entry.path.length;
-  if (depth === 1 && entry.isFolder) return NAME_OF_GROUP.test(name) ? null : 'un groupe se nomme NN-nom';
-  if (depth === 1) return FILES_AT_ROOT_OF_SOURCES.includes(name) ? null : 'fichier interdit à la racine de src';
-  if (depth === 2 && entry.isFolder) return CASES.includes(name) ? null : 'case inconnue';
+  if (depth === 1 && entry.isFolder) return NAME_OF_GROUP.test(name) ? null : 'a group is named NN_name in snake_case';
+  if (depth === 1) return FILES_AT_ROOT_OF_SOURCES.includes(name) ? null : 'file not allowed at the root of src';
+  if (depth === 2 && entry.isFolder) return CASES.includes(name) ? null : 'unknown case';
   if (depth === 2) {
-    const isFileOfApp = entry.path[0] === '99-app' && FILES_AT_ROOT_OF_APP.includes(name);
-    return isFileOfApp ? null : 'un fichier vit dans une case';
+    const isFileOfApp = entry.path[0] === '99_app' && FILES_AT_ROOT_OF_APP.includes(name);
+    return isFileOfApp ? null : 'a file lives inside a case';
   }
-  if (entry.isFolder) return NAME_IN_KEBAB_CASE.test(name) ? null : 'un dossier se nomme en kebab-case';
+  if (entry.isFolder) return NAME_IN_SNAKE_CASE.test(name) ? null : 'a folder is named in snake_case';
   return problemOfFileInCase(entry.path);
 }
 
 function problemOfName(entry: Entry): string | null {
   const words = stemOf(nameOf(entry.path))
     .replace(NUMBER_OF_NAME, '')
-    .split(/-|(?=[A-Z])/);
+    .split(/-|_|(?=[A-Z])/);
   for (const word of words) {
-    if (ABBREVIATIONS.includes(word.toLowerCase())) return `abréviation « ${word} »`;
+    if (ABBREVIATIONS.includes(word.toLowerCase())) return `abbreviation "${word}"`;
   }
   return null;
 }
@@ -178,20 +179,20 @@ function isGoingDown(importer: string[], target: string[]): boolean {
 }
 
 function problemOfImportInsideSources(importer: string[], target: string[]): string | null {
-  if (!EXTENSIONS_OF_IMPORTS.includes(extensionOf(nameOf(target)))) return 'un import finit par son extension';
-  if (!exists(target)) return 'fichier introuvable';
+  if (!EXTENSIONS_OF_IMPORTS.includes(extensionOf(nameOf(target)))) return 'an import ends with its extension';
+  if (!exists(target)) return 'file not found';
   if (isTest(importer)) return null;
-  return isGoingDown(importer, target) ? null : 'import qui remonte la carte';
+  return isGoingDown(importer, target) ? null : 'import going up the map';
 }
 
 function problemOfImport(importer: string[], specifier: string): string | null {
   if (specifier.startsWith('@/')) return problemOfImportInsideSources(importer, specifier.slice(2).split('/'));
   if (specifier.startsWith('.')) {
     const styleOfComponent = './' + stemOf(nameOf(importer)) + '.css';
-    return specifier === styleOfComponent ? null : 'chemin relatif interdit : @/ depuis src';
+    return specifier === styleOfComponent ? null : 'relative path not allowed: use @/ from src';
   }
   const packages = isTest(importer) ? PACKAGES_OF_TESTS : PACKAGES_OF_APPLICATION;
-  return packages.includes(specifier) ? null : 'paquet hors liste';
+  return packages.includes(specifier) ? null : 'package not in the list';
 }
 
 function problemOfPromise(path: string[]): string | null {
@@ -200,13 +201,13 @@ function problemOfPromise(path: string[]): string | null {
   const imports = importsOf(text);
   if (CASES_OF_ENGINE.includes(nameOfCase)) {
     for (const specifier of imports) {
-      if (PACKAGES_OF_SCREEN.includes(specifier)) return `le moteur n'importe jamais ${specifier}`;
+      if (PACKAGES_OF_SCREEN.includes(specifier)) return `the engine never imports ${specifier}`;
     }
   }
-  if (nameOfCase === '01-types' && CODE_THAT_RUNS.test(text)) return '01-types ne contient que des types';
-  if (nameOfCase === '03-functions-pure' && EFFECT.test(text)) return 'effet dans une fonction pure';
-  if (nameOfCase === '05-components' && imports.includes('zustand')) return 'un composant ne lit aucun store';
-  if (nameOfCase === '05-components' && REACT_WITH_STATE.test(text)) return 'un composant est sans état';
+  if (nameOfCase === '01_types' && CODE_THAT_RUNS.test(text)) return '01_types holds only types';
+  if (nameOfCase === '03_functions_pure' && EFFECT.test(text)) return 'effect inside a pure function';
+  if (nameOfCase === '05_components' && imports.includes('zustand')) return 'a component reads no store';
+  if (nameOfCase === '05_components' && REACT_WITH_STATE.test(text)) return 'a component has no state';
   return null;
 }
 
@@ -219,7 +220,7 @@ function listProblemsOfEntry(entry: Entry): string[] {
   const isAsset = EXTENSIONS_OF_ASSETS.includes(extensionOf(nameOf(entry.path)));
   if (entry.isFolder || isAsset) return problems;
   if (textOf(entry.path).split('\n').length > MAXIMUM_LINES_OF_FILE) {
-    problems.push(`plus de ${MAXIMUM_LINES_OF_FILE} lignes`);
+    problems.push(`more than ${MAXIMUM_LINES_OF_FILE} lines`);
   }
   if (!isScript(entry)) return problems;
   for (const specifier of importsOf(textOf(entry.path))) {
@@ -231,15 +232,15 @@ function listProblemsOfEntry(entry: Entry): string[] {
   return problems;
 }
 
-test('00-shared a toutes ses cases, même vides', () => {
+test('00_shared has all its cases, even empty ones', () => {
   const missingCases: string[] = [];
   for (const nameOfCase of CASES) {
-    if (!exists(['00-shared', nameOfCase])) missingCases.push(nameOfCase);
+    if (!exists(['00_shared', nameOfCase])) missingCases.push(nameOfCase);
   }
   expect(missingCases).toEqual([]);
 });
 
-test('chaque fichier respecte la carte du code', () => {
+test('every file follows the map of the code', () => {
   const problems: string[] = [];
   for (const entry of listEntriesBelow([])) {
     for (const problem of listProblemsOfEntry(entry)) {
