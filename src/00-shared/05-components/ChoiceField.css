@@ -1,0 +1,15 @@
+.choice-field {
+  width: 100%;
+  padding: var(--space-12) var(--space-16);
+  border: 1px solid var(--border-color-layer-3);
+  border-radius: var(--radius-element);
+  outline: none;
+  font: inherit;
+  font-size: var(--font-size-l);
+  color: var(--text-color);
+  background: var(--color-layer-0);
+}
+
+.choice-field:focus {
+  border-color: var(--accent-color);
+}

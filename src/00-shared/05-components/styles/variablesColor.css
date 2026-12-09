@@ -1,0 +1,26 @@
+:root {
+  --color-layer-0: hsl(0, 0%, 4%);
+  --color-layer-1: hsl(0, 0%, 9%);
+  --color-layer-2: hsl(0, 0%, 17%);
+  --color-layer-3: hsl(0, 0%, 27%);
+  --color-layer-4: hsl(0, 0%, 39%);
+
+  --border-color-layer-1: hsla(0, 0%, 95%, 0.06);
+  --border-color-layer-2: hsla(0, 0%, 95%, 0.09);
+  --border-color-layer-3: hsla(0, 0%, 95%, 0.13);
+  --border-color-layer-4: hsla(0, 0%, 95%, 0.18);
+
+  --text-color: hsl(0, 0%, 100%);
+  --muted-text-color: hsl(240, 2%, 56%);
+
+  --accent-color: hsl(255, 12%, 66%);
+  --accent-background: hsla(255, 12%, 66%, 0.25);
+  --accent-text-color: hsl(0, 0%, 0%);
+  --accent-warm: hsl(263, 12%, 76%);
+  --accent-deep: hsl(247, 12%, 52%);
+
+  --danger-color: hsl(3, 100%, 63%);
+  --danger-background: hsla(350, 100%, 42%, 0.25);
+  --success-color: hsl(140, 63%, 53%);
+  --success-background: hsla(133, 58%, 34%, 0.25);
+}

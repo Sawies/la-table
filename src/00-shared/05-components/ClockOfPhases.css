@@ -1,0 +1,29 @@
+.clock-of-phases {
+  margin: var(--space-16) 0;
+  padding: var(--space-16);
+  border: 1px solid var(--accent-color);
+  border-radius: var(--radius-block);
+  background: var(--color-layer-0);
+}
+
+.clock-of-phases p {
+  margin: 0;
+}
+
+.clock-of-phases__phase {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-color);
+}
+
+.clock-of-phases__clock {
+  margin: var(--space-6) 0;
+  font-size: 42px;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-of-phases__buttons {
+  display: flex;
+  gap: var(--space-8);
+}

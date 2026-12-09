@@ -1,11 +1,10 @@
 # La Table — manuel d'utilisation
-
 Une web app pour animer les jeux de société à rôles secrets sur un seul téléphone qui passe de main en main : on choisit le jeu et les joueurs, chacun découvre son rôle en cachette, puis le chrono rythme les phases. Les règles du code sont dans `AGENTS.md`.
 
 ## 1. Ce qu'il faut sur la machine (une seule fois)
 | Outil | Pourquoi | Commande |
 |---|---|---|
-| `bun` | installe, lance, teste et construit l'app | `brew install bun` |
+| `bun` | installe, lance, formate, teste et construit l'app | `brew install bun` |
 
 Puis, dans le dossier du projet :
 ```
@@ -21,36 +20,35 @@ bun run dev
 - `bun run build` écrit le site prêt à publier dans `dist/`.
 
 ## 3. Se servir de l'app
-- **Aujourd'hui** : le projet repart de zéro, la page n'affiche qu'une carte « La Table ».
-- **Le prototype d'origine** (branche `vybe-origine`, à reconstruire ici) :
-  - **Configuration** : le jeu (Insider, Fake Artist avec Undercover, Linq) et les joueurs, 4 au minimum, renommables.
-  - **Passe le téléphone** : l'app nomme le joueur suivant, qui regarde son rôle en cachette puis le cache.
-  - **Rôles** : Insider tire un maître du jeu, un insider et des citoyens autour d'un mot secret ; Fake Artist tire un faussaire sans mot et un undercover au mot proche ; Linq tire deux espions qui partagent un mot.
-  - **Fin et chrono** : l'ordre du tour, puis un chrono en phases (dessin, débat, questions) avec pause et remise à zéro.
-- Le relire : `git show vybe-origine:index.html`.
+- **Réglages** : le jeu, puis les joueurs (4 au minimum) ; un nom vide devient « Joueur N ». Les noms restent pour la partie suivante.
+- **Passe le téléphone** : l'app nomme le joueur suivant ; il appuie sur « Voir mon rôle », le lit en cachette, puis « Cacher et passer au suivant ».
+- **Les jeux** :
+  - **Insider** : un maître du jeu et un insider connaissent le mot secret, les autres sont citoyens. Chrono : 5 min de questions.
+  - **Fake Artist (avec Undercover)** : tous voient le thème ; les artistes ont le mot, l'undercover un mot proche, le fake artist rien. Chrono : deux tours de dessin (20 s par joueur), puis 1 min de débat.
+  - **Linq** : deux espions partagent un mot, les autres ont une carte neutre. Pas de chrono.
+- **Fin de manche** : le résumé, l'ordre du tour, le chrono (démarrer, pause, reprendre, réinitialiser ; il enchaîne les phases seul), puis « Nouvelle manche ».
+- **Changer les mots** : les listes sont des fichiers JSON, un par jeu : `src/01-game-insider/02-constants/wordsOfInsider.json`, `src/01-game-fake-artist/02-constants/themesOfFakeArtist.json`, `src/01-game-linq/02-constants/wordsOfLinq.json`.
 
 ## 4. Le dossier
 ```
 la-table/
-├── AGENTS.md            la loi du code, pour toutes les IA
-├── CLAUDE.md            une ligne : importe AGENTS.md pour Claude Code
-├── opencode.json        la config d'opencode
-├── .agents/skills/      les recettes des IA (.claude/skills y pointe)
-├── .claude/settings.json  permissions de Claude Code, commits sans signature d'IA
-├── package.json         les dépendances et les commandes
-├── bunfig.toml          versions exactes, 3 jours d'âge minimal
-├── tsconfig.json        TypeScript strict, l'alias @/ vers src/
+├── AGENTS.md          la loi du code, pour toutes les IA
+├── README.md          ce manuel
+├── .agents/skills/    les recettes des IA (.claude/skills y pointe)
+├── .claude/           permissions de Claude Code, commits sans signature d'IA
+├── package.json       les dépendances et les commandes
+├── bunfig.toml        versions exactes, 3 jours d'âge minimal, réglages du formateur
+├── tsconfig.json      TypeScript strict, l'alias @/ vers src/
 └── src/
-    ├── index.html       la page
-    ├── manifest.json    l'app installable sur téléphone
-    ├── architecture.test.ts  vérifie la carte du code
-    ├── 00-shared/       ce que plusieurs jeux partagent
-    └── 99-app/          le montage, le choix de l'écran, le thème
+    ├── 00-shared/     la boîte à outils, ses 8 cases toujours là
+    ├── 01-game-*/     un dossier par jeu : ses mots, ses règles, sa distribution des rôles
+    └── 99-app/        l'assemblage : la liste des jeux, l'écran affiché
 ```
-- Chaque jeu deviendra un dossier `01-group-<jeu>/`, découpé en cases numérotées (`01-types`, `02-constants`, `03-functions-pure`… `07-screens`) : un numéro plus grand utilise les plus petits, jamais l'inverse.
+- Chaque dossier est découpé en cases numérotées, de `00-meta` à `07-screens` : un numéro plus grand utilise les plus petits, jamais l'inverse. Le détail est dans `AGENTS.md`.
+- **Ajouter un jeu** : un dossier `src/01-game-<jeu>/` avec ses mots en JSON et sa fonction de distribution, puis une ligne dans `src/99-app/02-constants/gamesOfTable.ts`.
 
 ## 5. Vérifier
 ```
 bun run verify
 ```
-- Vérifie les types, le format (réparé par `bun run format`) et les tests, dont celui de l'architecture : chaque fichier à sa case, chaque import vers un numéro plus petit, aucun nom abrégé, aucun fichier de plus de 300 lignes.
+- Vérifie les types, le format (réparé par `bun fmt`) et les tests : la distribution de chaque jeu, le chrono, une manche complète, et l'architecture (chaque fichier à sa case, chaque import vers un numéro plus petit, aucun nom abrégé, aucun fichier de plus de 300 lignes).

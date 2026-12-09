@@ -1,0 +1,18 @@
+.screen-pass__player {
+  margin: var(--space-8) 0;
+  font-size: 28px;
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-color);
+}
+
+.screen-pass__turn {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-bold);
+  color: var(--muted-text-color);
+}
+
+.screen-pass__hint {
+  margin-bottom: var(--space-20);
+  font-size: var(--font-size-m);
+  color: var(--muted-text-color);
+}

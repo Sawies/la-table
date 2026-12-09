@@ -1,0 +1,6 @@
+.list-of-order {
+  margin: var(--space-8) 0 0;
+  padding-left: var(--space-20);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-color);
+}

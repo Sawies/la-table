@@ -12,7 +12,6 @@ Deux poisons : une doc fausse (on code à côté avec confiance) et une doc redo
 | Document | Lu | Contient, et rien d'autre |
 |---|---|---|
 | `AGENTS.md` | à chaque session, par toutes les IA | la **loi** : chemins, cases, DAG, principes, nommage, style, collaboration, build, table des skills |
-| `CLAUDE.md` | par Claude Code | une seule ligne : `@AGENTS.md`. Rien d'autre, jamais |
 | `README.md` | par l'auteur | le manuel : installer, lancer, se servir de l'app, vérifier. Aucune règle de code |
 | description d'une skill | à chaque session | quand se déclencher, dans les mots de l'auteur |
 | `.agents/skills/*/SKILL.md` | à la demande | une procédure : les fichiers à toucher, dans l'ordre, les pièges. `.claude/skills` est un lien vers ce dossier |
@@ -27,7 +26,7 @@ grep -nE '/Users/|~/' AGENTS.md README.md .agents/skills/*/SKILL.md
 bun run verify
 ```
 
-Puis à l'œil : l'arbre de `AGENTS.md` correspond-il à `find src -type d` ? Les dépendances citées sont-elles celles de `package.json` ? Les commandes citées existent-elles dans ses `scripts` ? « L'état » est-il encore vrai ?
+Puis à l'œil : la carte de `AGENTS.md` correspond-elle à `find src -type f` (chaque fichier de `00-shared` y est nommé) ? Les dépendances citées sont-elles celles de `package.json` ? Les commandes citées existent-elles dans ses `scripts` ? « L'état » est-il encore vrai ?
 
 ## Passe 2 : zéro redite
 

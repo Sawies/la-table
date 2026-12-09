@@ -1,0 +1,27 @@
+.screen-setup__label {
+  margin: var(--space-16) 0 var(--space-6);
+  text-align: left;
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-bold);
+  color: var(--muted-text-color);
+}
+
+.screen-setup__players {
+  display: flex;
+  max-height: 250px;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.screen-setup__player {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.screen-setup__buttons {
+  display: flex;
+  margin-top: var(--space-16);
+  flex-direction: column;
+  gap: var(--space-12);
+}

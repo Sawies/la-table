@@ -1,0 +1,35 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+body {
+  display: flex;
+  min-height: 100dvh;
+  margin: 0;
+  padding: var(--space-16);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-color);
+  background: var(--color-layer-0);
+  font-family: 'Lexend Deca', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

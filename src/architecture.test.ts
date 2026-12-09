@@ -3,13 +3,14 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 interface Entry {
-  segments: string[];
+  path: string[];
   isFolder: boolean;
 }
 
 const FOLDER_OF_SOURCES = import.meta.dir;
 const MAXIMUM_LINES_OF_FILE = 300;
-const NAMES_OF_CASES = [
+
+const CASES = [
   '00-meta',
   '01-types',
   '02-constants',
@@ -21,213 +22,229 @@ const NAMES_OF_CASES = [
 ];
 const CASES_OF_ENGINE = ['00-meta', '01-types', '02-constants', '03-functions-pure', '04-functions-external'];
 const CASES_OF_REACT = ['05-components', '07-screens'];
-const PACKAGES_OF_SCREEN = ['react', 'react-dom', 'react-dom/client', 'zustand'];
+
+const FILES_AT_ROOT_OF_SOURCES = ['index.html', 'manifest.json', 'architecture.test.ts'];
+const FILES_AT_ROOT_OF_APP = ['main.tsx'];
+
+const EXTENSIONS_OF_ASSETS = ['svg', 'png', 'webp', 'ttf', 'woff2', 'mp3', 'ogg'];
+const EXTENSIONS_OF_IMPORTS = ['ts', 'tsx', 'css', 'json', ...EXTENSIONS_OF_ASSETS];
+
+const PACKAGES_OF_SCREEN = ['react', 'react-dom/client', 'zustand'];
 const PACKAGES_OF_APPLICATION = ['react', 'react-dom/client', 'zustand', 'zustand/middleware'];
 const PACKAGES_OF_TESTS = ['bun:test', 'node:fs', 'node:path'];
-const FILES_AT_ROOT_OF_SOURCES = ['index.html', 'manifest.json', 'architecture.test.ts'];
-const FILES_AT_ROOT_OF_APP = ['main.tsx', 'App.tsx', 'App.css'];
-const PATTERN_OF_GROUP = /^(00-shared|99-app|(0[1-9]|[1-8][0-9]|9[0-8])-group(-[a-z]+)+)$/;
-const PATTERN_OF_FOLDER = /^([0-9]{2}-)?[a-z]+(-[a-z]+)*$/;
-const PATTERN_OF_SCRIPT = /^([0-9]{2}-)?[a-z][A-Za-z]*(\.test)?\.ts$/;
-const PATTERN_OF_COMPONENT = /^([0-9]{2}-)?[A-Z][A-Za-z]*\.tsx$/;
-const PATTERN_OF_STYLE = /^([0-9]{2}-)?[A-Z][A-Za-z]*\.css$/;
-const PATTERN_OF_NUMBER = /^([0-9]{2})-/;
-const PATTERN_OF_IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
-const PATTERN_OF_RUNTIME_DECLARATION = /^\s*(export\s+)?(default\s+)?(const|let|var|function|class|enum)\b/m;
-const PATTERN_OF_EFFECT =
-  /\b(Math\.random|Date|window|document|localStorage|sessionStorage|fetch|setTimeout|setInterval|performance|navigator|crypto)\b/;
-const PATTERN_OF_STATEFUL_REACT_IMPORT = /^import (?!type )[^\n]*from ["']react["'];$/m;
+
 const ABBREVIATIONS =
   'arr btn cb cfg ctx el fn helper idx img info misc msg num obj pos props str tmp util utils val'.split(' ');
 
-function listEntriesBelow(segmentsOfFolder: string[]): Entry[] {
+const NAME_OF_GROUP = /^[0-9]{2}-[a-z]+(-[a-z]+)*$/;
+const NAME_IN_KEBAB_CASE = /^([0-9]{2}-)?[a-z0-9]+(-[a-z0-9]+)*$/;
+const NAME_IN_CAMEL_CASE = /^([0-9]{2}-)?[a-z][A-Za-z0-9]*$/;
+const NAME_IN_PASCAL_CASE = /^([0-9]{2}-)?[A-Z][A-Za-z0-9]*$/;
+const NUMBER_OF_NAME = /^([0-9]{2})-/;
+
+const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
+const CODE_THAT_RUNS = /^\s*(export\s+)?(default\s+)?(const|let|var|function|class|enum)\b/m;
+const EFFECT =
+  /\b(Math\.random|Date|window|document|localStorage|sessionStorage|fetch|setTimeout|setInterval|performance|navigator|crypto)\b/;
+const REACT_WITH_STATE = /^import (?!type )[^\n]*from ["']react["'];$/m;
+
+function listEntriesBelow(folder: string[]): Entry[] {
   const entries: Entry[] = [];
-  for (const name of readdirSync(join(FOLDER_OF_SOURCES, ...segmentsOfFolder))) {
+  for (const name of readdirSync(join(FOLDER_OF_SOURCES, ...folder))) {
     if (name === '.DS_Store') continue;
-    const segments = [...segmentsOfFolder, name];
-    const isFolder = statSync(join(FOLDER_OF_SOURCES, ...segments)).isDirectory();
-    entries.push({ segments, isFolder });
-    if (isFolder) entries.push(...listEntriesBelow(segments));
+    const path = [...folder, name];
+    const isFolder = statSync(join(FOLDER_OF_SOURCES, ...path)).isDirectory();
+    entries.push({ path, isFolder });
+    if (isFolder) entries.push(...listEntriesBelow(path));
   }
   return entries;
 }
 
-function textOfFile(segments: string[]): string {
-  return readFileSync(join(FOLDER_OF_SOURCES, ...segments), 'utf8');
+function exists(path: string[]): boolean {
+  return existsSync(join(FOLDER_OF_SOURCES, ...path));
 }
 
-function nameWithoutExtension(name: string): string {
-  return name.replace(/^[0-9]{2}-/, '').replace(/(\.test)?\.[a-z]+$/, '');
+function textOf(path: string[]): string {
+  return readFileSync(join(FOLDER_OF_SOURCES, ...path), 'utf8');
 }
 
-function wordsOfName(name: string): string[] {
-  const words: string[] = [];
-  for (const word of nameWithoutExtension(name).split(/-|(?=[A-Z])/)) {
-    words.push(word.toLowerCase());
-  }
-  return words;
+function nameOf(path: string[]): string {
+  return path.at(-1) ?? '';
 }
 
-function numberOfSegment(segment: string | undefined): number | null {
-  const match = PATTERN_OF_NUMBER.exec(segment ?? '');
+function stemOf(name: string): string {
+  return name.split('.')[0] ?? '';
+}
+
+function extensionOf(name: string): string {
+  return name.slice(name.indexOf('.') + 1);
+}
+
+function numberOf(name: string | undefined): number | null {
+  const match = NUMBER_OF_NAME.exec(name ?? '');
   if (match === null) return null;
   return Number(match[1]);
 }
 
-function importsOfText(text: string): string[] {
-  const specifiers: string[] = [];
-  for (const match of text.matchAll(PATTERN_OF_IMPORT)) {
-    specifiers.push(match[1] ?? '');
-  }
-  return specifiers;
-}
-
-function isTest(segments: string[]): boolean {
-  return segments.at(-1)?.endsWith('.test.ts') ?? false;
+function isTest(path: string[]): boolean {
+  return extensionOf(nameOf(path)) === 'test.ts';
 }
 
 function isScript(entry: Entry): boolean {
-  const name = entry.segments.at(-1) ?? '';
-  return !entry.isFolder && (name.endsWith('.ts') || name.endsWith('.tsx'));
+  const extension = extensionOf(nameOf(entry.path));
+  return !entry.isFolder && (extension === 'ts' || extension === 'tsx' || extension === 'test.ts');
 }
 
-function problemOfFileInCase(segments: string[], name: string): string | null {
-  const nameOfCase = segments[1] ?? '';
-  if (name.endsWith('.tsx')) {
-    if (!PATTERN_OF_COMPONENT.test(name)) return 'un composant React se nomme en PascalCase';
-    if (!CASES_OF_REACT.includes(nameOfCase)) return 'un .tsx vit seulement dans 05-components ou 07-screens';
-    return null;
+function importsOf(text: string): string[] {
+  const imports: string[] = [];
+  for (const match of text.matchAll(IMPORT)) {
+    imports.push(match[1] ?? '');
   }
-  if (name.endsWith('.ts')) {
-    if (!PATTERN_OF_SCRIPT.test(name)) return 'un .ts se nomme en camelCase';
-    return null;
+  return imports;
+}
+
+function problemOfStyle(path: string[], stem: string): string | null {
+  if (path.at(-2) === 'styles') return NAME_IN_CAMEL_CASE.test(stem) ? null : 'un style global se nomme en camelCase';
+  if (!NAME_IN_PASCAL_CASE.test(stem)) return 'un .css porte le nom de son composant';
+  const component = [...path.slice(0, -1), stem + '.tsx'];
+  return exists(component) ? null : 'un .css vit à côté de son composant, ou dans styles/';
+}
+
+function problemOfAsset(path: string[], stem: string): string | null {
+  if (!path.includes('assets')) return 'une image, une police ou un son vit dans un dossier assets/';
+  return NAME_IN_KEBAB_CASE.test(stem) ? null : 'un asset se nomme en kebab-case';
+}
+
+function problemOfFileInCase(path: string[]): string | null {
+  const name = nameOf(path);
+  const stem = stemOf(name);
+  const extension = extensionOf(name);
+  const nameOfCase = path[1] ?? '';
+  if (extension === 'tsx') {
+    if (!NAME_IN_PASCAL_CASE.test(stem)) return 'un composant React se nomme en PascalCase';
+    return CASES_OF_REACT.includes(nameOfCase) ? null : 'un .tsx vit seulement dans 05-components ou 07-screens';
   }
-  if (name.endsWith('.css')) {
-    if (!PATTERN_OF_STYLE.test(name)) return 'un .css porte le nom de son composant';
-    const nameOfComponent = name.replace(/\.css$/, '.tsx');
-    const segmentsOfComponent = [...segments.slice(0, -1), nameOfComponent];
-    if (!existsSync(join(FOLDER_OF_SOURCES, ...segmentsOfComponent))) return 'un .css vit à côté de son composant';
-    return null;
+  if (extension === 'ts' || extension === 'test.ts') {
+    return NAME_IN_CAMEL_CASE.test(stem) ? null : 'un .ts se nomme en camelCase';
   }
+  if (extension === 'd.ts') {
+    return nameOfCase === '01-types' && NAME_IN_CAMEL_CASE.test(stem) ? null : 'un .d.ts vit dans 01-types';
+  }
+  if (extension === 'json') {
+    return nameOfCase === '02-constants' && NAME_IN_CAMEL_CASE.test(stem) ? null : 'un .json vit dans 02-constants';
+  }
+  if (extension === 'css') return problemOfStyle(path, stem);
+  if (EXTENSIONS_OF_ASSETS.includes(extension)) return problemOfAsset(path, stem);
   return 'extension inconnue';
 }
 
-function problemOfPlacement(entry: Entry): string | null {
-  const name = entry.segments.at(-1) ?? '';
-  const depth = entry.segments.length;
-  if (depth === 1 && entry.isFolder) return PATTERN_OF_GROUP.test(name) ? null : 'nom de groupe hors carte';
+function problemOfPlace(entry: Entry): string | null {
+  const name = nameOf(entry.path);
+  const depth = entry.path.length;
+  if (depth === 1 && entry.isFolder) return NAME_OF_GROUP.test(name) ? null : 'un groupe se nomme NN-nom';
   if (depth === 1) return FILES_AT_ROOT_OF_SOURCES.includes(name) ? null : 'fichier interdit à la racine de src';
-  if (depth === 2 && entry.isFolder) return NAMES_OF_CASES.includes(name) ? null : 'case inconnue';
+  if (depth === 2 && entry.isFolder) return CASES.includes(name) ? null : 'case inconnue';
   if (depth === 2) {
-    const isAllowed = entry.segments[0] === '99-app' && FILES_AT_ROOT_OF_APP.includes(name);
-    return isAllowed ? null : 'un fichier vit dans une case';
+    const isFileOfApp = entry.path[0] === '99-app' && FILES_AT_ROOT_OF_APP.includes(name);
+    return isFileOfApp ? null : 'un fichier vit dans une case';
   }
-  if (entry.isFolder) return PATTERN_OF_FOLDER.test(name) ? null : 'un dossier se nomme en kebab-case';
-  return problemOfFileInCase(entry.segments, name);
+  if (entry.isFolder) return NAME_IN_KEBAB_CASE.test(name) ? null : 'un dossier se nomme en kebab-case';
+  return problemOfFileInCase(entry.path);
 }
 
-function problemOfNaming(entry: Entry): string | null {
-  for (const word of wordsOfName(entry.segments.at(-1) ?? '')) {
-    if (ABBREVIATIONS.includes(word)) return `abréviation « ${word} »`;
+function problemOfName(entry: Entry): string | null {
+  const words = stemOf(nameOf(entry.path))
+    .replace(NUMBER_OF_NAME, '')
+    .split(/-|(?=[A-Z])/);
+  for (const word of words) {
+    if (ABBREVIATIONS.includes(word.toLowerCase())) return `abréviation « ${word} »`;
   }
   return null;
 }
 
-function isImportGoingDown(segmentsOfImporter: string[], segmentsOfTarget: string[]): boolean {
-  let indexOfSplit = 0;
-  while (segmentsOfImporter[indexOfSplit] === segmentsOfTarget[indexOfSplit]) {
-    indexOfSplit += 1;
+function isGoingDown(importer: string[], target: string[]): boolean {
+  let indexOfFork = 0;
+  while (importer[indexOfFork] === target[indexOfFork]) {
+    indexOfFork += 1;
   }
-  if (segmentsOfImporter.slice(0, indexOfSplit).includes('01-types')) return true;
-  const isImporterAtRootOfGroup = segmentsOfImporter.length === 2 && indexOfSplit === 1;
-  if (isImporterAtRootOfGroup) return segmentsOfTarget[1] !== 'main.tsx';
-  const numberOfImporter = numberOfSegment(segmentsOfImporter[indexOfSplit]);
-  const numberOfTarget = numberOfSegment(segmentsOfTarget[indexOfSplit]);
+  const numberOfImporter = numberOf(importer[indexOfFork]);
+  const numberOfTarget = numberOf(target[indexOfFork]);
+  const isInsideTheSameCase = indexOfFork >= 2;
+  if (isInsideTheSameCase) return true;
+  const isImporterAtRootOfGroup = indexOfFork === 1 && numberOfImporter === null;
+  if (isImporterAtRootOfGroup) return true;
   if (numberOfImporter === null || numberOfTarget === null) return false;
   return numberOfTarget < numberOfImporter;
 }
 
-function problemOfAliasImport(segmentsOfImporter: string[], specifier: string): string | null {
-  if (!specifier.endsWith('.ts') && !specifier.endsWith('.tsx')) return 'un import finit par .ts ou .tsx';
-  const segmentsOfTarget = specifier.slice(2).split('/');
-  if (!existsSync(join(FOLDER_OF_SOURCES, ...segmentsOfTarget))) return 'fichier introuvable';
-  if (isTest(segmentsOfImporter)) return null;
-  return isImportGoingDown(segmentsOfImporter, segmentsOfTarget) ? null : 'import qui remonte la carte';
+function problemOfImportInsideSources(importer: string[], target: string[]): string | null {
+  if (!EXTENSIONS_OF_IMPORTS.includes(extensionOf(nameOf(target)))) return 'un import finit par son extension';
+  if (!exists(target)) return 'fichier introuvable';
+  if (isTest(importer)) return null;
+  return isGoingDown(importer, target) ? null : 'import qui remonte la carte';
 }
 
-function problemOfImport(segmentsOfImporter: string[], specifier: string): string | null {
-  if (specifier.startsWith('@/')) return problemOfAliasImport(segmentsOfImporter, specifier);
+function problemOfImport(importer: string[], specifier: string): string | null {
+  if (specifier.startsWith('@/')) return problemOfImportInsideSources(importer, specifier.slice(2).split('/'));
   if (specifier.startsWith('.')) {
-    const styleOfImporter = './' + nameWithoutExtension(segmentsOfImporter.at(-1) ?? '') + '.css';
-    return specifier === styleOfImporter ? null : 'chemin relatif interdit : @/ depuis src';
+    const styleOfComponent = './' + stemOf(nameOf(importer)) + '.css';
+    return specifier === styleOfComponent ? null : 'chemin relatif interdit : @/ depuis src';
   }
-  if (isTest(segmentsOfImporter)) return PACKAGES_OF_TESTS.includes(specifier) ? null : 'paquet hors liste';
-  return PACKAGES_OF_APPLICATION.includes(specifier) ? null : 'paquet hors liste';
+  const packages = isTest(importer) ? PACKAGES_OF_TESTS : PACKAGES_OF_APPLICATION;
+  return packages.includes(specifier) ? null : 'paquet hors liste';
 }
 
-function problemOfCase(segments: string[], text: string): string | null {
-  const nameOfCase = segments[1] ?? '';
-  const specifiers = importsOfText(text);
+function problemOfPromise(path: string[]): string | null {
+  const text = textOf(path);
+  const nameOfCase = path[1] ?? '';
+  const imports = importsOf(text);
   if (CASES_OF_ENGINE.includes(nameOfCase)) {
-    for (const specifier of specifiers) {
+    for (const specifier of imports) {
       if (PACKAGES_OF_SCREEN.includes(specifier)) return `le moteur n'importe jamais ${specifier}`;
     }
   }
-  if (nameOfCase === '01-types' && PATTERN_OF_RUNTIME_DECLARATION.test(text))
-    return '01-types ne contient que des types';
-  if (nameOfCase === '03-functions-pure' && PATTERN_OF_EFFECT.test(text)) return 'effet dans une fonction pure';
-  if (nameOfCase === '05-components') {
-    if (specifiers.includes('zustand')) return 'un composant ne lit aucun store';
-    if (PATTERN_OF_STATEFUL_REACT_IMPORT.test(text)) return 'un composant est sans état : import type seulement';
-  }
+  if (nameOfCase === '01-types' && CODE_THAT_RUNS.test(text)) return '01-types ne contient que des types';
+  if (nameOfCase === '03-functions-pure' && EFFECT.test(text)) return 'effet dans une fonction pure';
+  if (nameOfCase === '05-components' && imports.includes('zustand')) return 'un composant ne lit aucun store';
+  if (nameOfCase === '05-components' && REACT_WITH_STATE.test(text)) return 'un composant est sans état';
   return null;
 }
 
-function listProblems(check: (entry: Entry) => string | null): string[] {
+function listProblemsOfEntry(entry: Entry): string[] {
   const problems: string[] = [];
-  for (const entry of listEntriesBelow([])) {
-    const problem = check(entry);
-    if (problem !== null) problems.push(`src/${entry.segments.join('/')} : ${problem}`);
+  const place = problemOfPlace(entry);
+  const name = problemOfName(entry);
+  if (place !== null) problems.push(place);
+  if (name !== null) problems.push(name);
+  const isAsset = EXTENSIONS_OF_ASSETS.includes(extensionOf(nameOf(entry.path)));
+  if (entry.isFolder || isAsset) return problems;
+  if (textOf(entry.path).split('\n').length > MAXIMUM_LINES_OF_FILE) {
+    problems.push(`plus de ${MAXIMUM_LINES_OF_FILE} lignes`);
   }
+  if (!isScript(entry)) return problems;
+  for (const specifier of importsOf(textOf(entry.path))) {
+    const problem = problemOfImport(entry.path, specifier);
+    if (problem !== null) problems.push(`${specifier} : ${problem}`);
+  }
+  const promise = entry.path.length > 2 ? problemOfPromise(entry.path) : null;
+  if (promise !== null) problems.push(promise);
   return problems;
 }
 
-test('chaque dossier et chaque fichier sont à leur place', () => {
-  expect(listProblems(problemOfPlacement)).toEqual([]);
+test('00-shared a toutes ses cases, même vides', () => {
+  const missingCases: string[] = [];
+  for (const nameOfCase of CASES) {
+    if (!exists(['00-shared', nameOfCase])) missingCases.push(nameOfCase);
+  }
+  expect(missingCases).toEqual([]);
 });
 
-test('aucun nom ne contient une abréviation', () => {
-  expect(listProblems(problemOfNaming)).toEqual([]);
-});
-
-test('chaque import descend la carte', () => {
+test('chaque fichier respecte la carte du code', () => {
   const problems: string[] = [];
   for (const entry of listEntriesBelow([])) {
-    if (!isScript(entry)) continue;
-    for (const specifier of importsOfText(textOfFile(entry.segments))) {
-      const problem = problemOfImport(entry.segments, specifier);
-      if (problem !== null) problems.push(`src/${entry.segments.join('/')} → ${specifier} : ${problem}`);
+    for (const problem of listProblemsOfEntry(entry)) {
+      problems.push(`src/${entry.path.join('/')} : ${problem}`);
     }
-  }
-  expect(problems).toEqual([]);
-});
-
-test('chaque case tient sa promesse', () => {
-  const problems: string[] = [];
-  for (const entry of listEntriesBelow([])) {
-    if (!isScript(entry) || entry.segments.length < 3) continue;
-    const problem = problemOfCase(entry.segments, textOfFile(entry.segments));
-    if (problem !== null) problems.push(`src/${entry.segments.join('/')} : ${problem}`);
-  }
-  expect(problems).toEqual([]);
-});
-
-test(`aucun fichier ne dépasse ${MAXIMUM_LINES_OF_FILE} lignes`, () => {
-  const problems: string[] = [];
-  for (const entry of listEntriesBelow([])) {
-    if (entry.isFolder) continue;
-    const countOfLines = textOfFile(entry.segments).split('\n').length;
-    if (countOfLines > MAXIMUM_LINES_OF_FILE) problems.push(`src/${entry.segments.join('/')} : ${countOfLines} lignes`);
   }
   expect(problems).toEqual([]);
 });
