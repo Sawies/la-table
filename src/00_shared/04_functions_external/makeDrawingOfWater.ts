@@ -39,37 +39,43 @@ function paintWaves(image: ImageData, field: FieldOfWater, colors: ColorsOfWater
   const glints = glintsOfWaves(field.waves, field.angleOfLight);
   const gain = Math.min(1, field.energyOfRipples);
   const { base, accent, highlight, water } = colors;
+  const accentDeltaRed = accent.red - base.red;
+  const accentDeltaGreen = accent.green - base.green;
+  const accentDeltaBlue = accent.blue - base.blue;
+  const waterDeltaRed = water.red - base.red;
+  const waterDeltaGreen = water.green - base.green;
+  const waterDeltaBlue = water.blue - base.blue;
+  const highlightDeltaRed = highlight.red - base.red;
+  const highlightDeltaGreen = highlight.green - base.green;
+  const highlightDeltaBlue = highlight.blue - base.blue;
   const data = image.data;
+  const shimmersOfColumns = new Float32Array(columns);
+  for (let x = 0; x < columns; x++) {
+    shimmersOfColumns[x] = Math.sin(x * 0.018 + field.secondsOfShimmer * 0.18);
+  }
   for (let y = 0; y < rows; y++) {
     const depth = (y / rows) * DEPTH_AMOUNT;
+    const brightness = 1 - depth;
     const shimmerY = Math.sin(y * 0.024 - field.secondsOfShimmer * 0.13 + 1.7);
     for (let x = 0; x < columns; x++) {
       const index = y * columns + x;
-      const shimmerX = Math.sin(x * 0.018 + field.secondsOfShimmer * 0.18);
-      const shimmer = (shimmerX * shimmerY * 0.5 + 0.5) * SHIMMER_AMOUNT;
+      const shimmer = (shimmersOfColumns[x] * shimmerY * 0.5 + 0.5) * SHIMMER_AMOUNT;
       const height = current[index];
-      const ripple = softKnee(Math.abs(height), AMBIENT_THRESHOLD, AMBIENT_KNEE) * Math.sign(height);
-      const accentShare = SHARE_OF_ACCENT_AT_REST + ripple * AMBIENT_MAXIMUM * gain;
-      const glint = softKnee(glints[index], GLINT_THRESHOLD, GLINT_KNEE) * GLINT_MAXIMUM * gain;
+      const rippleShare =
+        height === 0 ? 0 : softKnee(Math.abs(height), AMBIENT_THRESHOLD, AMBIENT_KNEE) * Math.sign(height);
+      const accentShare = SHARE_OF_ACCENT_AT_REST + rippleShare * AMBIENT_MAXIMUM * gain;
+      const glintShare =
+        glints[index] === 0 ? 0 : softKnee(glints[index], GLINT_THRESHOLD, GLINT_KNEE) * GLINT_MAXIMUM * gain;
       const start = index * 4;
       data[start] =
-        (base.red +
-          (accent.red - base.red) * accentShare +
-          (water.red - base.red) * shimmer +
-          (highlight.red - base.red) * glint) *
-        (1 - depth);
+        (base.red + accentDeltaRed * accentShare + waterDeltaRed * shimmer + highlightDeltaRed * glintShare) *
+        brightness;
       data[start + 1] =
-        (base.green +
-          (accent.green - base.green) * accentShare +
-          (water.green - base.green) * shimmer +
-          (highlight.green - base.green) * glint) *
-        (1 - depth);
+        (base.green + accentDeltaGreen * accentShare + waterDeltaGreen * shimmer + highlightDeltaGreen * glintShare) *
+        brightness;
       data[start + 2] =
-        (base.blue +
-          (accent.blue - base.blue) * accentShare +
-          (water.blue - base.blue) * shimmer +
-          (highlight.blue - base.blue) * glint) *
-        (1 - depth);
+        (base.blue + accentDeltaBlue * accentShare + waterDeltaBlue * shimmer + highlightDeltaBlue * glintShare) *
+        brightness;
     }
   }
 }

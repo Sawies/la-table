@@ -8,7 +8,6 @@ import {
   spanOfPill,
 } from '@/00_shared/03_functions_pure/geometryOfNavigation.ts';
 import { bounceItem } from '@/00_shared/04_functions_external/bounceOfItem.ts';
-import { pauseBackground, resumeBackground } from '@/00_shared/04_functions_external/pauseOfBackground.ts';
 import { startFollowingRail } from '@/00_shared/04_functions_external/followerOfRail.ts';
 import {
   itemsOfPill,
@@ -61,7 +60,6 @@ export function startIndicatorOfNavigation(options: OptionsOfIndicator): Indicat
     if (state.identifierOfClickTimeout !== null) clearTimeout(state.identifierOfClickTimeout);
     state.isScrollFromClick = false;
     state.isClickWaitingForSnap = false;
-    resumeBackground();
   }
 
   function armClickTimeout(): void {
@@ -143,7 +141,6 @@ export function startIndicatorOfNavigation(options: OptionsOfIndicator): Indicat
     if (state.identifierOfIdleTimeout !== null) clearTimeout(state.identifierOfIdleTimeout);
     state.isScrollFromClick = true;
     state.isClickWaitingForSnap = true;
-    pauseBackground();
     const layout = measure();
     const size = currentSizeOfGroup();
     const validIndex = layout.items[index] === undefined ? 0 : index;
@@ -212,7 +209,6 @@ export function startIndicatorOfNavigation(options: OptionsOfIndicator): Indicat
     if (state.identifierOfClickTimeout !== null) clearTimeout(state.identifierOfClickTimeout);
     observerOfPill.disconnect();
     observerOfRail.disconnect();
-    resumeBackground();
     rail.removeEventListener('scroll', follower.onRailScroll);
     rail.removeEventListener('wheel', follower.onUserGesture);
     rail.removeEventListener('touchstart', follower.onUserGesture);

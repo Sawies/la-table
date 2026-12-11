@@ -67,7 +67,8 @@ export function glintsOfWaves(waves: Waves, angleOfLight: number): Float32Array 
       const right = x < columns - 1 ? x + 1 : x;
       const slopeX = current[y * columns + left] - current[y * columns + right];
       const slopeY = current[up * columns + x] - current[down * columns + x];
-      raw[y * columns + x] = Math.pow(Math.max(0, slopeX * lightX + slopeY * lightY) * 0.1, 1.7);
+      const lit = slopeX * lightX + slopeY * lightY;
+      raw[y * columns + x] = lit > 0 ? Math.pow(lit * 0.1, 1.7) : 0;
     }
   }
 

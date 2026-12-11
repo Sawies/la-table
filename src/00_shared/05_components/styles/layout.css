@@ -7,7 +7,8 @@
   --z-edge-fade: 2;
   --z-header: 3;
   --z-bar: 4;
-  --z-modal: 5;
+  --z-settings: 5;
+  --z-modal: 6;
 }
 
 .edge-fade {

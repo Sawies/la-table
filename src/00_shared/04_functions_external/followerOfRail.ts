@@ -1,7 +1,6 @@
 import { MILLISECONDS_OF_LONGEST_GESTURE } from '@/00_shared/02_constants/rail.ts';
 import type { FollowerOfRail, RuntimeOfIndicator } from '@/00_shared/01_types/stateOfIndicator.ts';
 import { bounceItem } from '@/00_shared/04_functions_external/bounceOfItem.ts';
-import { pauseBackground, resumeBackground } from '@/00_shared/04_functions_external/pauseOfBackground.ts';
 
 export function startFollowingRail(runtime: RuntimeOfIndicator): FollowerOfRail {
   const { indicator, rail, state } = runtime;
@@ -13,7 +12,6 @@ export function startFollowingRail(runtime: RuntimeOfIndicator): FollowerOfRail 
   function settleGesture(): void {
     if (state.isGestureSettled || state.layout === null || state.layout.items.length === 0) return;
     state.isGestureSettled = true;
-    resumeBackground();
     if (state.identifierOfIdleTimeout !== null) clearTimeout(state.identifierOfIdleTimeout);
     const size = runtime.currentSizeOfGroup();
     const finalStart = runtime.snappedStart(runtime.visibleCenterOfPanels());
@@ -68,7 +66,6 @@ export function startFollowingRail(runtime: RuntimeOfIndicator): FollowerOfRail 
   function onRailScroll(): void {
     if (state.isScrollFromClick) return;
     state.timeOfLastScroll = Date.now();
-    pauseBackground();
     if (state.mode !== 'following' && !state.isFollowPending) {
       state.isFollowPending = true;
       requestAnimationFrame(beginFollowing);

@@ -2,5 +2,5 @@
   position: fixed;
   top: calc(var(--safe-top) + var(--space-12));
   right: calc(var(--safe-right) + var(--space-16));
-  z-index: var(--z-header);
+  z-index: var(--z-settings);
 }
