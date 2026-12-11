@@ -1,5 +1,5 @@
 {
-  "name": "Espions",
+  "name": "Duo secret",
   "description": "Chacun donne un mot indice à son tour. Deux espions partagent un mot secret.",
   "rules": [
     "Deux espions connaissent le mot secret. Les autres ont une carte neutre.",
