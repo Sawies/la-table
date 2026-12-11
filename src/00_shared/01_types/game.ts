@@ -6,17 +6,18 @@ interface GameOfAnyKind {
   id: string;
   emoji: string;
   accentHue: number;
+  minimumCountOfPlayers: number;
   texts: Record<Language, TextsOfGame>;
 }
 
 export interface GameOfRoles extends GameOfAnyKind {
   kind: 'roles';
-  dealRound: (countOfPlayers: number, language: Language, random: () => number) => Round;
+  dealRound: (countOfPlayers: number, language: Language, namesSeen: string[], random: () => number) => Round;
 }
 
 export interface GameOfPlay extends GameOfAnyKind {
   kind: 'play';
-  startPlay: (countOfPlayers: number, language: Language, random: () => number) => void;
+  startPlay: (countOfPlayers: number, language: Language, namesSeen: string[], random: () => number) => string[];
 }
 
 export type Game = GameOfRoles | GameOfPlay;

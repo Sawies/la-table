@@ -1,2 +1,3 @@
-export const MINIMUM_COUNT_OF_PLAYERS = 4;
+export const MINIMUM_COUNT_OF_PLAYERS = 2;
+export const MINIMUM_COUNT_OF_PLAYERS_OF_ROLES = 4;
 export const DEFAULT_COUNT_OF_PLAYERS = 7;

@@ -20,6 +20,7 @@
   "buttonToAddPlayer": "Add a player",
   "labelToRemovePlayer": "Remove {name}",
   "buttonToStartRound": "Start the round",
+  "labelOfMissingPlayers": "This game needs at least {count} players",
   "titleOfPass": "Give the phone to",
   "labelOfTurn": "Turn: {position} / {count}",
   "hintOfPass": "Take the phone, look at your role in secret, then pass it on.",

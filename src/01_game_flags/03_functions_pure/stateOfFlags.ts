@@ -1,5 +1,6 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
-import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
+import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
+import type { PicksUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import type { FlagToGuess, SlotOfName, StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import { COUNTRIES_OF_FLAGS } from '@/01_game_flags/02_constants/countriesOfFlags.ts';
 import { COUNT_OF_FLAGS_PER_GAME, LIVES_PER_PLAYER } from '@/01_game_flags/02_constants/rulesOfFlags.ts';
@@ -31,9 +32,12 @@ export function slotsOfName(name: string, lettersTried: string[], isEverythingSh
   return slots;
 }
 
-export function flagsToGuess(language: Language, random: () => number): FlagToGuess[] {
-  const flags = shuffle(COUNTRIES_OF_FLAGS[language], random);
-  return flags.slice(0, COUNT_OF_FLAGS_PER_GAME);
+function codeOfFlag(flag: FlagToGuess): string {
+  return flag.code;
+}
+
+export function flagsToGuess(language: Language, namesSeen: string[], random: () => number): PicksUnseen<FlagToGuess> {
+  return pickUnseen(COUNTRIES_OF_FLAGS[language], codeOfFlag, namesSeen, COUNT_OF_FLAGS_PER_GAME, random);
 }
 
 export function makeStateOfFlags(countOfPlayers: number, flags: FlagToGuess[]): StateOfFlags {

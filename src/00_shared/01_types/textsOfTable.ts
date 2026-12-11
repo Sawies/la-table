@@ -16,6 +16,7 @@ export interface TextsOfTable {
   buttonToAddPlayer: string;
   labelToRemovePlayer: string;
   buttonToStartRound: string;
+  labelOfMissingPlayers: string;
   titleOfPass: string;
   labelOfTurn: string;
   hintOfPass: string;

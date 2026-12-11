@@ -1,15 +1,25 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
-import { pickOne } from '@/00_shared/03_functions_pure/pickOne.ts';
+import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { SECONDS_OF_QUESTIONS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
 
-export function roundOfInsider(countOfPlayers: number, language: Language, random: () => number): Round {
+function nameOfWord(word: string): string {
+  return word;
+}
+
+export function roundOfInsider(
+  countOfPlayers: number,
+  language: Language,
+  namesSeen: string[],
+  random: () => number
+): Round {
   const texts = TEXTS_OF_INSIDER[language];
-  const secretWord = pickOne(WORDS_OF_INSIDER[language], random);
+  const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_INSIDER[language], nameOfWord, namesSeen, 1, random);
+  const secretWord = picks[0];
   const sentence = texts.sentenceOfSecretWord;
   const cardOfMaster: RoleCard = { theme: null, role: texts.roleOfMaster, sentence, secretWord };
   const cardOfInsider: RoleCard = { theme: null, role: texts.roleOfInsider, sentence, secretWord };
@@ -29,5 +39,6 @@ export function roundOfInsider(countOfPlayers: number, language: Language, rando
     cards: shuffle(cards, random),
     summary: texts.summary,
     phases: [{ name: texts.nameOfPhaseOfQuestions, seconds: SECONDS_OF_QUESTIONS }],
+    namesSeenAfter,
   };
 }

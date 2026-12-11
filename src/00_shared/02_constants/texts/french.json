@@ -20,6 +20,7 @@
   "buttonToAddPlayer": "Ajouter un joueur",
   "labelToRemovePlayer": "Retirer {name}",
   "buttonToStartRound": "Lancer la manche",
+  "labelOfMissingPlayers": "Ce jeu demande au moins {count} joueurs",
   "titleOfPass": "Donne le téléphone à",
   "labelOfTurn": "Tour de passage : {position} / {count}",
   "hintOfPass": "Prends le téléphone, regarde ton rôle en cachette, puis passe-le au suivant.",

@@ -23,7 +23,13 @@ export const useStoreOfFlags = create<StoreOfFlags>((set) => ({
   goToNext: () => set((store) => (store.state === null ? store : { state: goToNextFlag(store.state) })),
 }));
 
-export function startFlags(countOfPlayers: number, language: Language, random: () => number): void {
-  const state = makeStateOfFlags(countOfPlayers, flagsToGuess(language, random));
-  useStoreOfFlags.setState({ state });
+export function startFlags(
+  countOfPlayers: number,
+  language: Language,
+  namesSeen: string[],
+  random: () => number
+): string[] {
+  const { picks, namesSeen: namesSeenAfter } = flagsToGuess(language, namesSeen, random);
+  useStoreOfFlags.setState({ state: makeStateOfFlags(countOfPlayers, picks) });
+  return namesSeenAfter;
 }

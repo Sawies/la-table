@@ -8,3 +8,9 @@
   position: sticky;
   bottom: calc(var(--height-of-bar) + var(--safe-bottom) + var(--space-24));
 }
+
+.content-of-table__missing {
+  margin: 0;
+  text-align: center;
+  color: var(--muted-text-color);
+}

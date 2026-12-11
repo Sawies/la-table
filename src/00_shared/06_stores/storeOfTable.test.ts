@@ -5,7 +5,7 @@ import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsid
 test('a round goes from player to player, then ends', () => {
   const store = useStoreOfTable.getState();
   const countOfPlayers = store.namesOfPlayers.length;
-  store.startRound(roundOfInsider(countOfPlayers, store.language, () => 0.5));
+  store.startRound(roundOfInsider(countOfPlayers, store.language, [], () => 0.5));
   expect(useStoreOfTable.getState().screen).toBe('pass');
 
   for (let position = 0; position < countOfPlayers; position += 1) {
@@ -20,11 +20,11 @@ test('a round goes from player to player, then ends', () => {
   expect(useStoreOfTable.getState().screen).toBe('setup');
 });
 
-test('the table never goes below 4 players', () => {
+test('the table never goes below 2 players', () => {
   for (let attempt = 0; attempt < 10; attempt += 1) {
     useStoreOfTable.getState().removePlayer(0);
   }
-  expect(useStoreOfTable.getState().namesOfPlayers.length).toBe(4);
+  expect(useStoreOfTable.getState().namesOfPlayers.length).toBe(2);
 });
 
 test('the chosen language stays chosen', () => {
@@ -43,7 +43,7 @@ test('the chosen background stays chosen', () => {
 
 test('the chosen panel survives a round', () => {
   useStoreOfTable.getState().choosePanel(1);
-  useStoreOfTable.getState().startRound(roundOfInsider(4, 'english', () => 0.5));
+  useStoreOfTable.getState().startRound(roundOfInsider(4, 'english', [], () => 0.5));
   useStoreOfTable.getState().backToSetup();
   expect(useStoreOfTable.getState().indexOfPanel).toBe(1);
 });

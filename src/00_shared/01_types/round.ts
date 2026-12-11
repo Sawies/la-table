@@ -5,4 +5,5 @@ export interface Round {
   cards: RoleCard[];
   summary: string;
   phases: PhaseOfTimer[];
+  namesSeenAfter: string[];
 }
