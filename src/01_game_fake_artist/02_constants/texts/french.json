@@ -1,19 +1,19 @@
 {
-  "name": "Fake Artist (avec Undercover)",
+  "name": "Le Faux Artiste",
   "description": "Chacun ajoute un trait au dessin commun. L'un de vous ne sait pas ce qu'on dessine.",
   "rules": [
     "Tout le monde voit le thème. Les Artistes connaissent le mot.",
-    "L'Undercover a un mot proche. Le Fake Artist n'en a pas.",
+    "Le Sosie a un mot proche. Le Faux Artiste n'en a pas.",
     "À tour de rôle, chacun ajoute un trait. Deux tours.",
-    "Puis votez : qui est le Fake Artist ?"
+    "Puis votez : qui est le Faux Artiste ?"
   ],
-  "roleOfFake": "Fake Artist",
-  "roleOfUndercover": "Undercover",
+  "roleOfFake": "Faux Artiste",
+  "roleOfUndercover": "Sosie",
   "roleOfArtist": "Artiste",
   "sentenceOfFake": "Tu n'as pas de mot.",
   "sentenceOfUndercover": "Mot proche :",
   "sentenceOfArtist": "Mot à dessiner :",
-  "summary": "Thème : {theme}. Un Fake Artist et un Undercover sont en jeu.",
+  "summary": "Thème : {theme}. Un Faux Artiste et un Sosie sont en jeu.",
   "nameOfPhaseOfDrawing": "🎨 Dessin, tour {turn} ({count} × {seconds} s)",
   "nameOfPhaseOfDebate": "🗣️ Débat et vote"
 }

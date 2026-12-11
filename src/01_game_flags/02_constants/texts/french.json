@@ -1,5 +1,5 @@
 {
-  "name": "Drapeaux",
+  "name": "Devine le drapeau",
   "description": "Une course pour nommer le drapeau. Un seul téléphone posé sur la table, personne ne le passe.",
   "rules": [
     "Pose le téléphone au milieu de la table. Un drapeau apparaît : tout le monde le voit.",

@@ -1,4 +1,4 @@
-# La Table
+# Game Night
 A web app to run secret-role party games around a table, on one phone passed from hand to hand: pick the game and the players, each person sees their role in secret, then the timer paces the phases. Bun, React 19, strict TypeScript, zustand.
 
 This file is the law, the skills are the recipes, the code is the truth. It applies to every AI: Claude Code, opencode and the others read it on their own.
@@ -24,7 +24,7 @@ Skills live in `.agents/skills/` (`.claude/skills` points there). Even for a sma
 | a doc or a skill that is wrong, redundant, too long; after a change of tree or rule | `context-hygiene` |
 
 ## State
-- ✅ **Games**: Insider, Fake Artist with Undercover, Linq (roles: setup → pass the phone → role → end of round, with a phase timer) and Flags (played on screen: a race to name the flag, one phone left on the table, a letter appears every 10 seconds with a bar to see it coming, points fall as letters show). Player names persist between rounds.
+- ✅ **Games**: The Mole, The Fake Artist, Word Spies (roles: setup → pass the phone → role → end of round, with a phase timer) and Guess the Flag (played on screen: a race to name the flag, one phone left on the table, a letter appears every 10 seconds with a bar to see it coming, points fall as letters show). Player names persist between rounds.
 - ✅ **Mobile first**: a rail of two swipeable panels (Games, Table with the rules and the players) with a glass bottom bar whose pill follows the scroll; on a wide screen several panels show side by side, the pill widens, then disappears once every panel is visible. The gear at the top right opens the settings popup. One accent color per game. Sizes mirror the SA2 project. Backgrounds chosen in the settings: particles, worms, rain, water, space, leaves, swell, none. Words, themes and flags rotate: what was dealt is remembered in the browser, so nothing comes back before the whole list is used.
 - ✅ **Multilingual**: English and French, chosen in Games; one file per language, ready for more.
 - ✅ **The original prototype** lives on the `vybe-origine` branch (`git show vybe-origine:index.html`). A source of ideas, never code to copy.

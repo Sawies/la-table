@@ -1,10 +1,22 @@
 {
-  "name": "La Table",
-  "short_name": "La Table",
+  "name": "Soirée jeux",
+  "short_name": "Soirée jeux",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a"
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "./icon_of_app_192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon_of_app_512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

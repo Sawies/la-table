@@ -2,6 +2,7 @@ import type { NameOfBackground } from '@/00_shared/01_types/nameOfBackground.ts'
 
 export interface TextsOfTable {
   nameOfLanguage: string;
+  nameOfApp: string;
   nameOfPlayerByDefault: string;
   nameOfPanelGames: string;
   nameOfPanelTable: string;

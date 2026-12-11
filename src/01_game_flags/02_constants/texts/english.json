@@ -1,5 +1,5 @@
 {
-  "name": "Flags",
+  "name": "Guess the Flag",
   "description": "A race to name the flag. One phone on the table, nobody passes it.",
   "rules": [
     "Put the phone in the middle of the table. A flag appears: everyone sees it.",
