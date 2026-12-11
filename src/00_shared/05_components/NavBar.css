@@ -2,13 +2,13 @@
   position: relative;
   display: flex;
   flex: 1;
-  height: var(--size-of-touch);
+  height: 100%;
 }
 
 .nav-bar__indicator {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: var(--space-6);
+  bottom: var(--space-6);
   left: 0;
   border-radius: var(--radius-rounded);
   background: var(--accent-gradient);
@@ -22,6 +22,7 @@
   display: flex;
   flex: 1 1 0;
   min-width: 0;
+  padding: 0 var(--padding-of-bar-item);
   flex-direction: column;
   align-items: center;
   justify-content: center;

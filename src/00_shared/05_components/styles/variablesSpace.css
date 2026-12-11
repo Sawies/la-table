@@ -14,10 +14,11 @@
   --space-48: 3rem;
   --space-64: 4rem;
 
-  --size-of-touch: 48px;
-  --width-of-page: min(100dvw, 480px);
+  --size-of-touch: 44px;
+  --width-of-page: min(100dvw, 440px);
   --height-of-bar: 64px;
-  --height-of-header: 64px;
+  --padding-of-bar-item: 14px;
+  --height-of-header: 68px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }

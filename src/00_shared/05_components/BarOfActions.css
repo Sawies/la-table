@@ -14,8 +14,8 @@
   display: flex;
   width: 100%;
   max-width: calc(var(--width-of-page) - var(--space-24));
-  min-height: var(--height-of-bar);
-  padding: var(--space-8);
+  height: var(--height-of-bar);
+  padding: 0 var(--space-6);
   align-items: center;
   gap: var(--space-8);
   border: 1px solid var(--glass-border);
