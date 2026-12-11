@@ -14,6 +14,9 @@
     "worms": "Worms",
     "rain": "Rain",
     "water": "Water",
+    "space": "Space",
+    "leaves": "Leaves",
+    "swell": "Swell",
     "none": "None"
   },
   "labelOfPlayers": "{count} players",

@@ -21,8 +21,8 @@ bun run dev
 
 ## 3. Use the app
 - **Games panel**: tap a game (the whole app takes its color) and the app moves to the Table panel.
-- **Table panel**: the short rules of the game, then at least 4 players (an empty name becomes "Player N", "Joueur N" in French), then "Start the round". Names stay for the next round.
-- **Settings**: the gear at the top right opens the language (English or Français) and the background (particles, worms, rain, water or none). The choice is saved.
+- **Table panel**: the short rules of the game, then the players, at least 4 for the role games and 2 for Flags (an empty name becomes "Player N", "Joueur N" in French), then "Start the round". Names stay for the next round.
+- **Settings**: the gear at the top right opens the language (English or Français) and the background (particles, worms, rain, water, space, leaves, swell or none). The choices are saved, and so are the words and flags already dealt: they come back only once the whole list is used.
 - **Swipe** left and right, or tap the bottom bar, to move between the two panels.
 - **Pass the phone**: the app names the next player; they tap "See my role", read it in secret, then "Hide and pass it on".
 - **End of round**: the summary, the order of play, the timer (start, pause, resume, restart; it chains the phases alone), then "New round".

@@ -1,7 +1,4 @@
-export interface Point {
-  x: number;
-  y: number;
-}
+import type { Point } from '@/00_shared/01_types/point.ts';
 
 export interface Drop {
   x: number;

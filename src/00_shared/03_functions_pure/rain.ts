@@ -1,4 +1,5 @@
-import type { Bolt, Drop, FieldOfRain, Point } from '@/00_shared/01_types/fieldOfRain.ts';
+import type { Bolt, Drop, FieldOfRain } from '@/00_shared/01_types/fieldOfRain.ts';
+import type { Point } from '@/00_shared/01_types/point.ts';
 import {
   COUNT_OF_BOLT_SPLITS,
   COUNT_OF_DROPS,

@@ -1,0 +1,17 @@
+export const COUNT_OF_LEAVES = 100;
+export const WIDTH_OF_COLUMN = 12;
+export const SECONDS_OF_LANDING = 0.4;
+export const MAXIMUM_HEIGHT_OF_PILE = 800;
+export const GROWTH_OF_PILE_PER_SIZE = 1.2;
+export const SHARE_OF_SIZE_AT_REST = 0.6;
+export const MARGIN_OF_WRAP = 30;
+export const RADIUS_OF_SCATTER = 220;
+export const EASE_OF_FALL = 2.2;
+export const EASE_OF_DRIFT = 1.8;
+export const SHARE_OF_FLUTTER = 0.12;
+export const EASE_OF_SPIN = 0.5;
+export const OVERSHOOT_OF_LANDING = 1.7;
+export const SATURATION_AND_LIGHTNESS_OF_LEAF = '55%, 42%';
+export const OPACITY_OF_FALLING_LEAF = 0.4;
+export const OPACITY_OF_LANDED_LEAF = 0.55;
+export const SHARE_OF_LEAF_WIDTH_FOR_HEIGHT = 0.55;

@@ -1,5 +1,6 @@
 import type { DrawingOfCanvas } from '@/00_shared/01_types/drawingOfCanvas.ts';
-import type { Bolt, Drop, FieldOfRain, Point } from '@/00_shared/01_types/fieldOfRain.ts';
+import type { Bolt, Drop, FieldOfRain } from '@/00_shared/01_types/fieldOfRain.ts';
+import type { Point } from '@/00_shared/01_types/point.ts';
 import { SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
 import {
   BLUR_OF_BOLT_GLOW,

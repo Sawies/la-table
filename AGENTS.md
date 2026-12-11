@@ -25,7 +25,7 @@ Skills live in `.agents/skills/` (`.claude/skills` points there). Even for a sma
 
 ## State
 - ✅ **Games**: Insider, Fake Artist with Undercover, Linq (roles: setup → pass the phone → role → end of round, with a phase timer) and Flags (played on screen: a flag, letters to find, three lives each). Player names persist between rounds.
-- ✅ **Mobile first**: a rail of two swipeable panels (Games, Table with the rules and the players) with a glass bottom bar, the same for every game; the gear at the top right opens the settings. One accent color per game. Sizes mirror the SA2 project. Backgrounds chosen in the settings: particles, worms, rain, water, none.
+- ✅ **Mobile first**: a rail of two swipeable panels (Games, Table with the rules and the players) with a glass bottom bar, the same for every game; the gear at the top right opens the settings. One accent color per game. Sizes mirror the SA2 project. Backgrounds chosen in the settings: particles, worms, rain, water, space, leaves, swell, none. Words, themes and flags rotate: what was dealt is remembered in the browser, so nothing comes back before the whole list is used.
 - ✅ **Multilingual**: English and French, chosen in Games; one file per language, ready for more.
 - ✅ **The original prototype** lives on the `vybe-origine` branch (`git show vybe-origine:index.html`). A source of ideas, never code to copy.
 
@@ -43,10 +43,10 @@ src/
 ├── translations.test.ts       checks every language has its files, with the same keys
 ├── 00_shared/                 the toolbox: the 8 slots, always
 │   ├── 00_meta/               keysOfStorage
-│   ├── 01_types/              Game, Round, RoleCard, Particle, PhaseOfTimer, StateOfTimer, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
-│   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, rail, backgrounds, languages, texts/ (english.json, french.json), textsOfTable
-│   ├── 03_functions_pure/     shuffle, pickOne, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, indexOfNearestPanel
-│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, makeDrawingOf (Particles, Worms, Rain, Water), railOfPanels, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, languageOfPage, accentOfPage, colorsOfPage
+│   ├── 01_types/              Game, Round, RoleCard, Particle, Point, PhaseOfTimer, StateOfTimer, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
+│   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, space, leaves, swell, rail, backgrounds, languages, texts/ (english.json, french.json), textsOfTable
+│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, indexOfNearestPanel
+│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, storageOfNamesSeen, languageOfPage, accentOfPage, colorsOfPage
 │   ├── 05_components/         Panel, NavBar, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, TabsOfChoices, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, ListNumbered
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics
