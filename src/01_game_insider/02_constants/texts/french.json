@@ -1,14 +1,14 @@
 {
-  "name": "L'Infiltré",
+  "name": "Insider",
   "description": "Trouvez le mot secret avec des questions fermées. L'un de vous le connaît en cachette.",
   "rules": [
-    "Le maître et l'Infiltré connaissent le mot secret.",
+    "Le maître et le Traître connaissent le mot secret.",
     "Les autres le devinent avec des questions fermées.",
     "Trouvez-le avant la fin du chrono.",
-    "Puis votez : qui est l'Infiltré ?"
+    "Puis votez : qui est le Traître ?"
   ],
   "roleOfMaster": "Maître du jeu",
-  "roleOfInsider": "Infiltré",
+  "roleOfInsider": "Traître",
   "roleOfCitizen": "Citoyen",
   "sentenceOfSecretWord": "Mot secret :",
   "sentenceOfCitizen": "Tu ne sais rien.",

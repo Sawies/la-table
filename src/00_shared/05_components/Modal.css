@@ -12,7 +12,9 @@
   position: absolute;
   inset: 0;
   border: none;
-  background: hsla(0, 0%, 0%, 0.6);
+  background: hsla(0, 0%, 0%, 0.45);
+  backdrop-filter: blur(var(--blur-of-modal));
+  -webkit-backdrop-filter: blur(var(--blur-of-modal));
   cursor: pointer;
   animation: appearOfBackdrop 0.2s ease;
 }
@@ -40,8 +42,6 @@
   padding: var(--space-16);
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid var(--border-color-layer-2);
-  background: var(--glass-background);
 }
 
 .modal__title {
