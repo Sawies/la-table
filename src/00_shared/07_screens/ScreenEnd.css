@@ -1,17 +1,3 @@
 .screen-end__summary {
-  margin: var(--space-16) 0;
-  padding: var(--space-16);
-  border: 1px solid var(--border-color-layer-2);
-  border-radius: var(--radius-element);
-  text-align: left;
-  background: var(--color-layer-0);
-}
-
-.screen-end__summary p {
-  margin: 0;
-}
-
-.screen-end__summary .screen-end__order {
-  margin-top: var(--space-12);
-  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
 }

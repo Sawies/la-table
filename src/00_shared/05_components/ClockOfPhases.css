@@ -1,13 +1,14 @@
 .clock-of-phases {
-  margin: var(--space-16) 0;
-  padding: var(--space-16);
+  display: flex;
+  padding: var(--space-24) var(--space-16) var(--space-16);
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
   border: 1px solid var(--accent-color);
   border-radius: var(--radius-block);
-  background: var(--color-layer-0);
-}
-
-.clock-of-phases p {
-  margin: 0;
+  text-align: center;
+  background: var(--material-card-background);
+  box-shadow: var(--material-card-shadow);
 }
 
 .clock-of-phases__phase {
@@ -17,13 +18,15 @@
 }
 
 .clock-of-phases__clock {
-  margin: var(--space-6) 0;
-  font-size: 42px;
+  font-size: 64px;
   font-weight: var(--font-weight-bold);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 .clock-of-phases__buttons {
   display: flex;
+  width: 100%;
+  align-items: center;
   gap: var(--space-8);
 }

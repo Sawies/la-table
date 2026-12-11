@@ -1,5 +1,6 @@
 {
   "name": "Insider",
+  "description": "Find the secret word with yes or no questions. One of you secretly knows it.",
   "roleOfMaster": "Game master",
   "roleOfInsider": "Insider",
   "roleOfCitizen": "Citizen",

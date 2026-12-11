@@ -1,5 +1,6 @@
 {
   "name": "Insider",
+  "description": "Trouvez le mot secret avec des questions fermées. L'un de vous le connaît en cachette.",
   "roleOfMaster": "Maître du jeu",
   "roleOfInsider": "Insider",
   "roleOfCitizen": "Citoyen",

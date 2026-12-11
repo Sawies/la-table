@@ -1,5 +1,6 @@
 {
   "name": "Linq",
+  "description": "Chacun donne un mot indice à son tour. Deux espions partagent un mot secret.",
   "roleOfSpy": "Espion",
   "roleOfCounterSpy": "Contre-espion",
   "sentenceOfSpy": "Mot secret :",

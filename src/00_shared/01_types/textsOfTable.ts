@@ -2,10 +2,12 @@ export interface TextsOfTable {
   nameOfLanguage: string;
   nameOfPlayerByDefault: string;
   titleOfSetup: string;
+  hintOfSetup: string;
   labelOfLanguage: string;
   labelOfGame: string;
   labelOfPlayers: string;
   buttonToAddPlayer: string;
+  labelToRemovePlayer: string;
   buttonToStartRound: string;
   titleOfPass: string;
   labelOfTurn: string;

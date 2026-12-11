@@ -3,7 +3,7 @@ import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { BoxOfRole } from '@/00_shared/05_components/BoxOfRole.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
-import { Card } from '@/00_shared/05_components/Card.tsx';
+import { FrameOfScreen } from '@/00_shared/05_components/FrameOfScreen.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 
 export function ScreenReveal() {
@@ -20,9 +20,11 @@ export function ScreenReveal() {
   const lineOfTheme = card.theme === null ? null : fillTemplate(texts.labelOfTheme, { theme: card.theme });
 
   return (
-    <Card title={filledNames[indexOfPlayer]}>
+    <FrameOfScreen
+      title={filledNames[indexOfPlayer]}
+      isContentCentered
+      actions={<Button label={texts.buttonToHideAndPass} onPress={passToNextPlayer} />}>
       <BoxOfRole card={card} lineOfTheme={lineOfTheme} labelBeforeRole={texts.labelBeforeRole} />
-      <Button label={texts.buttonToHideAndPass} onPress={passToNextPlayer} />
-    </Card>
+    </FrameOfScreen>
   );
 }

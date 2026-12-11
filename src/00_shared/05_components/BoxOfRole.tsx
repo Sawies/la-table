@@ -11,9 +11,8 @@ export function BoxOfRole({ card, lineOfTheme, labelBeforeRole }: PropertiesOfBo
   return (
     <div className="box-of-role">
       {lineOfTheme === null ? null : <p className="box-of-role__theme">{lineOfTheme}</p>}
-      <p>
-        {labelBeforeRole} <strong className="box-of-role__role">{card.role}</strong>
-      </p>
+      <p className="box-of-role__before">{labelBeforeRole}</p>
+      <p className="box-of-role__role">{card.role}</p>
       <p className="box-of-role__sentence">{card.sentence}</p>
       {card.secretWord === null ? null : <p className="box-of-role__word">{card.secretWord}</p>}
     </div>

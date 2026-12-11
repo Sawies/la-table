@@ -4,6 +4,7 @@ import '@/00_shared/05_components/styles/variablesSpace.css';
 import '@/00_shared/05_components/styles/variablesRadius.css';
 import '@/00_shared/05_components/styles/variablesShadow.css';
 import '@/00_shared/05_components/styles/materials.css';
+import '@/00_shared/05_components/styles/layout.css';
 import '@/00_shared/05_components/styles/basics.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

@@ -10,14 +10,16 @@
   --border-color-layer-3: hsla(0, 0%, 95%, 0.13);
   --border-color-layer-4: hsla(0, 0%, 95%, 0.18);
 
+  --white: hsl(0, 0%, 100%);
   --text-color: hsl(0, 0%, 100%);
   --muted-text-color: hsl(240, 2%, 56%);
 
-  --accent-color: hsl(255, 12%, 66%);
-  --accent-background: hsla(255, 12%, 66%, 0.25);
+  --accent-hue: 255;
+  --accent-color: hsl(var(--accent-hue), 80%, 62%);
+  --accent-background: hsla(var(--accent-hue), 80%, 62%, 0.25);
   --accent-text-color: hsl(0, 0%, 0%);
-  --accent-warm: hsl(263, 12%, 76%);
-  --accent-deep: hsl(247, 12%, 52%);
+  --accent-warm: hsl(calc(var(--accent-hue) + 8), 80%, 72%);
+  --accent-deep: hsl(calc(var(--accent-hue) - 8), 75%, 48%);
 
   --danger-color: hsl(3, 100%, 63%);
   --danger-background: hsla(350, 100%, 42%, 0.25);

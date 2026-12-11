@@ -1,0 +1,61 @@
+.tabs-of-choices {
+  position: relative;
+  display: flex;
+  padding: var(--space-4);
+  border: 1px solid var(--border-color-layer-1);
+  border-radius: var(--radius-rounded);
+  background: var(--material-raised);
+}
+
+.tabs-of-choices__indicator {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: var(--space-4);
+  border-radius: var(--radius-rounded);
+  background: var(--material-raised-hover);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.18);
+  transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+  pointer-events: none;
+}
+
+.tabs-of-choices__choice {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 36px;
+  padding: 0 var(--space-12);
+  border: none;
+  border-radius: var(--radius-rounded);
+  font: inherit;
+  font-size: var(--font-size-s);
+  white-space: nowrap;
+  color: var(--muted-text-color);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.tabs-of-choices__choice.is-chosen {
+  color: var(--text-color);
+  animation: bounceOfChoice 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.tabs-of-choices__choice:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+@keyframes bounceOfChoice {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.13);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

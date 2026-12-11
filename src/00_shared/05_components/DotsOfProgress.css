@@ -1,0 +1,26 @@
+.dots-of-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.dots-of-progress__dot {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-rounded);
+  background: var(--color-layer-3);
+  transition:
+    background 0.3s ease,
+    transform 0.3s var(--easing-of-bounce);
+}
+
+.dots-of-progress__dot--done {
+  background: var(--accent-deep);
+}
+
+.dots-of-progress__dot--current {
+  background: var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
+  transform: scale(1.5);
+}

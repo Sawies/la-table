@@ -23,6 +23,7 @@ Les skills vivent dans `.agents/skills/` (`.claude/skills` y pointe). Même pour
 
 ## L'état
 - ✅ **Le site vybe est reconstruit** : Insider, Fake Artist avec Undercover, Linq ; écrans réglages → passe le téléphone → rôle → fin de manche et chrono en phases. Les noms des joueurs restent d'une partie à l'autre.
+- ✅ **Mobile d'abord** : un cadre commun (titre en haut, actions au pouce dans une barre en verre en bas), un fond de particules, une couleur d'accent par jeu (une seule teinte dans `99_app/02_constants/gamesOfTable.ts`).
 - ✅ **Multilingue** : anglais et français, choisis sur l'écran de réglages ; un fichier par langue, prêt pour en ajouter d'autres.
 - ✅ **Le prototype d'origine** vit sur la branche `vybe-origine` (`git show vybe-origine:index.html`). Une source d'idées, jamais du code à recopier.
 
@@ -40,19 +41,19 @@ src/
 ├── translations.test.ts       vérifie que chaque langue a ses fichiers, avec les mêmes clés
 ├── 00_shared/                 la boîte à outils : les 8 cases, toujours
 │   ├── 00_meta/               keysOfStorage
-│   ├── 01_types/              Game, Round, RoleCard, PhaseOfTimer, StateOfTimer, NameOfScreen, Language, TextsOfTable, TextsOfGame
-│   ├── 02_constants/          players, ticking, languages, texts/ (english.json, french.json), textsOfTable
-│   ├── 03_functions_pure/     shuffle, pickOne, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases
-│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, storageOfPlayers, storageOfLanguage, languageOfPage
-│   ├── 05_components/         Button, Card, ChoiceField, TextField, Icon, BoxOfRole, ClockOfPhases, ListOfOrder
+│   ├── 01_types/              Game, Round, RoleCard, Particle, PhaseOfTimer, StateOfTimer, NameOfScreen, Language, TextsOfTable, TextsOfGame
+│   ├── 02_constants/          players, ticking, particles, languages, texts/ (english.json, french.json), textsOfTable
+│   ├── 03_functions_pure/     shuffle, pickOne, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles
+│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, storageOfPlayers, storageOfLanguage, languageOfPage, accentOfPage, startDrawingParticles
+│   ├── 05_components/         FrameOfScreen, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, TabsOfChoices, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, ListOfOrder
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
-│   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, basics
+│   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics
 │   ├── 06_stores/             storeOfTable (langue, joueurs, manche, écran), storeOfTimer
 │   └── 07_screens/            ScreenSetup, ScreenPass, ScreenReveal, ScreenEnd
 ├── 01_game_insider/           01_types (textsOfInsider), 02_constants (texts/, words/, textsOfInsider, wordsOfInsider, rulesOfInsider), 03_functions_pure (roundOfInsider)
 ├── 01_game_fake_artist/       les mêmes cases ; themes/ et ThemeOfFakeArtist à la place des mots
 ├── 01_game_linq/              les mêmes cases
-└── 99_app/                    main.tsx monte React ; 02_constants/gamesOfTable ; 07_screens/App choisit l'écran
+└── 99_app/                    main.tsx monte React ; 02_constants/gamesOfTable ; 07_screens/App choisit l'écran, BackgroundOfParticles
 ```
 
 | Case | Ce qu'elle contient (ce qui se vérifie) | Côté |

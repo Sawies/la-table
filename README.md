@@ -47,7 +47,7 @@ la-table/
     └── 99_app/        l'assemblage : la liste des jeux, l'écran affiché
 ```
 - Les dossiers sont en `snake_case`. Chaque groupe est découpé en cases numérotées, de `00_meta` à `07_screens` : un numéro plus grand utilise les plus petits, jamais l'inverse. Le détail est dans `AGENTS.md`.
-- **Ajouter un jeu** : un dossier `src/01_game_<game>/` avec ses textes et ses mots, un JSON par langue, et sa fonction de distribution, puis une ligne dans `src/99_app/02_constants/gamesOfTable.ts`.
+- **Ajouter un jeu** : un dossier `src/01_game_<game>/` avec ses textes et ses mots, un JSON par langue, et sa fonction de distribution, puis une entrée (emoji, teinte, textes, distribution) dans `src/99_app/02_constants/gamesOfTable.ts`.
 
 ## 5. Vérifier
 ```

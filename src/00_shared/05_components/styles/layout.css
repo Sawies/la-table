@@ -1,0 +1,48 @@
+:root {
+  --duration-of-fade-in: 0.4s;
+  --easing-of-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --z-background: 0;
+  --z-content: 1;
+  --z-edge-fade: 2;
+  --z-bar: 3;
+}
+
+.edge-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: var(--z-edge-fade);
+  pointer-events: none;
+}
+
+.edge-fade--top {
+  top: 0;
+  height: calc(48px + var(--safe-top));
+  background: linear-gradient(to bottom, var(--color-layer-0) 40%, transparent 100%);
+}
+
+.edge-fade--bottom {
+  bottom: 0;
+  height: calc(var(--height-of-bar) + var(--safe-bottom) + var(--space-24));
+  background: linear-gradient(to top, var(--color-layer-0) 30%, transparent 100%);
+}
+
+.pinned-glow {
+  border-color: var(--accent-color);
+  box-shadow:
+    0 0 0 1px var(--accent-color),
+    0 0 14px 2px var(--accent-background),
+    inset 0 0 14px 0 var(--accent-background);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-12)) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,22 +1,42 @@
 import { useEffect } from 'react';
+import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
+import { writeAccentHueOfPage } from '@/00_shared/04_functions_external/accentOfPage.ts';
 import { writeLanguageOfPage } from '@/00_shared/04_functions_external/languageOfPage.ts';
+import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ScreenEnd } from '@/00_shared/07_screens/ScreenEnd.tsx';
 import { ScreenPass } from '@/00_shared/07_screens/ScreenPass.tsx';
 import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
-import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
+import { BackgroundOfParticles } from '@/99_app/07_screens/BackgroundOfParticles.tsx';
+
+function screenOf(screen: NameOfScreen, keyOfScreen: string) {
+  if (screen === 'pass') return <ScreenPass key={keyOfScreen} />;
+  if (screen === 'reveal') return <ScreenReveal key={keyOfScreen} />;
+  if (screen === 'end') return <ScreenEnd key={keyOfScreen} />;
+  return <ScreenSetup key={keyOfScreen} games={GAMES_OF_TABLE} />;
+}
 
 export function App() {
   const language = useStoreOfTable((store) => store.language);
   const screen = useStoreOfTable((store) => store.screen);
+  const indexOfGame = useStoreOfTable((store) => store.indexOfGame);
+  const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
 
   useEffect(() => {
     writeLanguageOfPage(language);
   }, [language]);
 
-  if (screen === 'pass') return <ScreenPass />;
-  if (screen === 'reveal') return <ScreenReveal />;
-  if (screen === 'end') return <ScreenEnd />;
-  return <ScreenSetup games={GAMES_OF_TABLE} />;
+  useEffect(() => {
+    writeAccentHueOfPage(GAMES_OF_TABLE[indexOfGame].accentHue);
+  }, [indexOfGame]);
+
+  return (
+    <>
+      <BackgroundOfParticles />
+      <div className="edge-fade edge-fade--top" aria-hidden="true" />
+      <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
+      {screenOf(screen, screen + '-' + indexOfPlayer)}
+    </>
+  );
 }

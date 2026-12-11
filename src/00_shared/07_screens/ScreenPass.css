@@ -1,18 +1,15 @@
 .screen-pass__player {
-  margin: var(--space-8) 0;
-  font-size: 28px;
+  max-width: 100%;
+  font-size: var(--font-size-xxl);
   font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
   color: var(--accent-color);
 }
 
-.screen-pass__turn {
-  font-size: var(--font-size-m);
-  font-weight: var(--font-weight-bold);
-  color: var(--muted-text-color);
-}
-
 .screen-pass__hint {
-  margin-bottom: var(--space-20);
+  max-width: 28ch;
   font-size: var(--font-size-m);
+  line-height: 1.5;
   color: var(--muted-text-color);
 }

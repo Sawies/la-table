@@ -1,0 +1,28 @@
+.bar-of-actions {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-bar);
+  display: flex;
+  padding: 0 var(--space-12) calc(var(--space-12) + var(--safe-bottom));
+  justify-content: center;
+  pointer-events: none;
+}
+
+.bar-of-actions__pill {
+  display: flex;
+  width: 100%;
+  max-width: calc(var(--width-of-page) - var(--space-24));
+  min-height: var(--height-of-bar);
+  padding: var(--space-8);
+  align-items: center;
+  gap: var(--space-8);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-rounded);
+  background: var(--glass-background);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  pointer-events: auto;
+}

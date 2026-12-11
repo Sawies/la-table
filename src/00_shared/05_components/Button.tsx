@@ -1,7 +1,7 @@
 import { Icon } from '@/00_shared/05_components/Icon.tsx';
 import './Button.css';
 
-type LookOfButton = 'main' | 'quiet' | 'success' | 'danger';
+type LookOfButton = 'main' | 'quiet' | 'success';
 
 interface PropertiesOfButton {
   label: string;

@@ -3,6 +3,7 @@
 *::after {
   box-sizing: border-box;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -20,16 +21,29 @@ textarea {
   user-select: text;
 }
 
+button {
+  touch-action: manipulation;
+}
+
+html {
+  background: var(--color-layer-0);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  display: flex;
   min-height: 100dvh;
   margin: 0;
-  padding: var(--space-16);
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  overscroll-behavior-y: none;
   color: var(--text-color);
-  background: var(--color-layer-0);
+  background: var(--accent-halo), var(--color-layer-0);
+  background-attachment: fixed;
   font-family: 'Lexend Deca', system-ui, sans-serif;
+  font-size: var(--font-size-l);
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
 }

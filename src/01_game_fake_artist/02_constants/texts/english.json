@@ -1,5 +1,6 @@
 {
   "name": "Fake Artist (with Undercover)",
+  "description": "Add one stroke each to a shared drawing. One of you has no idea what it is.",
   "roleOfFake": "Fake Artist",
   "roleOfUndercover": "Undercover",
   "roleOfArtist": "Artist",

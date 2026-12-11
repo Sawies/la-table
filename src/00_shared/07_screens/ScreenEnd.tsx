@@ -8,6 +8,7 @@ import { startTickingEverySecond } from '@/00_shared/04_functions_external/start
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { ClockOfPhases } from '@/00_shared/05_components/ClockOfPhases.tsx';
+import { FrameOfScreen } from '@/00_shared/05_components/FrameOfScreen.tsx';
 import { ListOfOrder } from '@/00_shared/05_components/ListOfOrder.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { useStoreOfTimer } from '@/00_shared/06_stores/storeOfTimer.ts';
@@ -54,12 +55,13 @@ export function ScreenEnd() {
   const nameOfPhase = timer.isFinished ? texts.labelOfEndOfGame : (phase?.name ?? '');
 
   return (
-    <Card title={texts.titleOfEnd}>
-      <div className="screen-end__summary">
-        <p>{round.summary}</p>
-        <p className="screen-end__order">{texts.labelOfOrder}</p>
+    <FrameOfScreen
+      title={texts.titleOfEnd}
+      actions={<Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />}>
+      <Card title={texts.labelOfOrder}>
+        <p className="screen-end__summary">{round.summary}</p>
         <ListOfOrder namesOfPlayers={namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault)} />
-      </div>
+      </Card>
       {phases.length === 0 ? null : (
         <ClockOfPhases
           nameOfPhase={nameOfPhase}
@@ -70,7 +72,6 @@ export function ScreenEnd() {
           onRestart={restart}
         />
       )}
-      <Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />
-    </Card>
+    </FrameOfScreen>
   );
 }

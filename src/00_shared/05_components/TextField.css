@@ -1,14 +1,16 @@
 .text-field {
   width: 100%;
   min-width: 0;
+  min-height: var(--size-of-touch);
   padding: var(--space-12) var(--space-16);
   border: 1px solid var(--border-color-layer-3);
-  border-radius: var(--radius-element);
+  border-radius: var(--radius-rounded);
   outline: none;
   font: inherit;
   font-size: var(--font-size-l);
   color: var(--text-color);
-  background: var(--color-layer-0);
+  background: var(--material-field-background);
+  transition: border-color 0.2s ease;
 }
 
 .text-field:focus {

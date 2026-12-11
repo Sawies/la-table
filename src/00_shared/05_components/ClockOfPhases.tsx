@@ -1,4 +1,5 @@
 import { Button } from '@/00_shared/05_components/Button.tsx';
+import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
 import { Icon } from '@/00_shared/05_components/Icon.tsx';
 import pictureOfClock from '@/00_shared/05_components/assets/icons/clock.svg';
 import pictureOfRefresh from '@/00_shared/05_components/assets/icons/refresh.svg';
@@ -22,15 +23,15 @@ export function ClockOfPhases({
   onRestart,
 }: PropertiesOfClockOfPhases) {
   return (
-    <div className="clock-of-phases">
+    <section className="clock-of-phases">
       <p className="clock-of-phases__phase">
         <Icon picture={pictureOfClock} /> {nameOfPhase}
       </p>
       <p className="clock-of-phases__clock">{clock}</p>
       <div className="clock-of-phases__buttons">
-        <Button label={labelOfToggle} look="quiet" onPress={onToggle} />
-        <Button label={labelOfRestart} look="quiet" picture={pictureOfRefresh} onPress={onRestart} />
+        <Button label={labelOfToggle} onPress={onToggle} />
+        <ButtonOfIcon picture={pictureOfRefresh} label={labelOfRestart} onPress={onRestart} />
       </div>
-    </div>
+    </section>
   );
 }
