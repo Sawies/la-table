@@ -15,12 +15,11 @@ interface PropertiesOfNavBar {
 
 export function NavBar({ items, indexOfItem, onChoose }: PropertiesOfNavBar) {
   const widthOfIndicator = 100 / items.length + '%';
-  const shiftOfIndicator = 'translateX(' + indexOfItem * 100 + '%)';
 
   return (
     <BarOfActions>
       <div className="nav-bar">
-        <div className="nav-bar__indicator" style={{ width: widthOfIndicator, transform: shiftOfIndicator }} />
+        <div className="nav-bar__indicator" style={{ width: widthOfIndicator }} />
         {items.map((item, index) => (
           <button
             key={item.label}

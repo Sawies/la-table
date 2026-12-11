@@ -65,6 +65,8 @@
 }
 
 .panel__body {
+  position: relative;
+  z-index: var(--z-content);
   display: flex;
   flex: 1 0 auto;
   padding: var(--space-8) var(--space-12) calc(var(--height-of-bar) + var(--safe-bottom) + var(--space-32));

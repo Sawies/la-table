@@ -1,6 +1,5 @@
 .rail-of-panels {
   position: relative;
-  z-index: var(--z-content);
   display: flex;
   width: var(--width-of-page);
   height: 100dvh;
