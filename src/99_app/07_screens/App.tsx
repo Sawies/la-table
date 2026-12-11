@@ -1,5 +1,6 @@
 import { useEffect, type ReactElement } from 'react';
 import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
+import { indexOfGameWithId } from '@/00_shared/03_functions_pure/indexOfGameWithId.ts';
 import { writeAccentHueOfPage } from '@/00_shared/04_functions_external/accentOfPage.ts';
 import { writeLanguageOfPage } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
@@ -31,7 +32,8 @@ export function App() {
   const language = useStoreOfTable((store) => store.language);
   const screen = useStoreOfTable((store) => store.screen);
   const background = useStoreOfTable((store) => store.background);
-  const indexOfGame = useStoreOfTable((store) => store.indexOfGame);
+  const idOfGame = useStoreOfTable((store) => store.idOfGame);
+  const indexOfGame = indexOfGameWithId(GAMES_OF_TABLE, idOfGame);
   const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
 
   useEffect(() => {

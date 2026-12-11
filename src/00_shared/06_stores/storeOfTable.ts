@@ -6,6 +6,7 @@ import type { Round } from '@/00_shared/01_types/round.ts';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
+import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
 import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
 import { readSavedLanguage, writeSavedLanguage } from '@/00_shared/04_functions_external/storageOfLanguage.ts';
 import {
@@ -17,7 +18,7 @@ interface StoreOfTable {
   language: Language;
   background: NameOfBackground;
   namesOfPlayers: string[];
-  indexOfGame: number;
+  idOfGame: string;
   indexOfPanel: number;
   screen: NameOfScreen;
   round: Round | null;
@@ -27,7 +28,7 @@ interface StoreOfTable {
   renamePlayer: (position: number, name: string) => void;
   addPlayer: () => void;
   removePlayer: (position: number) => void;
-  chooseGame: (indexOfGame: number) => void;
+  chooseGame: (idOfGame: string) => void;
   choosePanel: (indexOfPanel: number) => void;
   startRound: (round: Round) => void;
   startPlay: () => void;
@@ -40,7 +41,7 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   language: readSavedLanguage() ?? readLanguageOfBrowser(),
   namesOfPlayers: readSavedNamesOfPlayers() ?? Array<string>(DEFAULT_COUNT_OF_PLAYERS).fill(''),
   background: readSavedBackground() ?? DEFAULT_NAME_OF_BACKGROUND,
-  indexOfGame: 0,
+  idOfGame: readSavedIdOfGame() ?? '',
   indexOfPanel: 0,
   screen: 'setup',
   round: null,
@@ -66,7 +67,10 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
       return { namesOfPlayers: store.namesOfPlayers.toSpliced(position, 1) };
     }),
 
-  chooseGame: (indexOfGame) => set({ indexOfGame }),
+  chooseGame: (idOfGame) => {
+    writeSavedIdOfGame(idOfGame);
+    set({ idOfGame });
+  },
 
   choosePanel: (indexOfPanel) => set({ indexOfPanel }),
 

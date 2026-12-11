@@ -45,8 +45,8 @@ src/
 │   ├── 00_meta/               keysOfStorage
 │   ├── 01_types/              Game, Round, RoleCard, Particle, Point, PhaseOfTimer, StateOfTimer, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
 │   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, space, leaves, swell, rail, backgrounds, languages, texts/ (english.json, french.json), textsOfTable
-│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, indexOfNearestPanel
-│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, storageOfNamesSeen, languageOfPage, accentOfPage, colorsOfPage
+│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, indexOfGameWithId, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, indexOfNearestPanel
+│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, storageOfNamesSeen, storageOfGame, languageOfPage, accentOfPage, colorsOfPage
 │   ├── 05_components/         Panel, NavBar, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, TabsOfChoices, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, ListNumbered
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics

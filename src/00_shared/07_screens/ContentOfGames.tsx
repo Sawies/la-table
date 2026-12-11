@@ -1,4 +1,5 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
+import { indexOfGameWithId } from '@/00_shared/03_functions_pure/indexOfGameWithId.ts';
 import { CardOfGame } from '@/00_shared/05_components/CardOfGame.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 
@@ -9,25 +10,26 @@ interface PropertiesOfContentOfGames {
 
 export function ContentOfGames({ games, indexOfPanelAfterChoice }: PropertiesOfContentOfGames) {
   const language = useStoreOfTable((store) => store.language);
-  const indexOfGame = useStoreOfTable((store) => store.indexOfGame);
+  const idOfGame = useStoreOfTable((store) => store.idOfGame);
+  const idOfChosenGame = games[indexOfGameWithId(games, idOfGame)].id;
   const chooseGame = useStoreOfTable((store) => store.chooseGame);
   const choosePanel = useStoreOfTable((store) => store.choosePanel);
 
-  function chooseGameAndMoveOn(index: number) {
-    chooseGame(index);
+  function chooseGameAndMoveOn(id: string) {
+    chooseGame(id);
     choosePanel(indexOfPanelAfterChoice);
   }
 
   return (
     <>
-      {games.map((game, index) => (
+      {games.map((game) => (
         <CardOfGame
-          key={index}
+          key={game.id}
           emoji={game.emoji}
           name={game.texts[language].name}
           description={game.texts[language].description}
-          isChosen={index === indexOfGame}
-          onChoose={() => chooseGameAndMoveOn(index)}
+          isChosen={game.id === idOfChosenGame}
+          onChoose={() => chooseGameAndMoveOn(game.id)}
         />
       ))}
     </>

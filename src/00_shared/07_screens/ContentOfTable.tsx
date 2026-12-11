@@ -1,6 +1,7 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
+import { indexOfGameWithId } from '@/00_shared/03_functions_pure/indexOfGameWithId.ts';
 import { nameOfPlayerByDefault, namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { randomNumber } from '@/00_shared/04_functions_external/randomNumber.ts';
 import { readSavedNamesSeen, writeSavedNamesSeen } from '@/00_shared/04_functions_external/storageOfNamesSeen.ts';
@@ -21,14 +22,14 @@ interface PropertiesOfContentOfTable {
 export function ContentOfTable({ games }: PropertiesOfContentOfTable) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
-  const indexOfGame = useStoreOfTable((store) => store.indexOfGame);
+  const idOfGame = useStoreOfTable((store) => store.idOfGame);
   const renamePlayer = useStoreOfTable((store) => store.renamePlayer);
   const addPlayer = useStoreOfTable((store) => store.addPlayer);
   const removePlayer = useStoreOfTable((store) => store.removePlayer);
   const startRound = useStoreOfTable((store) => store.startRound);
   const startPlay = useStoreOfTable((store) => store.startPlay);
   const texts = TEXTS_OF_TABLE[language];
-  const game = games[indexOfGame];
+  const game = games[indexOfGameWithId(games, idOfGame)];
   const textsOfGame = game.texts[language];
   const filledNames = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
   const canRemovePlayer = namesOfPlayers.length > game.minimumCountOfPlayers;
