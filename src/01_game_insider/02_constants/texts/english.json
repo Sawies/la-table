@@ -1,6 +1,12 @@
 {
   "name": "Insider",
   "description": "Find the secret word with yes or no questions. One of you secretly knows it.",
+  "rules": [
+    "The master and the Insider know the secret word.",
+    "The others guess it with yes or no questions.",
+    "Find it before the timer ends.",
+    "Then vote: who is the Insider?"
+  ],
   "roleOfMaster": "Game master",
   "roleOfInsider": "Insider",
   "roleOfCitizen": "Citizen",

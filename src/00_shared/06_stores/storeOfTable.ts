@@ -1,9 +1,12 @@
 import { create } from 'zustand';
 import type { Language } from '@/00_shared/01_types/language.ts';
+import type { NameOfBackground } from '@/00_shared/01_types/nameOfBackground.ts';
 import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
+import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
+import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
 import { readSavedLanguage, writeSavedLanguage } from '@/00_shared/04_functions_external/storageOfLanguage.ts';
 import {
   readSavedNamesOfPlayers,
@@ -12,16 +15,20 @@ import {
 
 interface StoreOfTable {
   language: Language;
+  background: NameOfBackground;
   namesOfPlayers: string[];
   indexOfGame: number;
+  indexOfPanel: number;
   screen: NameOfScreen;
   round: Round | null;
   indexOfPlayer: number;
   chooseLanguage: (language: Language) => void;
+  chooseBackground: (background: NameOfBackground) => void;
   renamePlayer: (position: number, name: string) => void;
   addPlayer: () => void;
   removePlayer: (position: number) => void;
   chooseGame: (indexOfGame: number) => void;
+  choosePanel: (indexOfPanel: number) => void;
   startRound: (round: Round) => void;
   revealCard: () => void;
   passToNextPlayer: () => void;
@@ -31,7 +38,9 @@ interface StoreOfTable {
 export const useStoreOfTable = create<StoreOfTable>((set) => ({
   language: readSavedLanguage() ?? readLanguageOfBrowser(),
   namesOfPlayers: readSavedNamesOfPlayers() ?? Array<string>(DEFAULT_COUNT_OF_PLAYERS).fill(''),
+  background: readSavedBackground() ?? DEFAULT_NAME_OF_BACKGROUND,
   indexOfGame: 0,
+  indexOfPanel: 0,
   screen: 'setup',
   round: null,
   indexOfPlayer: 0,
@@ -39,6 +48,11 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   chooseLanguage: (language) => {
     writeSavedLanguage(language);
     set({ language });
+  },
+
+  chooseBackground: (background) => {
+    writeSavedBackground(background);
+    set({ background });
   },
 
   renamePlayer: (position, name) => set((store) => ({ namesOfPlayers: store.namesOfPlayers.with(position, name) })),
@@ -52,6 +66,8 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
     }),
 
   chooseGame: (indexOfGame) => set({ indexOfGame }),
+
+  choosePanel: (indexOfPanel) => set({ indexOfPanel }),
 
   startRound: (round) =>
     set((store) => {

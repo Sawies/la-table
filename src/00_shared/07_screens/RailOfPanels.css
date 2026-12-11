@@ -1,0 +1,17 @@
+.rail-of-panels {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  width: var(--width-of-page);
+  height: 100dvh;
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rail-of-panels::-webkit-scrollbar {
+  display: none;
+}

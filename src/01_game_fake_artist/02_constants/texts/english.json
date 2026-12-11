@@ -1,6 +1,12 @@
 {
   "name": "Fake Artist (with Undercover)",
   "description": "Add one stroke each to a shared drawing. One of you has no idea what it is.",
+  "rules": [
+    "Everyone sees the theme. The Artists know the word.",
+    "The Undercover has a close word. The Fake Artist has none.",
+    "In turn, each player adds one stroke. Two rounds.",
+    "Then vote: who is the Fake Artist?"
+  ],
   "roleOfFake": "Fake Artist",
   "roleOfUndercover": "Undercover",
   "roleOfArtist": "Artist",

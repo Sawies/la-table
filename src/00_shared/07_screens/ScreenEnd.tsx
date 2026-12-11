@@ -5,11 +5,12 @@ import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { clockOfSeconds } from '@/00_shared/03_functions_pure/clockOfSeconds.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { startTickingEverySecond } from '@/00_shared/04_functions_external/startTickingEverySecond.ts';
+import { BarOfActions } from '@/00_shared/05_components/BarOfActions.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { ClockOfPhases } from '@/00_shared/05_components/ClockOfPhases.tsx';
-import { FrameOfScreen } from '@/00_shared/05_components/FrameOfScreen.tsx';
-import { ListOfOrder } from '@/00_shared/05_components/ListOfOrder.tsx';
+import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
+import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { useStoreOfTimer } from '@/00_shared/06_stores/storeOfTimer.ts';
 import './ScreenEnd.css';
@@ -55,23 +56,26 @@ export function ScreenEnd() {
   const nameOfPhase = timer.isFinished ? texts.labelOfEndOfGame : (phase?.name ?? '');
 
   return (
-    <FrameOfScreen
-      title={texts.titleOfEnd}
-      actions={<Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />}>
-      <Card title={texts.labelOfOrder}>
-        <p className="screen-end__summary">{round.summary}</p>
-        <ListOfOrder namesOfPlayers={namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault)} />
-      </Card>
-      {phases.length === 0 ? null : (
-        <ClockOfPhases
-          nameOfPhase={nameOfPhase}
-          clock={clockOfSeconds(timer.secondsLeft)}
-          labelOfToggle={labelOfToggle(timer, isRunning, phases[0].seconds, texts)}
-          labelOfRestart={texts.buttonToRestartTimer}
-          onToggle={toggleRunning}
-          onRestart={restart}
-        />
-      )}
-    </FrameOfScreen>
+    <>
+      <Panel title={texts.titleOfEnd}>
+        <Card title={texts.labelOfOrder}>
+          <p className="screen-end__summary">{round.summary}</p>
+          <ListNumbered lines={namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault)} />
+        </Card>
+        {phases.length === 0 ? null : (
+          <ClockOfPhases
+            nameOfPhase={nameOfPhase}
+            clock={clockOfSeconds(timer.secondsLeft)}
+            labelOfToggle={labelOfToggle(timer, isRunning, phases[0].seconds, texts)}
+            labelOfRestart={texts.buttonToRestartTimer}
+            onToggle={toggleRunning}
+            onRestart={restart}
+          />
+        )}
+      </Panel>
+      <BarOfActions>
+        <Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />
+      </BarOfActions>
+    </>
   );
 }

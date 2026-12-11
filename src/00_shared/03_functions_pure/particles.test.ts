@@ -10,7 +10,7 @@ test('a new particle starts at rest, inside the screen', () => {
   expect(particle.x).toBe(200);
   expect(particle.y).toBe(400);
   expect(particle.speedX).toBe(particle.restSpeedX);
-  expect(particle.speedY).toBe(particle.restSpeedY);
+  expect(particle.opacity).toBe(particle.restOpacity);
 });
 
 test('a particle drifts upward and remembers where it was', () => {
@@ -27,9 +27,18 @@ test('a particle leaving through the top comes back through the bottom', () => {
   expect(moved.previousY).toBe(moved.y);
 });
 
-test('a tap pushes a near particle away and leaves a far one alone', () => {
+test('a tap pushes a near particle away, lights it up, and leaves a far one alone', () => {
   const particle = makeParticle(WIDTH, HEIGHT, MIDDLE);
   const pushed = pushParticleAway(particle, particle.x + 10, particle.y);
   expect(pushed.speedX).toBeLessThan(particle.speedX);
+  expect(pushed.opacity).toBe(1);
+  expect(pushed.sizeBoost).toBeGreaterThan(0);
   expect(pushParticleAway(particle, particle.x + 1000, particle.y)).toBe(particle);
+});
+
+test('a pushed particle calms down over time', () => {
+  const pushed = pushParticleAway(makeParticle(WIDTH, HEIGHT, MIDDLE), 190, 400);
+  const calmer = moveParticle(pushed, 1, WIDTH, HEIGHT, MIDDLE);
+  expect(calmer.sizeBoost).toBeLessThan(pushed.sizeBoost);
+  expect(calmer.opacity).toBeLessThan(pushed.opacity);
 });

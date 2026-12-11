@@ -1,6 +1,12 @@
 {
   "name": "Fake Artist (avec Undercover)",
   "description": "Chacun ajoute un trait au dessin commun. L'un de vous ne sait pas ce qu'on dessine.",
+  "rules": [
+    "Tout le monde voit le thème. Les Artistes connaissent le mot.",
+    "L'Undercover a un mot proche. Le Fake Artist n'en a pas.",
+    "À tour de rôle, chacun ajoute un trait. Deux tours.",
+    "Puis votez : qui est le Fake Artist ?"
+  ],
   "roleOfFake": "Fake Artist",
   "roleOfUndercover": "Undercover",
   "roleOfArtist": "Artiste",

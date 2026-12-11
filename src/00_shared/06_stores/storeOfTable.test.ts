@@ -33,3 +33,17 @@ test('the chosen language stays chosen', () => {
   useStoreOfTable.getState().chooseLanguage('english');
   expect(useStoreOfTable.getState().language).toBe('english');
 });
+
+test('the chosen background stays chosen', () => {
+  useStoreOfTable.getState().chooseBackground('none');
+  expect(useStoreOfTable.getState().background).toBe('none');
+  useStoreOfTable.getState().chooseBackground('particles');
+  expect(useStoreOfTable.getState().background).toBe('particles');
+});
+
+test('the chosen panel survives a round', () => {
+  useStoreOfTable.getState().choosePanel(1);
+  useStoreOfTable.getState().startRound(roundOfInsider(4, 'english', () => 0.5));
+  useStoreOfTable.getState().backToSetup();
+  expect(useStoreOfTable.getState().indexOfPanel).toBe(1);
+});

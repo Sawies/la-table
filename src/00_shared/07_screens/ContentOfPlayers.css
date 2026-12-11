@@ -1,0 +1,10 @@
+.content-of-players__player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.content-of-players__start {
+  position: sticky;
+  bottom: calc(var(--height-of-bar) + var(--safe-bottom) + var(--space-24));
+}

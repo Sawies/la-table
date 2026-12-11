@@ -1,10 +1,14 @@
+import type { NameOfBackground } from '@/00_shared/01_types/nameOfBackground.ts';
+
 export interface TextsOfTable {
   nameOfLanguage: string;
   nameOfPlayerByDefault: string;
-  titleOfSetup: string;
-  hintOfSetup: string;
+  nameOfPanelGames: string;
+  nameOfPanelPlayers: string;
+  nameOfPanelRules: string;
   labelOfLanguage: string;
-  labelOfGame: string;
+  labelOfBackground: string;
+  namesOfBackgrounds: Record<NameOfBackground, string>;
   labelOfPlayers: string;
   buttonToAddPlayer: string;
   labelToRemovePlayer: string;

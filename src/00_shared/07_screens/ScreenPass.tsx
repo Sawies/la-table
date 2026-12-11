@@ -1,9 +1,10 @@
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
+import { BarOfActions } from '@/00_shared/05_components/BarOfActions.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { DotsOfProgress } from '@/00_shared/05_components/DotsOfProgress.tsx';
-import { FrameOfScreen } from '@/00_shared/05_components/FrameOfScreen.tsx';
+import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import './ScreenPass.css';
 
@@ -17,14 +18,15 @@ export function ScreenPass() {
   const labelOfTurn = fillTemplate(texts.labelOfTurn, { position: indexOfPlayer + 1, count: filledNames.length });
 
   return (
-    <FrameOfScreen
-      title={texts.titleOfPass}
-      subtitle={labelOfTurn}
-      isContentCentered
-      actions={<Button label={texts.buttonToSeeRole} onPress={revealCard} />}>
-      <DotsOfProgress count={filledNames.length} indexOfCurrent={indexOfPlayer} label={labelOfTurn} />
-      <p className="screen-pass__player">{filledNames[indexOfPlayer]}</p>
-      <p className="screen-pass__hint">{texts.hintOfPass}</p>
-    </FrameOfScreen>
+    <>
+      <Panel title={texts.titleOfPass} subtitle={labelOfTurn} isContentCentered>
+        <DotsOfProgress count={filledNames.length} indexOfCurrent={indexOfPlayer} label={labelOfTurn} />
+        <p className="screen-pass__player">{filledNames[indexOfPlayer]}</p>
+        <p className="screen-pass__hint">{texts.hintOfPass}</p>
+      </Panel>
+      <BarOfActions>
+        <Button label={texts.buttonToSeeRole} onPress={revealCard} />
+      </BarOfActions>
+    </>
   );
 }

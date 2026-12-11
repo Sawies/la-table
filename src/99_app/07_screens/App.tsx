@@ -20,6 +20,7 @@ function screenOf(screen: NameOfScreen, keyOfScreen: string) {
 export function App() {
   const language = useStoreOfTable((store) => store.language);
   const screen = useStoreOfTable((store) => store.screen);
+  const background = useStoreOfTable((store) => store.background);
   const indexOfGame = useStoreOfTable((store) => store.indexOfGame);
   const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
 
@@ -33,7 +34,7 @@ export function App() {
 
   return (
     <>
-      <BackgroundOfParticles />
+      {background === 'particles' ? <BackgroundOfParticles /> : null}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />
       <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
       {screenOf(screen, screen + '-' + indexOfPlayer)}

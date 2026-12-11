@@ -1,6 +1,10 @@
 {
   "name": "Linq",
   "description": "Say one clue word each, in turn. Two spies share a secret word.",
+  "rules": [
+    "Two spies know the secret word. The others hold a neutral card.",
+    "In the shown order, each player says one clue word."
+  ],
   "roleOfSpy": "Spy",
   "roleOfCounterSpy": "Counter-spy",
   "sentenceOfSpy": "Secret word:",

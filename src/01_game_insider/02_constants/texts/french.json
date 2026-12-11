@@ -1,6 +1,12 @@
 {
   "name": "Insider",
   "description": "Trouvez le mot secret avec des questions fermées. L'un de vous le connaît en cachette.",
+  "rules": [
+    "Le maître et l'Insider connaissent le mot secret.",
+    "Les autres le devinent avec des questions fermées.",
+    "Trouvez-le avant la fin du chrono.",
+    "Puis votez : qui est l'Insider ?"
+  ],
   "roleOfMaster": "Maître du jeu",
   "roleOfInsider": "Insider",
   "roleOfCitizen": "Citoyen",
