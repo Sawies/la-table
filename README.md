@@ -30,7 +30,7 @@ bun run dev
   - **Insider**: a game master and an insider know the secret word, the others are citizens. Timer: 5 min of questions.
   - **Fake Artist (with Undercover)**: everyone sees the theme; artists have the word, the undercover a close word, the fake artist nothing. Timer: two drawing rounds (20 s per player), then 1 min of debate.
   - **Linq**: two spies share a word, the others hold a neutral card. No timer.
-  - **Flags**: no roles. A flag appears; players take turns choosing a letter of the country. A wrong letter costs a life (three each); no life left, out. The last letter scores a point.
+  - **Flags**: no roles and no passing: the phone stays on the table. A flag appears, everyone shouts the country; a letter shows every 5 seconds, so a find is worth 3, 2 or 1 point. Tap the name of whoever found it. Best score after 10 flags wins.
 - **Change the words**: one JSON file per game and per language, each language with its own list: `src/01_game_insider/02_constants/words/english.json`, `src/01_game_fake_artist/02_constants/themes/english.json`, `src/01_game_linq/02_constants/words/english.json` (and `french.json` beside). Flags: the names in `src/01_game_flags/02_constants/countries/`, the drawings in `src/01_game_flags/02_constants/flags.ts` (one short line per flag).
 - **Change a text**: screen texts in `src/00_shared/02_constants/texts/<language>.json`, a game's texts (name, description, rules) in its own `texts/<language>.json`. `{count}`, `{theme}`… are replaced by the real value.
 - **Add a language**: the recipe is in `AGENTS.md`, section "Languages".

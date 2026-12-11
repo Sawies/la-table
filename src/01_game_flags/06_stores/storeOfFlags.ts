@@ -1,24 +1,29 @@
 import { create } from 'zustand';
 import type { Language } from '@/00_shared/01_types/language.ts';
+import { randomNumber } from '@/00_shared/04_functions_external/randomNumber.ts';
 import type { StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import {
+  claimFlag,
   flagsToGuess,
   goToNextFlag,
-  guessLetter,
   makeStateOfFlags,
   skipFlag,
+  tickFlag,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
 
 interface StoreOfFlags {
   state: StateOfFlags | null;
-  guess: (letter: string) => void;
+  tick: () => void;
+  claim: (indexOfPlayer: number) => void;
   skip: () => void;
   goToNext: () => void;
 }
 
 export const useStoreOfFlags = create<StoreOfFlags>((set) => ({
   state: null,
-  guess: (letter) => set((store) => (store.state === null ? store : { state: guessLetter(store.state, letter) })),
+  tick: () => set((store) => (store.state === null ? store : { state: tickFlag(store.state, randomNumber) })),
+  claim: (indexOfPlayer) =>
+    set((store) => (store.state === null ? store : { state: claimFlag(store.state, indexOfPlayer) })),
   skip: () => set((store) => (store.state === null ? store : { state: skipFlag(store.state) })),
   goToNext: () => set((store) => (store.state === null ? store : { state: goToNextFlag(store.state) })),
 }));

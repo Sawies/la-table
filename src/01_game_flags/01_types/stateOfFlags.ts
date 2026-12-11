@@ -13,10 +13,10 @@ export interface SlotOfName {
 export interface StateOfFlags {
   flags: FlagToGuess[];
   indexOfFlag: number;
-  lettersTried: string[];
-  lives: number[];
+  lettersShown: string[];
+  secondsOfFlag: number;
   points: number[];
-  indexOfPlayer: number;
   indexOfSolver: number | null;
+  pointsWon: number;
   phase: PhaseOfFlags;
 }

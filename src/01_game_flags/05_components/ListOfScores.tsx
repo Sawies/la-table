@@ -3,8 +3,7 @@ import './ListOfScores.css';
 interface RowOfScores {
   name: string;
   detail: string;
-  isCurrent: boolean;
-  isOut: boolean;
+  isHighlighted: boolean;
 }
 
 interface PropertiesOfListOfScores {
@@ -12,8 +11,7 @@ interface PropertiesOfListOfScores {
 }
 
 function classOfRow(row: RowOfScores): string {
-  if (row.isOut) return 'list-of-scores__row list-of-scores__row--out';
-  if (row.isCurrent) return 'list-of-scores__row list-of-scores__row--current';
+  if (row.isHighlighted) return 'list-of-scores__row list-of-scores__row--highlighted';
   return 'list-of-scores__row';
 }
 

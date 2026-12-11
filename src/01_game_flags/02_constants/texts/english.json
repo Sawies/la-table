@@ -1,23 +1,23 @@
 {
   "name": "Flags",
-  "description": "Guess the flag, letter by letter. Too many mistakes and you are out.",
+  "description": "A race to name the flag. One phone on the table, nobody passes it.",
   "rules": [
-    "A flag appears. Take turns choosing a letter of its country.",
-    "Right letter: play again. Wrong letter: lose a life, next player.",
-    "Three lives each. No life left: you are out.",
-    "Finding the last letter scores a point. Best score wins."
+    "Put the phone in the middle of the table. A flag appears: everyone sees it.",
+    "Shout the country first! A new letter shows every 5 seconds.",
+    "The sooner you answer, the more points: up to 3, then fewer as letters appear.",
+    "Tap the name of whoever found it. Best score after 10 flags wins."
   ],
   "labelOfFlag": "Flag {position} / {count}",
-  "labelOfTurn": "{name}, your turn",
-  "labelOfLives": "{count} lives",
+  "labelOfWorth": "Worth {count} pts now",
+  "labelOfWho": "Who found it?",
   "labelOfPoints": "{count} pts",
   "labelOfAnswer": "It was {country}",
-  "labelOfOut": "Out",
-  "labelOfSolver": "Found by {name}",
+  "labelOfSolver": "Found by {name} · +{count}",
   "labelOfNobody": "Nobody found it",
   "titleOfResults": "🏆 Results",
   "labelOfWinner": "Winner: {name}",
-  "buttonToSkipFlag": "Skip",
+  "labelOfDraw": "Draw: {name}",
+  "buttonToSkipFlag": "Nobody knows",
   "buttonToNextFlag": "Next flag",
   "buttonToSeeResults": "See results",
   "buttonToLeave": "Back to the table"

@@ -18,12 +18,9 @@
   background: var(--material-raised);
 }
 
-.list-of-scores__row--current {
-  border-color: var(--accent-color);
-}
-
-.list-of-scores__row--out {
-  opacity: 0.45;
+.list-of-scores__row--highlighted {
+  border-color: var(--success-color);
+  background: var(--success-background);
 }
 
 .list-of-scores__name {

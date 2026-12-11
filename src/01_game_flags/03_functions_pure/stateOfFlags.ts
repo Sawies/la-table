@@ -1,9 +1,14 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
+import { pickOne } from '@/00_shared/03_functions_pure/pickOne.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import type { PicksUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import type { FlagToGuess, SlotOfName, StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import { COUNTRIES_OF_FLAGS } from '@/01_game_flags/02_constants/countriesOfFlags.ts';
-import { COUNT_OF_FLAGS_PER_GAME, LIVES_PER_PLAYER } from '@/01_game_flags/02_constants/rulesOfFlags.ts';
+import {
+  COUNT_OF_FLAGS_PER_GAME,
+  MAXIMUM_POINTS_PER_FLAG,
+  SECONDS_BETWEEN_HINTS,
+} from '@/01_game_flags/02_constants/rulesOfFlags.ts';
 
 const MARKS_OF_ACCENTS = /[̀-ͯ]/g;
 const LETTER_OF_ALPHABET = /^[A-Z]$/;
@@ -44,61 +49,51 @@ export function makeStateOfFlags(countOfPlayers: number, flags: FlagToGuess[]): 
   return {
     flags,
     indexOfFlag: 0,
-    lettersTried: [],
-    lives: Array<number>(countOfPlayers).fill(LIVES_PER_PLAYER),
+    lettersShown: [],
+    secondsOfFlag: 0,
     points: Array<number>(countOfPlayers).fill(0),
-    indexOfPlayer: 0,
     indexOfSolver: null,
+    pointsWon: 0,
     phase: 'guessing',
   };
 }
 
-function countOfPlayersAlive(lives: number[]): number {
-  let count = 0;
-  for (const livesOfPlayer of lives) {
-    if (livesOfPlayer > 0) count += 1;
+function lettersHidden(state: StateOfFlags): string[] {
+  const letters: string[] = [];
+  for (const letter of lettersOfName(state.flags[state.indexOfFlag].name)) {
+    if (!state.lettersShown.includes(letter)) letters.push(letter);
   }
-  return count;
+  return letters;
 }
 
-function indexOfNextPlayerAlive(lives: number[], indexOfPlayer: number): number {
-  for (let step = 1; step <= lives.length; step++) {
-    const index = (indexOfPlayer + step) % lives.length;
-    if (lives[index] > 0) return index;
-  }
-  return indexOfPlayer;
+export function pointsOfFind(state: StateOfFlags): number {
+  const countOfLetters = lettersOfName(state.flags[state.indexOfFlag].name).length;
+  if (countOfLetters === 0) return 1;
+  return Math.max(1, Math.ceil((MAXIMUM_POINTS_PER_FLAG * lettersHidden(state).length) / countOfLetters));
 }
 
-function isGameOverBecauseOfElimination(lives: number[]): boolean {
-  return lives.length > 1 && countOfPlayersAlive(lives) <= 1;
+export function tickFlag(state: StateOfFlags, random: () => number): StateOfFlags {
+  if (state.phase !== 'guessing') return state;
+  const secondsOfFlag = state.secondsOfFlag + 1;
+  if (secondsOfFlag % SECONDS_BETWEEN_HINTS !== 0) return { ...state, secondsOfFlag };
+  const hidden = lettersHidden(state);
+  if (hidden.length === 0) return { ...state, secondsOfFlag, phase: 'revealed' };
+  const letter = pickOne(hidden, random);
+  const lettersShown = [...state.lettersShown, letter];
+  if (hidden.length === 1) return { ...state, secondsOfFlag, lettersShown, phase: 'revealed' };
+  return { ...state, secondsOfFlag, lettersShown };
 }
 
-function isNameFound(name: string, lettersTried: string[]): boolean {
-  for (const letter of lettersOfName(name)) {
-    if (!lettersTried.includes(letter)) return false;
-  }
-  return true;
-}
-
-export function guessLetter(state: StateOfFlags, letter: string): StateOfFlags {
-  if (state.phase !== 'guessing' || state.lettersTried.includes(letter)) return state;
-  const lettersTried = [...state.lettersTried, letter];
-  const name = state.flags[state.indexOfFlag].name;
-
-  if (lettersOfName(name).includes(letter)) {
-    if (!isNameFound(name, lettersTried)) return { ...state, lettersTried };
-    const points = state.points.with(state.indexOfPlayer, state.points[state.indexOfPlayer] + 1);
-    return { ...state, lettersTried, points, indexOfSolver: state.indexOfPlayer, phase: 'revealed' };
-  }
-
-  const lives = state.lives.with(state.indexOfPlayer, state.lives[state.indexOfPlayer] - 1);
-  if (isGameOverBecauseOfElimination(lives)) return { ...state, lettersTried, lives, phase: 'finished' };
-  return { ...state, lettersTried, lives, indexOfPlayer: indexOfNextPlayerAlive(lives, state.indexOfPlayer) };
+export function claimFlag(state: StateOfFlags, indexOfPlayer: number): StateOfFlags {
+  if (state.phase !== 'guessing') return state;
+  const pointsWon = pointsOfFind(state);
+  const points = state.points.with(indexOfPlayer, state.points[indexOfPlayer] + pointsWon);
+  return { ...state, points, indexOfSolver: indexOfPlayer, pointsWon, phase: 'revealed' };
 }
 
 export function skipFlag(state: StateOfFlags): StateOfFlags {
   if (state.phase !== 'guessing') return state;
-  return { ...state, indexOfSolver: null, phase: 'revealed' };
+  return { ...state, phase: 'revealed' };
 }
 
 export function goToNextFlag(state: StateOfFlags): StateOfFlags {
@@ -108,9 +103,10 @@ export function goToNextFlag(state: StateOfFlags): StateOfFlags {
   return {
     ...state,
     indexOfFlag: state.indexOfFlag + 1,
-    lettersTried: [],
-    indexOfPlayer: indexOfNextPlayerAlive(state.lives, state.indexOfPlayer),
+    lettersShown: [],
+    secondsOfFlag: 0,
     indexOfSolver: null,
+    pointsWon: 0,
     phase: 'guessing',
   };
 }
@@ -120,8 +116,14 @@ export function indexesOfPlayersByRank(state: StateOfFlags): number[] {
   for (let index = 0; index < state.points.length; index++) {
     indexes.push(index);
   }
-  return indexes.sort((first, second) => {
-    if (state.points[second] !== state.points[first]) return state.points[second] - state.points[first];
-    return state.lives[second] - state.lives[first];
-  });
+  return indexes.sort((first, second) => state.points[second] - state.points[first]);
+}
+
+export function indexesOfWinners(state: StateOfFlags): number[] {
+  const winners: number[] = [];
+  const bestPoints = Math.max(...state.points);
+  for (let index = 0; index < state.points.length; index++) {
+    if (state.points[index] === bestPoints) winners.push(index);
+  }
+  return winners;
 }

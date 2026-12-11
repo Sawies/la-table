@@ -1,3 +1,3 @@
 export const COUNT_OF_FLAGS_PER_GAME = 10;
-export const LIVES_PER_PLAYER = 3;
-export const LETTERS_OF_KEYBOARD = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+export const SECONDS_BETWEEN_HINTS = 5;
+export const MAXIMUM_POINTS_PER_FLAG = 3;
