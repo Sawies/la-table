@@ -1,5 +1,10 @@
-import type { DrawingOfCanvas, MakerOfDrawing } from '@/00_shared/01_types/drawingOfCanvas.ts';
-import { MAXIMUM_DENSITY_OF_CANVAS, MILLISECONDS_BETWEEN_FRAMES } from '@/00_shared/02_constants/canvas.ts';
+import type { DrawingOfCanvas, EventOfTap, MakerOfDrawing } from '@/00_shared/01_types/drawingOfCanvas.ts';
+import {
+  HEIGHT_CHANGE_TO_RESTART,
+  MAXIMUM_DENSITY_OF_CANVAS,
+  MILLISECONDS_BETWEEN_FRAMES,
+  MILLISECONDS_OF_FRAME_TOLERANCE,
+} from '@/00_shared/02_constants/canvas.ts';
 import { prefersReducedMotion } from '@/00_shared/04_functions_external/prefersReducedMotion.ts';
 
 function doNothing(): void {}
@@ -7,6 +12,7 @@ function doNothing(): void {}
 export function startLoopOfCanvas(
   canvas: HTMLCanvasElement,
   makeDrawing: MakerOfDrawing,
+  eventOfTap: EventOfTap,
   random: () => number
 ): () => void {
   const context = canvas.getContext('2d');
@@ -15,8 +21,12 @@ export function startLoopOfCanvas(
   let drawing: DrawingOfCanvas | null = null;
   let identifierOfFrame = 0;
   let timeOfLastDraw = 0;
+  let widthOfDrawing = 0;
+  let heightOfDrawing = 0;
 
   const startDrawingAtWindowSize = (): void => {
+    widthOfDrawing = window.innerWidth;
+    heightOfDrawing = window.innerHeight;
     const density = Math.min(window.devicePixelRatio || 1, MAXIMUM_DENSITY_OF_CANVAS);
     canvas.width = window.innerWidth * density;
     canvas.height = window.innerHeight * density;
@@ -25,7 +35,13 @@ export function startLoopOfCanvas(
     drawing.drawFrame();
   };
 
-  const onTap = (event: PointerEvent): void => {
+  const restartIfSizeChanged = (): void => {
+    const hasNewWidth = window.innerWidth !== widthOfDrawing;
+    const hasNewHeight = Math.abs(window.innerHeight - heightOfDrawing) > HEIGHT_CHANGE_TO_RESTART;
+    if (hasNewWidth || hasNewHeight) startDrawingAtWindowSize();
+  };
+
+  const onTap = (event: MouseEvent): void => {
     if (drawing !== null) drawing.tap(event.clientX, event.clientY);
   };
 
@@ -35,8 +51,10 @@ export function startLoopOfCanvas(
       timeOfLastDraw = time;
       return;
     }
-    if (time - timeOfLastDraw < MILLISECONDS_BETWEEN_FRAMES) return;
-    timeOfLastDraw = time;
+    const milliseconds = time - timeOfLastDraw;
+    if (milliseconds < MILLISECONDS_BETWEEN_FRAMES - MILLISECONDS_OF_FRAME_TOLERANCE) return;
+    timeOfLastDraw =
+      milliseconds > 2 * MILLISECONDS_BETWEEN_FRAMES ? time : timeOfLastDraw + MILLISECONDS_BETWEEN_FRAMES;
     if (drawing !== null) drawing.drawFrame();
   };
 
@@ -44,12 +62,12 @@ export function startLoopOfCanvas(
   if (prefersReducedMotion()) return doNothing;
 
   identifierOfFrame = requestAnimationFrame(loop);
-  window.addEventListener('resize', startDrawingAtWindowSize);
-  window.addEventListener('pointerdown', onTap);
+  window.addEventListener('resize', restartIfSizeChanged);
+  window.addEventListener(eventOfTap, onTap);
 
   return () => {
     cancelAnimationFrame(identifierOfFrame);
-    window.removeEventListener('resize', startDrawingAtWindowSize);
-    window.removeEventListener('pointerdown', onTap);
+    window.removeEventListener('resize', restartIfSizeChanged);
+    window.removeEventListener(eventOfTap, onTap);
   };
 }

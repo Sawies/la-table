@@ -1,3 +1,5 @@
+export type EventOfTap = 'click' | 'pointerdown';
+
 export interface DrawingOfCanvas {
   drawFrame: () => void;
   tap: (x: number, y: number) => void;

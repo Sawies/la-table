@@ -1,6 +1,6 @@
 import type { DrawingOfCanvas } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import type { Crumb, FieldOfWater, Fish } from '@/00_shared/01_types/fieldOfWater.ts';
-import { SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
+import { FRAMES_PER_SECOND, SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
 import {
   AMBIENT_KNEE,
   AMBIENT_MAXIMUM,
@@ -119,7 +119,9 @@ export function makeDrawingOfWater(
 ): DrawingOfCanvas {
   let field = makeFieldOfWater(width, height, random);
   const { columns, rows } = field.waves;
-  const colors = colorsOfWater(readRgbOfPage('--color-layer-0'), readRgbOfPage('--accent-color'));
+  const readColors = () => colorsOfWater(readRgbOfPage('--color-layer-0'), readRgbOfPage('--accent-color'));
+  let colors = readColors();
+  let framesBeforeReadingColors = FRAMES_PER_SECOND;
 
   const surface = document.createElement('canvas');
   surface.width = columns;
@@ -133,6 +135,11 @@ export function makeDrawingOfWater(
 
   return {
     drawFrame: () => {
+      framesBeforeReadingColors -= 1;
+      if (framesBeforeReadingColors <= 0) {
+        colors = readColors();
+        framesBeforeReadingColors = FRAMES_PER_SECOND;
+      }
       field = stepFieldOfWater(field, SECONDS_PER_FRAME);
       paintWaves(image, field, colors);
       contextOfSurface.putImageData(image, 0, 0);

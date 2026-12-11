@@ -3,6 +3,9 @@ export interface Waves {
   rows: number;
   current: Float32Array;
   previous: Float32Array;
+  spare: Float32Array;
+  rawGlints: Float32Array;
+  smoothGlints: Float32Array;
 }
 
 export interface Fish {

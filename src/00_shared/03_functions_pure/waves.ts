@@ -9,7 +9,15 @@ import {
 
 export function makeWaves(columns: number, rows: number): Waves {
   const count = columns * rows;
-  return { columns, rows, current: new Float32Array(count), previous: new Float32Array(count) };
+  return {
+    columns,
+    rows,
+    current: new Float32Array(count),
+    previous: new Float32Array(count),
+    spare: new Float32Array(count),
+    rawGlints: new Float32Array(count),
+    smoothGlints: new Float32Array(count),
+  };
 }
 
 export function dropOnWaves(waves: Waves, column: number, row: number, strength: number): Waves {
@@ -33,8 +41,7 @@ export function dropOnWaves(waves: Waves, column: number, row: number, strength:
 }
 
 export function propagateWaves(waves: Waves): Waves {
-  const { columns, rows, current, previous } = waves;
-  const next = new Float32Array(columns * rows);
+  const { columns, rows, current, previous, spare: next } = waves;
   for (let y = 0; y < rows; y++) {
     const up = y > 0 ? y - 1 : y;
     const down = y < rows - 1 ? y + 1 : y;
@@ -51,14 +58,13 @@ export function propagateWaves(waves: Waves): Waves {
       next[index] = Math.abs(value) < NOISE_FLOOR_OF_WAVES ? 0 : value;
     }
   }
-  return { columns, rows, current: next, previous: current };
+  return { ...waves, current: next, previous: current, spare: previous };
 }
 
 export function glintsOfWaves(waves: Waves, angleOfLight: number): Float32Array {
-  const { columns, rows, current } = waves;
+  const { columns, rows, current, rawGlints: raw, smoothGlints: smooth } = waves;
   const lightX = Math.cos(angleOfLight);
   const lightY = Math.sin(angleOfLight);
-  const raw = new Float32Array(columns * rows);
   for (let y = 0; y < rows; y++) {
     const up = y > 0 ? y - 1 : y;
     const down = y < rows - 1 ? y + 1 : y;
@@ -72,7 +78,6 @@ export function glintsOfWaves(waves: Waves, angleOfLight: number): Float32Array 
     }
   }
 
-  const smooth = new Float32Array(columns * rows);
   for (let y = 0; y < rows; y++) {
     const up = y > 0 ? y - 1 : y;
     const down = y < rows - 1 ? y + 1 : y;

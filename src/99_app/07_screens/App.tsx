@@ -10,7 +10,7 @@ import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
 import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
-import { MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
+import { EVENTS_OF_TAPS, MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
 import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 
 const SCREENS_OF_PLAY: Record<string, () => ReactElement | null> = { flags: ScreenOfFlags };
@@ -46,7 +46,9 @@ export function App() {
 
   return (
     <>
-      {background === 'none' ? null : <BackgroundOfCanvas maker={MAKERS_OF_BACKGROUNDS[background]} />}
+      {background === 'none' ? null : (
+        <BackgroundOfCanvas maker={MAKERS_OF_BACKGROUNDS[background]} eventOfTap={EVENTS_OF_TAPS[background]} />
+      )}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />
       <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
       {screenOf(screen, screen + '-' + indexOfPlayer, indexOfGame)}

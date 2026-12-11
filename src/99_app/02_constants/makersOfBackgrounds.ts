@@ -1,4 +1,4 @@
-import type { MakerOfDrawing } from '@/00_shared/01_types/drawingOfCanvas.ts';
+import type { EventOfTap, MakerOfDrawing } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import type { NameOfAnimatedBackground } from '@/00_shared/01_types/nameOfBackground.ts';
 import { makeDrawingOfLeaves } from '@/00_shared/04_functions_external/makeDrawingOfLeaves.ts';
 import { makeDrawingOfRain } from '@/00_shared/04_functions_external/makeDrawingOfRain.ts';
@@ -16,4 +16,14 @@ export const MAKERS_OF_BACKGROUNDS: Record<NameOfAnimatedBackground, MakerOfDraw
   space: makeDrawingOfSpace,
   leaves: makeDrawingOfLeaves,
   swell: makeDrawingOfSwell,
+};
+
+export const EVENTS_OF_TAPS: Record<NameOfAnimatedBackground, EventOfTap> = {
+  particles: 'click',
+  worms: 'click',
+  rain: 'click',
+  water: 'click',
+  space: 'pointerdown',
+  leaves: 'click',
+  swell: 'pointerdown',
 };
