@@ -1,5 +1,6 @@
 import type { DrawingOfCanvas, MakerOfDrawing } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import { MILLISECONDS_BETWEEN_FRAMES } from '@/00_shared/02_constants/canvas.ts';
+import { isBackgroundPaused } from '@/00_shared/04_functions_external/pauseOfBackground.ts';
 import { prefersReducedMotion } from '@/00_shared/04_functions_external/prefersReducedMotion.ts';
 
 function doNothing(): void {}
@@ -13,6 +14,8 @@ export function startLoopOfCanvas(
   if (context === null) return doNothing;
 
   let drawing: DrawingOfCanvas | null = null;
+  let identifierOfFrame = 0;
+  let timeOfLastDraw = 0;
 
   const startDrawingAtWindowSize = (): void => {
     canvas.width = window.innerWidth;
@@ -21,23 +24,30 @@ export function startLoopOfCanvas(
     drawing.drawFrame();
   };
 
-  const drawNextFrame = (): void => {
-    if (drawing !== null) drawing.drawFrame();
-  };
-
   const onTap = (event: PointerEvent): void => {
     if (drawing !== null) drawing.tap(event.clientX, event.clientY);
+  };
+
+  const loop = (time: number): void => {
+    identifierOfFrame = requestAnimationFrame(loop);
+    if (isBackgroundPaused() || document.hidden) {
+      timeOfLastDraw = time;
+      return;
+    }
+    if (time - timeOfLastDraw < MILLISECONDS_BETWEEN_FRAMES) return;
+    timeOfLastDraw = time;
+    if (drawing !== null) drawing.drawFrame();
   };
 
   startDrawingAtWindowSize();
   if (prefersReducedMotion()) return doNothing;
 
-  const identifierOfInterval = setInterval(drawNextFrame, MILLISECONDS_BETWEEN_FRAMES);
+  identifierOfFrame = requestAnimationFrame(loop);
   window.addEventListener('resize', startDrawingAtWindowSize);
   window.addEventListener('pointerdown', onTap);
 
   return () => {
-    clearInterval(identifierOfInterval);
+    cancelAnimationFrame(identifierOfFrame);
     window.removeEventListener('resize', startDrawingAtWindowSize);
     window.removeEventListener('pointerdown', onTap);
   };

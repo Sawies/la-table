@@ -21,6 +21,7 @@ function namesOfLanguages(): string[] {
 
 export function ButtonOfSettings() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const language = useStoreOfTable((store) => store.language);
   const background = useStoreOfTable((store) => store.background);
   const chooseLanguage = useStoreOfTable((store) => store.chooseLanguage);
@@ -35,13 +36,23 @@ export function ButtonOfSettings() {
     });
   }
 
+  function closeSettings(): void {
+    setIsOpen(false);
+    setIsClosing(false);
+  }
+
   return (
     <>
       <div className="button-of-settings">
         <ButtonOfIcon picture={pictureOfGear} label={texts.labelToOpenSettings} onPress={() => setIsOpen(true)} />
       </div>
       {isOpen ? (
-        <Modal title={texts.titleOfSettings} labelToClose={texts.labelToCloseSettings} onClose={() => setIsOpen(false)}>
+        <Modal
+          title={texts.titleOfSettings}
+          labelToClose={texts.labelToCloseSettings}
+          isClosing={isClosing}
+          onClose={() => setIsClosing(true)}
+          onClosed={closeSettings}>
           <Card title={texts.labelOfLanguage}>
             <TabsOfChoices
               label={texts.labelOfLanguage}

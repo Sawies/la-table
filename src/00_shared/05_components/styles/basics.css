@@ -3,7 +3,14 @@
 *::after {
   box-sizing: border-box;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  -webkit-user-drag: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19,6 +26,8 @@
 input,
 textarea {
   user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
 }
 
 button {
