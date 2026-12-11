@@ -63,5 +63,85 @@
     "theme": "Outil",
     "word": "Marteau",
     "undercover": "Maillet"
+  },
+  {
+    "theme": "Cuisine",
+    "word": "Passe-légumes",
+    "undercover": "Entonnoir"
+  },
+  {
+    "theme": "Animal",
+    "word": "Hérisson",
+    "undercover": "Porc-épic"
+  },
+  {
+    "theme": "Objet",
+    "word": "Cadenas",
+    "undercover": "Serrure"
+  },
+  {
+    "theme": "Lieu",
+    "word": "Phare",
+    "undercover": "Tour"
+  },
+  {
+    "theme": "Transport",
+    "word": "Trottinette",
+    "undercover": "Vélo"
+  },
+  {
+    "theme": "Nourriture",
+    "word": "Croissant",
+    "undercover": "Pain au chocolat"
+  },
+  {
+    "theme": "Sport",
+    "word": "Trampoline",
+    "undercover": "Lit"
+  },
+  {
+    "theme": "Nature",
+    "word": "Champignon",
+    "undercover": "Parapluie"
+  },
+  {
+    "theme": "Corps",
+    "word": "Oreille",
+    "undercover": "Escargot"
+  },
+  {
+    "theme": "Fête",
+    "word": "Piñata",
+    "undercover": "Ballon"
+  },
+  {
+    "theme": "Métier",
+    "word": "Pompier",
+    "undercover": "Plombier"
+  },
+  {
+    "theme": "Météo",
+    "word": "Arc-en-ciel",
+    "undercover": "Pont"
+  },
+  {
+    "theme": "Musique",
+    "word": "Violon",
+    "undercover": "Guitare"
+  },
+  {
+    "theme": "Maison",
+    "word": "Lustre",
+    "undercover": "Lampe"
+  },
+  {
+    "theme": "Monuments",
+    "word": "Mont-Saint-Michel",
+    "undercover": "Château"
+  },
+  {
+    "theme": "Animal",
+    "word": "Pieuvre",
+    "undercover": "Araignée"
   }
 ]

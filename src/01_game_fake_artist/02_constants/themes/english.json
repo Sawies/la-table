@@ -63,5 +63,85 @@
     "theme": "Tool",
     "word": "Hammer",
     "undercover": "Mallet"
+  },
+  {
+    "theme": "Kitchen",
+    "word": "Ladle",
+    "undercover": "Funnel"
+  },
+  {
+    "theme": "Animal",
+    "word": "Hedgehog",
+    "undercover": "Porcupine"
+  },
+  {
+    "theme": "Object",
+    "word": "Padlock",
+    "undercover": "Lock"
+  },
+  {
+    "theme": "Place",
+    "word": "Lighthouse",
+    "undercover": "Tower"
+  },
+  {
+    "theme": "Transport",
+    "word": "Scooter",
+    "undercover": "Bicycle"
+  },
+  {
+    "theme": "Food",
+    "word": "Croissant",
+    "undercover": "Pretzel"
+  },
+  {
+    "theme": "Sport",
+    "word": "Trampoline",
+    "undercover": "Bed"
+  },
+  {
+    "theme": "Nature",
+    "word": "Mushroom",
+    "undercover": "Umbrella"
+  },
+  {
+    "theme": "Body",
+    "word": "Ear",
+    "undercover": "Snail"
+  },
+  {
+    "theme": "Party",
+    "word": "Piñata",
+    "undercover": "Balloon"
+  },
+  {
+    "theme": "Job",
+    "word": "Firefighter",
+    "undercover": "Plumber"
+  },
+  {
+    "theme": "Weather",
+    "word": "Rainbow",
+    "undercover": "Bridge"
+  },
+  {
+    "theme": "Music",
+    "word": "Violin",
+    "undercover": "Guitar"
+  },
+  {
+    "theme": "Home",
+    "word": "Chandelier",
+    "undercover": "Lamp"
+  },
+  {
+    "theme": "Monuments",
+    "word": "Statue of Liberty",
+    "undercover": "Lighthouse"
+  },
+  {
+    "theme": "Animal",
+    "word": "Octopus",
+    "undercover": "Spider"
   }
 ]
