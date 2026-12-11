@@ -1,0 +1,278 @@
+[
+  {
+    "code": "france",
+    "name": "France"
+  },
+  {
+    "code": "italy",
+    "name": "Italie"
+  },
+  {
+    "code": "ireland",
+    "name": "Irlande"
+  },
+  {
+    "code": "belgium",
+    "name": "Belgique"
+  },
+  {
+    "code": "germany",
+    "name": "Allemagne"
+  },
+  {
+    "code": "netherlands",
+    "name": "Pays-Bas"
+  },
+  {
+    "code": "russia",
+    "name": "Russie"
+  },
+  {
+    "code": "hungary",
+    "name": "Hongrie"
+  },
+  {
+    "code": "bulgaria",
+    "name": "Bulgarie"
+  },
+  {
+    "code": "austria",
+    "name": "Autriche"
+  },
+  {
+    "code": "luxembourg",
+    "name": "Luxembourg"
+  },
+  {
+    "code": "lithuania",
+    "name": "Lituanie"
+  },
+  {
+    "code": "latvia",
+    "name": "Lettonie"
+  },
+  {
+    "code": "estonia",
+    "name": "Estonie"
+  },
+  {
+    "code": "poland",
+    "name": "Pologne"
+  },
+  {
+    "code": "ukraine",
+    "name": "Ukraine"
+  },
+  {
+    "code": "romania",
+    "name": "Roumanie"
+  },
+  {
+    "code": "mali",
+    "name": "Mali"
+  },
+  {
+    "code": "nigeria",
+    "name": "Nigéria"
+  },
+  {
+    "code": "ivory_coast",
+    "name": "Côte d’Ivoire"
+  },
+  {
+    "code": "peru",
+    "name": "Pérou"
+  },
+  {
+    "code": "colombia",
+    "name": "Colombie"
+  },
+  {
+    "code": "venezuela",
+    "name": "Venezuela"
+  },
+  {
+    "code": "bolivia",
+    "name": "Bolivie"
+  },
+  {
+    "code": "armenia",
+    "name": "Arménie"
+  },
+  {
+    "code": "yemen",
+    "name": "Yémen"
+  },
+  {
+    "code": "egypt",
+    "name": "Égypte"
+  },
+  {
+    "code": "sierra_leone",
+    "name": "Sierra Leone"
+  },
+  {
+    "code": "gabon",
+    "name": "Gabon"
+  },
+  {
+    "code": "ethiopia",
+    "name": "Éthiopie"
+  },
+  {
+    "code": "ghana",
+    "name": "Ghana"
+  },
+  {
+    "code": "senegal",
+    "name": "Sénégal"
+  },
+  {
+    "code": "cameroon",
+    "name": "Cameroun"
+  },
+  {
+    "code": "madagascar",
+    "name": "Madagascar"
+  },
+  {
+    "code": "thailand",
+    "name": "Thaïlande"
+  },
+  {
+    "code": "indonesia",
+    "name": "Indonésie"
+  },
+  {
+    "code": "laos",
+    "name": "Laos"
+  },
+  {
+    "code": "vietnam",
+    "name": "Viêt Nam"
+  },
+  {
+    "code": "china",
+    "name": "Chine"
+  },
+  {
+    "code": "japan",
+    "name": "Japon"
+  },
+  {
+    "code": "bangladesh",
+    "name": "Bangladesh"
+  },
+  {
+    "code": "palau",
+    "name": "Palaos"
+  },
+  {
+    "code": "india",
+    "name": "Inde"
+  },
+  {
+    "code": "turkey",
+    "name": "Turquie"
+  },
+  {
+    "code": "israel",
+    "name": "Israël"
+  },
+  {
+    "code": "greece",
+    "name": "Grèce"
+  },
+  {
+    "code": "jordan",
+    "name": "Jordanie"
+  },
+  {
+    "code": "kuwait",
+    "name": "Koweït"
+  },
+  {
+    "code": "sudan",
+    "name": "Soudan"
+  },
+  {
+    "code": "czechia",
+    "name": "Tchéquie"
+  },
+  {
+    "code": "cuba",
+    "name": "Cuba"
+  },
+  {
+    "code": "bahamas",
+    "name": "Bahamas"
+  },
+  {
+    "code": "jamaica",
+    "name": "Jamaïque"
+  },
+  {
+    "code": "sweden",
+    "name": "Suède"
+  },
+  {
+    "code": "norway",
+    "name": "Norvège"
+  },
+  {
+    "code": "denmark",
+    "name": "Danemark"
+  },
+  {
+    "code": "finland",
+    "name": "Finlande"
+  },
+  {
+    "code": "iceland",
+    "name": "Islande"
+  },
+  {
+    "code": "switzerland",
+    "name": "Suisse"
+  },
+  {
+    "code": "united_kingdom",
+    "name": "Royaume-Uni"
+  },
+  {
+    "code": "usa",
+    "name": "États-Unis"
+  },
+  {
+    "code": "canada",
+    "name": "Canada"
+  },
+  {
+    "code": "spain",
+    "name": "Espagne"
+  },
+  {
+    "code": "portugal",
+    "name": "Portugal"
+  },
+  {
+    "code": "brazil",
+    "name": "Brésil"
+  },
+  {
+    "code": "argentina",
+    "name": "Argentine"
+  },
+  {
+    "code": "mexico",
+    "name": "Mexique"
+  },
+  {
+    "code": "chile",
+    "name": "Chili"
+  },
+  {
+    "code": "morocco",
+    "name": "Maroc"
+  }
+]

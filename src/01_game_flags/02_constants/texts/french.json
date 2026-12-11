@@ -1,0 +1,24 @@
+{
+  "name": "Drapeaux",
+  "description": "Devine le drapeau, lettre après lettre. Trop d’erreurs et tu es éliminé.",
+  "rules": [
+    "Un drapeau apparaît. Chacun son tour choisit une lettre du pays.",
+    "Bonne lettre : on rejoue. Mauvaise lettre : une vie en moins, au suivant.",
+    "Trois vies chacun. Plus de vie : éliminé.",
+    "Trouver la dernière lettre rapporte un point. Le meilleur score gagne."
+  ],
+  "labelOfFlag": "Drapeau {position} / {count}",
+  "labelOfTurn": "{name}, à toi",
+  "labelOfLives": "{count} vies",
+  "labelOfPoints": "{count} pts",
+  "labelOfAnswer": "C’était {country}",
+  "labelOfOut": "Éliminé",
+  "labelOfSolver": "Trouvé par {name}",
+  "labelOfNobody": "Personne ne l’a trouvé",
+  "titleOfResults": "🏆 Résultats",
+  "labelOfWinner": "Gagnant : {name}",
+  "buttonToSkipFlag": "Passer",
+  "buttonToNextFlag": "Drapeau suivant",
+  "buttonToSeeResults": "Voir les résultats",
+  "buttonToLeave": "Retour à la table"
+}

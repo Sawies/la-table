@@ -24,8 +24,8 @@ Skills live in `.agents/skills/` (`.claude/skills` points there). Even for a sma
 | a doc or a skill that is wrong, redundant, too long; after a change of tree or rule | `context-hygiene` |
 
 ## State
-- ✅ **Games**: Insider, Fake Artist with Undercover, Linq. Flow: setup → pass the phone → role → end of round, with a phase timer. Player names persist between rounds.
-- ✅ **Mobile first**: a rail of three swipeable panels (Games, Players, Rules) with a glass bottom bar, the same for every game. One accent color per game. A background chosen in Games (particles or none).
+- ✅ **Games**: Insider, Fake Artist with Undercover, Linq (roles: setup → pass the phone → role → end of round, with a phase timer) and Flags (played on screen: a flag, letters to find, three lives each). Player names persist between rounds.
+- ✅ **Mobile first**: a rail of two swipeable panels (Games, Table with the rules and the players) with a glass bottom bar, the same for every game; the gear at the top right opens the settings. One accent color per game. Sizes mirror the SA2 project. Backgrounds chosen in the settings: particles, worms, rain, water, none.
 - ✅ **Multilingual**: English and French, chosen in Games; one file per language, ready for more.
 - ✅ **The original prototype** lives on the `vybe-origine` branch (`git show vybe-origine:index.html`). A source of ideas, never code to copy.
 
@@ -44,18 +44,19 @@ src/
 ├── 00_shared/                 the toolbox: the 8 slots, always
 │   ├── 00_meta/               keysOfStorage
 │   ├── 01_types/              Game, Round, RoleCard, Particle, PhaseOfTimer, StateOfTimer, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
-│   ├── 02_constants/          players, ticking, particles, rail, backgrounds, languages, texts/ (english.json, french.json), textsOfTable
+│   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, rail, backgrounds, languages, texts/ (english.json, french.json), textsOfTable
 │   ├── 03_functions_pure/     shuffle, pickOne, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, indexOfNearestPanel
-│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startDrawingParticles, railOfPanels, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, languageOfPage, accentOfPage
+│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, makeDrawingOf (Particles, Worms, Rain, Water), railOfPanels, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, languageOfPage, accentOfPage, colorsOfPage
 │   ├── 05_components/         Panel, NavBar, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, TabsOfChoices, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, ListNumbered
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics
 │   ├── 06_stores/             storeOfTable (language, background, players, game, panel, round, screen), storeOfTimer
-│   └── 07_screens/            ScreenSetup (RailOfPanels, ContentOfGames, ContentOfPlayers, ContentOfRules), ScreenPass, ScreenReveal, ScreenEnd
+│   └── 07_screens/            ScreenSetup (RailOfPanels, ContentOfGames, ContentOfTable, ButtonOfSettings), ScreenPass, ScreenReveal, ScreenEnd
 ├── 01_game_insider/           01_types (textsOfInsider), 02_constants (texts/, words/, textsOfInsider, wordsOfInsider, rulesOfInsider), 03_functions_pure (roundOfInsider)
 ├── 01_game_fake_artist/       the same slots; themes/ and ThemeOfFakeArtist instead of words
+├── 01_game_flags/             a game played on screen: countries/, flags (drawn from short lines), stateOfFlags, Flag, KeyboardOfLetters, storeOfFlags, ScreenOfFlags
 ├── 01_game_linq/              the same slots
-└── 99_app/                    main.tsx mounts React ; 02_constants/gamesOfTable ; 07_screens/App picks the screen, BackgroundOfParticles
+└── 99_app/                    main.tsx mounts React ; 02_constants/gamesOfTable ; 07_screens (App picks the screen; BackgroundOfCanvas), 02_constants/makersOfBackgrounds
 ```
 
 | Slot | What it holds (what can be checked) | Side |

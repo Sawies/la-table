@@ -26,14 +26,20 @@ export function ContentOfTable({ games }: PropertiesOfContentOfTable) {
   const addPlayer = useStoreOfTable((store) => store.addPlayer);
   const removePlayer = useStoreOfTable((store) => store.removePlayer);
   const startRound = useStoreOfTable((store) => store.startRound);
+  const startPlay = useStoreOfTable((store) => store.startPlay);
   const texts = TEXTS_OF_TABLE[language];
   const game = games[indexOfGame];
   const textsOfGame = game.texts[language];
   const filledNames = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
   const canRemovePlayer = namesOfPlayers.length > MINIMUM_COUNT_OF_PLAYERS;
 
-  function dealRound() {
-    startRound(game.dealRound(namesOfPlayers.length, language, randomNumber));
+  function startGame() {
+    if (game.kind === 'roles') {
+      startRound(game.dealRound(namesOfPlayers.length, language, randomNumber));
+      return;
+    }
+    game.startPlay(namesOfPlayers.length, language, randomNumber);
+    startPlay();
   }
 
   return (
@@ -62,7 +68,7 @@ export function ContentOfTable({ games }: PropertiesOfContentOfTable) {
         <Button label={texts.buttonToAddPlayer} look="quiet" picture={pictureOfPlus} onPress={addPlayer} />
       </Card>
       <div className="content-of-table__start">
-        <Button label={texts.buttonToStartRound} onPress={dealRound} />
+        <Button label={texts.buttonToStartRound} onPress={startGame} />
       </div>
     </>
   );

@@ -30,6 +30,7 @@ interface StoreOfTable {
   chooseGame: (indexOfGame: number) => void;
   choosePanel: (indexOfPanel: number) => void;
   startRound: (round: Round) => void;
+  startPlay: () => void;
   revealCard: () => void;
   passToNextPlayer: () => void;
   backToSetup: () => void;
@@ -73,6 +74,12 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
     set((store) => {
       writeSavedNamesOfPlayers(store.namesOfPlayers);
       return { round, screen: 'pass', indexOfPlayer: 0 };
+    }),
+
+  startPlay: () =>
+    set((store) => {
+      writeSavedNamesOfPlayers(store.namesOfPlayers);
+      return { round: null, screen: 'play', indexOfPlayer: 0 };
     }),
 
   revealCard: () => set({ screen: 'reveal' }),

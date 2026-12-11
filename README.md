@@ -20,17 +20,18 @@ bun run dev
 - `bun run build` writes the site, ready to publish, in `dist/`.
 
 ## 3. Use the app
-- **Games panel**: pick the game (the whole app takes its color), the language (English or Français) and the background (particles or none).
-- **Players panel**: at least 4 players; an empty name becomes "Player N" ("Joueur N" in French). Then "Start the round". Language, background and names stay for the next round.
-- **Rules panel**: the rules of the chosen game, short.
-- **Swipe** left and right, or tap the bottom bar, to move between panels.
+- **Games panel**: tap a game (the whole app takes its color) and the app moves to the Table panel.
+- **Table panel**: the short rules of the game, then at least 4 players (an empty name becomes "Player N", "Joueur N" in French), then "Start the round". Names stay for the next round.
+- **Settings**: the gear at the top right opens the language (English or Français) and the background (particles, worms, rain, water or none). The choice is saved.
+- **Swipe** left and right, or tap the bottom bar, to move between the two panels.
 - **Pass the phone**: the app names the next player; they tap "See my role", read it in secret, then "Hide and pass it on".
 - **End of round**: the summary, the order of play, the timer (start, pause, resume, restart; it chains the phases alone), then "New round".
 - **The games**:
   - **Insider**: a game master and an insider know the secret word, the others are citizens. Timer: 5 min of questions.
   - **Fake Artist (with Undercover)**: everyone sees the theme; artists have the word, the undercover a close word, the fake artist nothing. Timer: two drawing rounds (20 s per player), then 1 min of debate.
   - **Linq**: two spies share a word, the others hold a neutral card. No timer.
-- **Change the words**: one JSON file per game and per language, each language with its own list: `src/01_game_insider/02_constants/words/english.json`, `src/01_game_fake_artist/02_constants/themes/english.json`, `src/01_game_linq/02_constants/words/english.json` (and `french.json` beside).
+  - **Flags**: no roles. A flag appears; players take turns choosing a letter of the country. A wrong letter costs a life (three each); no life left, out. The last letter scores a point.
+- **Change the words**: one JSON file per game and per language, each language with its own list: `src/01_game_insider/02_constants/words/english.json`, `src/01_game_fake_artist/02_constants/themes/english.json`, `src/01_game_linq/02_constants/words/english.json` (and `french.json` beside). Flags: the names in `src/01_game_flags/02_constants/countries/`, the drawings in `src/01_game_flags/02_constants/flags.ts` (one short line per flag).
 - **Change a text**: screen texts in `src/00_shared/02_constants/texts/<language>.json`, a game's texts (name, description, rules) in its own `texts/<language>.json`. `{count}`, `{theme}`… are replaced by the real value.
 - **Add a language**: the recipe is in `AGENTS.md`, section "Languages".
 
@@ -51,8 +52,8 @@ la-table/
     └── 99_app/        the assembly: the list of games, the screen shown
 ```
 - Folders are in `snake_case`. Each group is cut into numbered slots, from `00_meta` to `07_screens`: a bigger number uses the smaller ones, never the reverse. Details are in `AGENTS.md`.
-- **Add a game**: a folder `src/01_game_<game>/` with its texts (name, description, rules) and words, one JSON per language, and its dealing function, then one entry (emoji, hue, texts, dealing) in `src/99_app/02_constants/gamesOfTable.ts`.
-- **Add a background**: its name in `NameOfBackground` and `NAMES_OF_BACKGROUNDS`, its label in both `texts/*.json`, its component in `src/99_app/07_screens/`, and one line in `App.tsx`.
+- **Add a game**: a folder `src/01_game_<game>/` with its texts (name, description, rules) and words, one JSON per language, and its dealing function (a game with roles) or its own screen and store (a game played on screen, like Flags), then one entry in `src/99_app/02_constants/gamesOfTable.ts`.
+- **Add a background**: its name in `NameOfAnimatedBackground`, its emoji in `EMOJIS_OF_BACKGROUNDS` and its name in `NAMES_OF_BACKGROUNDS`, its label in both `texts/*.json`, its function `makeDrawingOf<Name>` in `src/00_shared/04_functions_external/` (its logic in `03_functions_pure`, with a test), and one line in `src/99_app/02_constants/makersOfBackgrounds.ts`.
 
 ## 5. Verify
 ```

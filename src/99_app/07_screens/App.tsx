@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactElement } from 'react';
 import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import { writeAccentHueOfPage } from '@/00_shared/04_functions_external/accentOfPage.ts';
 import { writeLanguageOfPage } from '@/00_shared/04_functions_external/languageOfPage.ts';
@@ -8,10 +8,19 @@ import { ScreenPass } from '@/00_shared/07_screens/ScreenPass.tsx';
 import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
+import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
 import { MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
 import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 
-function screenOf(screen: NameOfScreen, keyOfScreen: string) {
+const SCREENS_OF_PLAY: Record<string, () => ReactElement | null> = { flags: ScreenOfFlags };
+
+function screenOfPlay(keyOfScreen: string, indexOfGame: number) {
+  const ScreenOfPlay = SCREENS_OF_PLAY[GAMES_OF_TABLE[indexOfGame].id];
+  return <ScreenOfPlay key={keyOfScreen} />;
+}
+
+function screenOf(screen: NameOfScreen, keyOfScreen: string, indexOfGame: number) {
+  if (screen === 'play') return screenOfPlay(keyOfScreen, indexOfGame);
   if (screen === 'pass') return <ScreenPass key={keyOfScreen} />;
   if (screen === 'reveal') return <ScreenReveal key={keyOfScreen} />;
   if (screen === 'end') return <ScreenEnd key={keyOfScreen} />;
@@ -38,7 +47,7 @@ export function App() {
       {background === 'none' ? null : <BackgroundOfCanvas maker={MAKERS_OF_BACKGROUNDS[background]} />}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />
       <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
-      {screenOf(screen, screen + '-' + indexOfPlayer)}
+      {screenOf(screen, screen + '-' + indexOfPlayer, indexOfGame)}
     </>
   );
 }

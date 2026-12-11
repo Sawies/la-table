@@ -1,0 +1,39 @@
+.keyboard-of-letters {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-6);
+}
+
+.keyboard-of-letters__key {
+  min-height: var(--size-of-touch);
+  border: 1px solid var(--border-color-layer-2);
+  border-radius: var(--radius-element);
+  font: inherit;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-color);
+  background: var(--material-raised);
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--easing-of-bounce),
+    background 0.2s ease;
+}
+
+.keyboard-of-letters__key:active:not(:disabled) {
+  transform: scale(0.92);
+  transition-duration: 0.08s;
+}
+
+.keyboard-of-letters__key:disabled {
+  cursor: default;
+}
+
+.keyboard-of-letters__key--right {
+  border-color: var(--success-color);
+  background: var(--success-background);
+}
+
+.keyboard-of-letters__key--wrong {
+  border-color: var(--danger-color);
+  color: var(--muted-text-color);
+  background: var(--danger-background);
+}

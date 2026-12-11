@@ -1,0 +1,24 @@
+{
+  "name": "Flags",
+  "description": "Guess the flag, letter by letter. Too many mistakes and you are out.",
+  "rules": [
+    "A flag appears. Take turns choosing a letter of its country.",
+    "Right letter: play again. Wrong letter: lose a life, next player.",
+    "Three lives each. No life left: you are out.",
+    "Finding the last letter scores a point. Best score wins."
+  ],
+  "labelOfFlag": "Flag {position} / {count}",
+  "labelOfTurn": "{name}, your turn",
+  "labelOfLives": "{count} lives",
+  "labelOfPoints": "{count} pts",
+  "labelOfAnswer": "It was {country}",
+  "labelOfOut": "Out",
+  "labelOfSolver": "Found by {name}",
+  "labelOfNobody": "Nobody found it",
+  "titleOfResults": "🏆 Results",
+  "labelOfWinner": "Winner: {name}",
+  "buttonToSkipFlag": "Skip",
+  "buttonToNextFlag": "Next flag",
+  "buttonToSeeResults": "See results",
+  "buttonToLeave": "Back to the table"
+}

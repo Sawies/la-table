@@ -22,7 +22,7 @@ Then the top-level folder: specific to one game (its words, rules, dealing) → 
 1. `src/01_game_<game>/01_types/textsOf<Game>.ts`: the interface of its texts, extending `TextsOfGame` (so it has a `name`, a `description` and `rules`, a short list of lines).
 2. `src/01_game_<game>/02_constants/`: `texts/<language>.json` and `words/<language>.json`, one file per language (the word list is native, not translated); `textsOf<Game>.ts` and `wordsOf<Game>.ts` gather them into `Record<Language, …>`; `rulesOf<Game>.ts` keeps its durations and numbers.
 3. `src/01_game_<game>/03_functions_pure/roundOf<Game>.ts`: receives the count of players, the language and the randomness, reads `TEXTS_OF_<GAME>[language]`, returns a `Round` (cards shuffled by `shuffle`, summary, timer phases). Its test beside it, with a fixed randomness (`() => 0.5`).
-4. One entry in `src/99_app/02_constants/gamesOfTable.ts`: its `emoji`, its `accentHue` (0 to 360, the color of the whole app during this game), its texts, its dealing. Nothing else: the screens of `00_shared` already know how to show everything (panels, rules, roles, timer).
+4. One entry in `src/99_app/02_constants/gamesOfTable.ts`: its `id`, `kind`, `emoji`, `accentHue` (0 to 360, the color of the whole app during this game), its texts, and its `dealRound` (kind `roles`: the screens of `00_shared` show panels, rules, roles, timer) or its `startPlay` (kind `play`: the game has its own store in `06_stores` and its own screen in `07_screens`, registered in `SCREENS_OF_PLAY` of `App.tsx`; see `01_game_flags`).
 5. Does a game need a screen of its own? First check that a component of `00_shared/05_components` is not enough; otherwise, its `05` and `07` slots in its folder.
 
 ## 2. Check the import before writing it

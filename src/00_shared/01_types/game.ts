@@ -2,9 +2,21 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
 
-export interface Game {
+interface GameOfAnyKind {
+  id: string;
   emoji: string;
   accentHue: number;
   texts: Record<Language, TextsOfGame>;
+}
+
+export interface GameOfRoles extends GameOfAnyKind {
+  kind: 'roles';
   dealRound: (countOfPlayers: number, language: Language, random: () => number) => Round;
 }
+
+export interface GameOfPlay extends GameOfAnyKind {
+  kind: 'play';
+  startPlay: (countOfPlayers: number, language: Language, random: () => number) => void;
+}
+
+export type Game = GameOfRoles | GameOfPlay;
