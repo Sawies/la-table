@@ -1,0 +1,61 @@
+import { useState } from 'react';
+import { NAMES_OF_BACKGROUNDS } from '@/00_shared/02_constants/backgrounds.ts';
+import { LANGUAGES } from '@/00_shared/02_constants/languages.ts';
+import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
+import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
+import { Card } from '@/00_shared/05_components/Card.tsx';
+import { SheetOfSettings } from '@/00_shared/05_components/SheetOfSettings.tsx';
+import { TabsOfChoices } from '@/00_shared/05_components/TabsOfChoices.tsx';
+import pictureOfGear from '@/00_shared/05_components/assets/icons/gear_filled.svg';
+import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+
+function namesOfLanguages(): string[] {
+  const names: string[] = [];
+  for (const language of LANGUAGES) {
+    names.push(TEXTS_OF_TABLE[language].nameOfLanguage);
+  }
+  return names;
+}
+
+export function ButtonOfSettings() {
+  const [isOpen, setIsOpen] = useState(false);
+  const language = useStoreOfTable((store) => store.language);
+  const background = useStoreOfTable((store) => store.background);
+  const chooseLanguage = useStoreOfTable((store) => store.chooseLanguage);
+  const chooseBackground = useStoreOfTable((store) => store.chooseBackground);
+  const texts = TEXTS_OF_TABLE[language];
+
+  const namesOfBackgrounds: string[] = [];
+  for (const nameOfBackground of NAMES_OF_BACKGROUNDS) {
+    namesOfBackgrounds.push(texts.namesOfBackgrounds[nameOfBackground]);
+  }
+
+  return (
+    <>
+      <ButtonOfIcon picture={pictureOfGear} label={texts.labelToOpenSettings} onPress={() => setIsOpen(true)} />
+      {isOpen ? (
+        <SheetOfSettings
+          title={texts.titleOfSettings}
+          labelToClose={texts.labelToCloseSettings}
+          onClose={() => setIsOpen(false)}>
+          <Card title={texts.labelOfLanguage}>
+            <TabsOfChoices
+              label={texts.labelOfLanguage}
+              choices={namesOfLanguages()}
+              indexOfChoice={LANGUAGES.indexOf(language)}
+              onChoose={(indexOfLanguage) => chooseLanguage(LANGUAGES[indexOfLanguage])}
+            />
+          </Card>
+          <Card title={texts.labelOfBackground}>
+            <TabsOfChoices
+              label={texts.labelOfBackground}
+              choices={namesOfBackgrounds}
+              indexOfChoice={NAMES_OF_BACKGROUNDS.indexOf(background)}
+              onChoose={(indexOfBackground) => chooseBackground(NAMES_OF_BACKGROUNDS[indexOfBackground])}
+            />
+          </Card>
+        </SheetOfSettings>
+      ) : null}
+    </>
+  );
+}

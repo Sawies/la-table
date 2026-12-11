@@ -4,8 +4,11 @@ export interface TextsOfTable {
   nameOfLanguage: string;
   nameOfPlayerByDefault: string;
   nameOfPanelGames: string;
-  nameOfPanelPlayers: string;
-  nameOfPanelRules: string;
+  nameOfPanelTable: string;
+  titleOfSettings: string;
+  labelToOpenSettings: string;
+  labelToCloseSettings: string;
+  labelOfRules: string;
   labelOfLanguage: string;
   labelOfBackground: string;
   namesOfBackgrounds: Record<NameOfBackground, string>;
@@ -16,6 +19,7 @@ export interface TextsOfTable {
   titleOfPass: string;
   labelOfTurn: string;
   hintOfPass: string;
+  labelToLeaveRound: string;
   buttonToSeeRole: string;
   buttonToHideAndPass: string;
   labelOfTheme: string;

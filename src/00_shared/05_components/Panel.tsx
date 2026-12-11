@@ -7,10 +7,18 @@ interface PropertiesOfPanel {
   subtitle?: string;
   picture?: string;
   isContentCentered?: boolean;
+  actionOfHeader?: ReactNode;
   children: ReactNode;
 }
 
-export function Panel({ title, subtitle, picture, isContentCentered = false, children }: PropertiesOfPanel) {
+export function Panel({
+  title,
+  subtitle,
+  picture,
+  isContentCentered = false,
+  actionOfHeader,
+  children,
+}: PropertiesOfPanel) {
   const classOfBody = 'panel__body' + (isContentCentered ? ' panel__body--centered' : '');
 
   return (
@@ -25,6 +33,7 @@ export function Panel({ title, subtitle, picture, isContentCentered = false, chi
           <h1 className="panel__title">{title}</h1>
           {subtitle === undefined ? null : <p className="panel__subtitle">{subtitle}</p>}
         </div>
+        {actionOfHeader === undefined ? null : <div className="panel__action">{actionOfHeader}</div>}
       </header>
       <div className={classOfBody}>{children}</div>
     </section>

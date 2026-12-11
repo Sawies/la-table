@@ -3,13 +3,14 @@ import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { NavBar } from '@/00_shared/05_components/NavBar.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import pictureOfDice from '@/00_shared/05_components/assets/icons/dice.svg';
-import pictureOfDocument from '@/00_shared/05_components/assets/icons/document.svg';
 import pictureOfPlayers from '@/00_shared/05_components/assets/icons/players.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+import { ButtonOfSettings } from '@/00_shared/07_screens/ButtonOfSettings.tsx';
 import { ContentOfGames } from '@/00_shared/07_screens/ContentOfGames.tsx';
-import { ContentOfPlayers } from '@/00_shared/07_screens/ContentOfPlayers.tsx';
-import { ContentOfRules } from '@/00_shared/07_screens/ContentOfRules.tsx';
+import { ContentOfTable } from '@/00_shared/07_screens/ContentOfTable.tsx';
 import { RailOfPanels } from '@/00_shared/07_screens/RailOfPanels.tsx';
+
+const INDEX_OF_PANEL_OF_TABLE = 1;
 
 interface PropertiesOfScreenSetup {
   games: Game[];
@@ -22,9 +23,16 @@ export function ScreenSetup({ games }: PropertiesOfScreenSetup) {
   const texts = TEXTS_OF_TABLE[language];
 
   const panels = [
-    { name: texts.nameOfPanelGames, picture: pictureOfDice, content: <ContentOfGames games={games} /> },
-    { name: texts.nameOfPanelPlayers, picture: pictureOfPlayers, content: <ContentOfPlayers games={games} /> },
-    { name: texts.nameOfPanelRules, picture: pictureOfDocument, content: <ContentOfRules games={games} /> },
+    {
+      name: texts.nameOfPanelGames,
+      picture: pictureOfDice,
+      content: <ContentOfGames games={games} indexOfPanelAfterChoice={INDEX_OF_PANEL_OF_TABLE} />,
+    },
+    {
+      name: texts.nameOfPanelTable,
+      picture: pictureOfPlayers,
+      content: <ContentOfTable games={games} />,
+    },
   ];
 
   const itemsOfNavigation = [];
@@ -36,7 +44,7 @@ export function ScreenSetup({ games }: PropertiesOfScreenSetup) {
     <>
       <RailOfPanels indexOfPanel={indexOfPanel} onSettle={choosePanel}>
         {panels.map((panel) => (
-          <Panel key={panel.name} title={panel.name} picture={panel.picture}>
+          <Panel key={panel.name} title={panel.name} picture={panel.picture} actionOfHeader={<ButtonOfSettings />}>
             {panel.content}
           </Panel>
         ))}

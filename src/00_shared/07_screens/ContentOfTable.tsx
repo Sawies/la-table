@@ -7,17 +7,18 @@ import { randomNumber } from '@/00_shared/04_functions_external/randomNumber.ts'
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
+import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
 import { TextField } from '@/00_shared/05_components/TextField.tsx';
 import pictureOfClose from '@/00_shared/05_components/assets/icons/close.svg';
 import pictureOfPlus from '@/00_shared/05_components/assets/icons/plus.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import './ContentOfPlayers.css';
+import './ContentOfTable.css';
 
-interface PropertiesOfContentOfPlayers {
+interface PropertiesOfContentOfTable {
   games: Game[];
 }
 
-export function ContentOfPlayers({ games }: PropertiesOfContentOfPlayers) {
+export function ContentOfTable({ games }: PropertiesOfContentOfTable) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
   const indexOfGame = useStoreOfTable((store) => store.indexOfGame);
@@ -26,18 +27,23 @@ export function ContentOfPlayers({ games }: PropertiesOfContentOfPlayers) {
   const removePlayer = useStoreOfTable((store) => store.removePlayer);
   const startRound = useStoreOfTable((store) => store.startRound);
   const texts = TEXTS_OF_TABLE[language];
+  const game = games[indexOfGame];
+  const textsOfGame = game.texts[language];
   const filledNames = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
   const canRemovePlayer = namesOfPlayers.length > MINIMUM_COUNT_OF_PLAYERS;
 
   function dealRound() {
-    startRound(games[indexOfGame].dealRound(namesOfPlayers.length, language, randomNumber));
+    startRound(game.dealRound(namesOfPlayers.length, language, randomNumber));
   }
 
   return (
     <>
+      <Card title={game.emoji + ' ' + textsOfGame.name + ' · ' + texts.labelOfRules}>
+        <ListNumbered lines={textsOfGame.rules} />
+      </Card>
       <Card title={fillTemplate(texts.labelOfPlayers, { count: namesOfPlayers.length })}>
         {namesOfPlayers.map((name, position) => (
-          <div key={position} className="content-of-players__player">
+          <div key={position} className="content-of-table__player">
             <TextField
               value={name}
               placeholder={nameOfPlayerByDefault(position, texts.nameOfPlayerByDefault)}
@@ -55,7 +61,7 @@ export function ContentOfPlayers({ games }: PropertiesOfContentOfPlayers) {
         ))}
         <Button label={texts.buttonToAddPlayer} look="quiet" picture={pictureOfPlus} onPress={addPlayer} />
       </Card>
-      <div className="content-of-players__start">
+      <div className="content-of-table__start">
         <Button label={texts.buttonToStartRound} onPress={dealRound} />
       </div>
     </>
