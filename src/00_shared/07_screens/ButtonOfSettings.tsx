@@ -44,7 +44,12 @@ export function ButtonOfSettings() {
   return (
     <>
       <div className="button-of-settings">
-        <ButtonOfIcon picture={pictureOfGear} label={texts.labelToOpenSettings} onPress={() => setIsOpen(true)} />
+        <ButtonOfIcon
+          picture={pictureOfGear}
+          label={texts.labelToOpenSettings}
+          look="glass"
+          onPress={() => setIsOpen(true)}
+        />
       </div>
       {isOpen ? (
         <Modal

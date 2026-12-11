@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
 
@@ -46,4 +47,8 @@ test('the chosen panel survives a round', () => {
   useStoreOfTable.getState().startRound(roundOfInsider(4, 'english', [], () => 0.5));
   useStoreOfTable.getState().backToSetup();
   expect(useStoreOfTable.getState().indexOfPanel).toBe(1);
+});
+
+test('particles is the background when nothing was chosen', () => {
+  expect(DEFAULT_NAME_OF_BACKGROUND).toBe('particles');
 });

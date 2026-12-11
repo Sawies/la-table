@@ -26,6 +26,15 @@
   outline-offset: 3px;
 }
 
+.button-of-icon--glass {
+  border-color: var(--glass-border);
+  font-size: var(--font-size-l);
+  background: var(--glass-background);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+}
+
 .button-of-icon--danger {
   color: var(--danger-color);
   background: var(--danger-background);
