@@ -1,13 +1,11 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
+import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import {
-  SECONDS_OF_DEBATE,
-  SECONDS_OF_DRAWING_PER_PLAYER,
-} from '@/01_game_fake_artist/02_constants/rulesOfFakeArtist.ts';
+import { SECONDS_OF_DEBATE } from '@/01_game_fake_artist/02_constants/rulesOfFakeArtist.ts';
 import type { ThemeOfFakeArtist } from '@/01_game_fake_artist/01_types/themeOfFakeArtist.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
 import { THEMES_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/themesOfFakeArtist.ts';
@@ -19,6 +17,7 @@ function nameOfTheme(entry: ThemeOfFakeArtist): string {
 export function roundOfFakeArtist(
   countOfPlayers: number,
   language: Language,
+  options: ValuesOfOptions,
   namesSeen: string[],
   random: () => number
 ): Round {
@@ -45,16 +44,18 @@ export function roundOfFakeArtist(
     secretWord: word,
   };
 
-  const cards = [cardOfFake, cardOfUndercover];
+  const hasUndercover = options.hasUndercover === 1;
+  const cards = hasUndercover ? [cardOfFake, cardOfUndercover] : [cardOfFake];
   while (cards.length < countOfPlayers) {
     cards.push(cardOfArtist);
   }
 
-  const secondsOfDrawing = countOfPlayers * SECONDS_OF_DRAWING_PER_PLAYER;
-  const valuesOfDrawing = { count: countOfPlayers, seconds: SECONDS_OF_DRAWING_PER_PLAYER };
+  const secondsOfDrawing = countOfPlayers * options.secondsOfDrawingPerPlayer;
+  const valuesOfDrawing = { count: countOfPlayers, seconds: options.secondsOfDrawingPerPlayer };
+  const summary = hasUndercover ? texts.summary : texts.summaryWithoutUndercover;
   return {
     cards: shuffle(cards, random),
-    summary: fillTemplate(texts.summary, { theme }),
+    summary: fillTemplate(summary, { theme }),
     namesSeenAfter,
     phases: [
       { name: fillTemplate(texts.nameOfPhaseOfDrawing, { ...valuesOfDrawing, turn: 1 }), seconds: secondsOfDrawing },

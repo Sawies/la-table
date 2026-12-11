@@ -1,11 +1,15 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
 import { MINIMUM_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS_OF_ROLES } from '@/00_shared/02_constants/players.ts';
+import { OPTIONS_OF_FLAGS } from '@/01_game_flags/02_constants/optionsOfFlags.ts';
 import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import { startFlags } from '@/01_game_flags/06_stores/storeOfFlags.ts';
+import { OPTIONS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/optionsOfFakeArtist.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
 import { roundOfFakeArtist } from '@/01_game_fake_artist/03_functions_pure/roundOfFakeArtist.ts';
+import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
+import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
 
@@ -16,6 +20,7 @@ export const GAMES_OF_TABLE: Game[] = [
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
     emoji: '🕵️',
     accentHue: 210,
+    options: OPTIONS_OF_INSIDER,
     texts: TEXTS_OF_INSIDER,
     dealRound: roundOfInsider,
   },
@@ -25,6 +30,7 @@ export const GAMES_OF_TABLE: Game[] = [
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
     emoji: '🎨',
     accentHue: 0,
+    options: OPTIONS_OF_FAKE_ARTIST,
     texts: TEXTS_OF_FAKE_ARTIST,
     dealRound: roundOfFakeArtist,
   },
@@ -34,6 +40,7 @@ export const GAMES_OF_TABLE: Game[] = [
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
     emoji: '🔗',
     accentHue: 72,
+    options: OPTIONS_OF_LINQ,
     texts: TEXTS_OF_LINQ,
     dealRound: roundOfLinq,
   },
@@ -43,6 +50,7 @@ export const GAMES_OF_TABLE: Game[] = [
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS,
     emoji: '🌍',
     accentHue: 165,
+    options: OPTIONS_OF_FLAGS,
     texts: TEXTS_OF_FLAGS,
     startPlay: startFlags,
   },

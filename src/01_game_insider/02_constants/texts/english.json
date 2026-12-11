@@ -7,6 +7,12 @@
     "Find it before the timer ends.",
     "Then vote: who is the Insider?"
   ],
+  "options": {
+    "secondsOfQuestions": {
+      "label": "Question time",
+      "values": ["3 min", "5 min", "7 min", "10 min"]
+    }
+  },
   "roleOfMaster": "Game master",
   "roleOfInsider": "Insider",
   "roleOfCitizen": "Citizen",

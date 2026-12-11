@@ -1,2 +1,1 @@
-export const SECONDS_OF_DRAWING_PER_PLAYER = 20;
 export const SECONDS_OF_DEBATE = 60;

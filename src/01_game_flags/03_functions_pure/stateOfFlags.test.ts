@@ -1,6 +1,5 @@
 import { expect, test } from 'bun:test';
 import type { FlagToGuess } from '@/01_game_flags/01_types/stateOfFlags.ts';
-import { SECONDS_BETWEEN_HINTS } from '@/01_game_flags/02_constants/rulesOfFlags.ts';
 import {
   claimFlag,
   goToNextFlag,
@@ -22,9 +21,11 @@ const FLAGS: FlagToGuess[] = [
 
 const FIRST_RANDOM = () => 0;
 
+const SECONDS_BETWEEN_HINTS = 10;
+
 function stateAfterHints(countOfHints: number, extraSeconds = 0) {
   const seconds = countOfHints * SECONDS_BETWEEN_HINTS + extraSeconds;
-  let state = makeStateOfFlags(3, FLAGS);
+  let state = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS);
   for (let second = 0; second < seconds; second++) state = tickFlag(state, FIRST_RANDOM);
   return state;
 }
@@ -84,12 +85,12 @@ test('claiming gives the points of the moment and shows the answer', () => {
 });
 
 test('a second claim on the same flag changes nothing', () => {
-  const once = claimFlag(makeStateOfFlags(3, FLAGS), 0);
+  const once = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS), 0);
   expect(claimFlag(once, 2)).toBe(once);
 });
 
 test('skipping shows the answer without a point', () => {
-  const state = skipFlag(makeStateOfFlags(3, FLAGS));
+  const state = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS));
   expect(state.phase).toBe('revealed');
   expect(state.points).toEqual([0, 0, 0]);
 });
@@ -105,11 +106,20 @@ test('the next flag starts clean, then the game ends', () => {
 });
 
 test('players are ranked by points', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS), points: [1, 3, 2] };
+  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS), points: [1, 3, 2] };
   expect(indexesOfPlayersByRank(state)).toEqual([1, 2, 0]);
 });
 
 test('a tie at the top has several winners', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS), points: [2, 3, 3] };
+  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS), points: [2, 3, 3] };
   expect(indexesOfWinners(state)).toEqual([1, 2]);
+});
+
+test('the time between letters follows the option', () => {
+  let state = makeStateOfFlags(3, FLAGS, 5);
+  for (let second = 0; second < 5; second++) {
+    state = tickFlag(state, () => 0);
+  }
+  expect(state.lettersShown.length).toBe(1);
+  expect(secondsBeforeNextHint(state)).toBe(5);
 });

@@ -7,6 +7,16 @@
     "In turn, each player adds one stroke. Two rounds.",
     "Then vote: who is the Fake Artist?"
   ],
+  "options": {
+    "hasUndercover": {
+      "label": "Undercover",
+      "values": ["No", "Yes"]
+    },
+    "secondsOfDrawingPerPlayer": {
+      "label": "Drawing time per player",
+      "values": ["10 s", "20 s", "30 s"]
+    }
+  },
   "roleOfFake": "Fake Artist",
   "roleOfUndercover": "Undercover",
   "roleOfArtist": "Artist",
@@ -14,6 +24,7 @@
   "sentenceOfUndercover": "Close word:",
   "sentenceOfArtist": "Word to draw:",
   "summary": "Theme: {theme}. A Fake Artist and an Undercover are in play.",
+  "summaryWithoutUndercover": "Theme: {theme}. A Fake Artist is in play.",
   "nameOfPhaseOfDrawing": "🎨 Drawing, turn {turn} ({count} × {seconds} s)",
   "nameOfPhaseOfDebate": "🗣️ Debate and vote"
 }

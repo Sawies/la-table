@@ -5,8 +5,18 @@
     "Pose le téléphone au milieu de la table. Un drapeau apparaît : tout le monde le voit.",
     "Crie le pays le premier ! Une nouvelle lettre s’affiche de temps en temps : surveille la barre.",
     "Plus tu réponds tôt, plus tu gagnes : jusqu’à 3 points, de moins en moins à chaque lettre.",
-    "Touche le prénom de celui qui a trouvé. Le meilleur score après 10 drapeaux gagne."
+    "Touche le prénom de celui qui a trouvé. Le meilleur score à la fin gagne."
   ],
+  "options": {
+    "countOfFlags": {
+      "label": "Nombre de drapeaux",
+      "values": ["5", "10", "15", "20"]
+    },
+    "secondsBetweenHints": {
+      "label": "Temps entre les lettres",
+      "values": ["5 s", "10 s", "15 s"]
+    }
+  },
   "labelOfFlag": "Drapeau {position} / {count}",
   "labelOfWorth": "Vaut {count} pts maintenant",
   "labelOfNextLetter": "Prochaine lettre dans {count} s",

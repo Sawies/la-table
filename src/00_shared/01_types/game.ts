@@ -1,4 +1,5 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
+import type { OptionOfGame, ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
 
@@ -7,17 +8,30 @@ interface GameOfAnyKind {
   emoji: string;
   accentHue: number;
   minimumCountOfPlayers: number;
+  options: OptionOfGame[];
   texts: Record<Language, TextsOfGame>;
 }
 
 export interface GameOfRoles extends GameOfAnyKind {
   kind: 'roles';
-  dealRound: (countOfPlayers: number, language: Language, namesSeen: string[], random: () => number) => Round;
+  dealRound: (
+    countOfPlayers: number,
+    language: Language,
+    options: ValuesOfOptions,
+    namesSeen: string[],
+    random: () => number
+  ) => Round;
 }
 
 export interface GameOfPlay extends GameOfAnyKind {
   kind: 'play';
-  startPlay: (countOfPlayers: number, language: Language, namesSeen: string[], random: () => number) => string[];
+  startPlay: (
+    countOfPlayers: number,
+    language: Language,
+    options: ValuesOfOptions,
+    namesSeen: string[],
+    random: () => number
+  ) => string[];
 }
 
 export type Game = GameOfRoles | GameOfPlay;

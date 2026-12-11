@@ -10,6 +10,7 @@ export interface TextsOfTable {
   labelToOpenSettings: string;
   labelToCloseSettings: string;
   labelOfRules: string;
+  labelOfOptions: string;
   labelOfLanguage: string;
   labelOfBackground: string;
   namesOfBackgrounds: Record<NameOfBackground, string>;

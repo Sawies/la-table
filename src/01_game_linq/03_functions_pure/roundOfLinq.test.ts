@@ -1,9 +1,13 @@
 import { expect, test } from 'bun:test';
+import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
+import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
 
+const OPTIONS = valuesOfOptionsCompleted(OPTIONS_OF_LINQ, undefined);
+
 test('Linq: two spies share the same word, the others get a neutral card', () => {
-  const round = roundOfLinq(6, 'english', [], () => 0.5);
+  const round = roundOfLinq(6, 'english', OPTIONS, [], () => 0.5);
   const secretWords: string[] = [];
   for (const card of round.cards) {
     if (card.secretWord !== null) secretWords.push(card.secretWord);
@@ -14,13 +18,31 @@ test('Linq: two spies share the same word, the others get a neutral card', () =>
 });
 
 test('Linq: no timer', () => {
-  expect(roundOfLinq(4, 'french', [], () => 0).phases).toEqual([]);
+  expect(roundOfLinq(4, 'french', OPTIONS, [], () => 0).phases).toEqual([]);
 });
 
 test('a word that was seen comes back only after the others', () => {
-  const first = roundOfLinq(4, 'english', [], () => 0);
-  const second = roundOfLinq(4, 'english', first.namesSeenAfter, () => 0);
+  const first = roundOfLinq(4, 'english', OPTIONS, [], () => 0);
+  const second = roundOfLinq(4, 'english', OPTIONS, first.namesSeenAfter, () => 0);
   expect(second.namesSeenAfter.length).toBe(2);
   expect(second.namesSeenAfter[0]).toBe(first.namesSeenAfter[0]);
   expect(second.namesSeenAfter[1]).not.toBe(first.namesSeenAfter[0]);
+});
+
+test('Linq: the number of spies follows the option', () => {
+  const round = roundOfLinq(6, 'english', { countOfSpies: 3 }, [], () => 0);
+  let countOfSpies = 0;
+  for (const card of round.cards) {
+    if (card.secretWord !== null) countOfSpies += 1;
+  }
+  expect(countOfSpies).toBe(3);
+});
+
+test('Linq: at least one player is not a spy', () => {
+  const round = roundOfLinq(3, 'english', { countOfSpies: 3 }, [], () => 0);
+  let countOfSpies = 0;
+  for (const card of round.cards) {
+    if (card.secretWord !== null) countOfSpies += 1;
+  }
+  expect(countOfSpies).toBe(2);
 });

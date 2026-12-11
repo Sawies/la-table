@@ -3,3 +3,4 @@ export const KEY_OF_SAVED_LANGUAGE = 'la-table/language';
 export const KEY_OF_SAVED_BACKGROUND = 'la-table/background';
 export const PREFIX_OF_KEY_OF_SEEN = 'la-table/seen/';
 export const KEY_OF_SAVED_GAME = 'la-table/game';
+export const KEY_OF_SAVED_OPTIONS = 'la-table/options';

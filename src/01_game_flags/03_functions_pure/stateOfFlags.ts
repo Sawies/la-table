@@ -4,11 +4,7 @@ import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import type { PicksUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import type { FlagToGuess, SlotOfName, StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import { COUNTRIES_OF_FLAGS } from '@/01_game_flags/02_constants/countriesOfFlags.ts';
-import {
-  COUNT_OF_FLAGS_PER_GAME,
-  MAXIMUM_POINTS_PER_FLAG,
-  SECONDS_BETWEEN_HINTS,
-} from '@/01_game_flags/02_constants/rulesOfFlags.ts';
+import { MAXIMUM_POINTS_PER_FLAG } from '@/01_game_flags/02_constants/rulesOfFlags.ts';
 
 const MARKS_OF_ACCENTS = /[̀-ͯ]/g;
 const LETTER_OF_ALPHABET = /^[A-Z]$/;
@@ -41,13 +37,23 @@ function codeOfFlag(flag: FlagToGuess): string {
   return flag.code;
 }
 
-export function flagsToGuess(language: Language, namesSeen: string[], random: () => number): PicksUnseen<FlagToGuess> {
-  return pickUnseen(COUNTRIES_OF_FLAGS[language], codeOfFlag, namesSeen, COUNT_OF_FLAGS_PER_GAME, random);
+export function flagsToGuess(
+  language: Language,
+  countOfFlags: number,
+  namesSeen: string[],
+  random: () => number
+): PicksUnseen<FlagToGuess> {
+  return pickUnseen(COUNTRIES_OF_FLAGS[language], codeOfFlag, namesSeen, countOfFlags, random);
 }
 
-export function makeStateOfFlags(countOfPlayers: number, flags: FlagToGuess[]): StateOfFlags {
+export function makeStateOfFlags(
+  countOfPlayers: number,
+  flags: FlagToGuess[],
+  secondsBetweenHints: number
+): StateOfFlags {
   return {
     flags,
+    secondsBetweenHints,
     indexOfFlag: 0,
     lettersShown: [],
     secondsOfFlag: 0,
@@ -73,13 +79,13 @@ export function pointsOfFind(state: StateOfFlags): number {
 }
 
 export function secondsBeforeNextHint(state: StateOfFlags): number {
-  return SECONDS_BETWEEN_HINTS - (state.secondsOfFlag % SECONDS_BETWEEN_HINTS);
+  return state.secondsBetweenHints - (state.secondsOfFlag % state.secondsBetweenHints);
 }
 
 export function tickFlag(state: StateOfFlags, random: () => number): StateOfFlags {
   if (state.phase !== 'guessing') return state;
   const secondsOfFlag = state.secondsOfFlag + 1;
-  if (secondsOfFlag % SECONDS_BETWEEN_HINTS !== 0) return { ...state, secondsOfFlag };
+  if (secondsOfFlag % state.secondsBetweenHints !== 0) return { ...state, secondsOfFlag };
   const hidden = lettersHidden(state);
   if (hidden.length === 0) return { ...state, secondsOfFlag, phase: 'revealed' };
   const letter = pickOne(hidden, random);

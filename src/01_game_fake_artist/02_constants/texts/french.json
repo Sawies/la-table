@@ -7,6 +7,16 @@
     "À tour de rôle, chacun ajoute un trait. Deux tours.",
     "Puis votez : qui est le Faussaire ?"
   ],
+  "options": {
+    "hasUndercover": {
+      "label": "Sosie",
+      "values": ["Non", "Oui"]
+    },
+    "secondsOfDrawingPerPlayer": {
+      "label": "Temps de dessin par joueur",
+      "values": ["10 s", "20 s", "30 s"]
+    }
+  },
   "roleOfFake": "Faussaire",
   "roleOfUndercover": "Sosie",
   "roleOfArtist": "Artiste",
@@ -14,6 +24,7 @@
   "sentenceOfUndercover": "Mot proche :",
   "sentenceOfArtist": "Mot à dessiner :",
   "summary": "Thème : {theme}. Un Faussaire et un Sosie sont en jeu.",
+  "summaryWithoutUndercover": "Thème : {theme}. Un Faussaire est en jeu.",
   "nameOfPhaseOfDrawing": "🎨 Dessin, tour {turn} ({count} × {seconds} s)",
   "nameOfPhaseOfDebate": "🗣️ Débat et vote"
 }

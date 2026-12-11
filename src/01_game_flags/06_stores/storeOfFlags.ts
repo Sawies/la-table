@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Language } from '@/00_shared/01_types/language.ts';
+import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import { randomNumber } from '@/00_shared/04_functions_external/randomNumber.ts';
 import type { StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import {
@@ -31,10 +32,11 @@ export const useStoreOfFlags = create<StoreOfFlags>((set) => ({
 export function startFlags(
   countOfPlayers: number,
   language: Language,
+  options: ValuesOfOptions,
   namesSeen: string[],
   random: () => number
 ): string[] {
-  const { picks, namesSeen: namesSeenAfter } = flagsToGuess(language, namesSeen, random);
-  useStoreOfFlags.setState({ state: makeStateOfFlags(countOfPlayers, picks) });
+  const { picks, namesSeen: namesSeenAfter } = flagsToGuess(language, options.countOfFlags, namesSeen, random);
+  useStoreOfFlags.setState({ state: makeStateOfFlags(countOfPlayers, picks, options.secondsBetweenHints) });
   return namesSeenAfter;
 }

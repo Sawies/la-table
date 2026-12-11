@@ -9,6 +9,7 @@ function gameWithId(id: string): Game {
     minimumCountOfPlayers: 2,
     emoji: '',
     accentHue: 0,
+    options: [],
     texts: {} as Game['texts'],
     startPlay: () => [],
   };

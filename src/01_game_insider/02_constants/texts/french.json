@@ -7,6 +7,12 @@
     "Trouvez-le avant la fin du chrono.",
     "Puis votez : qui est le Traître ?"
   ],
+  "options": {
+    "secondsOfQuestions": {
+      "label": "Temps des questions",
+      "values": ["3 min", "5 min", "7 min", "10 min"]
+    }
+  },
   "roleOfMaster": "Maître du jeu",
   "roleOfInsider": "Traître",
   "roleOfCitizen": "Citoyen",

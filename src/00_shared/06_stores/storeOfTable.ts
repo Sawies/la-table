@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { Language } from '@/00_shared/01_types/language.ts';
 import type { NameOfBackground } from '@/00_shared/01_types/nameOfBackground.ts';
+import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
@@ -9,6 +10,7 @@ import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languag
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
 import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
 import { readSavedLanguage, writeSavedLanguage } from '@/00_shared/04_functions_external/storageOfLanguage.ts';
+import { readSavedOptions, writeSavedOptions } from '@/00_shared/04_functions_external/storageOfOptions.ts';
 import {
   readSavedNamesOfPlayers,
   writeSavedNamesOfPlayers,
@@ -19,6 +21,7 @@ interface StoreOfTable {
   background: NameOfBackground;
   namesOfPlayers: string[];
   idOfGame: string;
+  optionsOfGames: Record<string, ValuesOfOptions>;
   indexOfPanel: number;
   screen: NameOfScreen;
   round: Round | null;
@@ -29,6 +32,7 @@ interface StoreOfTable {
   addPlayer: () => void;
   removePlayer: (position: number) => void;
   chooseGame: (idOfGame: string) => void;
+  chooseOption: (idOfGame: string, idOfOption: string, value: number) => void;
   choosePanel: (indexOfPanel: number) => void;
   startRound: (round: Round) => void;
   startPlay: () => void;
@@ -42,6 +46,7 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   namesOfPlayers: readSavedNamesOfPlayers() ?? Array<string>(DEFAULT_COUNT_OF_PLAYERS).fill(''),
   background: readSavedBackground() ?? DEFAULT_NAME_OF_BACKGROUND,
   idOfGame: readSavedIdOfGame() ?? '',
+  optionsOfGames: readSavedOptions() ?? {},
   indexOfPanel: 0,
   screen: 'setup',
   round: null,
@@ -71,6 +76,14 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
     writeSavedIdOfGame(idOfGame);
     set({ idOfGame });
   },
+
+  chooseOption: (idOfGame, idOfOption, value) =>
+    set((store) => {
+      const valuesOfGame = { ...store.optionsOfGames[idOfGame], [idOfOption]: value };
+      const optionsOfGames = { ...store.optionsOfGames, [idOfGame]: valuesOfGame };
+      writeSavedOptions(optionsOfGames);
+      return { optionsOfGames };
+    }),
 
   choosePanel: (indexOfPanel) => set({ indexOfPanel }),
 

@@ -5,6 +5,12 @@
     "Deux espions connaissent le mot secret. Les autres ont une carte neutre.",
     "Dans l'ordre affiché, chacun donne un mot indice."
   ],
+  "options": {
+    "countOfSpies": {
+      "label": "Espions",
+      "values": ["2", "3"]
+    }
+  },
   "roleOfSpy": "Espion",
   "roleOfCounterSpy": "Contre-espion",
   "sentenceOfSpy": "Mot secret :",

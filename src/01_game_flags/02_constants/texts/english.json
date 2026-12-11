@@ -5,8 +5,18 @@
     "Put the phone in the middle of the table. A flag appears: everyone sees it.",
     "Shout the country first! A new letter shows from time to time: watch the bar.",
     "The sooner you answer, the more points: up to 3, then fewer as letters appear.",
-    "Tap the name of whoever found it. Best score after 10 flags wins."
+    "Tap the name of whoever found it. Best score at the end wins."
   ],
+  "options": {
+    "countOfFlags": {
+      "label": "Number of flags",
+      "values": ["5", "10", "15", "20"]
+    },
+    "secondsBetweenHints": {
+      "label": "Time between letters",
+      "values": ["5 s", "10 s", "15 s"]
+    }
+  },
   "labelOfFlag": "Flag {position} / {count}",
   "labelOfWorth": "Worth {count} pts now",
   "labelOfNextLetter": "Next letter in {count} s",

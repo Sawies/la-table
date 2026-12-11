@@ -5,6 +5,12 @@
     "Two spies know the secret word. The others hold a neutral card.",
     "In the shown order, each player says one clue word."
   ],
+  "options": {
+    "countOfSpies": {
+      "label": "Spies",
+      "values": ["2", "3"]
+    }
+  },
   "roleOfSpy": "Spy",
   "roleOfCounterSpy": "Counter-spy",
   "sentenceOfSpy": "Secret word:",
