@@ -1,4 +1,4 @@
-.background-of-particles {
+.background-of-canvas {
   position: fixed;
   inset: 0;
   z-index: var(--z-background);

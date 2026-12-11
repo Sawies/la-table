@@ -9,7 +9,13 @@
   "labelOfRules": "Rules",
   "labelOfLanguage": "Language",
   "labelOfBackground": "Background",
-  "namesOfBackgrounds": { "none": "None", "particles": "Particles" },
+  "namesOfBackgrounds": {
+    "particles": "Particles",
+    "worms": "Worms",
+    "rain": "Rain",
+    "water": "Water",
+    "none": "None"
+  },
   "labelOfPlayers": "{count} players",
   "buttonToAddPlayer": "Add a player",
   "labelToRemovePlayer": "Remove {name}",

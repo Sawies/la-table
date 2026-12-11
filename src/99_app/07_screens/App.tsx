@@ -8,7 +8,8 @@ import { ScreenPass } from '@/00_shared/07_screens/ScreenPass.tsx';
 import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
-import { BackgroundOfParticles } from '@/99_app/07_screens/BackgroundOfParticles.tsx';
+import { MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
+import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 
 function screenOf(screen: NameOfScreen, keyOfScreen: string) {
   if (screen === 'pass') return <ScreenPass key={keyOfScreen} />;
@@ -34,7 +35,7 @@ export function App() {
 
   return (
     <>
-      {background === 'particles' ? <BackgroundOfParticles /> : null}
+      {background === 'none' ? null : <BackgroundOfCanvas maker={MAKERS_OF_BACKGROUNDS[background]} />}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />
       <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
       {screenOf(screen, screen + '-' + indexOfPlayer)}

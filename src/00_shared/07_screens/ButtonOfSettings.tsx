@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { NAMES_OF_BACKGROUNDS } from '@/00_shared/02_constants/backgrounds.ts';
+import { EMOJIS_OF_BACKGROUNDS, NAMES_OF_BACKGROUNDS } from '@/00_shared/02_constants/backgrounds.ts';
 import { LANGUAGES } from '@/00_shared/02_constants/languages.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
+import { GridOfChoices } from '@/00_shared/05_components/GridOfChoices.tsx';
 import { SheetOfSettings } from '@/00_shared/05_components/SheetOfSettings.tsx';
 import { TabsOfChoices } from '@/00_shared/05_components/TabsOfChoices.tsx';
 import pictureOfGear from '@/00_shared/05_components/assets/icons/gear_filled.svg';
@@ -25,9 +26,12 @@ export function ButtonOfSettings() {
   const chooseBackground = useStoreOfTable((store) => store.chooseBackground);
   const texts = TEXTS_OF_TABLE[language];
 
-  const namesOfBackgrounds: string[] = [];
+  const choicesOfBackgrounds = [];
   for (const nameOfBackground of NAMES_OF_BACKGROUNDS) {
-    namesOfBackgrounds.push(texts.namesOfBackgrounds[nameOfBackground]);
+    choicesOfBackgrounds.push({
+      emoji: EMOJIS_OF_BACKGROUNDS[nameOfBackground],
+      label: texts.namesOfBackgrounds[nameOfBackground],
+    });
   }
 
   return (
@@ -47,9 +51,9 @@ export function ButtonOfSettings() {
             />
           </Card>
           <Card title={texts.labelOfBackground}>
-            <TabsOfChoices
+            <GridOfChoices
               label={texts.labelOfBackground}
-              choices={namesOfBackgrounds}
+              choices={choicesOfBackgrounds}
               indexOfChoice={NAMES_OF_BACKGROUNDS.indexOf(background)}
               onChoose={(indexOfBackground) => chooseBackground(NAMES_OF_BACKGROUNDS[indexOfBackground])}
             />

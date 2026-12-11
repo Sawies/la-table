@@ -1,0 +1,19 @@
+export const COUNT_OF_DROPS = 90;
+export const SPEED_OF_WIND = 22;
+export const LENGTH_OF_WIND_SLANT = 260;
+export const MARGIN_OF_DROPS = 60;
+export const MAXIMUM_COUNT_OF_BOLTS = 2;
+export const SECONDS_OF_BOLT = 0.4;
+export const SECONDS_OF_FLASH = 0.22;
+export const SHARE_OF_BOLT_AT_FULL_LIGHT = 0.15;
+export const COUNT_OF_BOLT_SPLITS = 4;
+export const ROUGHNESS_OF_BOLT = 0.28;
+export const ROUGHNESS_OF_BRANCH = 0.8;
+export const WANDER_OF_BOLT_START = 100;
+
+export const HSL_OF_DROP = '205, 45%, 78%';
+export const RGB_OF_BOLT = '226, 240, 255';
+export const COLOR_OF_BOLT_GLOW = 'rgba(180, 210, 255, 0.9)';
+export const RGB_OF_FLASH = '210, 225, 255';
+export const OPACITY_OF_FLASH = 0.16;
+export const BLUR_OF_BOLT_GLOW = 14;
