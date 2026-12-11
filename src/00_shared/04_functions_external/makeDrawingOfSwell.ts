@@ -2,7 +2,7 @@ import type { DrawingOfCanvas } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import type { FieldOfSwell, LayerOfSwell } from '@/00_shared/01_types/fieldOfSwell.ts';
 import type { Point } from '@/00_shared/01_types/point.ts';
 import type { Rgb } from '@/00_shared/01_types/rgb.ts';
-import { FRAMES_PER_SECOND, SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
+import { SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
 import { MARGIN_OF_SWELL, OPACITIES_OF_LAYERS, OPACITY_OF_GLOSS } from '@/00_shared/02_constants/swell.ts';
 import {
   addRippleToSwellAt,
@@ -11,6 +11,7 @@ import {
   stepFieldOfSwell,
 } from '@/00_shared/03_functions_pure/swell.ts';
 import { readColorOfPage, readRgbOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
+import { makeReaderOfColorEverySecond } from '@/00_shared/04_functions_external/readerOfColorEverySecond.ts';
 
 function colorOf(rgb: Rgb, opacity: number): string {
   return 'rgba(' + rgb.red + ', ' + rgb.green + ', ' + rgb.blue + ', ' + opacity + ')';
@@ -52,17 +53,12 @@ function drawLayer(
 
 export function makeDrawingOfSwell(context: CanvasRenderingContext2D, width: number, height: number): DrawingOfCanvas {
   const colorOfPage = readColorOfPage('--color-layer-0');
-  let rgbOfAccent = readRgbOfPage('--accent-color');
-  let framesBeforeReadingColor = FRAMES_PER_SECOND;
+  const readRgbOfAccent = makeReaderOfColorEverySecond(() => readRgbOfPage('--accent-color'));
   let field = makeFieldOfSwell(width, height);
 
   return {
     drawFrame: () => {
-      framesBeforeReadingColor -= 1;
-      if (framesBeforeReadingColor <= 0) {
-        rgbOfAccent = readRgbOfPage('--accent-color');
-        framesBeforeReadingColor = FRAMES_PER_SECOND;
-      }
+      const rgbOfAccent = readRgbOfAccent();
       field = stepFieldOfSwell(field, SECONDS_PER_FRAME);
       context.globalAlpha = 1;
       context.fillStyle = colorOfPage;

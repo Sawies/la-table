@@ -1,6 +1,6 @@
 import type { DrawingOfCanvas } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import type { Particle } from '@/00_shared/01_types/particle.ts';
-import { FRAMES_PER_SECOND, SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
+import { SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
 import {
   COLOR_OF_BACKDROP_BOTTOM,
   COLOR_OF_BACKDROP_TOP,
@@ -12,6 +12,7 @@ import {
 } from '@/00_shared/02_constants/particles.ts';
 import { makeParticle, moveParticle, pushParticleAway } from '@/00_shared/03_functions_pure/particles.ts';
 import { readColorOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
+import { makeReaderOfColorEverySecond } from '@/00_shared/04_functions_external/readerOfColorEverySecond.ts';
 
 function makeGrainPattern(context: CanvasRenderingContext2D, random: () => number): CanvasPattern | null {
   const tile = document.createElement('canvas');
@@ -64,8 +65,7 @@ export function makeDrawingOfParticles(
 ): DrawingOfCanvas {
   const grain = makeGrainPattern(context, random);
   const backdrop = makeBackdropGradient(context, height);
-  let colorOfAccent = readColorOfPage('--accent-color');
-  let framesBeforeReadingColor = FRAMES_PER_SECOND;
+  const readColorOfAccent = makeReaderOfColorEverySecond(() => readColorOfPage('--accent-color'));
   let particles: Particle[] = [];
   for (let count = 0; count < COUNT_OF_PARTICLES; count++) {
     particles.push(makeParticle(width, height, random));
@@ -82,11 +82,7 @@ export function makeDrawingOfParticles(
 
   return {
     drawFrame: () => {
-      framesBeforeReadingColor -= 1;
-      if (framesBeforeReadingColor <= 0) {
-        colorOfAccent = readColorOfPage('--accent-color');
-        framesBeforeReadingColor = FRAMES_PER_SECOND;
-      }
+      const colorOfAccent = readColorOfAccent();
       drawBackdrop();
       const movedParticles: Particle[] = [];
       for (const particle of particles) {

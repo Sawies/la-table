@@ -1,6 +1,6 @@
 import type { DrawingOfCanvas } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import type { Crumb, FieldOfWater, Fish } from '@/00_shared/01_types/fieldOfWater.ts';
-import { FRAMES_PER_SECOND, SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
+import { SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
 import {
   AMBIENT_KNEE,
   AMBIENT_MAXIMUM,
@@ -28,6 +28,7 @@ import {
 } from '@/00_shared/03_functions_pure/water.ts';
 import { glintsOfWaves } from '@/00_shared/03_functions_pure/waves.ts';
 import { readRgbOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
+import { makeReaderOfColorEverySecond } from '@/00_shared/04_functions_external/readerOfColorEverySecond.ts';
 
 function softKnee(value: number, threshold: number, knee: number): number {
   const excess = Math.max(0, value - threshold);
@@ -119,9 +120,9 @@ export function makeDrawingOfWater(
 ): DrawingOfCanvas {
   let field = makeFieldOfWater(width, height, random);
   const { columns, rows } = field.waves;
-  const readColors = () => colorsOfWater(readRgbOfPage('--color-layer-0'), readRgbOfPage('--accent-color'));
-  let colors = readColors();
-  let framesBeforeReadingColors = FRAMES_PER_SECOND;
+  const readColors = makeReaderOfColorEverySecond(() =>
+    colorsOfWater(readRgbOfPage('--color-layer-0'), readRgbOfPage('--accent-color'))
+  );
 
   const surface = document.createElement('canvas');
   surface.width = columns;
@@ -135,13 +136,8 @@ export function makeDrawingOfWater(
 
   return {
     drawFrame: () => {
-      framesBeforeReadingColors -= 1;
-      if (framesBeforeReadingColors <= 0) {
-        colors = readColors();
-        framesBeforeReadingColors = FRAMES_PER_SECOND;
-      }
       field = stepFieldOfWater(field, SECONDS_PER_FRAME);
-      paintWaves(image, field, colors);
+      paintWaves(image, field, readColors());
       contextOfSurface.putImageData(image, 0, 0);
       context.globalAlpha = 1;
       context.drawImage(surface, 0, 0, columns, rows, 0, 0, width, height);

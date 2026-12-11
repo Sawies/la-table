@@ -46,8 +46,8 @@ src/
 │   ├── 00_meta/               keysOfStorage
 │   ├── 01_types/              Game, OptionOfGame, Round, RoleCard, Particle, Point, PhaseOfTimer, StateOfTimer, StateOfIndicator, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
 │   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, space, leaves, swell, rail, backgrounds, languages, texts/ (english.json, french.json), textsOfTable
-│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, indexOfGameWithId, optionsOfGame, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, groupOfPanels, geometryOfNavigation
-│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, indicatorOfNavigation, followerOfRail, measureOfNavigation, bounceOfItem, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, storageOfNamesSeen, storageOfGame, storageOfOptions, languageOfPage, accentOfPage, colorsOfPage
+│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, indexOfGameWithId, nameOfWord, optionsOfGame, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, groupOfPanels, geometryOfNavigation
+│   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, readerOfColorEverySecond, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, indicatorOfNavigation, followerOfRail, measureOfNavigation, bounceOfItem, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, storageOfNamesSeen, storageOfGame, storageOfOptions, languageOfPage, accentOfPage, colorsOfPage
 │   ├── 05_components/         Panel, NavBar, Modal, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, ChipsOfChoices, GroupOfChoices, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, ListNumbered
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics
