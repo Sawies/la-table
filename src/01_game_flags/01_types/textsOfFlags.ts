@@ -3,6 +3,7 @@ import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
 export interface TextsOfFlags extends TextsOfGame {
   labelOfFlag: string;
   labelOfWorth: string;
+  labelOfNextLetter: string;
   labelOfWho: string;
   labelOfPoints: string;
   labelOfAnswer: string;

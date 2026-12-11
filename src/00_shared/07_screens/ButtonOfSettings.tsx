@@ -5,10 +5,11 @@ import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { GridOfChoices } from '@/00_shared/05_components/GridOfChoices.tsx';
-import { SheetOfSettings } from '@/00_shared/05_components/SheetOfSettings.tsx';
+import { Modal } from '@/00_shared/05_components/Modal.tsx';
 import { TabsOfChoices } from '@/00_shared/05_components/TabsOfChoices.tsx';
 import pictureOfGear from '@/00_shared/05_components/assets/icons/gear_filled.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+import './ButtonOfSettings.css';
 
 function namesOfLanguages(): string[] {
   const names: string[] = [];
@@ -36,12 +37,11 @@ export function ButtonOfSettings() {
 
   return (
     <>
-      <ButtonOfIcon picture={pictureOfGear} label={texts.labelToOpenSettings} onPress={() => setIsOpen(true)} />
+      <div className="button-of-settings">
+        <ButtonOfIcon picture={pictureOfGear} label={texts.labelToOpenSettings} onPress={() => setIsOpen(true)} />
+      </div>
       {isOpen ? (
-        <SheetOfSettings
-          title={texts.titleOfSettings}
-          labelToClose={texts.labelToCloseSettings}
-          onClose={() => setIsOpen(false)}>
+        <Modal title={texts.titleOfSettings} labelToClose={texts.labelToCloseSettings} onClose={() => setIsOpen(false)}>
           <Card title={texts.labelOfLanguage}>
             <TabsOfChoices
               label={texts.labelOfLanguage}
@@ -58,7 +58,7 @@ export function ButtonOfSettings() {
               onChoose={(indexOfBackground) => chooseBackground(NAMES_OF_BACKGROUNDS[indexOfBackground])}
             />
           </Card>
-        </SheetOfSettings>
+        </Modal>
       ) : null}
     </>
   );

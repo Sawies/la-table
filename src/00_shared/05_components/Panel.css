@@ -29,12 +29,6 @@
   gap: var(--space-8);
 }
 
-.panel__action {
-  position: absolute;
-  top: calc(var(--safe-top) + var(--space-12));
-  right: var(--space-16);
-}
-
 .panel__picture {
   display: flex;
   font-size: 22px;

@@ -13,14 +13,17 @@ import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import type { StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import type { TextsOfFlags } from '@/01_game_flags/01_types/textsOfFlags.ts';
 import { FLAGS } from '@/01_game_flags/02_constants/flags.ts';
+import { SECONDS_BETWEEN_HINTS } from '@/01_game_flags/02_constants/rulesOfFlags.ts';
 import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import {
   indexesOfPlayersByRank,
   indexesOfWinners,
   pointsOfFind,
+  secondsBeforeNextHint,
   slotsOfName,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
 import { shapesOfFlag } from '@/01_game_flags/03_functions_pure/shapesOfFlag.ts';
+import { BarOfNextLetter } from '@/01_game_flags/05_components/BarOfNextLetter.tsx';
 import { ButtonsOfPlayers } from '@/01_game_flags/05_components/ButtonsOfPlayers.tsx';
 import { Flag } from '@/01_game_flags/05_components/Flag.tsx';
 import { ListOfScores } from '@/01_game_flags/05_components/ListOfScores.tsx';
@@ -114,6 +117,13 @@ export function ScreenOfFlags() {
         subtitle={isRevealed ? labelOfSolver : labelOfWorth}>
         <Flag shapes={shapes} label={labelOfFlag} />
         <SlotsOfName slots={slotsOfName(flag.name, state.lettersShown, isRevealed)} label={labelOfFlag} />
+        {isRevealed ? null : (
+          <BarOfNextLetter
+            secondsInTotal={SECONDS_BETWEEN_HINTS}
+            restartKey={state.indexOfFlag + '-' + state.lettersShown.length}
+            label={fillTemplate(texts.labelOfNextLetter, { count: secondsBeforeNextHint(state) })}
+          />
+        )}
         <Card title={texts.labelOfWho}>
           <ButtonsOfPlayers buttons={buttonsOfPlayers(state, names, texts)} isDisabled={isRevealed} onChoose={claim} />
         </Card>

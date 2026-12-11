@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import type { FlagToGuess } from '@/01_game_flags/01_types/stateOfFlags.ts';
+import { SECONDS_BETWEEN_HINTS } from '@/01_game_flags/02_constants/rulesOfFlags.ts';
 import {
   claimFlag,
   goToNextFlag,
@@ -8,6 +9,7 @@ import {
   lettersOfName,
   makeStateOfFlags,
   pointsOfFind,
+  secondsBeforeNextHint,
   skipFlag,
   slotsOfName,
   tickFlag,
@@ -20,7 +22,8 @@ const FLAGS: FlagToGuess[] = [
 
 const FIRST_RANDOM = () => 0;
 
-function stateAfterSeconds(seconds: number) {
+function stateAfterHints(countOfHints: number, extraSeconds = 0) {
+  const seconds = countOfHints * SECONDS_BETWEEN_HINTS + extraSeconds;
   let state = makeStateOfFlags(3, FLAGS);
   for (let second = 0; second < seconds; second++) state = tickFlag(state, FIRST_RANDOM);
   return state;
@@ -39,16 +42,22 @@ test('slots hide the letters not yet shown and show signs', () => {
 });
 
 test('no letter shows before the first hint', () => {
-  expect(stateAfterSeconds(4).lettersShown).toEqual([]);
+  expect(stateAfterHints(1, -1).lettersShown).toEqual([]);
 });
 
-test('one new letter shows every few seconds', () => {
-  expect(stateAfterSeconds(5).lettersShown).toEqual(['I']);
-  expect(stateAfterSeconds(10).lettersShown).toEqual(['I', 'T']);
+test('one new letter shows after each wait', () => {
+  expect(stateAfterHints(1).lettersShown).toEqual(['I']);
+  expect(stateAfterHints(2).lettersShown).toEqual(['I', 'T']);
+});
+
+test('the wait for the next letter counts down and starts again', () => {
+  expect(secondsBeforeNextHint(stateAfterHints(0))).toBe(SECONDS_BETWEEN_HINTS);
+  expect(secondsBeforeNextHint(stateAfterHints(1, 3))).toBe(SECONDS_BETWEEN_HINTS - 3);
+  expect(secondsBeforeNextHint(stateAfterHints(1))).toBe(SECONDS_BETWEEN_HINTS);
 });
 
 test('the answer shows by itself when the last letter appears', () => {
-  const state = stateAfterSeconds(25);
+  const state = stateAfterHints(5);
   expect(state.lettersShown.length).toBe(5);
   expect(state.phase).toBe('revealed');
   expect(state.indexOfSolver).toBeNull();
@@ -56,18 +65,18 @@ test('the answer shows by itself when the last letter appears', () => {
 });
 
 test('the clock stops once the answer is shown', () => {
-  const revealed = stateAfterSeconds(25);
+  const revealed = stateAfterHints(5);
   expect(tickFlag(revealed, FIRST_RANDOM)).toBe(revealed);
 });
 
 test('a find is worth less and less as letters appear', () => {
-  expect(pointsOfFind(stateAfterSeconds(0))).toBe(3);
-  expect(pointsOfFind(stateAfterSeconds(10))).toBe(2);
-  expect(pointsOfFind(stateAfterSeconds(20))).toBe(1);
+  expect(pointsOfFind(stateAfterHints(0))).toBe(3);
+  expect(pointsOfFind(stateAfterHints(2))).toBe(2);
+  expect(pointsOfFind(stateAfterHints(4))).toBe(1);
 });
 
 test('claiming gives the points of the moment and shows the answer', () => {
-  const state = claimFlag(stateAfterSeconds(10), 1);
+  const state = claimFlag(stateAfterHints(2), 1);
   expect(state.points).toEqual([0, 2, 0]);
   expect(state.indexOfSolver).toBe(1);
   expect(state.pointsWon).toBe(2);
@@ -86,7 +95,7 @@ test('skipping shows the answer without a point', () => {
 });
 
 test('the next flag starts clean, then the game ends', () => {
-  const next = goToNextFlag(claimFlag(stateAfterSeconds(7), 0));
+  const next = goToNextFlag(claimFlag(stateAfterHints(1, 2), 0));
   expect(next.indexOfFlag).toBe(1);
   expect(next.lettersShown).toEqual([]);
   expect(next.secondsOfFlag).toBe(0);

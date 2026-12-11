@@ -1,0 +1,26 @@
+import { expect, test } from 'bun:test';
+import { sizeOfGroup, startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
+
+test('a narrow screen shows one panel', () => {
+  expect(sizeOfGroup(390, 390, 2, 0)).toBe(1);
+  expect(sizeOfGroup(600, 440, 2, 0)).toBe(1);
+  expect(sizeOfGroup(100, 440, 2, 0)).toBe(1);
+});
+
+test('a wide screen shows several panels, never more than there are', () => {
+  expect(sizeOfGroup(900, 440, 3, 0)).toBe(2);
+  expect(sizeOfGroup(1400, 440, 2, 0)).toBe(2);
+  expect(sizeOfGroup(900, 440, 3, 16)).toBe(2);
+});
+
+test('an unmeasured panel counts as one', () => {
+  expect(sizeOfGroup(900, 0, 3, 0)).toBe(1);
+});
+
+test('the group centers on the focus and stays inside the panels', () => {
+  expect(startOfWindow(0, 2, 4)).toBe(0);
+  expect(startOfWindow(1, 3, 5)).toBe(0);
+  expect(startOfWindow(2, 3, 5)).toBe(1);
+  expect(startOfWindow(4, 2, 5)).toBe(3);
+  expect(startOfWindow(3, 1, 5)).toBe(3);
+});

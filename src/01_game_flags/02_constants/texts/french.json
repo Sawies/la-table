@@ -3,12 +3,13 @@
   "description": "Une course pour nommer le drapeau. Un seul téléphone posé sur la table, personne ne le passe.",
   "rules": [
     "Pose le téléphone au milieu de la table. Un drapeau apparaît : tout le monde le voit.",
-    "Crie le pays le premier ! Une nouvelle lettre s’affiche toutes les 5 secondes.",
+    "Crie le pays le premier ! Une nouvelle lettre s’affiche de temps en temps : surveille la barre.",
     "Plus tu réponds tôt, plus tu gagnes : jusqu’à 3 points, de moins en moins à chaque lettre.",
     "Touche le prénom de celui qui a trouvé. Le meilleur score après 10 drapeaux gagne."
   ],
   "labelOfFlag": "Drapeau {position} / {count}",
   "labelOfWorth": "Vaut {count} pts maintenant",
+  "labelOfNextLetter": "Prochaine lettre dans {count} s",
   "labelOfWho": "Qui l’a trouvé ?",
   "labelOfPoints": "{count} pts",
   "labelOfAnswer": "C’était {country}",

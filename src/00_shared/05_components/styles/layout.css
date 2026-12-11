@@ -7,7 +7,7 @@
   --z-edge-fade: 2;
   --z-header: 3;
   --z-bar: 4;
-  --z-sheet: 5;
+  --z-modal: 5;
 }
 
 .edge-fade {
@@ -20,14 +20,14 @@
 
 .edge-fade--top {
   top: 0;
-  height: calc(var(--height-of-header) + var(--safe-top));
+  height: calc(var(--height-of-edge-fade-top) + var(--safe-top));
   background: linear-gradient(to bottom, var(--color-layer-0) 80%, transparent 100%);
 }
 
 .edge-fade--bottom {
   bottom: 0;
-  height: calc(var(--height-of-bar) + var(--safe-bottom) + var(--space-24));
-  background: linear-gradient(to top, var(--color-layer-0) 30%, transparent 100%);
+  height: var(--height-of-edge-fade-bottom);
+  background: linear-gradient(to top, var(--color-layer-0) 0%, transparent 100%);
 }
 
 .pinned-glow {

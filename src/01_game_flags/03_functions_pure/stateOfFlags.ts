@@ -72,6 +72,10 @@ export function pointsOfFind(state: StateOfFlags): number {
   return Math.max(1, Math.ceil((MAXIMUM_POINTS_PER_FLAG * lettersHidden(state).length) / countOfLetters));
 }
 
+export function secondsBeforeNextHint(state: StateOfFlags): number {
+  return SECONDS_BETWEEN_HINTS - (state.secondsOfFlag % SECONDS_BETWEEN_HINTS);
+}
+
 export function tickFlag(state: StateOfFlags, random: () => number): StateOfFlags {
   if (state.phase !== 'guessing') return state;
   const secondsOfFlag = state.secondsOfFlag + 1;

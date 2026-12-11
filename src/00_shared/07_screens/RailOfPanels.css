@@ -1,16 +1,38 @@
 .rail-of-panels {
   position: relative;
   display: flex;
-  width: var(--width-of-page);
+  width: 100%;
   height: 100dvh;
-  margin: 0 auto;
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--edge-of-rail, max(var(--safe-left), (100dvw - var(--width-of-page)) / 2));
   scrollbar-width: none;
 }
 
+.rail-of-panels::before,
+.rail-of-panels::after {
+  content: '';
+  flex: 0 0 var(--edge-of-rail, max(var(--safe-left), (100dvw - var(--width-of-page)) / 2));
+}
+
 .rail-of-panels::-webkit-scrollbar {
+  display: none;
+}
+
+.rail-of-panels > .panel {
+  margin: 0;
+}
+
+.rail-of-panels--groups > .panel {
+  scroll-snap-stop: normal;
+}
+
+.rail-of-panels--all > .panel .panel__body {
+  padding-bottom: calc(var(--safe-bottom) + var(--space-32));
+}
+
+.rail-of-panels--all ~ .nav-bar {
   display: none;
 }
