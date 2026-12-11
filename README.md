@@ -1,56 +1,61 @@
-# La Table — manuel d'utilisation
-Une web app pour animer les jeux de société à rôles secrets sur un seul téléphone qui passe de main en main : on choisit le jeu et les joueurs, chacun découvre son rôle en cachette, puis le chrono rythme les phases. Les règles du code sont dans `AGENTS.md`.
+# La Table — user manual
+A web app to run secret-role party games on one phone passed from hand to hand: pick the game and the players, each person sees their role in secret, then the timer paces the phases. The code rules are in `AGENTS.md`.
 
-## 1. Ce qu'il faut sur la machine (une seule fois)
-| Outil | Pourquoi | Commande |
+## 1. What the machine needs (once)
+| Tool | Why | Command |
 |---|---|---|
-| `bun` | installe, lance, formate, teste et construit l'app | `brew install bun` |
+| `bun` | installs, runs, formats, tests and builds the app | `brew install bun` |
 
-Puis, dans le dossier du projet :
+Then, in the project folder:
 ```
 bun install
 ```
 
-## 2. Lancer l'app
+## 2. Run the app
 ```
 bun run dev
 ```
-- Ouvre `http://localhost:50003`. Chaque sauvegarde recharge la page toute seule.
-- Sur le téléphone, même Wi-Fi : `bun run dev-phone`, puis l'adresse de l'ordinateur à la place de `localhost` (`ipconfig getifaddr en0` la donne).
-- `bun run build` écrit le site prêt à publier dans `dist/`.
+- Opens `http://localhost:50003`. Every save reloads the page.
+- On a phone, same Wi-Fi: `bun run dev-phone`, then the computer's address instead of `localhost` (`ipconfig getifaddr en0` gives it).
+- `bun run build` writes the site, ready to publish, in `dist/`.
 
-## 3. Se servir de l'app
-- **Réglages** : la langue (English ou Français), le jeu, puis les joueurs (4 au minimum) ; un nom vide devient « Joueur N » (« Player N » en anglais). La langue et les noms restent pour la partie suivante.
-- **Passe le téléphone** : l'app nomme le joueur suivant ; il appuie sur « Voir mon rôle », le lit en cachette, puis « Cacher et passer au suivant ».
-- **Les jeux** :
-  - **Insider** : un maître du jeu et un insider connaissent le mot secret, les autres sont citoyens. Chrono : 5 min de questions.
-  - **Fake Artist (avec Undercover)** : tous voient le thème ; les artistes ont le mot, l'undercover un mot proche, le fake artist rien. Chrono : deux tours de dessin (20 s par joueur), puis 1 min de débat.
-  - **Linq** : deux espions partagent un mot, les autres ont une carte neutre. Pas de chrono.
-- **Fin de manche** : le résumé, l'ordre du tour, le chrono (démarrer, pause, reprendre, réinitialiser ; il enchaîne les phases seul), puis « Nouvelle manche ».
-- **Changer les mots** : un fichier JSON par jeu et par langue, chaque langue avec sa propre liste : `src/01_game_insider/02_constants/words/french.json`, `src/01_game_fake_artist/02_constants/themes/french.json`, `src/01_game_linq/02_constants/words/french.json` (et `english.json` à côté).
-- **Changer un texte** : ceux des écrans dans `src/00_shared/02_constants/texts/<langue>.json`, ceux d'un jeu dans son `texts/<langue>.json`. Les `{count}`, `{theme}`… se remplacent par la vraie valeur.
-- **Ajouter une langue** : la recette est dans `AGENTS.md`, section « Les langues ».
+## 3. Use the app
+- **Games panel**: pick the game (the whole app takes its color), the language (English or Français) and the background (particles or none).
+- **Players panel**: at least 4 players; an empty name becomes "Player N" ("Joueur N" in French). Then "Start the round". Language, background and names stay for the next round.
+- **Rules panel**: the rules of the chosen game, short.
+- **Swipe** left and right, or tap the bottom bar, to move between panels.
+- **Pass the phone**: the app names the next player; they tap "See my role", read it in secret, then "Hide and pass it on".
+- **End of round**: the summary, the order of play, the timer (start, pause, resume, restart; it chains the phases alone), then "New round".
+- **The games**:
+  - **Insider**: a game master and an insider know the secret word, the others are citizens. Timer: 5 min of questions.
+  - **Fake Artist (with Undercover)**: everyone sees the theme; artists have the word, the undercover a close word, the fake artist nothing. Timer: two drawing rounds (20 s per player), then 1 min of debate.
+  - **Linq**: two spies share a word, the others hold a neutral card. No timer.
+- **Change the words**: one JSON file per game and per language, each language with its own list: `src/01_game_insider/02_constants/words/english.json`, `src/01_game_fake_artist/02_constants/themes/english.json`, `src/01_game_linq/02_constants/words/english.json` (and `french.json` beside).
+- **Change a text**: screen texts in `src/00_shared/02_constants/texts/<language>.json`, a game's texts (name, description, rules) in its own `texts/<language>.json`. `{count}`, `{theme}`… are replaced by the real value.
+- **Add a language**: the recipe is in `AGENTS.md`, section "Languages".
 
-## 4. Le dossier
+## 4. The folder
 ```
 la-table/
-├── AGENTS.md          la loi du code, pour toutes les IA
-├── README.md          ce manuel
-├── .agents/skills/    les recettes des IA (.claude/skills y pointe)
-├── .claude/           permissions de Claude Code, commits sans signature d'IA
-├── package.json       les dépendances et les commandes
-├── bunfig.toml        versions exactes, 3 jours d'âge minimal, réglages du formateur
-├── tsconfig.json      TypeScript strict, l'alias @/ vers src/
+├── AGENTS.md          the law of the code, for every AI
+├── LICENSE            all rights reserved
+├── README.md          this manual
+├── .agents/skills/    the AI recipes (.claude/skills points there)
+├── .claude/           Claude Code permissions, commits without AI signature
+├── package.json       dependencies and commands
+├── bunfig.toml        exact versions, 3-day minimum age, formatter settings
+├── tsconfig.json      strict TypeScript, the @/ alias to src/
 └── src/
-    ├── 00_shared/     la boîte à outils, ses 8 cases toujours là
-    ├── 01_game_*/     un dossier par jeu : ses mots, ses textes, ses règles, sa distribution des rôles
-    └── 99_app/        l'assemblage : la liste des jeux, l'écran affiché
+    ├── 00_shared/     the toolbox, its 8 slots always there
+    ├── 01_game_*/     one folder per game: its words, texts, rules, role dealing
+    └── 99_app/        the assembly: the list of games, the screen shown
 ```
-- Les dossiers sont en `snake_case`. Chaque groupe est découpé en cases numérotées, de `00_meta` à `07_screens` : un numéro plus grand utilise les plus petits, jamais l'inverse. Le détail est dans `AGENTS.md`.
-- **Ajouter un jeu** : un dossier `src/01_game_<game>/` avec ses textes et ses mots, un JSON par langue, et sa fonction de distribution, puis une entrée (emoji, teinte, textes, distribution) dans `src/99_app/02_constants/gamesOfTable.ts`.
+- Folders are in `snake_case`. Each group is cut into numbered slots, from `00_meta` to `07_screens`: a bigger number uses the smaller ones, never the reverse. Details are in `AGENTS.md`.
+- **Add a game**: a folder `src/01_game_<game>/` with its texts (name, description, rules) and words, one JSON per language, and its dealing function, then one entry (emoji, hue, texts, dealing) in `src/99_app/02_constants/gamesOfTable.ts`.
+- **Add a background**: its name in `NameOfBackground` and `NAMES_OF_BACKGROUNDS`, its label in both `texts/*.json`, its component in `src/99_app/07_screens/`, and one line in `App.tsx`.
 
-## 5. Vérifier
+## 5. Verify
 ```
 bun run verify
 ```
-- Vérifie les types, le format (réparé par `bun fmt`) et les tests : chaque langue complète, la distribution de chaque jeu, le chrono, une manche complète, et l'architecture (chaque fichier à sa case, chaque import vers un numéro plus petit, aucun nom abrégé, aucun fichier de plus de 300 lignes).
+- Checks types, format (fixed by `bun fmt`) and tests: every language complete, each game's dealing, the timer, a full round, and the architecture (each file in its slot, each import to a smaller number, no short name, no file over 300 lines).

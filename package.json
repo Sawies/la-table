@@ -1,6 +1,7 @@
 {
   "name": "la-table",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "scripts": {
     "dev": "bun --port=50003 src/index.html",
