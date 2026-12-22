@@ -6,7 +6,7 @@
 
 .content-of-table__start {
   position: sticky;
-  bottom: calc(var(--height-of-bar) + var(--safe-bottom) + var(--space-24));
+  bottom: var(--space-under-panel);
 }
 
 .content-of-table__missing {

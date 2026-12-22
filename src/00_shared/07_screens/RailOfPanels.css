@@ -29,8 +29,8 @@
   scroll-snap-stop: normal;
 }
 
-.rail-of-panels--all > .panel .panel__body {
-  padding-bottom: calc(var(--safe-bottom) + var(--space-32));
+.rail-of-panels--all > .panel {
+  --space-under-panel: calc(var(--safe-bottom) + var(--space-32));
 }
 
 .rail-of-panels--all ~ .nav-bar {
