@@ -5,9 +5,13 @@
     "Tout le monde voit le thème. Les Artistes connaissent le mot.",
     "Le Sosie a un mot proche. Le Faussaire n'en a pas.",
     "À tour de rôle, chacun ajoute un trait. Deux tours.",
-    "Puis votez : qui est le Faussaire ?"
+    "Puis votez : qui est le Faussaire ? Avec 🎲, il n'y en a peut-être aucun !"
   ],
   "options": {
+    "countOfFakes": {
+      "label": "Faussaires",
+      "values": ["1", "2", "🎲 0 à 2"]
+    },
     "hasUndercover": {
       "label": "Sosie",
       "values": ["Non", "Oui"]
@@ -23,8 +27,7 @@
   "sentenceOfFake": "Tu n'as pas de mot.",
   "sentenceOfUndercover": "Mot proche :",
   "sentenceOfArtist": "Mot à dessiner :",
-  "summary": "Thème : {theme}. Un Faussaire et un Sosie sont en jeu.",
-  "summaryWithoutUndercover": "Thème : {theme}. Un Faussaire est en jeu.",
+  "summary": "Thème : {theme}. Faussaires : {countOfFakes}. Sosie : {hasUndercover}.",
   "nameOfPhaseOfDrawing": "🎨 Dessin, tour {turn} ({count} × {seconds} s)",
   "nameOfPhaseOfDebate": "🗣️ Débat et vote"
 }

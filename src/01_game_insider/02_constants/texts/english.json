@@ -5,9 +5,13 @@
     "The master and the Insider know the secret word.",
     "The others guess it with yes or no questions.",
     "Find it before the timer ends.",
-    "Then vote: who is the Insider?"
+    "Then vote: who is the Insider? With 🎲, there may be none!"
   ],
   "options": {
+    "countOfInsiders": {
+      "label": "Insiders",
+      "values": ["1", "2", "🎲 0 to 2"]
+    },
     "secondsOfQuestions": {
       "label": "Question time",
       "values": ["3 min", "5 min", "7 min", "10 min"]
@@ -18,6 +22,6 @@
   "roleOfCitizen": "Citizen",
   "sentenceOfSecretWord": "Secret word:",
   "sentenceOfCitizen": "You know nothing.",
-  "summary": "The game master starts the timer and answers with yes, no or I do not know.",
+  "summary": "Insiders: {countOfInsiders}. The game master starts the timer and answers with yes, no or I do not know.",
   "nameOfPhaseOfQuestions": "⏱️ Questions"
 }

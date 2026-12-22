@@ -5,9 +5,13 @@
     "Everyone sees the theme. The Artists know the word.",
     "The Undercover has a close word. The Fake Artist has none.",
     "In turn, each player adds one stroke. Two rounds.",
-    "Then vote: who is the Fake Artist?"
+    "Then vote: who is the Fake Artist? With 🎲, there may be none!"
   ],
   "options": {
+    "countOfFakes": {
+      "label": "Fake Artists",
+      "values": ["1", "2", "🎲 0 to 2"]
+    },
     "hasUndercover": {
       "label": "Undercover",
       "values": ["No", "Yes"]
@@ -23,8 +27,7 @@
   "sentenceOfFake": "You have no word.",
   "sentenceOfUndercover": "Close word:",
   "sentenceOfArtist": "Word to draw:",
-  "summary": "Theme: {theme}. A Fake Artist and an Undercover are in play.",
-  "summaryWithoutUndercover": "Theme: {theme}. A Fake Artist is in play.",
+  "summary": "Theme: {theme}. Fake Artists: {countOfFakes}. Undercover: {hasUndercover}.",
   "nameOfPhaseOfDrawing": "🎨 Drawing, turn {turn} ({count} × {seconds} s)",
   "nameOfPhaseOfDebate": "🗣️ Debate and vote"
 }

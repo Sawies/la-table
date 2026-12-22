@@ -1,0 +1,2 @@
+export const MINIMUM_COUNT_OF_INSIDERS = 0;
+export const MAXIMUM_COUNT_OF_INSIDERS = 2;

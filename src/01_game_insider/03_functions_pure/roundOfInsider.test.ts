@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
@@ -43,6 +44,23 @@ test('Insider: the secret word comes from the list of the chosen language', () =
 });
 
 test('Insider: the question time follows the option', () => {
-  const round = roundOfInsider(4, 'english', { secondsOfQuestions: 180 }, [], () => 0);
+  const round = roundOfInsider(4, 'english', { ...OPTIONS, secondsOfQuestions: 180 }, [], () => 0);
   expect(round.phases[0]?.seconds).toBe(180);
+});
+
+test('Insider: the number of insiders follows the option, from none to two at random', () => {
+  const cases = [
+    { chosen: 2, number: 0, expected: 2 },
+    { chosen: COUNT_AT_RANDOM, number: 0, expected: 0 },
+    { chosen: COUNT_AT_RANDOM, number: 0.99, expected: 2 },
+  ];
+  for (const { chosen, number, expected } of cases) {
+    const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: chosen }, [], () => number);
+    const roles: string[] = [];
+    for (const card of round.cards) {
+      roles.push(card.role);
+    }
+    expect(countOfRole(roles, TEXTS_OF_INSIDER.english.roleOfInsider)).toBe(expected);
+    expect(countOfRole(roles, TEXTS_OF_INSIDER.english.roleOfMaster)).toBe(1);
+  }
 });

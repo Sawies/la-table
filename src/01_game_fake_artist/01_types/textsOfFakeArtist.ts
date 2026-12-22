@@ -8,7 +8,6 @@ export interface TextsOfFakeArtist extends TextsOfGame {
   sentenceOfUndercover: string;
   sentenceOfArtist: string;
   summary: string;
-  summaryWithoutUndercover: string;
   nameOfPhaseOfDrawing: string;
   nameOfPhaseOfDebate: string;
 }

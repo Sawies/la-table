@@ -5,9 +5,13 @@
     "Le maître et le Traître connaissent le mot secret.",
     "Les autres le devinent avec des questions fermées.",
     "Trouvez-le avant la fin du chrono.",
-    "Puis votez : qui est le Traître ?"
+    "Puis votez : qui est le Traître ? Avec 🎲, il n'y en a peut-être aucun !"
   ],
   "options": {
+    "countOfInsiders": {
+      "label": "Traîtres",
+      "values": ["1", "2", "🎲 0 à 2"]
+    },
     "secondsOfQuestions": {
       "label": "Temps des questions",
       "values": ["3 min", "5 min", "7 min", "10 min"]
@@ -18,6 +22,6 @@
   "roleOfCitizen": "Citoyen",
   "sentenceOfSecretWord": "Mot secret :",
   "sentenceOfCitizen": "Tu ne sais rien.",
-  "summary": "Le maître du jeu lance le chrono et répond par oui, non ou je ne sais pas.",
+  "summary": "Traîtres : {countOfInsiders}. Le maître du jeu lance le chrono et répond par oui, non ou je ne sais pas.",
   "nameOfPhaseOfQuestions": "⏱️ Questions"
 }

@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/optionsOfFakeArtist.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
@@ -33,19 +34,34 @@ test('Fake Artist: the summary and the phases speak the chosen language', () => 
 });
 
 test('Fake Artist: without the undercover, only the fake artist has no word', () => {
-  const round = roundOfFakeArtist(4, 'english', { hasUndercover: 0, secondsOfDrawingPerPlayer: 20 }, [], () => 0);
+  const round = roundOfFakeArtist(4, 'english', { ...OPTIONS, hasUndercover: 0 }, [], () => 0);
   const { roleOfArtist, roleOfFake } = TEXTS_OF_FAKE_ARTIST.english;
   const roles: string[] = [];
   for (const card of round.cards) {
     roles.push(card.role);
   }
   expect(roles.sort()).toEqual([roleOfArtist, roleOfArtist, roleOfArtist, roleOfFake].sort());
-  expect(round.summary).toBe(
-    TEXTS_OF_FAKE_ARTIST.english.summaryWithoutUndercover.replace('{theme}', round.cards[0].theme ?? '')
-  );
+  expect(round.summary.endsWith('Fake Artists: 1. Undercover: No.')).toBe(true);
 });
 
 test('Fake Artist: the drawing time follows the option', () => {
-  const round = roundOfFakeArtist(4, 'english', { hasUndercover: 1, secondsOfDrawingPerPlayer: 10 }, [], () => 0);
+  const round = roundOfFakeArtist(4, 'english', { ...OPTIONS, secondsOfDrawingPerPlayer: 10 }, [], () => 0);
   expect(round.phases[0]?.seconds).toBe(40);
+});
+
+test('Fake Artist: the number of fakes follows the option, from none to two at random', () => {
+  const cases = [
+    { chosen: 2, number: 0, expected: 2 },
+    { chosen: COUNT_AT_RANDOM, number: 0, expected: 0 },
+    { chosen: COUNT_AT_RANDOM, number: 0.99, expected: 2 },
+  ];
+  for (const { chosen, number, expected } of cases) {
+    const round = roundOfFakeArtist(4, 'english', { ...OPTIONS, countOfFakes: chosen }, [], () => number);
+    let countOfFakes = 0;
+    for (const card of round.cards) {
+      if (card.secretWord === null) countOfFakes += 1;
+    }
+    expect(round.cards.length).toBe(4);
+    expect(countOfFakes).toBe(expected);
+  }
 });

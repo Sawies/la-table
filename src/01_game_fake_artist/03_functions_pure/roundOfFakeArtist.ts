@@ -2,10 +2,17 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
+import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
+import { labelsOfOptionsChosen } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import { SECONDS_OF_DEBATE } from '@/01_game_fake_artist/02_constants/rulesOfFakeArtist.ts';
+import { OPTIONS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/optionsOfFakeArtist.ts';
+import {
+  MAXIMUM_COUNT_OF_FAKES,
+  MINIMUM_COUNT_OF_FAKES,
+  SECONDS_OF_DEBATE,
+} from '@/01_game_fake_artist/02_constants/rulesOfFakeArtist.ts';
 import type { ThemeOfFakeArtist } from '@/01_game_fake_artist/01_types/themeOfFakeArtist.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
 import { THEMES_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/themesOfFakeArtist.ts';
@@ -44,18 +51,24 @@ export function roundOfFakeArtist(
     secretWord: word,
   };
 
-  const hasUndercover = options.hasUndercover === 1;
-  const cards = hasUndercover ? [cardOfFake, cardOfUndercover] : [cardOfFake];
+  const countOfUndercovers = options.hasUndercover;
+  const maximumOfFakes = Math.min(MAXIMUM_COUNT_OF_FAKES, countOfPlayers - countOfUndercovers - 1);
+  const countOfFakes = countOfRole(options.countOfFakes, MINIMUM_COUNT_OF_FAKES, maximumOfFakes, random);
+  const cards: RoleCard[] = [];
+  while (cards.length < countOfFakes) {
+    cards.push(cardOfFake);
+  }
+  if (countOfUndercovers === 1) cards.push(cardOfUndercover);
   while (cards.length < countOfPlayers) {
     cards.push(cardOfArtist);
   }
 
   const secondsOfDrawing = countOfPlayers * options.secondsOfDrawingPerPlayer;
   const valuesOfDrawing = { count: countOfPlayers, seconds: options.secondsOfDrawingPerPlayer };
-  const summary = hasUndercover ? texts.summary : texts.summaryWithoutUndercover;
+  const labelsOfOptions = labelsOfOptionsChosen(OPTIONS_OF_FAKE_ARTIST, texts.options, options);
   return {
     cards: shuffle(cards, random),
-    summary: fillTemplate(summary, { theme }),
+    summary: fillTemplate(texts.summary, { ...labelsOfOptions, theme }),
     namesSeenAfter,
     phases: [
       { name: fillTemplate(texts.nameOfPhaseOfDrawing, { ...valuesOfDrawing, turn: 1 }), seconds: secondsOfDrawing },
