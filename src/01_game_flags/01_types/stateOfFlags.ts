@@ -13,6 +13,7 @@ export interface SlotOfName {
 export interface StateOfFlags {
   flags: FlagToGuess[];
   secondsBetweenHints: number;
+  multiplierOfLastFlag: number;
   indexOfFlag: number;
   lettersShown: string[];
   secondsOfFlag: number;

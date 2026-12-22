@@ -17,6 +17,7 @@ import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import {
   indexesOfPlayersByRank,
   indexesOfWinners,
+  isOnLastFlag,
   pointsOfFind,
   secondsBeforeNextHint,
   slotsOfName,
@@ -102,7 +103,6 @@ export function ScreenOfFlags() {
   const shapes = shapesOfFlag(FLAGS[flag.code]) ?? [];
   const isRevealed = state.phase === 'revealed';
   const labelOfFlag = fillTemplate(texts.labelOfFlag, { position: state.indexOfFlag + 1, count: state.flags.length });
-  const isLastFlag = state.indexOfFlag + 1 >= state.flags.length;
   const labelOfWorth = fillTemplate(texts.labelOfWorth, { count: pointsOfFind(state) });
   const labelOfSolver =
     state.indexOfSolver === null
@@ -130,7 +130,7 @@ export function ScreenOfFlags() {
       <BarOfActions>
         {leaveButton}
         {isRevealed ? (
-          <Button label={isLastFlag ? texts.buttonToSeeResults : texts.buttonToNextFlag} onPress={goToNext} />
+          <Button label={isOnLastFlag(state) ? texts.buttonToSeeResults : texts.buttonToNextFlag} onPress={goToNext} />
         ) : (
           <Button label={texts.buttonToSkipFlag} look="quiet" onPress={skip} />
         )}

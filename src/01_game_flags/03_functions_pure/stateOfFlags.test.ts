@@ -25,7 +25,7 @@ const SECONDS_BETWEEN_HINTS = 10;
 
 function stateAfterHints(countOfHints: number, extraSeconds = 0) {
   const seconds = countOfHints * SECONDS_BETWEEN_HINTS + extraSeconds;
-  let state = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS);
+  let state = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1);
   for (let second = 0; second < seconds; second++) state = tickFlag(state, FIRST_RANDOM);
   return state;
 }
@@ -85,12 +85,12 @@ test('claiming gives the points of the moment and shows the answer', () => {
 });
 
 test('a second claim on the same flag changes nothing', () => {
-  const once = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS), 0);
+  const once = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), 0);
   expect(claimFlag(once, 2)).toBe(once);
 });
 
 test('skipping shows the answer without a point', () => {
-  const state = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS));
+  const state = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1));
   expect(state.phase).toBe('revealed');
   expect(state.points).toEqual([0, 0, 0]);
 });
@@ -106,20 +106,28 @@ test('the next flag starts clean, then the game ends', () => {
 });
 
 test('players are ranked by points', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS), points: [1, 3, 2] };
+  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), points: [1, 3, 2] };
   expect(indexesOfPlayersByRank(state)).toEqual([1, 2, 0]);
 });
 
 test('a tie at the top has several winners', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS), points: [2, 3, 3] };
+  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), points: [2, 3, 3] };
   expect(indexesOfWinners(state)).toEqual([1, 2]);
 });
 
 test('the time between letters follows the option', () => {
-  let state = makeStateOfFlags(3, FLAGS, 5);
+  let state = makeStateOfFlags(3, FLAGS, 5, 1);
   for (let second = 0; second < 5; second++) {
     state = tickFlag(state, () => 0);
   }
   expect(state.lettersShown.length).toBe(1);
   expect(secondsBeforeNextHint(state)).toBe(5);
+});
+
+test('only the last flag multiplies its points', () => {
+  const first = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 2);
+  expect(pointsOfFind(first)).toBe(3);
+  const last = goToNextFlag(skipFlag(first));
+  expect(pointsOfFind(last)).toBe(6);
+  expect(claimFlag(last, 1).points).toEqual([0, 6, 0]);
 });

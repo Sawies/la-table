@@ -49,11 +49,13 @@ export function flagsToGuess(
 export function makeStateOfFlags(
   countOfPlayers: number,
   flags: FlagToGuess[],
-  secondsBetweenHints: number
+  secondsBetweenHints: number,
+  multiplierOfLastFlag: number
 ): StateOfFlags {
   return {
     flags,
     secondsBetweenHints,
+    multiplierOfLastFlag,
     indexOfFlag: 0,
     lettersShown: [],
     secondsOfFlag: 0,
@@ -72,10 +74,16 @@ function lettersHidden(state: StateOfFlags): string[] {
   return letters;
 }
 
+export function isOnLastFlag(state: StateOfFlags): boolean {
+  return state.indexOfFlag + 1 >= state.flags.length;
+}
+
 export function pointsOfFind(state: StateOfFlags): number {
+  const multiplier = isOnLastFlag(state) ? state.multiplierOfLastFlag : 1;
   const countOfLetters = lettersOfName(state.flags[state.indexOfFlag].name).length;
-  if (countOfLetters === 0) return 1;
-  return Math.max(1, Math.ceil((MAXIMUM_POINTS_PER_FLAG * lettersHidden(state).length) / countOfLetters));
+  if (countOfLetters === 0) return multiplier;
+  const points = Math.ceil((MAXIMUM_POINTS_PER_FLAG * lettersHidden(state).length) / countOfLetters);
+  return multiplier * Math.max(1, points);
 }
 
 export function secondsBeforeNextHint(state: StateOfFlags): number {
@@ -108,8 +116,7 @@ export function skipFlag(state: StateOfFlags): StateOfFlags {
 
 export function goToNextFlag(state: StateOfFlags): StateOfFlags {
   if (state.phase !== 'revealed') return state;
-  const isLastFlag = state.indexOfFlag + 1 >= state.flags.length;
-  if (isLastFlag) return { ...state, phase: 'finished' };
+  if (isOnLastFlag(state)) return { ...state, phase: 'finished' };
   return {
     ...state,
     indexOfFlag: state.indexOfFlag + 1,
