@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
@@ -30,7 +31,7 @@ test('a word that was seen comes back only after the others', () => {
 });
 
 test('Linq: the number of spies follows the option', () => {
-  const round = roundOfLinq(6, 'english', { countOfSpies: 3 }, [], () => 0);
+  const round = roundOfLinq(6, 'english', { ...OPTIONS, countOfSpies: 3 }, [], () => 0);
   let countOfSpies = 0;
   for (const card of round.cards) {
     if (card.secretWord !== null) countOfSpies += 1;
@@ -39,10 +40,34 @@ test('Linq: the number of spies follows the option', () => {
 });
 
 test('Linq: at least one player is not a spy', () => {
-  const round = roundOfLinq(3, 'english', { countOfSpies: 3 }, [], () => 0);
+  const round = roundOfLinq(3, 'english', { ...OPTIONS, countOfSpies: 3 }, [], () => 0);
   let countOfSpies = 0;
   for (const card of round.cards) {
     if (card.secretWord !== null) countOfSpies += 1;
   }
   expect(countOfSpies).toBe(2);
+});
+
+test('Linq: a count at random always gives at least one spy and one counter-spy', () => {
+  const options = { hasFooledSpy: 1, countOfSpies: COUNT_AT_RANDOM };
+  for (const number of [0, 0.3, 0.6, 0.99]) {
+    const round = roundOfLinq(4, 'french', options, [], () => number);
+    const words: string[] = [];
+    for (const card of round.cards) {
+      if (card.secretWord !== null) words.push(card.secretWord);
+    }
+    expect(words.length).toBeGreaterThanOrEqual(2);
+    expect(words.length).toBeLessThanOrEqual(3);
+    expect(round.summary.startsWith('Espions : 🎲 1 à 3. Espion piégé : Oui.')).toBe(true);
+  }
+});
+
+test('Linq: the fooled spy has the card of a spy, with another word', () => {
+  const round = roundOfLinq(5, 'english', { countOfSpies: 2, hasFooledSpy: 1 }, [], () => 0);
+  const words: string[] = [];
+  for (const card of round.cards) {
+    if (card.role === 'Spy') words.push(card.secretWord ?? '');
+  }
+  expect(words.length).toBe(3);
+  expect(new Set(words).size).toBe(2);
 });

@@ -1,19 +1,25 @@
 {
   "name": "Linq",
-  "description": "Chacun donne un mot indice à son tour. Deux espions partagent un mot secret.",
+  "description": "Chacun donne un mot indice à son tour. Les espions partagent un mot secret.",
   "rules": [
-    "Deux espions connaissent le mot secret. Les autres ont une carte neutre.",
-    "Dans l'ordre affiché, chacun donne un mot indice."
+    "Les espions ont le même mot secret. Les autres ont une carte neutre.",
+    "Dans l'ordre affiché, chacun donne un mot indice.",
+    "Puis votez : qui sont les espions ? Un espion seul gagne si personne ne le trouve.",
+    "L'espion piégé se croit espion, mais son mot est faux. Il ne le sait pas !"
   ],
   "options": {
     "countOfSpies": {
       "label": "Espions",
-      "values": ["2", "3"]
+      "values": ["1", "2", "3", "🎲 1 à 3"]
+    },
+    "hasFooledSpy": {
+      "label": "Espion piégé",
+      "values": ["Non", "Oui"]
     }
   },
   "roleOfSpy": "Espion",
   "roleOfCounterSpy": "Contre-espion",
   "sentenceOfSpy": "Mot secret :",
   "sentenceOfCounterSpy": "Carte neutre.",
-  "summary": "Les joueurs donnent leurs mots indices dans cet ordre."
+  "summary": "Espions : {countOfSpies}. Espion piégé : {hasFooledSpy}. Les joueurs donnent leurs mots indices dans cet ordre."
 }

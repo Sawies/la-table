@@ -1,19 +1,25 @@
 {
   "name": "Linq",
-  "description": "Say one clue word each, in turn. Two spies share a secret word.",
+  "description": "Say one clue word each, in turn. The spies share a secret word.",
   "rules": [
-    "Two spies know the secret word. The others hold a neutral card.",
-    "In the shown order, each player says one clue word."
+    "The spies have the same secret word. The others hold a neutral card.",
+    "In the shown order, each player says one clue word.",
+    "Then vote: who are the spies? A lone spy wins if nobody finds them.",
+    "The fooled spy feels like a spy, but their word is wrong. They do not know it!"
   ],
   "options": {
     "countOfSpies": {
       "label": "Spies",
-      "values": ["2", "3"]
+      "values": ["1", "2", "3", "🎲 1 to 3"]
+    },
+    "hasFooledSpy": {
+      "label": "Fooled spy",
+      "values": ["No", "Yes"]
     }
   },
   "roleOfSpy": "Spy",
   "roleOfCounterSpy": "Counter-spy",
   "sentenceOfSpy": "Secret word:",
   "sentenceOfCounterSpy": "Neutral card.",
-  "summary": "The players give their clue words in this order."
+  "summary": "Spies: {countOfSpies}. Fooled spy: {hasFooledSpy}. The players give their clue words in this order."
 }

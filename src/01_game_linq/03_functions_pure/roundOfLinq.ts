@@ -2,9 +2,14 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
+import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
+import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
+import { labelsOfOptionsChosen } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
+import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
+import { MAXIMUM_COUNT_OF_SPIES, MINIMUM_COUNT_OF_SPIES } from '@/01_game_linq/02_constants/rulesOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
 
@@ -16,9 +21,17 @@ export function roundOfLinq(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_LINQ[language];
-  const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_LINQ[language], nameOfWord, namesSeen, 1, random);
-  const secretWord = picks[0];
+  const countOfFooledSpies = options.hasFooledSpy;
+  const { picks, namesSeen: namesSeenAfter } = pickUnseen(
+    WORDS_OF_LINQ[language],
+    nameOfWord,
+    namesSeen,
+    1 + countOfFooledSpies,
+    random
+  );
+  const [secretWord, wrongWord] = picks;
   const cardOfSpy: RoleCard = { theme: null, role: texts.roleOfSpy, sentence: texts.sentenceOfSpy, secretWord };
+  const cardOfFooledSpy: RoleCard = { ...cardOfSpy, secretWord: wrongWord };
   const cardOfCounterSpy: RoleCard = {
     theme: null,
     role: texts.roleOfCounterSpy,
@@ -26,18 +39,20 @@ export function roundOfLinq(
     secretWord: null,
   };
 
-  const countOfSpies = Math.min(options.countOfSpies, countOfPlayers - 1);
+  const maximumOfSpies = Math.min(MAXIMUM_COUNT_OF_SPIES, countOfPlayers - countOfFooledSpies - 1);
+  const countOfSpies = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_SPIES, maximumOfSpies, random);
   const cards: RoleCard[] = [];
   while (cards.length < countOfSpies) {
     cards.push(cardOfSpy);
   }
+  if (countOfFooledSpies === 1) cards.push(cardOfFooledSpy);
   while (cards.length < countOfPlayers) {
     cards.push(cardOfCounterSpy);
   }
 
   return {
     cards: shuffle(cards, random),
-    summary: texts.summary,
+    summary: fillTemplate(texts.summary, labelsOfOptionsChosen(OPTIONS_OF_LINQ, texts.options, options)),
     phases: [],
     namesSeenAfter,
   };
