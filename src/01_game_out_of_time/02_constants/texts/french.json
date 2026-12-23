@@ -1,13 +1,26 @@
 {
   "name": "Dis-le, Mime-le",
   "description": "Deux équipes, un chrono, et toujours les mêmes mots : d'abord on parle, puis un seul mot, puis on mime.",
-  "goal": "Faire deviner le plus de mots possible à votre équipe avant la fin du chrono.",
+  "goal": "Deux équipes s'affrontent. Faites deviner à votre équipe le plus de mots possible avant la fin du chrono. À chaque manche, les mots sont les mêmes, mais la règle est plus dure.",
   "steps": [
-    "Faites deux équipes. Le téléphone passe d'une équipe à l'autre, une personne à la fois.",
-    "Vous avez le téléphone ? Faites deviner le mot à votre équipe. Trouvé : touchez « Trouvé ! » et un nouveau mot arrive. Trop dur : touchez « Passer », il reviendra plus tard.",
-    "Le chrono est fini : vérifiez les mots trouvés, puis donnez le téléphone à l'autre équipe.",
-    "Quand tous les mots sont trouvés, la manche est finie. La suivante reprend exactement les mêmes mots, avec une règle plus dure !",
-    "Manche 1 : parlez librement. Manche 2 : un seul mot. Manche 3 : mimez sans un bruit. Retenez bien les mots, ils reviennent !"
+    "Le téléphone fait deux équipes. Elles jouent chacune leur tour, et une seule personne tient le téléphone à la fois.",
+    "Vous avez le téléphone ? Lancez le chrono et faites deviner le mot affiché à votre équipe, sans montrer l'écran.",
+    "Votre équipe a trouvé ? Touchez « Trouvé ! ». Trop dur ? Touchez « Passer » : le mot reviendra plus tard. Dans les deux cas, un nouveau mot arrive.",
+    "Le chrono est fini : corrigez la liste si besoin, puis donnez le téléphone à l'autre équipe.",
+    "Tous les mots sont trouvés ? La manche est finie. La suivante reprend exactement les mêmes mots.",
+    "Manche 1 : parlez librement. Manche 2 : dites un seul mot. Manche 3 : mimez en silence. Manche 4, en option : faites seulement des bruits."
+  ],
+  "allowed": [
+    "Pour ceux qui devinent : proposer autant de réponses qu'ils veulent.",
+    "Passer un mot, autant de fois que vous voulez.",
+    "À la manche 1 : parler et faire des gestes en même temps."
+  ],
+  "forbidden": [
+    "Dire le mot, un morceau du mot, un mot de la même famille ou sa traduction.",
+    "Épeler le mot, ou dire par quelle lettre il commence.",
+    "À la manche 2 : ajouter un geste ou un deuxième mot.",
+    "À la manche 3 : parler, faire un bruit ou former les mots avec les lèvres.",
+    "Pour l'autre équipe : répondre, ou regarder l'écran."
   ],
   "endings": [
     "Chaque mot trouvé rapporte 1 point à l'équipe, à chaque manche.",
@@ -31,22 +44,22 @@
   "rounds": [
     {
       "title": "Parlez !",
-      "rule": "Dis tout ce que tu veux pour faire deviner le mot, sauf le mot lui-même ou un mot de la même famille.",
+      "rule": "Fais deviner le mot en parlant autant que tu veux. Interdit : dire le mot, un mot de la même famille ou sa traduction.",
       "reminder": "Parle, sans dire le mot"
     },
     {
       "title": "Un seul mot !",
-      "rule": "Les mots sont les mêmes qu'avant. Mais cette fois, tu ne dis qu'un seul mot pour faire deviner. Choisis-le bien !",
+      "rule": "Les mots sont les mêmes qu'avant. Cette fois, dis un seul mot, sans aucun geste. Choisis-le bien !",
       "reminder": "Dis un seul mot"
     },
     {
       "title": "Mimez !",
-      "rule": "Toujours les mêmes mots. Cette fois, plus un bruit : fais deviner seulement avec des gestes.",
+      "rule": "Toujours les mêmes mots. Cette fois, fais deviner avec des gestes. Interdit : parler ou faire un bruit.",
       "reminder": "Mime, sans un bruit"
     },
     {
       "title": "Bruitages !",
-      "rule": "Encore les mêmes mots ! Tu ne bouges plus et tu ne parles plus : fais deviner seulement avec des bruits.",
+      "rule": "Encore les mêmes mots. Cette fois, fais deviner avec des bruits. Interdit : parler ou faire un geste.",
       "reminder": "Seulement des bruits"
     }
   ],

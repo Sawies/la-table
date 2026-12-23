@@ -1,35 +1,47 @@
 {
   "name": "The Lying Brush",
-  "description": "All draw the same word, in turn. But one Impostor does not know the word!",
-  "goal": "You all draw the same word, except one or more people. Find who does not have the right word!",
+  "description": "Draw the same word together, one after the other. But one Impostor does not know the word!",
+  "goal": "You make one single drawing, all together, of a secret word. But the Impostor has no word, and someone may have a wrong word. Find who did not have the right word.",
   "steps": [
-    "Everyone looks at their word in secret on the phone. The Impostor has no word.",
-    "In turn, add a small piece to the same drawing.",
-    "Show that you know the word, but do not draw too well: the Impostor would guess it!",
-    "Everyone has drawn? Talk about it: who did not have the right word? On 3, all point at someone.",
+    "Everyone looks at their card in secret. Everyone sees the theme, for example “Animals”. Almost everyone also sees the word to draw.",
+    "The Impostor has no word, and knows it. The person with the Wrong word has a slightly different word, and does not know it: their card looks like all the others.",
+    "In turn, add a small piece to the same drawing, on the phone or on a sheet of paper.",
+    "Show that you know the word, but draw little: a drawing that is too clear gives the word to the Impostor.",
+    "Everyone has drawn? Talk about it, then on 3, all point at someone.",
     "Tap “Reveal the roles to all” to see who was who."
   ],
+  "allowed": [
+    "Drawing one or more strokes on your turn, as long as it stays a small piece.",
+    "Adding to a stroke made by someone else.",
+    "Undoing your strokes while it is still your turn.",
+    "Accusing, defending yourself and lying, at any time."
+  ],
+  "forbidden": [
+    "Saying the word, or showing your card.",
+    "Writing letters or numbers in the drawing.",
+    "Saying what your stroke stands for.",
+    "Erasing a stroke made by someone else."
+  ],
   "endings": [
-    "See who gets the most fingers pointed at them.",
-    "This person did not have the right word: everyone who had it wins.",
-    "This person had the right word: those who did not have it win.",
+    "The person with the most fingers pointed at them did not have the right word: everyone who had it wins.",
+    "That person had the right word, or there is a tie: those who did not have the right word win.",
     "With 🎲, there may be no Impostor at all. So you can also vote “nobody”."
   ],
   "roles": {
     "player": {
       "name": "Player",
-      "knows": "Knows the word to draw.",
-      "goal": "find who does not have the right word."
+      "knows": "Has the right word to draw.",
+      "goal": "draw without showing too much, then find who does not have the right word."
     },
     "impostor": {
       "name": "Impostor",
-      "knows": "Has no word. Only sees the theme.",
-      "goal": "pretend to know, without being caught."
+      "knows": "Has no word, and knows it. Only sees the theme.",
+      "goal": "draw as if they had the word, without being caught."
     },
     "wrongWord": {
       "name": "Wrong word",
-      "knows": "Has a slightly different word, without knowing it.",
-      "goal": "the same as a Player, because this person feels like a Player."
+      "knows": "Has a slightly different word, but does not know it: their card says “Player”.",
+      "goal": "play like a Player. If their drawing looks odd, they may understand and hide it."
     }
   },
   "options": {
@@ -64,8 +76,8 @@
   "buttonToUndoStroke": "Undo",
   "buttonToEraseTurn": "Erase all",
   "labelOfPalette": "Color",
-  "missionOfImpostor": "The others have a word, you do not. Look at their drawings, draw a small piece and pretend. You win if the others pick the wrong person.",
-  "missionOfPlayer": "Draw a small piece of your word, without showing too much. You win if you all find who does not have the same word as the others.",
-  "taskOfTurn": "Theme: {theme}. Add a small piece to the drawing, then pass the sheet on.",
-  "taskOfVote": "Talk about it, then on 3, all point at a person who did not have the right word."
+  "missionOfImpostor": "Tell nobody that you have no word. Look at the drawing and add a small piece that goes with it. You win if the person with the most fingers pointed at them had the right word.",
+  "missionOfPlayer": "Add a small piece of your word to the drawing, without showing too much. Never say the word. You win if you all find who does not have the same word as the others.",
+  "taskOfTurn": "Theme: {theme}. Add a small piece to the drawing, then pass the sheet on. No word? Imitate the others, without saying so.",
+  "taskOfVote": "Who did not have the right word? Talk about it, then on 3, all point at someone (not yourself)."
 }

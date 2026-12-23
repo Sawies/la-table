@@ -1,16 +1,26 @@
 {
   "name": "Lightning Flags",
   "description": "Be the first to name the country. The phone stays in the middle of the table.",
-  "goal": "Recognize the country of a flag before all the others.",
+  "goal": "A flag shows up. Be the first person to say the name of the country.",
   "steps": [
-    "Put the phone in the middle of the table: everyone sees the flag.",
-    "You know it? Shout the name of the country!",
-    "Tap the name of the first person who found it: they win the points. A mistake? Tap again to correct it.",
-    "Nobody knows? Tap “+ 1 letter” to get a clue. The flag is then worth fewer points.",
-    "Still nothing? Tap “Answer”. Someone had it after all? Tap one or more names, or go to the next flag."
+    "Put the phone in the middle of the table: everyone must see the flag.",
+    "You know it? Say the name of the country out loud right away. There are no turns: everybody plays at once.",
+    "Tap the name of the first person who said the right country: they win the points. A mistake? Tap again to correct it.",
+    "Nobody knows? Tap “+ 1 letter”: a letter of the name appears, and the flag is worth fewer points. With the timer, the letters come on their own.",
+    "Still nothing? Tap “Answer”, then go to the next flag."
+  ],
+  "allowed": [
+    "Trying several countries, as many times as you like.",
+    "Giving the points to several people if they answered at the same time.",
+    "Accepting another common name of the same country, like “Holland” for “Netherlands”."
+  ],
+  "forbidden": [
+    "Looking up the answer on another phone.",
+    "Counting an answer given after the full name is shown.",
+    "Asking for a letter while someone still wants to think: agree on it together."
   ],
   "endings": [
-    "A flag is worth 1 to 3 points. The fewer letters shown, the more it is worth.",
+    "A flag is worth 1 to 3 points. The fewer letters shown, the more it is worth. An option can make the last flag count double or triple.",
     "After the last flag, the person with the most points wins."
   ],
   "options": {

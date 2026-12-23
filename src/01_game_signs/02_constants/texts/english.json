@@ -1,19 +1,32 @@
 {
   "name": "Kemps of Gestures",
   "description": "Some pairs share the same secret gesture. Find your Partner without getting caught!",
-  "goal": "Partners share the same secret gesture, two by two. They must spot each other before the others unmask them.",
+  "goal": "Two people have the same secret gesture: they are Partners, but do not know with whom. The Partners must find each other, and the others must unmask them first. There may be several pairs.",
   "steps": [
     "Everyone looks at their gesture in secret on the phone.",
-    "The phone stays in the middle. Chat normally, all together, about the topic on the screen.",
-    "While you chat, do your gesture several times, as if nothing was going on.",
-    "Spotted a pair, yours or someone else's? Say “Stop!” and tap the button.",
-    "Point at the two people: the phone says if they are a real pair.",
-    "Wrong? You cannot say “Stop!” again until the end."
+    "Put the phone in the middle. Chat all together about the topic on the screen, as usual.",
+    "While you chat, do your gesture from time to time, as if nothing was going on, and watch those of the others.",
+    "You think you spotted two people doing the same gesture? Say “Stop!”. Everyone stops talking.",
+    "Tap the button, your name, then the two people. If it is your own pair, you are one of the two.",
+    "The phone says if it is a real pair, then the chat goes on with those who are left."
+  ],
+  "allowed": [
+    "Doing your gesture whenever you like, as often as you like.",
+    "Doing someone else's gesture to spread doubt.",
+    "Saying “Stop!” whether you are a Partner or not.",
+    "Lying about what you saw."
+  ],
+  "forbidden": [
+    "Saying or describing your gesture, or showing your card.",
+    "Hiding your gesture, for example under the table: people must be able to see it.",
+    "Never doing your gesture, if you have one.",
+    "Saying “Stop!” again after you were wrong."
   ],
   "endings": [
     "You find your Partner: you both win.",
-    "You unmask another pair: you win, and that pair loses.",
-    "The round stops when every pair is found, or when only two people are left."
+    "You unmask someone else's pair: you win, and that pair loses.",
+    "You are wrong: you stay in the chat, but you can no longer say “Stop!”.",
+    "The round stops when every pair is found, when nobody can say “Stop!” any more, or when only two people are left."
   ],
   "options": {
     "countOfDuos": {
@@ -28,26 +41,26 @@
   "roles": {
     "partner": {
       "name": "Partner",
-      "knows": "Has the same gesture as someone else, without knowing who.",
-      "goal": "find their Partner before getting unmasked."
+      "knows": "Has the same gesture as someone else, but does not know who.",
+      "goal": "find their Partner before the others unmask them."
     },
     "decoy": {
       "name": "Player",
-      "knows": "Has a gesture nobody else has, to mislead everyone.",
-      "goal": "make people believe in a fake pair, and unmask the real ones."
+      "knows": "Has a gesture nobody else has, and knows it.",
+      "goal": "do their gesture to mislead everyone, and unmask the real pairs."
     },
     "withoutGesture": {
       "name": "Player",
-      "knows": "Has no gesture.",
+      "knows": "Has no gesture, and knows it.",
       "goal": "watch, and unmask the pairs."
     }
   },
   "labelOfGesture": "Your gesture",
   "withoutGesture": "None",
-  "missionOfPartner": "Someone has the same gesture as you. Do it discreetly while you chat, and look for who does it too. Found them? Say “Stop!”.",
-  "missionOfDecoy": "Nobody else has this gesture. Do it anyway to spread doubt, and look for the two people who do the same one. Found them? Say “Stop!”.",
-  "missionWithoutGesture": "You have no gesture. Watch the others and look for the two people who do the same one. Found them? Say “Stop!”.",
-  "taskOfTurn": "Chat all together and do your gesture as if nothing was going on. Spotted a pair? Say “Stop!”.",
+  "missionOfPartner": "Someone has the same gesture as you. Do it from time to time while you chat, and look for who does it too. Found them? Say “Stop!”. You win if you find your Partner, or if you unmask another pair.",
+  "missionOfDecoy": "Nobody else has this gesture. Do it from time to time anyway, to mislead the others. Look for the two people who do the same gesture, then say “Stop!”. You win if you unmask a pair.",
+  "missionWithoutGesture": "You have no gesture. Watch the others and look for the two people who do the same one. Found them? Say “Stop!”. You win if you unmask a pair.",
+  "taskOfTurn": "Chat all together and do your gesture from time to time. You see two people do the same one? Say “Stop!” and tap the button.",
   "taskOfVote": "Point at the two people who share a gesture.",
   "titleOfTalk": "Chat and watch",
   "labelOfDuosLeft": "Pairs to find: {count}",

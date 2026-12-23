@@ -16,6 +16,9 @@ export interface TextsOfTable {
   labelOfRules: string;
   labelOfGoal: string;
   labelOfSteps: string;
+  labelOfRights: string;
+  labelOfAllowed: string;
+  labelOfForbidden: string;
   labelOfEndings: string;
   labelOfRolesInPlay: string;
   labelOfCountOfRole: string;

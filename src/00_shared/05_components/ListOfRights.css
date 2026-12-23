@@ -1,0 +1,43 @@
+.list-of-rights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.list-of-rights__title {
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-bold);
+}
+
+.list-of-rights__lines {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.list-of-rights__line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.list-of-rights__picture {
+  display: flex;
+  flex: none;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-l);
+}
+
+.list-of-rights--allowed .list-of-rights__title,
+.list-of-rights--allowed .list-of-rights__picture {
+  color: var(--success-color);
+}
+
+.list-of-rights--forbidden .list-of-rights__title,
+.list-of-rights--forbidden .list-of-rights__picture {
+  color: var(--danger-color);
+}

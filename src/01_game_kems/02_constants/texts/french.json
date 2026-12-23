@@ -11,6 +11,17 @@
     "Vous avez quatre cartes de même valeur, comme quatre rois ? Faites votre signe à votre partenaire, l'air de rien.",
     "Votre partenaire voit le signe et crie « Kem's ! ». Vous pensez qu'une autre équipe a réussi ? Criez « Contre-Kem's ! »."
   ],
+  "allowed": [
+    "Prendre une carte du milieu dès que vous voulez : il n'y a pas de tour.",
+    "Faire de faux signes pour tromper les autres équipes.",
+    "Changer de signe secret entre deux distributions, à l'écart des autres."
+  ],
+  "forbidden": [
+    "Dire ou montrer vos cartes à votre partenaire.",
+    "Avoir plus de quatre cartes en main, ou prendre deux cartes à la fois.",
+    "Choisir un signe que les autres ne peuvent pas voir, comme un coup de pied sous la table.",
+    "Crier « Kem's ! » pour vos propres cartes : c'est à votre partenaire de le dire."
+  ],
   "endings": [
     "« Kem's ! » et les quatre cartes sont là : votre équipe marque un point. Sinon, elle en perd un.",
     "« Contre-Kem's ! » et l'équipe visée avait ses quatre cartes : votre équipe marque un point. Sinon, elle en perd un.",

@@ -9,6 +9,17 @@
     "Le 4 répond tout de suite et appelle quelqu'un d'autre : « Quatre citrons, un demi-citron, deux citrons ! »",
     "Tapez le rythme sur la table et accélérez."
   ],
+  "allowed": [
+    "Rappeler tout de suite la personne qui vient de vous appeler.",
+    "Regarder quelqu'un et en appeler un autre, pour tromper.",
+    "Accélérer quand vous voulez."
+  ],
+  "forbidden": [
+    "Changer l'ordre des trois morceaux, ou en oublier un.",
+    "Vous appeler vous-même.",
+    "Appeler le numéro d'une personne qui est sortie.",
+    "Souffler la réponse à quelqu'un."
+  ],
   "endings": [
     "Vous hésitez, vous bafouillez, ou vous appelez un numéro qui n'existe plus : vous perdez une vie. Chacun en a trois.",
     "Plus de vie ? Vous sortez, et votre numéro devient un piège : personne ne doit plus l'appeler.",

@@ -1,19 +1,33 @@
 {
   "name": "Suspicious Paintings",
-  "description": "Play pictures that evoke the secret word. But one Impostor does not know the word!",
-  "goal": "Everyone knows the secret word, except the Impostor. Find the Impostor with the pictures each one plays.",
+  "description": "Show paintings that go with the secret word. But one Impostor does not know the word!",
+  "goal": "Everyone has the same secret word, except the Impostor, who has nothing. Each player shows pictures that go with the word. At the end, find the Impostor.",
   "steps": [
-    "Everyone looks at the secret word in secret. The Impostor has no word.",
-    "On your turn, take the phone and choose the picture that reminds you of the word. Then put the phone in the middle: everyone sees it.",
-    "No word? Look at the pictures of the others and choose one that looks like them.",
-    "Once all the pictures are played, the phone shows the word to everyone.",
-    "In turn, explain why your pictures go with the word. The Impostor must make it up!",
-    "Vote: on 3, point at the person who seems to have lied, then tap their name.",
-    "Do you own a game with beautiful picture cards? Choose \"Our own cards\", deal 6 cards to each player, and play them on the table instead of using the phone."
+    "Everyone looks at their card in secret. It shows the secret word, or it says that you have no word: in that case, you are the Impostor.",
+    "On your turn, take the phone. Without talking, choose the picture that goes best with the word.",
+    "Show the chosen picture to the whole table, then hand the phone to the next player.",
+    "The Impostor plays like the others: they choose a picture that looks like those already played. They never play first.",
+    "Once all the pictures are played, the phone shows the word. Everyone sees it, even the Impostor.",
+    "In turn, say why your pictures go with the word. The Impostor makes up a reason.",
+    "Talk about it, then vote: on 3, all point at someone. Tap the name with the most fingers.",
+    "Did you choose “Our own cards”? Deal 6 picture cards to each player and play them on the table, face up. The phone keeps the word, the turns and the vote."
+  ],
+  "allowed": [
+    "Choosing a picture for a color, an object, a mood or a memory. Any link with the word is fine.",
+    "Choosing a picture with a subtle link, so as not to help the Impostor.",
+    "Looking at the pictures already played before you choose yours.",
+    "Once the word is shown: talking, asking questions, accusing. The Impostor may lie."
+  ],
+  "forbidden": [
+    "Until the word is shown: saying the word, giving a hint, or telling whether you have a word.",
+    "Until the word is shown: explaining a picture, yours or someone else's.",
+    "Showing your card, or the pictures you did not choose.",
+    "Voting for yourself."
   ],
   "endings": [
-    "The accused person is an Impostor: the Players win.",
-    "The accused person is a Player, or there is a tie: the Impostor wins."
+    "The accused person is an Impostor: all the Players win.",
+    "The accused person had the word: the Impostor wins.",
+    "There is a tie: nobody is accused, and the Impostor wins."
   ],
   "options": {
     "kindOfPictures": {
@@ -36,19 +50,19 @@
   "roles": {
     "player": {
       "name": "Player",
-      "knows": "Knows the secret word.",
-      "goal": "play pictures that go with the word, then find the Impostor."
+      "knows": "Has the secret word.",
+      "goal": "choose pictures that go with the word, without making it too easy, then find the Impostor."
     },
     "impostor": {
       "name": "Impostor",
-      "knows": "Has no word, and knows it.",
-      "goal": "play pictures that look like those of the others, then make up an explanation."
+      "knows": "Has no word, and knows it. The others do not know who it is.",
+      "goal": "act as if they had the word, then make up an explanation."
     }
   },
-  "taskOfTurn": "Choose the picture that reminds you the most of the word. No word? Imitate the pictures of the others.",
-  "taskOfVote": "Who made up their explanation? On 3, point at someone, then tap the name with the most fingers.",
-  "missionOfPlayer": "Choose pictures that evoke your word. At the end, explain your choices and look for who makes it up. You win if an Impostor is accused.",
-  "missionOfImpostor": "Imitate the pictures of the others. At the end, you will be told the word: make up an explanation. You win if someone else is accused.",
+  "taskOfTurn": "You have the word? Choose the picture that goes best with it. No word? Choose a picture that looks like those of the others. Either way, say nothing.",
+  "taskOfVote": "Who made up their explanation? Talk about it, then on 3, all point at someone (not yourself). Tap the name with the most fingers.",
+  "missionOfPlayer": "Choose pictures that go with your word. Do not say the word, and explain nothing for now. When the phone shows the word, explain your choices and look for who is making it up. You win if an Impostor is accused.",
+  "missionOfImpostor": "Tell nobody that you have no word. Choose pictures that look like those of the others. When the phone shows the word, make up why your pictures go with it. You win if a Player is accused, or if there is a tie.",
   "labelOfProgress": "Picture {lap} / {countOfLaps}",
   "labelOfPicture": "Picture {position}",
   "labelOfHand": "Choose a picture",
@@ -56,13 +70,13 @@
   "buttonToPlayPicture": "Play this picture",
   "labelToChoosePicture": "Tap a picture",
   "titleOfOwnCard": "Play one of your cards",
-  "lineOfOwnCard": "Choose a card from your hand that goes with the word, and put it in front of you, face up. No word? Imitate the cards of the others.",
+  "lineOfOwnCard": "You have the word? Choose the card from your hand that goes best with it. No word? Choose a card that looks like those of the others. Put it in front of you, face up, without a word.",
   "buttonAfterOwnCard": "Card played",
   "titleOfPicturePlayed": "The picture of {name}",
-  "hintOfPicturePlayed": "Show it to everyone",
+  "hintOfPicturePlayed": "Show it to all, explain nothing",
   "titleOfExplanation": "{name}, explain!",
   "labelOfWordRevealed": "The word was: {word}",
-  "lineOfExplanation": "Why do these pictures go with the word?",
+  "lineOfExplanation": "Say why you chose these pictures. The others may ask you questions.",
   "buttonToAccuse": "Accuse {name}",
   "buttonForTie": "Tie: nobody is accused",
   "titleWhenPlayersWin": "🏆 Impostor caught!",

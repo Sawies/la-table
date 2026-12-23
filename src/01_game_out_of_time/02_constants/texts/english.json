@@ -1,13 +1,26 @@
 {
   "name": "Say It, Mime It",
   "description": "Two teams, a clock, and always the same words: first you talk, then one single word, then you mime.",
-  "goal": "Make your team guess as many words as possible before the clock runs out.",
+  "goal": "Two teams play against each other. Make your team guess as many words as possible before the clock runs out. In each round, the words are the same, but the rule is harder.",
   "steps": [
-    "Make two teams. The phone goes from one team to the other, one person at a time.",
-    "You have the phone: make your team guess the word. Got it? Tap “Got it!” and a new word comes. Too hard? Tap “Skip”, it will come back later.",
-    "The clock is over: check the words found, then give the phone to the other team.",
-    "Once every word is found, the round is over. The next one uses the very same words, with a harder rule!",
-    "Round 1: talk freely. Round 2: one single word. Round 3: mime without a sound. Remember the words, they come back!"
+    "The phone makes two teams. They play one after the other, and only one person holds the phone at a time.",
+    "You have the phone? Start the clock and make your team guess the word on the screen, without showing it.",
+    "Your team got it? Tap “Got it!”. Too hard? Tap “Skip”: the word will come back later. Either way, a new word comes.",
+    "The clock is over: correct the list if needed, then give the phone to the other team.",
+    "Every word is found? The round is over. The next one uses the very same words.",
+    "Round 1: talk freely. Round 2: say one single word. Round 3: mime in silence. Round 4, as an option: only make noises."
+  ],
+  "allowed": [
+    "For those who guess: trying as many answers as they like.",
+    "Skipping a word, as many times as you like.",
+    "In round 1: talking and making gestures at the same time."
+  ],
+  "forbidden": [
+    "Saying the word, a part of it, a word of the same family or its translation.",
+    "Spelling the word, or saying which letter it starts with.",
+    "In round 2: adding a gesture or a second word.",
+    "In round 3: talking, making a noise or shaping the words with your lips.",
+    "For the other team: answering, or looking at the screen."
   ],
   "endings": [
     "Each word found gives 1 point to the team, in every round.",
@@ -31,22 +44,22 @@
   "rounds": [
     {
       "title": "Talk!",
-      "rule": "Say anything you want to make them guess the word, except the word itself or a word of the same family.",
+      "rule": "Make them guess the word by talking as much as you like. Forbidden: saying the word, a word of the same family or its translation.",
       "reminder": "Talk, but never say the word"
     },
     {
       "title": "One word!",
-      "rule": "The words are the same as before. But this time, you may only say one single word. Choose it well!",
+      "rule": "The words are the same as before. This time, say one single word, without any gesture. Choose it well!",
       "reminder": "Say one single word"
     },
     {
       "title": "Mime!",
-      "rule": "Still the same words. This time, not a sound: make them guess with gestures only.",
+      "rule": "Still the same words. This time, make them guess with gestures. Forbidden: talking or making a noise.",
       "reminder": "Mime, without a sound"
     },
     {
       "title": "Noises!",
-      "rule": "The same words again! Do not move, do not talk: make them guess with noises only.",
+      "rule": "The same words again. This time, make them guess with noises. Forbidden: talking or making a gesture.",
       "reminder": "Noises only"
     }
   ],

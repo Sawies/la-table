@@ -9,6 +9,17 @@
     "Number 4 answers right away and calls someone else: “Four lemons, half a lemon, two lemons!”",
     "Tap the beat on the table and speed up."
   ],
+  "allowed": [
+    "Calling back right away the person who has just called you.",
+    "Looking at someone and calling another person, to trick them.",
+    "Speeding up whenever you like."
+  ],
+  "forbidden": [
+    "Changing the order of the three parts, or forgetting one.",
+    "Calling yourself.",
+    "Calling the number of a person who is out.",
+    "Whispering the answer to someone."
+  ],
   "endings": [
     "You hesitate, you stumble, or you call a number that is out: you lose a life. Everyone has three.",
     "No life left? You are out, and your number becomes a trap: nobody may call it any more.",

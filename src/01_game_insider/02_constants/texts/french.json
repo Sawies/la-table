@@ -1,30 +1,41 @@
 {
   "name": "Le Souffleur",
   "description": "Trouvez le mot secret en posant des questions. Mais un Intrus le connaît déjà !",
-  "goal": "D'abord, trouver le mot secret tous ensemble. Ensuite, trouver l'Intrus : la personne qui connaissait déjà le mot.",
+  "goal": "D'abord, trouvez le mot secret tous ensemble, en posant des questions au Maître du jeu. Ensuite, trouvez l'Intrus : la personne qui connaissait déjà le mot et vous aidait en cachette.",
   "steps": [
-    "Chacun regarde son rôle en cachette sur le téléphone.",
-    "Le Maître du jeu dit à tous que c'est lui. Il connaît le mot secret.",
-    "Posez-lui autant de questions que vous voulez, dans l'ordre que vous voulez. Exemple : « Est-ce que ça se mange ? » Il répond seulement : oui, non ou je ne sais pas.",
-    "Quelqu'un dit le bon mot ? Les questions sont finies.",
+    "Chacun regarde son rôle en cachette. Le Maître du jeu et l'Intrus voient le mot secret, les Joueurs non.",
+    "Le Maître du jeu dit à tous que c'est lui. L'Intrus, lui, ne dit rien.",
+    "Posez vos questions au Maître du jeu, sans ordre ni limite. Exemple : « Est-ce que ça se mange ? » Il répond seulement : oui, non ou je ne sais pas.",
+    "Vous croyez avoir trouvé ? Dites le mot. S'il est juste, les questions sont finies.",
     "Discutez : qui connaissait déjà le mot ? À 3, montrez tous quelqu'un du doigt.",
     "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
+  "allowed": [
+    "Poser autant de questions que vous voulez, et proposer autant de mots que vous voulez.",
+    "Pour l'Intrus : poser des questions qui aident, mentir, et même dire le mot lui-même. Mais c'est risqué !",
+    "Pour le Maître du jeu : discuter et voter comme tout le monde à la fin."
+  ],
+  "forbidden": [
+    "Poser une question qui ne se répond pas par oui ou non, comme « C'est de quelle couleur ? ».",
+    "Pour le Maître du jeu : mentir, ou aider avec un indice, un geste ou une grimace.",
+    "Montrer votre carte, ou dire que vous connaissez déjà le mot.",
+    "Voter pour le Maître du jeu ou pour vous-même."
+  ],
   "endings": [
-    "Vous abandonnez sans trouver le mot : tout le monde perd.",
-    "Le mot est trouvé et l'Intrus aussi : tous les autres gagnent.",
-    "Le mot est trouvé, mais pas l'Intrus : l'Intrus gagne.",
-    "Avec 🎲, il n'y a peut-être aucun Intrus. Vous pouvez donc voter « personne »."
+    "Vous abandonnez sans trouver le mot : tout le monde perd, même l'Intrus.",
+    "Le mot est trouvé, et la personne la plus montrée est l'Intrus : tous les autres gagnent.",
+    "Le mot est trouvé, mais la personne la plus montrée n'est pas l'Intrus, ou il y a égalité : l'Intrus gagne.",
+    "Avec 🎲, il n'y a peut-être aucun Intrus. Vous pouvez donc aussi voter « personne »."
   ],
   "roles": {
     "master": {
       "name": "Maître du jeu",
       "knows": "Connaît le mot. Tout le monde sait qui c'est.",
-      "goal": "répondre aux questions pour faire trouver le mot."
+      "goal": "répondre aux questions, sans mentir, pour faire trouver le mot."
     },
     "insider": {
       "name": "Intrus",
-      "knows": "Connaît le mot, mais personne ne le sait.",
+      "knows": "Connaît le mot, mais personne ne sait qui c'est.",
       "goal": "aider à trouver le mot sans se faire démasquer."
     },
     "player": {
@@ -39,9 +50,9 @@
       "values": ["0", "1", "2", "🎲 0 à 2"]
     }
   },
-  "missionOfMaster": "Dis à tous que tu es le Maître du jeu. Réponds aux questions par : oui, non ou je ne sais pas. Tu gagnes avec les Joueurs.",
-  "missionOfInsider": "Aide les autres à trouver le mot, sans montrer que tu le connais. Tu gagnes si le mot est trouvé et si personne ne te démasque.",
-  "missionOfPlayer": "Pose des questions pour trouver le mot. Ensuite, cherche l'Intrus : il connaissait déjà le mot. Tu gagnes si vous trouvez les deux.",
+  "missionOfMaster": "Dis à tous que tu es le Maître du jeu. Réponds aux questions seulement par : oui, non ou je ne sais pas. Ne mens pas et n'aide pas. Tu gagnes avec les Joueurs.",
+  "missionOfInsider": "Ne dis à personne que tu connais le mot. Pose des questions qui aident les autres à le trouver. Tu gagnes si le mot est trouvé et si personne ne te démasque.",
+  "missionOfPlayer": "Pose au Maître du jeu des questions qui se répondent par oui ou non, pour trouver le mot. Ensuite, cherche l'Intrus : il connaissait déjà le mot. Tu gagnes si vous trouvez les deux.",
   "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot. Tu gagnes si vous trouvez le mot.",
   "taskOfTurn": "Le Maître du jeu se montre. Posez-lui vos questions, sans ordre ni limite, pour trouver le mot. Il répond seulement : oui, non ou je ne sais pas.",
   "taskOfVote": "Mot trouvé ? Discutez, puis à 3, montrez tous du doigt la personne qui connaissait déjà le mot : l'Intrus. Si vous abandonnez sans trouver le mot, tout le monde perd.",

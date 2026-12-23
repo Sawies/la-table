@@ -1,17 +1,29 @@
 {
   "name": "The Sleepy Wink",
   "description": "The Sandman puts people to sleep with a wink. Unmask them before everyone nods off! Best with 6 or more.",
-  "goal": "Someone is the Sandman: their wink sends you to sleep. Find out who before everybody is asleep.",
+  "goal": "One person is the Sandman: when they wink at someone, that person falls asleep. Find out who it is before everybody is asleep. There may be two of them.",
   "steps": [
-    "Everyone looks at their role in secret on the phone.",
-    "Sit in a circle, the phone in the middle. Chat about the topic on the screen and look each other in the eye. No staring at the floor!",
-    "Someone winks at you? Count to 5 in your head, then say “I am falling asleep”. Do not say who it was!",
-    "Tap the name of the person who falls asleep. They stop talking and cannot accuse.",
-    "You know who it is? Say “I accuse!” and tap the button.",
-    "Wrong? You fall asleep too."
+    "Everyone looks at their role in secret on the phone, and keeps it to themselves.",
+    "Sit in a circle, the phone in the middle. Chat about the topic on the screen and look each other in the eye.",
+    "Someone winks at you? Count to 5 in your head, then say “I am falling asleep”. Tap your name on the phone.",
+    "You think you know who is winking? Say “I accuse!” and tap the button. With the option “Two together”, a second person must accuse with you.",
+    "It is the right person: they leave the game. It is not: those who accused fall asleep."
+  ],
+  "allowed": [
+    "Lying about your role.",
+    "Asking “Who accuses with me?”, without saying who you have in mind.",
+    "Accusing even if you are not sure. But if you are wrong, you fall asleep.",
+    "Accusing while you count to 5."
+  ],
+  "forbidden": [
+    "Winking if you are not the Sandman.",
+    "Staring at the floor, closing your eyes or looking away to protect yourself.",
+    "Saying who winked at you.",
+    "Once asleep: talking, accusing or helping with a gesture.",
+    "For the Sandman: winking at several people at once."
   ],
   "endings": [
-    "Every Sandman is unmasked: the Players win, even the sleeping ones.",
+    "Every Sandman is unmasked: all the Players win, even the sleeping ones.",
     "Only one Player is still awake: the Sandmen win."
   ],
   "options": {
@@ -27,21 +39,21 @@
   "roles": {
     "sandman": {
       "name": "Sandman",
-      "knows": "Puts one person to sleep with a wink. Never falls asleep from a wink.",
+      "knows": "Puts one person at a time to sleep with a wink. Never falls asleep from a wink.",
       "goal": "put everyone to sleep without being seen."
     },
     "player": {
       "name": "Player",
-      "knows": "Falls asleep when someone winks at them.",
-      "goal": "see who is winking, and accuse them."
+      "knows": "Has no power. Falls asleep when someone winks at them.",
+      "goal": "see who is winking, and accuse that person."
     }
   },
   "labelOfPower": "Your power",
   "powerOfSandman": "Wink",
   "powerOfPlayer": "None",
-  "missionOfSandman": "Wink at one person at a time, when nobody else is looking. If someone winks at you, do not fall asleep: they are another Sandman!",
-  "missionOfPlayer": "Look the others in the eye. Someone winked at you? Count to 5, then say “I am falling asleep”. Saw who does it? Say “I accuse!”. Never wink yourself.",
-  "taskOfTurn": "Chat and look each other in the eye. Someone winked at you? Count to 5, then fall asleep.",
+  "missionOfSandman": "Wink at one person at a time, when the others are not looking. Someone winks at you? Do not fall asleep: they are another Sandman. You win when only one Player is still awake.",
+  "missionOfPlayer": "Never wink. Someone winks at you? Count to 5, then say “I am falling asleep”, without saying who it was. You saw someone wink? Say “I accuse!”. You win if every Sandman is unmasked.",
+  "taskOfTurn": "Chat and look each other in the eye. Someone winked at you? Count to 5, say “I am falling asleep”, then tap your name.",
   "taskOfVote": "Point at the person who is winking.",
   "titleOfTalk": "Keep your eyes open",
   "labelOfAwake": "Awake: {count}",

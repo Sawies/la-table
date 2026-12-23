@@ -14,6 +14,8 @@ export interface TextsOfGame {
   description: string;
   goal: string;
   steps: string[];
+  allowed: string[];
+  forbidden: string[];
   endings: string[];
   options: Record<string, TextsOfOption>;
 }

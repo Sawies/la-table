@@ -1,19 +1,33 @@
 {
   "name": "Tableaux Suspects",
-  "description": "Posez des images qui font penser au mot secret. Mais un Intrus ne connaît pas le mot !",
-  "goal": "Tout le monde connaît le mot secret, sauf l'Intrus. Trouvez l'Intrus grâce aux images que chacun pose.",
+  "description": "Montrez des tableaux qui vont avec le mot secret. Mais un Intrus ne connaît pas le mot !",
+  "goal": "Tout le monde a le même mot secret, sauf l'Intrus, qui n'a rien. Chacun montre des images qui vont avec le mot. À la fin, trouvez l'Intrus.",
   "steps": [
-    "Chacun regarde le mot secret en cachette. L'Intrus, lui, n'a pas de mot.",
-    "À ton tour, prends le téléphone et choisis l'image qui te fait penser au mot. Pose ensuite le téléphone au milieu : tout le monde la voit.",
-    "Pas de mot ? Regarde les images des autres et choisis-en une qui leur ressemble.",
-    "Quand toutes les images sont posées, le téléphone montre le mot à tout le monde.",
-    "Chacun son tour, explique pourquoi tes images vont avec le mot. L'Intrus doit inventer !",
-    "Votez : à 3, montrez du doigt la personne qui a l'air d'avoir menti, puis touchez son prénom.",
-    "Vous avez un jeu avec de belles cartes illustrées ? Choisissez « Nos vraies cartes », donnez 6 cartes à chacun, et posez-les sur la table au lieu d'utiliser le téléphone."
+    "Chacun regarde sa carte en cachette. Elle montre le mot secret, ou bien elle dit que vous n'avez pas de mot : dans ce cas, vous êtes l'Intrus.",
+    "À votre tour, prenez le téléphone. Choisissez, sans parler, l'image qui va le mieux avec le mot.",
+    "Montrez l'image choisie à toute la table, puis donnez le téléphone au suivant.",
+    "L'Intrus joue comme les autres : il choisit une image qui ressemble à celles déjà posées. Il ne joue jamais en premier.",
+    "Quand toutes les images sont posées, le téléphone affiche le mot. Tout le monde le voit, même l'Intrus.",
+    "Chacun son tour, dites pourquoi vos images vont avec le mot. L'Intrus invente une raison.",
+    "Discutez, puis votez : à 3, montrez tous quelqu'un du doigt. Touchez le prénom le plus montré.",
+    "Vous avez choisi « Nos vraies cartes » ? Donnez 6 cartes illustrées à chacun et posez-les sur la table, face visible. Le téléphone garde le mot, les tours et le vote."
+  ],
+  "allowed": [
+    "Choisir une image pour une couleur, un objet, une ambiance ou un souvenir. Tout lien avec le mot est bon.",
+    "Choisir une image au lien discret, pour ne pas aider l'Intrus.",
+    "Regarder les images déjà posées avant de choisir la vôtre.",
+    "Une fois le mot affiché : parler, poser des questions, accuser. L'Intrus peut mentir."
+  ],
+  "forbidden": [
+    "Tant que le mot n'est pas affiché : dire le mot, donner un indice, ou dire si vous avez un mot.",
+    "Tant que le mot n'est pas affiché : expliquer une image, la vôtre ou celle d'un autre.",
+    "Montrer votre carte, ou les images que vous n'avez pas choisies.",
+    "Voter pour vous-même."
   ],
   "endings": [
-    "La personne accusée est un Intrus : les Joueurs gagnent.",
-    "La personne accusée est un Joueur, ou il y a égalité : l'Intrus gagne."
+    "La personne accusée est un Intrus : tous les Joueurs gagnent.",
+    "La personne accusée avait le mot : l'Intrus gagne.",
+    "Il y a égalité : personne n'est accusé, et l'Intrus gagne."
   ],
   "options": {
     "kindOfPictures": {
@@ -36,19 +50,19 @@
   "roles": {
     "player": {
       "name": "Joueur",
-      "knows": "Connaît le mot secret.",
-      "goal": "poser des images qui vont avec le mot, puis trouver l'Intrus."
+      "knows": "A le mot secret.",
+      "goal": "choisir des images qui vont avec le mot, sans le rendre trop facile, puis trouver l'Intrus."
     },
     "impostor": {
       "name": "Intrus",
-      "knows": "N'a pas de mot, et le sait.",
-      "goal": "poser des images qui ressemblent à celles des autres, puis inventer une explication."
+      "knows": "N'a pas de mot, et le sait. Les autres ne savent pas qui c'est.",
+      "goal": "faire comme s'il avait le mot, puis inventer une explication."
     }
   },
-  "taskOfTurn": "Choisis l'image qui te fait le plus penser au mot. Pas de mot ? Imite les images des autres.",
-  "taskOfVote": "Qui a inventé son explication ? À 3, montrez quelqu'un du doigt, puis touchez le prénom le plus montré.",
-  "missionOfPlayer": "Choisis des images qui font penser à ton mot. À la fin, explique tes choix et cherche qui invente. Tu gagnes si un Intrus est accusé.",
-  "missionOfImpostor": "Imite les images des autres. À la fin, on te dira le mot : invente une explication. Tu gagnes si on accuse quelqu'un d'autre.",
+  "taskOfTurn": "Tu as le mot ? Choisis l'image qui va le mieux avec. Pas de mot ? Choisis une image qui ressemble à celles des autres. Dans les deux cas, ne dis rien.",
+  "taskOfVote": "Qui a inventé son explication ? Discutez, puis à 3, montrez tous quelqu'un du doigt (pas vous-même). Touchez le prénom le plus montré.",
+  "missionOfPlayer": "Choisis des images qui vont avec ton mot. Ne dis pas le mot et n'explique rien pour l'instant. Quand le téléphone affichera le mot, explique tes choix et cherche qui invente. Tu gagnes si un Intrus est accusé.",
+  "missionOfImpostor": "Ne dis à personne que tu n'as pas de mot. Choisis des images qui ressemblent à celles des autres. Quand le téléphone affichera le mot, invente pourquoi tes images vont avec. Tu gagnes si un Joueur est accusé, ou s'il y a égalité.",
   "labelOfProgress": "Image {lap} / {countOfLaps}",
   "labelOfPicture": "Image {position}",
   "labelOfHand": "Choisis une image",
@@ -56,13 +70,13 @@
   "buttonToPlayPicture": "Poser cette image",
   "labelToChoosePicture": "Touche une image",
   "titleOfOwnCard": "Pose une de tes cartes",
-  "lineOfOwnCard": "Choisis dans ta main une carte qui va avec le mot, et pose-la devant toi, face visible. Pas de mot ? Imite les cartes des autres.",
+  "lineOfOwnCard": "Tu as le mot ? Choisis dans ta main la carte qui va le mieux avec. Pas de mot ? Choisis une carte qui ressemble à celles des autres. Pose-la devant toi, face visible, sans rien dire.",
   "buttonAfterOwnCard": "Carte posée",
   "titleOfPicturePlayed": "L'image de {name}",
-  "hintOfPicturePlayed": "Montre-la à tout le monde",
+  "hintOfPicturePlayed": "Montre-la à tous, sans rien expliquer",
   "titleOfExplanation": "{name}, explique !",
   "labelOfWordRevealed": "Le mot était : {word}",
-  "lineOfExplanation": "Pourquoi ces images vont-elles avec le mot ?",
+  "lineOfExplanation": "Dis pourquoi tu as choisi ces images. Les autres peuvent te poser des questions.",
   "buttonToAccuse": "Accuser {name}",
   "buttonForTie": "Égalité : personne n'est accusé",
   "titleWhenPlayersWin": "🏆 Intrus démasqué !",

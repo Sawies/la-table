@@ -1,35 +1,47 @@
 {
   "name": "Le Pinceau Menteur",
   "description": "Dessinez tous le même mot, chacun son tour. Mais un Intrus ne connaît pas le mot !",
-  "goal": "Vous dessinez tous le même mot, sauf une ou plusieurs personnes. Trouvez qui n'a pas le bon mot !",
+  "goal": "Vous faites un seul dessin, tous ensemble, d'un mot secret. Mais l'Intrus n'a pas de mot, et quelqu'un a peut-être un faux mot. Trouvez qui n'avait pas le bon mot.",
   "steps": [
-    "Chacun regarde son mot en cachette sur le téléphone. L'Intrus, lui, n'a pas de mot.",
-    "Chacun son tour, ajoutez un petit bout au même dessin.",
-    "Montrez que vous connaissez le mot, mais ne dessinez pas trop bien : sinon l'Intrus va deviner !",
-    "Tout le monde a dessiné ? Discutez : qui n'avait pas le bon mot ? À 3, montrez tous quelqu'un du doigt.",
+    "Chacun regarde sa carte en cachette. Tout le monde voit le thème, par exemple « Animaux ». Presque tout le monde voit aussi le mot à dessiner.",
+    "L'Intrus n'a pas de mot, et il le sait. La personne au Faux mot a un mot un peu différent, et elle ne le sait pas : sa carte ressemble à toutes les autres.",
+    "Chacun son tour, ajoutez un petit bout au même dessin, sur le téléphone ou sur une feuille.",
+    "Montrez que vous connaissez le mot, mais dessinez peu : un dessin trop clair donne le mot à l'Intrus.",
+    "Tout le monde a dessiné ? Discutez, puis à 3, montrez tous quelqu'un du doigt.",
     "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
+  "allowed": [
+    "Faire un ou plusieurs traits à votre tour, tant que cela reste un petit bout.",
+    "Compléter le trait de quelqu'un d'autre.",
+    "Annuler vos traits tant que c'est votre tour.",
+    "Accuser, vous défendre et mentir, à tout moment."
+  ],
+  "forbidden": [
+    "Dire le mot, ou montrer votre carte.",
+    "Écrire des lettres ou des chiffres dans le dessin.",
+    "Dire ce que représente votre trait.",
+    "Effacer le trait de quelqu'un d'autre."
+  ],
   "endings": [
-    "Regardez qui est le plus montré du doigt.",
-    "Cette personne n'avait pas le bon mot : tous ceux qui avaient le bon mot gagnent.",
-    "Cette personne avait le bon mot : ceux qui ne l'avaient pas gagnent.",
-    "Avec 🎲, il n'y a peut-être aucun Intrus. Vous pouvez donc voter « personne »."
+    "La personne la plus montrée du doigt n'avait pas le bon mot : tous ceux qui l'avaient gagnent.",
+    "La personne la plus montrée avait le bon mot, ou il y a égalité : ceux qui n'avaient pas le bon mot gagnent.",
+    "Avec 🎲, il n'y a peut-être aucun Intrus. Vous pouvez donc aussi voter « personne »."
   ],
   "roles": {
     "player": {
       "name": "Joueur",
-      "knows": "Connaît le mot à dessiner.",
-      "goal": "trouver qui n'a pas le bon mot."
+      "knows": "A le bon mot à dessiner.",
+      "goal": "dessiner sans trop en montrer, puis trouver qui n'a pas le bon mot."
     },
     "impostor": {
       "name": "Intrus",
-      "knows": "N'a pas de mot. Voit seulement le thème.",
-      "goal": "faire semblant de savoir, sans se faire démasquer."
+      "knows": "N'a pas de mot, et le sait. Voit seulement le thème.",
+      "goal": "dessiner comme s'il avait le mot, sans se faire démasquer."
     },
     "wrongWord": {
       "name": "Faux mot",
-      "knows": "A un mot un peu différent, sans le savoir.",
-      "goal": "le même qu'un Joueur, car cette personne se croit Joueur."
+      "knows": "A un mot un peu différent, mais ne le sait pas : sa carte dit « Joueur ».",
+      "goal": "jouer comme un Joueur. Si son dessin semble bizarre, elle peut comprendre et se cacher."
     }
   },
   "options": {
@@ -64,8 +76,8 @@
   "buttonToUndoStroke": "Annuler",
   "buttonToEraseTurn": "Tout effacer",
   "labelOfPalette": "Couleur",
-  "missionOfImpostor": "Les autres ont un mot, pas toi. Regarde leurs dessins, dessine un petit bout et fais semblant. Tu gagnes si les autres se trompent de personne.",
-  "missionOfPlayer": "Dessine un petit bout de ton mot, sans trop en montrer. Tu gagnes si vous trouvez qui n'a pas le même mot que les autres.",
-  "taskOfTurn": "Thème : {theme}. Ajoute un petit bout au dessin, puis passe la feuille au suivant.",
-  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt une personne qui n'avait pas le bon mot."
+  "missionOfImpostor": "Ne dis à personne que tu n'as pas de mot. Regarde le dessin et ajoute un petit bout qui va avec. Tu gagnes si la personne la plus montrée du doigt avait le bon mot.",
+  "missionOfPlayer": "Ajoute un petit bout de ton mot au dessin, sans trop en montrer. Ne dis jamais le mot. Tu gagnes si vous trouvez qui n'a pas le même mot que les autres.",
+  "taskOfTurn": "Thème : {theme}. Ajoute un petit bout au dessin, puis passe la feuille au suivant. Pas de mot ? Imite les autres, sans le dire.",
+  "taskOfVote": "Qui n'avait pas le bon mot ? Discutez, puis à 3, montrez tous quelqu'un du doigt (pas vous-même)."
 }

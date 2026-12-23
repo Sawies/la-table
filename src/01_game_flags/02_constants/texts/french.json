@@ -1,16 +1,26 @@
 {
   "name": "Drapeaux Éclair",
   "description": "Soyez le premier à nommer le pays. Le téléphone reste au milieu de la table.",
-  "goal": "Reconnaître le pays d'un drapeau avant tous les autres.",
+  "goal": "Un drapeau s'affiche. Soyez la première personne à dire le nom du pays.",
   "steps": [
-    "Posez le téléphone au milieu de la table : tout le monde voit le drapeau.",
-    "Vous savez ? Criez le nom du pays !",
-    "Touchez le prénom de la première personne qui a trouvé : elle gagne les points. Une erreur ? Touchez encore pour corriger.",
-    "Personne ne sait ? Touchez « + 1 lettre » pour avoir un indice. Le drapeau vaut alors moins de points.",
-    "Toujours rien ? Touchez « Réponse ». Quelqu'un l'avait quand même ? Touchez un ou plusieurs prénoms, sinon passez au drapeau suivant."
+    "Posez le téléphone au milieu de la table : tout le monde doit voir le drapeau.",
+    "Vous savez ? Dites tout de suite le nom du pays à voix haute. Il n'y a pas de tour : tout le monde joue en même temps.",
+    "Touchez le prénom de la première personne qui a dit le bon pays : elle gagne les points. Une erreur ? Touchez encore pour corriger.",
+    "Personne ne sait ? Touchez « + 1 lettre » : une lettre du nom apparaît, et le drapeau vaut moins de points. Avec le chrono, les lettres arrivent toutes seules.",
+    "Toujours rien ? Touchez « Réponse », puis passez au drapeau suivant."
+  ],
+  "allowed": [
+    "Proposer plusieurs pays, autant de fois que vous voulez.",
+    "Donner les points à plusieurs personnes si elles ont répondu en même temps.",
+    "Accepter un autre nom courant du même pays, comme « Hollande » pour « Pays-Bas »."
+  ],
+  "forbidden": [
+    "Chercher la réponse sur un autre téléphone.",
+    "Compter une réponse donnée après l'affichage du nom complet.",
+    "Demander une lettre si quelqu'un veut encore réfléchir : mettez-vous d'accord."
   ],
   "endings": [
-    "Un drapeau rapporte de 1 à 3 points. Moins il y a de lettres montrées, plus il rapporte.",
+    "Un drapeau rapporte de 1 à 3 points. Moins il y a de lettres montrées, plus il rapporte. Une option peut faire compter double ou triple le dernier drapeau.",
     "Après le dernier drapeau, la personne qui a le plus de points gagne."
   ],
   "options": {

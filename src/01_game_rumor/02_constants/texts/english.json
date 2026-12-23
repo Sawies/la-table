@@ -1,18 +1,29 @@
 {
   "name": "The Wild Rumor",
   "description": "Everyone secretly adds a bit of absurd gossip about someone. That person must find who said what!",
-  "goal": "Make up a ridiculous rumor about the star of the turn together, without being caught by them.",
+  "goal": "Together, you make up a ridiculous rumor about one person: the star. Everyone picks a piece of it in secret. The star must guess who picked what.",
   "steps": [
-    "Each turn, one person is the star: the rumor is about them. They do not touch the phone.",
-    "The others pass the phone around. Each one secretly picks a bit of the story, without seeing the bits of the others.",
-    "The star takes the phone and reads the rumor out loud, like the evening news. Keep a straight face!",
-    "For each bit, the star points at the person who picked it, or so they think. You are allowed to lie.",
-    "The phone tells the truth, then someone else becomes the star."
+    "The phone names the star of the turn. They do not touch the phone for now.",
+    "The others pass the phone around. Each one picks a piece of the story in secret, then hides the screen. Nobody sees the pieces of the others.",
+    "The star takes the phone and reads the whole rumor out loud, like on television.",
+    "The pieces come back one by one. For each one, the star taps the name of the person who, they think, picked it.",
+    "The phone tells the truth and counts the points. Then someone else becomes the star."
+  ],
+  "allowed": [
+    "For the star: asking questions, and taking their time before answering.",
+    "For the others: lying, accusing an innocent person, or pretending to laugh.",
+    "Picking a piece that sounds like someone else."
+  ],
+  "forbidden": [
+    "Saying or showing which piece you picked before the truth comes out.",
+    "For the star: looking at the screen while the others pick.",
+    "Mocking to hurt: the rumor is false, and must make the star laugh too."
   ],
   "endings": [
-    "The star wins 1 point for each person caught.",
-    "If the star is wrong about your bit, you win 1 point instead.",
-    "Once everyone has been the star, the person with the most points wins."
+    "The star finds who picked a piece: they win 1 point.",
+    "The star is wrong about your piece: you win 1 point.",
+    "Once everyone has been the star, the person with the most points wins.",
+    "With more than 9 players, a few people do not write in each turn: the phone picks them at random."
   ],
   "options": {
     "countOfLaps": {

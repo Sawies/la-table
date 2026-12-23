@@ -1,17 +1,28 @@
 {
   "name": "Vise l'Idée",
   "description": "Un seul indice pour faire viser juste toute la table. Êtes-vous vraiment sur la même longueur d'onde ?",
-  "goal": "Faire deviner à toute la table l'endroit exact d'une cible cachée, avec un seul indice. Vous jouez tous ensemble !",
+  "goal": "Une seule personne sait où se cache la cible sur une ligne. Avec un seul indice, elle doit guider toute la table jusqu'au bon endroit. Vous jouez tous ensemble, dans la même équipe.",
   "steps": [
-    "Le téléphone montre à une seule personne une ligne entre deux contraires, par exemple « Froid » et « Chaud », avec une cible cachée quelque part dessus.",
-    "Cette personne donne à voix haute un seul indice qui tombe pile à l'endroit de la cible. Exemple : la cible est presque tout à droite, vers « Chaud » ? Dites « Un volcan ».",
-    "Elle cache la cible, puis pose le téléphone au milieu de la table. Maintenant, elle se tait !",
-    "Les autres discutent et font glisser l'aiguille à l'endroit où ils imaginent la cible.",
-    "Découvrez la cible, comptez les points, puis passez le téléphone à la personne suivante."
+    "Une personne prend le téléphone, sans le montrer. Elle voit une ligne entre deux contraires, par exemple « Froid » à gauche et « Chaud » à droite, et une cible quelque part dessus.",
+    "Elle dit à voix haute un seul indice, qui se place au même endroit que la cible. Exemple : la cible est presque tout à droite, vers « Chaud » ? Elle dit « Un volcan ».",
+    "Elle touche « Cacher la cible », puis pose le téléphone au milieu de la table.",
+    "Les autres discutent et font glisser l'aiguille là où ils pensent que se cache la cible.",
+    "Quand ils sont d'accord, ils découvrent la cible et le téléphone compte les points. Le téléphone passe ensuite à la personne suivante."
+  ],
+  "allowed": [
+    "Donner comme indice un objet, une personne, un film, un souvenir : ce que vous voulez.",
+    "Demander une autre ligne si aucune idée ne vient.",
+    "Pour ceux qui devinent : discuter autant qu'ils veulent, à voix haute."
+  ],
+  "forbidden": [
+    "Donner plusieurs indices, ou expliquer le vôtre avant la fin.",
+    "Dire un chiffre ou un endroit, comme « au milieu » ou « presque à droite ».",
+    "Utiliser les mots écrits au bout de la ligne.",
+    "Une fois l'indice donné : parler, faire des gestes ou des grimaces."
   ],
   "endings": [
     "Plus l'aiguille est près du centre de la cible, plus vous marquez : 4, 3, 2 ou 0 points.",
-    "Tous les points vont à la table. À la fin, le téléphone vous dit si vous êtes télépathes… ou pas du tout.",
+    "Tous les points vont à la table : vous gagnez ou perdez ensemble. À la fin, le téléphone vous donne son verdict.",
     "Il montre aussi qui a donné les meilleurs indices."
   ],
   "options": {

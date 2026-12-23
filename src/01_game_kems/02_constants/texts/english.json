@@ -11,6 +11,17 @@
     "Got four cards of the same rank, like four kings? Give your partner the signal, as if nothing was going on.",
     "Your partner sees it and shouts “Kemps!”. You think another team has made it? Shout “Counter Kemps!”."
   ],
+  "allowed": [
+    "Taking a card from the middle whenever you like: there are no turns.",
+    "Making fake signals to mislead the other teams.",
+    "Changing your secret signal between two deals, away from the others."
+  ],
+  "forbidden": [
+    "Telling or showing your cards to your partner.",
+    "Holding more than four cards, or taking two cards at once.",
+    "Choosing a signal the others cannot see, like a kick under the table.",
+    "Shouting “Kemps!” for your own cards: it is up to your partner."
+  ],
   "endings": [
     "“Kemps!” and the four cards are there: your team scores a point. If not, it loses one.",
     "“Counter Kemps!” and the team you named had its four cards: your team scores a point. If not, it loses one.",

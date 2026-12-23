@@ -1,26 +1,41 @@
 {
   "name": "Complices Secrets",
   "description": "Des Complices ont le même mot secret, les autres n'ont rien. Trouvez qui est ensemble grâce aux indices !",
-  "goal": "Des Complices ont le même mot secret, mais ils ne savent pas qui sont les autres. Trouvez les Complices, même si vous en êtes un !",
+  "goal": "Quelques personnes ont le même mot secret : ce sont les Complices. Les autres n'ont pas de mot. Personne ne sait qui est qui, même entre Complices. À la fin, montrez du doigt un Complice.",
   "steps": [
-    "Chacun regarde sa carte en cachette sur le téléphone.",
-    "Chacun son tour, dites un seul mot : c'est votre indice. Exemple : pour « Plage », dites « Sable ».",
-    "Pas de mot sur votre carte ? Inventez un indice pour faire semblant.",
-    "Écoutez bien : deux indices qui vont ensemble, ce sont peut-être deux Complices !",
-    "Tout le monde a parlé ? À 3, montrez tous du doigt un Complice (pas vous-même).",
+    "Chacun regarde sa carte en cachette : soit un mot, et vous êtes Complice, soit pas de mot.",
+    "Chacun son tour, dites à voix haute un seul mot : c'est votre indice. Exemple : pour « Plage », un Complice dit « Sable ».",
+    "Pas de mot sur votre carte ? Inventez un indice, comme si vous en aviez un.",
+    "Écoutez bien : deux indices qui vont ensemble, ce sont peut-être deux Complices.",
+    "Tout le monde a parlé ? Discutez, puis à 3, montrez tous du doigt une personne que vous croyez Complice.",
     "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
-  "endings": ["Vous avez montré un Complice : vous gagnez !", "Vous avez montré quelqu'un d'autre : vous perdez."],
+  "allowed": [
+    "Donner un indice discret, que seul un Complice peut comprendre.",
+    "Mentir : dire que vous êtes Complice, ou que vous ne l'êtes pas.",
+    "Reprendre l'idée de quelqu'un avec un autre mot, pour semer le doute."
+  ],
+  "forbidden": [
+    "Dire le mot secret, un mot de la même famille ou sa traduction.",
+    "Dire plus d'un mot comme indice, ou répéter un indice déjà donné.",
+    "Montrer votre carte.",
+    "Vous montrer vous-même du doigt."
+  ],
+  "endings": [
+    "Chacun gagne ou perd pour soi.",
+    "Vous avez montré un Complice : vous gagnez, que vous soyez Complice ou non.",
+    "Vous avez montré une personne Sans mot : vous perdez."
+  ],
   "roles": {
     "partner": {
       "name": "Complice",
-      "knows": "A le même mot secret que les autres Complices.",
-      "goal": "reconnaître un autre Complice grâce aux indices."
+      "knows": "A le même mot secret que les autres Complices, mais ne sait pas qui ils sont.",
+      "goal": "reconnaître un autre Complice grâce à son indice."
     },
     "withoutWord": {
       "name": "Sans mot",
-      "knows": "N'a pas de mot.",
-      "goal": "inventer un indice, puis trouver un Complice."
+      "knows": "N'a pas de mot, et le sait.",
+      "goal": "inventer un indice pour se mêler aux autres, puis trouver un Complice."
     }
   },
   "options": {
@@ -33,8 +48,8 @@
       "values": ["1", "2", "3"]
     }
   },
-  "missionOfPartner": "Dis un indice sur ton mot, pour qu'un autre Complice te reconnaisse. Tu gagnes si tu montres un autre Complice au vote.",
-  "missionWithoutWord": "Invente un indice pour faire semblant d'avoir un mot. Écoute bien les autres. Tu gagnes si tu montres un Complice au vote.",
-  "taskOfTurn": "Dis un seul mot : ton indice. Tu n'as pas de mot ? Invente un indice !",
-  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt un Complice (pas vous-même)."
+  "missionOfPartner": "Dis un seul mot qui va avec ton mot secret, sans dire le mot lui-même. Un autre Complice doit te comprendre, pas les autres. Tu gagnes si tu montres du doigt un autre Complice.",
+  "missionWithoutWord": "Invente un indice d'un seul mot, comme si tu avais un mot secret. Écoute quels indices vont ensemble. Tu gagnes si tu montres du doigt un Complice.",
+  "taskOfTurn": "Dis un seul mot : ton indice. Tu as un mot secret ? Ne le dis pas. Tu n'en as pas ? Invente un indice.",
+  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt une personne que vous croyez Complice (pas vous-même)."
 }

@@ -1,17 +1,29 @@
 {
   "name": "Le Clin d'Œil qui Endort",
   "description": "Le Marchand de sable endort les gens d'un clin d'œil. Démasquez-le avant de tous dormir ! Idéal à 6 ou plus.",
-  "goal": "Quelqu'un est le Marchand de sable : son clin d'œil endort. Trouvez qui c'est avant que tout le monde dorme.",
+  "goal": "Une personne est le Marchand de sable : quand elle fait un clin d'œil à quelqu'un, cette personne s'endort. Trouvez qui c'est avant que tout le monde dorme. Il peut y en avoir deux.",
   "steps": [
-    "Chacun regarde son rôle en cachette sur le téléphone.",
-    "Asseyez-vous en cercle, le téléphone au milieu. Parlez du sujet affiché en vous regardant dans les yeux. Interdit de fixer le sol !",
-    "On vous fait un clin d'œil ? Comptez jusqu'à 5 dans votre tête, puis dites « Je m'endors ». Ne dites pas qui c'était !",
-    "Touchez le prénom de la personne qui s'endort. Elle ne parle plus et n'accuse plus.",
-    "Vous savez qui c'est ? Dites « J'accuse ! » et touchez le bouton.",
-    "Vous vous trompez ? Vous vous endormez à votre tour."
+    "Chacun regarde son rôle en cachette sur le téléphone, et le garde pour soi.",
+    "Asseyez-vous en cercle, le téléphone au milieu. Parlez du sujet affiché en vous regardant dans les yeux.",
+    "Quelqu'un vous fait un clin d'œil ? Comptez jusqu'à 5 dans votre tête, puis dites « Je m'endors ». Touchez votre prénom sur le téléphone.",
+    "Vous croyez savoir qui fait les clins d'œil ? Dites « J'accuse ! » et touchez le bouton. Avec l'option « À deux », il faut une deuxième personne pour accuser avec vous.",
+    "C'est la bonne personne : elle quitte la partie. Ce n'est pas elle : ceux qui ont accusé s'endorment."
+  ],
+  "allowed": [
+    "Mentir sur votre rôle.",
+    "Demander « Qui accuse avec moi ? », sans dire à qui vous pensez.",
+    "Accuser même si vous n'êtes pas sûr. Mais si vous vous trompez, vous vous endormez.",
+    "Accuser pendant que vous comptez jusqu'à 5."
+  ],
+  "forbidden": [
+    "Faire un clin d'œil si vous n'êtes pas le Marchand de sable.",
+    "Fixer le sol, fermer les yeux ou regarder ailleurs pour vous protéger.",
+    "Dire qui vous a fait un clin d'œil.",
+    "Une fois endormi : parler, accuser ou aider par un geste.",
+    "Pour le Marchand de sable : faire un clin d'œil à plusieurs personnes en même temps."
   ],
   "endings": [
-    "Tous les Marchands de sable sont démasqués : les Joueurs gagnent, même endormis.",
+    "Tous les Marchands de sable sont démasqués : tous les Joueurs gagnent, même endormis.",
     "Il ne reste qu'un seul Joueur réveillé : les Marchands de sable gagnent."
   ],
   "options": {
@@ -27,21 +39,21 @@
   "roles": {
     "sandman": {
       "name": "Marchand de sable",
-      "knows": "Endort une personne d'un clin d'œil. Un clin d'œil ne l'endort jamais.",
+      "knows": "Endort une personne à la fois d'un clin d'œil. Un clin d'œil ne l'endort jamais.",
       "goal": "endormir tout le monde sans se faire voir."
     },
     "player": {
       "name": "Joueur",
-      "knows": "S'endort si on lui fait un clin d'œil.",
-      "goal": "voir qui fait les clins d'œil, et l'accuser."
+      "knows": "N'a pas de pouvoir. S'endort si on lui fait un clin d'œil.",
+      "goal": "voir qui fait les clins d'œil, et accuser cette personne."
     }
   },
   "labelOfPower": "Ton pouvoir",
   "powerOfSandman": "Clin d'œil",
   "powerOfPlayer": "Aucun",
-  "missionOfSandman": "Fais un clin d'œil à une seule personne à la fois, quand les autres ne regardent pas. Si on te fait un clin d'œil, ne t'endors pas : c'est un autre Marchand de sable !",
-  "missionOfPlayer": "Regarde les autres dans les yeux. Clin d'œil reçu ? Compte jusqu'à 5, puis dis « Je m'endors ». Tu as vu qui les fait ? Dis « J'accuse ! ». Ne fais jamais de clin d'œil.",
-  "taskOfTurn": "Parlez en vous regardant dans les yeux. Clin d'œil reçu ? Comptez jusqu'à 5, puis endormez-vous.",
+  "missionOfSandman": "Fais un clin d'œil à une seule personne à la fois, quand les autres ne regardent pas. On te fait un clin d'œil ? Ne t'endors pas : c'est un autre Marchand de sable. Tu gagnes quand il ne reste qu'un seul Joueur réveillé.",
+  "missionOfPlayer": "Ne fais jamais de clin d'œil. On t'en fait un ? Compte jusqu'à 5, puis dis « Je m'endors », sans dire qui c'était. Tu as vu quelqu'un en faire un ? Dis « J'accuse ! ». Tu gagnes si tous les Marchands de sable sont démasqués.",
+  "taskOfTurn": "Parlez en vous regardant dans les yeux. Clin d'œil reçu ? Comptez jusqu'à 5, dites « Je m'endors », puis touchez votre prénom.",
   "taskOfVote": "Montrez la personne qui fait les clins d'œil.",
   "titleOfTalk": "Gardez les yeux ouverts",
   "labelOfAwake": "Réveillés : {count}",
