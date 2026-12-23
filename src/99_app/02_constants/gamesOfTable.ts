@@ -19,6 +19,10 @@ import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
+import { OPTIONS_OF_RUMOR } from '@/01_game_rumor/02_constants/optionsOfRumor.ts';
+import { MINIMUM_COUNT_OF_PLAYERS_OF_RUMOR } from '@/01_game_rumor/02_constants/rulesOfRumor.ts';
+import { TEXTS_OF_RUMOR } from '@/01_game_rumor/02_constants/textsOfRumor.ts';
+import { startRumor } from '@/01_game_rumor/06_stores/storeOfRumor.ts';
 import { OPTIONS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/optionsOfOutOfTime.ts';
 import { MINIMUM_COUNT_OF_PLAYERS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/rulesOfOutOfTime.ts';
 import { TEXTS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/textsOfOutOfTime.ts';
@@ -119,5 +123,16 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_OUT_OF_TIME,
     texts: TEXTS_OF_OUT_OF_TIME,
     startPlay: startOutOfTime,
+  },
+  {
+    id: 'rumor',
+    kind: 'play',
+    stage: 'test',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_RUMOR,
+    emoji: '📰',
+    accentHue: 120,
+    options: OPTIONS_OF_RUMOR,
+    texts: TEXTS_OF_RUMOR,
+    startPlay: startRumor,
   },
 ];

@@ -1,0 +1,20 @@
+.story-of-rumor {
+  display: flex;
+  padding: var(--space-20) var(--space-16);
+  flex-direction: column;
+  gap: var(--space-12);
+  border: 1px solid var(--accent-color);
+  border-radius: var(--radius-block);
+  background: var(--material-card-background);
+  box-shadow: var(--material-card-shadow);
+}
+
+.story-of-rumor__line {
+  font-size: var(--font-size-reading);
+  line-height: 1.35;
+}
+
+.story-of-rumor__piece {
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-color);
+}

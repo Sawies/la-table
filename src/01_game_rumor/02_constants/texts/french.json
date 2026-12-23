@@ -1,0 +1,64 @@
+{
+  "name": "La Rumeur",
+  "description": "Chacun ajoute en secret un morceau de ragot absurde sur quelqu'un. À cette personne de trouver qui a dit quoi !",
+  "goal": "Inventer ensemble une rumeur ridicule sur la star du tour, sans se faire repérer par elle.",
+  "steps": [
+    "À chaque tour, une personne est la star : la rumeur parle d'elle. Elle ne touche pas au téléphone.",
+    "Les autres se passent le téléphone. Chacun choisit en secret un petit bout de l'histoire, sans voir ceux des autres.",
+    "La star prend le téléphone et lit la rumeur à voix haute, comme au journal de 20 heures. Gardez votre sérieux !",
+    "Pour chaque morceau, la star montre du doigt la personne qui l'a choisi, d'après elle. Vous avez le droit de mentir.",
+    "Le téléphone dit la vérité, puis quelqu'un d'autre devient la star."
+  ],
+  "endings": [
+    "La star gagne 1 point pour chaque personne démasquée.",
+    "Si la star se trompe sur votre morceau, c'est vous qui gagnez 1 point.",
+    "Quand tout le monde a été la star, la personne qui a le plus de points gagne."
+  ],
+  "options": {
+    "countOfLaps": {
+      "label": "Chacun est la star",
+      "values": ["1 fois", "2 fois", "3 fois"]
+    },
+    "countOfChoices": {
+      "label": "Morceaux au choix",
+      "values": ["2", "3", "5"]
+    }
+  },
+  "startsOfPieces": {
+    "place": "Hier soir, on a vu {name}",
+    "action": "en train de",
+    "outfit": "Sa tenue :",
+    "shout": "On l'entendait crier :",
+    "reason": "Tout ça pour",
+    "proof": "La preuve :",
+    "result": "Résultat :",
+    "excuse": "Son excuse :"
+  },
+  "labelOfRumor": "Rumeur {position} / {count} · la star : {name}",
+  "hintOfAuthor": "Choisis en secret un morceau de la rumeur sur {star}.",
+  "buttonToChoose": "Voir les choix",
+  "titleOfChoice": "La rumeur sur {star}",
+  "subtitleOfChoice": "{name}, choisis en secret",
+  "labelOfStart": "« {start}… »",
+  "buttonToChooseFirst": "Touche un morceau",
+  "buttonToHideAndPass": "Cacher et passer",
+  "hintOfStar": "La rumeur sur toi est prête. Prends ta plus belle voix de journaliste !",
+  "buttonToReadRumor": "Lire la rumeur",
+  "titleOfRumor": "📰 Flash info !",
+  "subtitleOfRumor": "{name}, lis à voix haute",
+  "labelOfNext": "Et après ?",
+  "lineOfNext": "Regarde bien les autres : qui rigole trop ? Tu vas devoir dire qui a choisi chaque morceau.",
+  "buttonToAccuse": "Trouver les coupables",
+  "titleOfAccusation": "Qui a choisi ça ?",
+  "subtitleOfAccusation": "Morceau {position} / {count}",
+  "lineOfAccusation": "{name}, touche un prénom",
+  "buttonToPointFirst": "Touche un prénom",
+  "buttonToPoint": "C'est {name} !",
+  "titleOfReveal": "La vérité !",
+  "labelOfFound": "{name} a démasqué {count} personne(s) sur {total}",
+  "labelOfAuthors": "Qui a choisi quoi",
+  "labelOfAuthorFound": "{name} · démasqué",
+  "labelOfAuthorMissed": "{name} · +1",
+  "buttonToNextRumor": "Rumeur suivante",
+  "buttonToSeeResults": "Voir les résultats"
+}

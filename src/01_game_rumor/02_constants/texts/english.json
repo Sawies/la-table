@@ -1,0 +1,64 @@
+{
+  "name": "The Rumor",
+  "description": "Everyone secretly adds a bit of absurd gossip about someone. That person must find who said what!",
+  "goal": "Make up a ridiculous rumor about the star of the turn together, without being caught by them.",
+  "steps": [
+    "Each turn, one person is the star: the rumor is about them. They do not touch the phone.",
+    "The others pass the phone around. Each one secretly picks a bit of the story, without seeing the bits of the others.",
+    "The star takes the phone and reads the rumor out loud, like the evening news. Keep a straight face!",
+    "For each bit, the star points at the person who picked it, or so they think. You are allowed to lie.",
+    "The phone tells the truth, then someone else becomes the star."
+  ],
+  "endings": [
+    "The star wins 1 point for each person caught.",
+    "If the star is wrong about your bit, you win 1 point instead.",
+    "Once everyone has been the star, the person with the most points wins."
+  ],
+  "options": {
+    "countOfLaps": {
+      "label": "Everyone is the star",
+      "values": ["Once", "Twice", "3 times"]
+    },
+    "countOfChoices": {
+      "label": "Bits to choose from",
+      "values": ["2", "3", "5"]
+    }
+  },
+  "startsOfPieces": {
+    "place": "Last night, {name} was seen",
+    "action": "busy",
+    "outfit": "The outfit:",
+    "shout": "Witnesses heard a scream:",
+    "reason": "All of that to",
+    "proof": "The proof:",
+    "result": "As a result,",
+    "excuse": "The excuse:"
+  },
+  "labelOfRumor": "Rumor {position} / {count} · the star: {name}",
+  "hintOfAuthor": "Secretly pick a bit of the rumor about {star}.",
+  "buttonToChoose": "See the choices",
+  "titleOfChoice": "The rumor about {star}",
+  "subtitleOfChoice": "{name}, pick in secret",
+  "labelOfStart": "“{start}…”",
+  "buttonToChooseFirst": "Tap a bit",
+  "buttonToHideAndPass": "Hide and pass on",
+  "hintOfStar": "The rumor about you is ready. Use your best newsreader voice!",
+  "buttonToReadRumor": "Read the rumor",
+  "titleOfRumor": "📰 Breaking news!",
+  "subtitleOfRumor": "{name}, read it out loud",
+  "labelOfNext": "What next?",
+  "lineOfNext": "Watch the others: who is laughing too much? You will have to say who picked each bit.",
+  "buttonToAccuse": "Find the culprits",
+  "titleOfAccusation": "Who picked this?",
+  "subtitleOfAccusation": "Bit {position} / {count}",
+  "lineOfAccusation": "{name}, tap a name",
+  "buttonToPointFirst": "Tap a name",
+  "buttonToPoint": "It was {name}!",
+  "titleOfReveal": "The truth!",
+  "labelOfFound": "{name} caught {count} out of {total}",
+  "labelOfAuthors": "Who picked what",
+  "labelOfAuthorFound": "{name} · caught",
+  "labelOfAuthorMissed": "{name} · +1",
+  "buttonToNextRumor": "Next rumor",
+  "buttonToSeeResults": "See results"
+}
