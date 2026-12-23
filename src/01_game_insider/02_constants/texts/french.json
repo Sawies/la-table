@@ -1,27 +1,33 @@
 {
   "name": "Insider",
-  "description": "Trouvez le mot secret avec des questions fermées. L'un de vous le connaît en cachette.",
+  "description": "Trouvez le mot secret en posant des questions. L'un de vous le connaît déjà et le cache.",
   "rules": [
-    "Le maître et le Traître connaissent le mot secret.",
-    "Les autres le devinent avec des questions fermées.",
-    "Trouvez-le avant la fin du chrono.",
-    "Puis votez : qui est le Traître ? Avec 🎲, il n'y en a peut-être aucun !"
+    "Le maître du jeu connaît le mot secret. Posez-lui des questions : il répond par oui, non ou je ne sais pas.",
+    "Le Traître connaît aussi le mot, mais personne ne le sait. Il aide à le trouver sans se faire repérer.",
+    "Si personne ne trouve le mot, tout le monde perd.",
+    "Mot trouvé ? Votez : qui est le Traître ? S'il n'est pas démasqué, il gagne.",
+    "Avec 🎲, il n'y a peut-être aucun Traître !"
   ],
   "options": {
     "countOfInsiders": {
       "label": "Traîtres",
       "values": ["1", "2", "🎲 0 à 2"]
     },
+    "countOfLaps": {
+      "label": "Questions",
+      "values": ["Libres", "1 tour", "2 tours", "3 tours"]
+    },
     "secondsOfQuestions": {
-      "label": "Temps des questions",
-      "values": ["3 min", "5 min", "7 min", "10 min"]
+      "label": "Chrono",
+      "values": ["Sans", "3 min", "5 min", "7 min", "10 min"]
     }
   },
   "roleOfMaster": "Maître du jeu",
   "roleOfInsider": "Traître",
   "roleOfCitizen": "Citoyen",
-  "sentenceOfSecretWord": "Mot secret :",
-  "sentenceOfCitizen": "Tu ne sais rien.",
-  "summary": "Traîtres : {countOfInsiders}. Le maître du jeu lance le chrono et répond par oui, non ou je ne sais pas.",
-  "nameOfPhaseOfQuestions": "⏱️ Questions"
+  "missionOfMaster": "Dis à tous que tu es le maître du jeu. Réponds aux questions seulement par oui, non ou je ne sais pas.",
+  "missionOfInsider": "Tu connais le mot, mais cache-le ! Pose des questions qui aident les autres à le trouver, sans te faire repérer.",
+  "missionOfCitizen": "Pose des questions au maître du jeu pour trouver le mot. Ensuite, trouve qui le connaissait déjà : c'est le Traître.",
+  "summary": "Le maître du jeu se montre et répond par oui, non ou je ne sais pas. Mot trouvé ? Votez : qui est le Traître ? Traîtres en jeu : {countOfInsiders}.",
+  "nameOfPhaseOfQuestions": "Questions"
 }

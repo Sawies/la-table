@@ -26,6 +26,7 @@ interface StoreOfTable {
   screen: NameOfScreen;
   round: Round | null;
   indexOfPlayer: number;
+  indexOfTurn: number;
   chooseLanguage: (language: Language) => void;
   chooseBackground: (background: NameOfBackground) => void;
   renamePlayer: (position: number, name: string) => void;
@@ -38,6 +39,7 @@ interface StoreOfTable {
   startPlay: () => void;
   revealCard: () => void;
   passToNextPlayer: () => void;
+  goToNextTurn: () => void;
   backToSetup: () => void;
 }
 
@@ -51,6 +53,7 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   screen: 'setup',
   round: null,
   indexOfPlayer: 0,
+  indexOfTurn: 0,
 
   chooseLanguage: (language) => {
     writeSavedLanguage(language);
@@ -90,7 +93,7 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   startRound: (round) =>
     set((store) => {
       writeSavedNamesOfPlayers(store.namesOfPlayers);
-      return { round, screen: 'pass', indexOfPlayer: 0 };
+      return { round, screen: 'pass', indexOfPlayer: 0, indexOfTurn: 0 };
     }),
 
   startPlay: () =>
@@ -107,6 +110,8 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
       if (indexOfNextPlayer >= store.namesOfPlayers.length) return { screen: 'end' };
       return { indexOfPlayer: indexOfNextPlayer, screen: 'pass' };
     }),
+
+  goToNextTurn: () => set((store) => ({ indexOfTurn: store.indexOfTurn + 1 })),
 
   backToSetup: () => set({ screen: 'setup', round: null }),
 }));

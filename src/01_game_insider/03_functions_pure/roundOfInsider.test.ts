@@ -64,3 +64,17 @@ test('Insider: the number of insiders follows the option, from none to two at ra
     expect(countOfRole(roles, TEXTS_OF_INSIDER.english.roleOfMaster)).toBe(1);
   }
 });
+
+test('Insider: no timer and no turns unless they are chosen', () => {
+  const round = roundOfInsider(4, 'english', OPTIONS, [], () => 0);
+  expect(round.phases).toEqual([]);
+  expect(round.turns).toEqual([]);
+});
+
+test('Insider: the game master answers, so they get no turn to ask', () => {
+  const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfLaps: 2 }, [], () => 0.5);
+  expect(round.turns.length).toBe(8);
+  for (const turn of round.turns) {
+    expect(round.cards[turn.indexOfPlayer].role).not.toBe(TEXTS_OF_INSIDER.english.roleOfMaster);
+  }
+});

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
+import { COUNT_AT_RANDOM, WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/optionsOfFakeArtist.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
@@ -18,19 +18,15 @@ test('Fake Artist: one fake without a word, one undercover, the others are artis
   expect(roles.sort()).toEqual([roleOfArtist, roleOfArtist, roleOfArtist, roleOfFake, roleOfUndercover].sort());
 });
 
-test('Fake Artist: two drawing turns of 20 s per player, then one minute of debate', () => {
+test('Fake Artist: two laps of one stroke per player, without a timer', () => {
   const round = roundOfFakeArtist(5, 'english', OPTIONS, [], () => 0);
-  const seconds: number[] = [];
-  for (const phase of round.phases) {
-    seconds.push(phase.seconds);
-  }
-  expect(seconds).toEqual([100, 100, 60]);
+  expect(round.turns.length).toBe(10);
+  expect(round.secondsOfTurn).toBe(WITHOUT_TIME);
 });
 
-test('Fake Artist: the summary and the phases speak the chosen language', () => {
+test('Fake Artist: the summary speaks the chosen language', () => {
   const round = roundOfFakeArtist(4, 'french', OPTIONS, [], () => 0);
   expect(round.summary.startsWith('Thème : ')).toBe(true);
-  expect(round.phases[1]?.name).toBe('🎨 Dessin, tour 2 (4 × 20 s)');
 });
 
 test('Fake Artist: without the undercover, only the fake artist has no word', () => {
@@ -46,7 +42,7 @@ test('Fake Artist: without the undercover, only the fake artist has no word', ()
 
 test('Fake Artist: the drawing time follows the option', () => {
   const round = roundOfFakeArtist(4, 'english', { ...OPTIONS, secondsOfDrawingPerPlayer: 10 }, [], () => 0);
-  expect(round.phases[0]?.seconds).toBe(40);
+  expect(round.secondsOfTurn).toBe(10);
 });
 
 test('Fake Artist: the number of fakes follows the option, from none to two at random', () => {

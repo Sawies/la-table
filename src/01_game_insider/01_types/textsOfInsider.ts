@@ -4,8 +4,9 @@ export interface TextsOfInsider extends TextsOfGame {
   roleOfMaster: string;
   roleOfInsider: string;
   roleOfCitizen: string;
-  sentenceOfSecretWord: string;
-  sentenceOfCitizen: string;
+  missionOfMaster: string;
+  missionOfInsider: string;
+  missionOfCitizen: string;
   summary: string;
   nameOfPhaseOfQuestions: string;
 }

@@ -1,13 +1,17 @@
 {
   "name": "Fake Artist",
-  "description": "Chacun ajoute un trait au dessin commun. L'un de vous ne sait pas ce qu'on dessine.",
+  "description": "Dessinez le même mot, un trait chacun. L'un de vous ne connaît pas le mot.",
   "rules": [
-    "Tout le monde voit le thème. Les Artistes connaissent le mot.",
-    "Le Sosie a un mot proche. Le Faussaire n'en a pas.",
-    "À tour de rôle, chacun ajoute un trait. Deux tours.",
-    "Puis votez : qui est le Faussaire ? Avec 🎲, il n'y en a peut-être aucun !"
+    "Tout le monde voit le thème. Les Artistes voient aussi le mot à dessiner.",
+    "Le Faussaire n'a pas de mot : il fait semblant. Le Sosie a un mot un peu différent.",
+    "Chacun son tour, ajoutez un seul trait au même dessin.",
+    "À la fin, votez : qui est le Faussaire ? Avec 🎲, il n'y en a peut-être aucun !"
   ],
   "options": {
+    "isDrawnOnPhone": {
+      "label": "Dessiner sur",
+      "values": ["Ce téléphone", "Papier"]
+    },
     "countOfFakes": {
       "label": "Faussaires",
       "values": ["1", "2", "🎲 0 à 2"]
@@ -16,18 +20,23 @@
       "label": "Sosie",
       "values": ["Non", "Oui"]
     },
+    "countOfLaps": {
+      "label": "Traits par joueur",
+      "values": ["1", "2", "3"]
+    },
     "secondsOfDrawingPerPlayer": {
-      "label": "Temps de dessin par joueur",
-      "values": ["10 s", "20 s", "30 s"]
+      "label": "Chrono par trait",
+      "values": ["Sans", "10 s", "20 s", "30 s"]
     }
   },
   "roleOfFake": "Faussaire",
   "roleOfUndercover": "Sosie",
   "roleOfArtist": "Artiste",
-  "sentenceOfFake": "Tu n'as pas de mot.",
-  "sentenceOfUndercover": "Mot proche :",
-  "sentenceOfArtist": "Mot à dessiner :",
-  "summary": "Thème : {theme}. Faussaires : {countOfFakes}. Sosie : {hasUndercover}.",
-  "nameOfPhaseOfDrawing": "🎨 Dessin, tour {turn} ({count} × {seconds} s)",
-  "nameOfPhaseOfDebate": "🗣️ Débat et vote"
+  "missionOfFake": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, ajoute ton trait et fais semblant de savoir.",
+  "missionOfUndercover": "Attention : ton mot ressemble à celui des Artistes, mais il est différent. Ajoute ton trait sans te faire repérer.",
+  "missionOfArtist": "Ajoute un trait qui montre que tu connais le mot, sans le rendre trop facile. Ensuite, trouve le Faussaire.",
+  "summary": "Thème : {theme}. Chacun son tour, ajoutez un seul trait au dessin. À la fin, montrez tous le Faussaire du doigt. Faussaires : {countOfFakes}. Sosie : {hasUndercover}.",
+  "hintOfDrawing": "Dessine un seul trait, sans lever le doigt.",
+  "labelOfSheet": "Dessin commun",
+  "buttonToEraseStroke": "Refaire mon trait"
 }

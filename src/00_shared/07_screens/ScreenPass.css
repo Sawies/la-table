@@ -9,7 +9,6 @@
 
 .screen-pass__hint {
   max-width: 28ch;
-  font-size: var(--font-size-m);
+  font-size: var(--font-size-reading);
   line-height: 1.5;
-  color: var(--muted-text-color);
 }

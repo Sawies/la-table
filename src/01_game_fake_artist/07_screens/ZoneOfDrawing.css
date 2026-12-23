@@ -1,0 +1,7 @@
+.zone-of-drawing__help {
+  display: flex;
+  min-height: var(--size-of-touch);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}

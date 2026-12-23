@@ -1,9 +1,13 @@
 import type { PhaseOfTimer } from '@/00_shared/01_types/phaseOfTimer.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
+import type { TurnOfPlayer } from '@/00_shared/01_types/turnOfPlayer.ts';
 
 export interface Round {
   cards: RoleCard[];
   summary: string;
+  orderOfPlayers: number[];
+  turns: TurnOfPlayer[];
+  secondsOfTurn: number;
   phases: PhaseOfTimer[];
   namesSeenAfter: string[];
 }

@@ -1,10 +1,11 @@
 {
   "name": "Linq",
-  "description": "Chacun donne un mot indice à son tour. Les espions partagent un mot secret.",
+  "description": "Des espions ont le même mot secret. Ils doivent se reconnaître sans se faire repérer.",
   "rules": [
-    "Les espions ont le même mot secret. Les autres ont une carte neutre.",
-    "Dans l'ordre affiché, chacun donne un mot indice.",
-    "Puis votez : qui sont les espions ? Un espion seul gagne si personne ne le trouve.",
+    "Les espions ont le même mot secret. Les contre-espions n'ont pas de mot.",
+    "Chacun son tour, dites un seul mot indice.",
+    "Les espions cherchent à se reconnaître. Les contre-espions cherchent les espions.",
+    "À la fin, votez : qui sont les espions ? Un espion seul gagne si personne ne le trouve.",
     "L'espion piégé se croit espion, mais son mot est faux. Il ne le sait pas !"
   ],
   "options": {
@@ -15,11 +16,15 @@
     "hasFooledSpy": {
       "label": "Espion piégé",
       "values": ["Non", "Oui"]
+    },
+    "countOfLaps": {
+      "label": "Indices par joueur",
+      "values": ["1", "2", "3"]
     }
   },
   "roleOfSpy": "Espion",
   "roleOfCounterSpy": "Contre-espion",
-  "sentenceOfSpy": "Mot secret :",
-  "sentenceOfCounterSpy": "Carte neutre.",
-  "summary": "Espions : {countOfSpies}. Espion piégé : {hasFooledSpy}. Les joueurs donnent leurs mots indices dans cet ordre."
+  "missionOfSpy": "Quand c'est ton tour, dis un indice sur ton mot. Un autre espion doit te reconnaître, mais pas les autres joueurs.",
+  "missionOfCounterSpy": "Quand c'est ton tour, invente un indice pour faire semblant. Écoute bien les autres et trouve les espions.",
+  "summary": "Chacun son tour, dites un seul mot indice. À la fin, montrez tous les espions du doigt. Espions : {countOfSpies}. Espion piégé : {hasFooledSpy}."
 }

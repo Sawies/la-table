@@ -1,0 +1,26 @@
+.names-of-artists {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8) var(--space-16);
+  list-style: none;
+}
+
+.names-of-artists__artist {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+.names-of-artists__artist::before {
+  width: var(--space-16);
+  height: var(--space-16);
+  flex: none;
+  border: 2px solid var(--white);
+  border-radius: var(--radius-rounded);
+  background: hsl(var(--hue-of-player), 85%, 40%);
+  content: '';
+}

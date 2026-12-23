@@ -1,52 +1,61 @@
 .box-of-role {
   display: flex;
   width: 100%;
-  padding: var(--space-32) var(--space-16);
+  padding: var(--space-24) var(--space-16);
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-24);
+  border: 2px solid var(--accent-color);
   border-radius: var(--radius-block);
   text-align: center;
-  color: var(--accent-text-color);
-  background: var(--accent-gradient);
-  box-shadow: var(--accent-glow);
+  background: var(--material-card-background);
+  box-shadow: var(--material-card-shadow);
 }
 
-.box-of-role__theme {
-  margin-bottom: var(--space-8);
-  padding: var(--space-4) var(--space-12);
-  border-radius: var(--radius-rounded);
-  font-size: var(--font-size-m);
-  font-weight: var(--font-weight-bold);
-  background: hsla(0, 0%, 0%, 0.18);
-}
-
-.box-of-role__before {
-  font-size: var(--font-size-m);
-  opacity: 0.7;
+.box-of-role__label {
+  margin-bottom: var(--space-6);
+  font-size: var(--font-size-l);
+  opacity: 0.75;
 }
 
 .box-of-role__role {
-  font-size: var(--font-size-xxl);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
-  line-height: 1.1;
-  text-transform: uppercase;
+  line-height: 1.15;
   overflow-wrap: anywhere;
-}
-
-.box-of-role__sentence {
-  margin-top: var(--space-8);
-  font-size: var(--font-size-l);
-  opacity: 0.8;
+  color: var(--accent-warm);
 }
 
 .box-of-role__word {
-  width: 100%;
-  margin-top: var(--space-8);
   padding: var(--space-16);
+  border: 2px solid var(--white);
   border-radius: var(--radius-element);
-  font-size: var(--font-size-xl);
+  color: var(--color-layer-0);
+  background: var(--white);
+}
+
+.box-of-role__word--missing {
+  border: 2px dashed var(--color-layer-4);
+  color: var(--text-color);
+  background: transparent;
+}
+
+.box-of-role__name-of-word {
+  font-size: var(--font-size-xxl);
   font-weight: var(--font-weight-bold);
+  line-height: 1.15;
   overflow-wrap: anywhere;
-  background: hsla(0, 0%, 0%, 0.18);
+}
+
+.box-of-role__word--missing .box-of-role__name-of-word {
+  font-size: var(--font-size-xl);
+}
+
+.box-of-role__theme {
+  margin-top: var(--space-8);
+  font-size: var(--font-size-reading);
+}
+
+.box-of-role__mission {
+  font-size: var(--font-size-reading);
+  line-height: 1.4;
 }

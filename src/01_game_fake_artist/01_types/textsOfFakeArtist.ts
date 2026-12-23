@@ -4,10 +4,11 @@ export interface TextsOfFakeArtist extends TextsOfGame {
   roleOfFake: string;
   roleOfUndercover: string;
   roleOfArtist: string;
-  sentenceOfFake: string;
-  sentenceOfUndercover: string;
-  sentenceOfArtist: string;
+  missionOfFake: string;
+  missionOfUndercover: string;
+  missionOfArtist: string;
   summary: string;
-  nameOfPhaseOfDrawing: string;
-  nameOfPhaseOfDebate: string;
+  hintOfDrawing: string;
+  labelOfSheet: string;
+  buttonToEraseStroke: string;
 }

@@ -1,17 +1,33 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
+import type { PhaseOfTimer } from '@/00_shared/01_types/phaseOfTimer.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
+import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { labelsOfOptionsChosen } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
+import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
 import { MAXIMUM_COUNT_OF_INSIDERS, MINIMUM_COUNT_OF_INSIDERS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
+
+function orderWithout(orderOfPlayers: number[], indexOfPlayerLeftOut: number): number[] {
+  const order: number[] = [];
+  for (const indexOfPlayer of orderOfPlayers) {
+    if (indexOfPlayer !== indexOfPlayerLeftOut) order.push(indexOfPlayer);
+  }
+  return order;
+}
+
+function phasesOfQuestions(name: string, seconds: number): PhaseOfTimer[] {
+  if (seconds === WITHOUT_TIME) return [];
+  return [{ name, seconds }];
+}
 
 export function roundOfInsider(
   countOfPlayers: number,
@@ -23,14 +39,23 @@ export function roundOfInsider(
   const texts = TEXTS_OF_INSIDER[language];
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_INSIDER[language], nameOfWord, namesSeen, 1, random);
   const secretWord = picks[0];
-  const sentence = texts.sentenceOfSecretWord;
-  const cardOfMaster: RoleCard = { theme: null, role: texts.roleOfMaster, sentence, secretWord };
-  const cardOfInsider: RoleCard = { theme: null, role: texts.roleOfInsider, sentence, secretWord };
+  const cardOfMaster: RoleCard = {
+    theme: null,
+    role: texts.roleOfMaster,
+    secretWord,
+    mission: texts.missionOfMaster,
+  };
+  const cardOfInsider: RoleCard = {
+    theme: null,
+    role: texts.roleOfInsider,
+    secretWord,
+    mission: texts.missionOfInsider,
+  };
   const cardOfCitizen: RoleCard = {
     theme: null,
     role: texts.roleOfCitizen,
-    sentence: texts.sentenceOfCitizen,
     secretWord: null,
+    mission: texts.missionOfCitizen,
   };
 
   const maximumOfInsiders = Math.min(MAXIMUM_COUNT_OF_INSIDERS, countOfPlayers - 2);
@@ -43,10 +68,17 @@ export function roundOfInsider(
     cards.push(cardOfCitizen);
   }
 
+  const cardsOfPlayers = shuffle(cards, random);
+  const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
+  const orderOfQuestions = orderWithout(orderOfPlayers, cardsOfPlayers.indexOf(cardOfMaster));
+
   return {
-    cards: shuffle(cards, random),
+    cards: cardsOfPlayers,
     summary: fillTemplate(texts.summary, labelsOfOptionsChosen(OPTIONS_OF_INSIDER, texts.options, options)),
-    phases: [{ name: texts.nameOfPhaseOfQuestions, seconds: options.secondsOfQuestions }],
+    orderOfPlayers,
+    turns: turnsOfPlayers(orderOfQuestions, options.countOfLaps),
+    secondsOfTurn: WITHOUT_TIME,
+    phases: phasesOfQuestions(texts.nameOfPhaseOfQuestions, options.secondsOfQuestions),
     namesSeenAfter,
   };
 }

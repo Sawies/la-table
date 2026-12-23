@@ -18,15 +18,26 @@ export function ScreenReveal() {
 
   if (round === null) return null;
   const card = round.cards[indexOfPlayer];
+  const isLastPlayer = indexOfPlayer + 1 >= namesOfPlayers.length;
   const lineOfTheme = card.theme === null ? null : fillTemplate(texts.labelOfTheme, { theme: card.theme });
 
   return (
     <>
       <Panel title={filledNames[indexOfPlayer]} isContentCentered>
-        <BoxOfRole card={card} lineOfTheme={lineOfTheme} labelBeforeRole={texts.labelBeforeRole} />
+        <BoxOfRole
+          card={card}
+          lineOfTheme={lineOfTheme}
+          labelOfRole={texts.labelOfRole}
+          labelOfWord={texts.labelOfWord}
+          labelOfNoWord={texts.labelOfNoWord}
+          labelOfMission={texts.labelOfMission}
+        />
       </Panel>
       <BarOfActions>
-        <Button label={texts.buttonToHideAndPass} onPress={passToNextPlayer} />
+        <Button
+          label={isLastPlayer ? texts.buttonToHideAndStart : texts.buttonToHideAndPass}
+          onPress={passToNextPlayer}
+        />
       </BarOfActions>
     </>
   );

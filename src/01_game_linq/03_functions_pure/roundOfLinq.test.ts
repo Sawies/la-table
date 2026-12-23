@@ -18,8 +18,10 @@ test('Linq: two spies share the same word, the others get a neutral card', () =>
   expect(WORDS_OF_LINQ.english).toContain(secretWords[0]);
 });
 
-test('Linq: no timer', () => {
-  expect(roundOfLinq(4, 'french', OPTIONS, [], () => 0).phases).toEqual([]);
+test('Linq: one clue each by default, without a timer', () => {
+  const round = roundOfLinq(4, 'french', OPTIONS, [], () => 0);
+  expect(round.turns.length).toBe(4);
+  expect(round.phases).toEqual([]);
 });
 
 test('a word that was seen comes back only after the others', () => {
@@ -49,7 +51,7 @@ test('Linq: at least one player is not a spy', () => {
 });
 
 test('Linq: a count at random always gives at least one spy and one counter-spy', () => {
-  const options = { hasFooledSpy: 1, countOfSpies: COUNT_AT_RANDOM };
+  const options = { ...OPTIONS, hasFooledSpy: 1, countOfSpies: COUNT_AT_RANDOM };
   for (const number of [0, 0.3, 0.6, 0.99]) {
     const round = roundOfLinq(4, 'french', options, [], () => number);
     const words: string[] = [];
@@ -58,12 +60,12 @@ test('Linq: a count at random always gives at least one spy and one counter-spy'
     }
     expect(words.length).toBeGreaterThanOrEqual(2);
     expect(words.length).toBeLessThanOrEqual(3);
-    expect(round.summary.startsWith('Espions : 🎲 1 à 3. Espion piégé : Oui.')).toBe(true);
+    expect(round.summary.endsWith('Espions : 🎲 1 à 3. Espion piégé : Oui.')).toBe(true);
   }
 });
 
 test('Linq: the fooled spy has the card of a spy, with another word', () => {
-  const round = roundOfLinq(5, 'english', { countOfSpies: 2, hasFooledSpy: 1 }, [], () => 0);
+  const round = roundOfLinq(5, 'english', { ...OPTIONS, hasFooledSpy: 1 }, [], () => 0);
   const words: string[] = [];
   for (const card of round.cards) {
     if (card.role === 'Spy') words.push(card.secretWord ?? '');
