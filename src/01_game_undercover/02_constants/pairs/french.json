@@ -1,0 +1,282 @@
+[
+  {
+    "word": "Chat",
+    "otherWord": "Chien"
+  },
+  {
+    "word": "Café",
+    "otherWord": "Thé"
+  },
+  {
+    "word": "Plage",
+    "otherWord": "Piscine"
+  },
+  {
+    "word": "Pizza",
+    "otherWord": "Quiche"
+  },
+  {
+    "word": "Croissant",
+    "otherWord": "Brioche"
+  },
+  {
+    "word": "Avion",
+    "otherWord": "Hélicoptère"
+  },
+  {
+    "word": "Moto",
+    "otherWord": "Vélo"
+  },
+  {
+    "word": "Train",
+    "otherWord": "Métro"
+  },
+  {
+    "word": "Roi",
+    "otherWord": "Président"
+  },
+  {
+    "word": "Pirate",
+    "otherWord": "Viking"
+  },
+  {
+    "word": "Vampire",
+    "otherWord": "Loup-garou"
+  },
+  {
+    "word": "Fantôme",
+    "otherWord": "Zombie"
+  },
+  {
+    "word": "Sorcière",
+    "otherWord": "Fée"
+  },
+  {
+    "word": "Guitare",
+    "otherWord": "Violon"
+  },
+  {
+    "word": "Piano",
+    "otherWord": "Accordéon"
+  },
+  {
+    "word": "Football",
+    "otherWord": "Rugby"
+  },
+  {
+    "word": "Tennis",
+    "otherWord": "Ping-pong"
+  },
+  {
+    "word": "Ski",
+    "otherWord": "Luge"
+  },
+  {
+    "word": "Montagne",
+    "otherWord": "Colline"
+  },
+  {
+    "word": "Lac",
+    "otherWord": "Rivière"
+  },
+  {
+    "word": "Forêt",
+    "otherWord": "Jungle"
+  },
+  {
+    "word": "Désert",
+    "otherWord": "Savane"
+  },
+  {
+    "word": "Pluie",
+    "otherWord": "Neige"
+  },
+  {
+    "word": "Orage",
+    "otherWord": "Tempête"
+  },
+  {
+    "word": "Soleil",
+    "otherWord": "Lune"
+  },
+  {
+    "word": "Été",
+    "otherWord": "Printemps"
+  },
+  {
+    "word": "Noël",
+    "otherWord": "Anniversaire"
+  },
+  {
+    "word": "Mariage",
+    "otherWord": "Baptême"
+  },
+  {
+    "word": "Cadeau",
+    "otherWord": "Surprise"
+  },
+  {
+    "word": "Lit",
+    "otherWord": "Canapé"
+  },
+  {
+    "word": "Chaise",
+    "otherWord": "Tabouret"
+  },
+  {
+    "word": "Fourchette",
+    "otherWord": "Cuillère"
+  },
+  {
+    "word": "Assiette",
+    "otherWord": "Bol"
+  },
+  {
+    "word": "Four",
+    "otherWord": "Micro-ondes"
+  },
+  {
+    "word": "Douche",
+    "otherWord": "Bain"
+  },
+  {
+    "word": "Savon",
+    "otherWord": "Shampoing"
+  },
+  {
+    "word": "Brosse à dents",
+    "otherWord": "Peigne"
+  },
+  {
+    "word": "Miroir",
+    "otherWord": "Fenêtre"
+  },
+  {
+    "word": "Clé",
+    "otherWord": "Cadenas"
+  },
+  {
+    "word": "Lunettes",
+    "otherWord": "Jumelles"
+  },
+  {
+    "word": "Montre",
+    "otherWord": "Horloge"
+  },
+  {
+    "word": "Chapeau",
+    "otherWord": "Casquette"
+  },
+  {
+    "word": "Écharpe",
+    "otherWord": "Cravate"
+  },
+  {
+    "word": "Chaussettes",
+    "otherWord": "Chaussons"
+  },
+  {
+    "word": "Stylo",
+    "otherWord": "Crayon"
+  },
+  {
+    "word": "Livre",
+    "otherWord": "Journal"
+  },
+  {
+    "word": "Lettre",
+    "otherWord": "Carte postale"
+  },
+  {
+    "word": "Téléphone",
+    "otherWord": "Ordinateur"
+  },
+  {
+    "word": "Photo",
+    "otherWord": "Tableau"
+  },
+  {
+    "word": "Cinéma",
+    "otherWord": "Théâtre"
+  },
+  {
+    "word": "Musée",
+    "otherWord": "Bibliothèque"
+  },
+  {
+    "word": "École",
+    "otherWord": "Bureau"
+  },
+  {
+    "word": "Médecin",
+    "otherWord": "Dentiste"
+  },
+  {
+    "word": "Pompier",
+    "otherWord": "Policier"
+  },
+  {
+    "word": "Boulanger",
+    "otherWord": "Pâtissier"
+  },
+  {
+    "word": "Pomme",
+    "otherWord": "Poire"
+  },
+  {
+    "word": "Citron",
+    "otherWord": "Orange"
+  },
+  {
+    "word": "Fraise",
+    "otherWord": "Framboise"
+  },
+  {
+    "word": "Carotte",
+    "otherWord": "Radis"
+  },
+  {
+    "word": "Frites",
+    "otherWord": "Chips"
+  },
+  {
+    "word": "Fromage",
+    "otherWord": "Beurre"
+  },
+  {
+    "word": "Miel",
+    "otherWord": "Confiture"
+  },
+  {
+    "word": "Vin",
+    "otherWord": "Bière"
+  },
+  {
+    "word": "Glace",
+    "otherWord": "Yaourt"
+  },
+  {
+    "word": "Lion",
+    "otherWord": "Tigre"
+  },
+  {
+    "word": "Abeille",
+    "otherWord": "Guêpe"
+  },
+  {
+    "word": "Requin",
+    "otherWord": "Dauphin"
+  },
+  {
+    "word": "Grenouille",
+    "otherWord": "Crapaud"
+  },
+  {
+    "word": "Cheval",
+    "otherWord": "Âne"
+  },
+  {
+    "word": "Poule",
+    "otherWord": "Canard"
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "name": "Undercover",
+  "description": "Presque tout le monde a le même mot. Éliminez la personne qui a un mot un peu différent !",
+  "goal": "Presque tout le monde a le même mot. Éliminez ceux qui ne l'ont pas, un vote après l'autre.",
+  "steps": [
+    "Chacun regarde son mot en cachette. Attention : vous avez peut-être le Faux mot, et le téléphone ne vous le dit pas !",
+    "Chacun son tour, donnez un indice sur votre mot. Exemple : pour « Chat », dites « Il dort beaucoup ».",
+    "Ne soyez pas trop clair : ceux qui n'ont pas le bon mot vous écoutent pour faire semblant.",
+    "Tout le monde a parlé ? Votez : la personne la plus montrée du doigt est éliminée, et le téléphone dit son rôle.",
+    "Recommencez avec ceux qui restent, jusqu'à ce qu'un camp gagne."
+  ],
+  "endings": [
+    "Tous ceux qui n'avaient pas le bon mot sont éliminés : les Joueurs gagnent.",
+    "Il ne reste qu'un seul Joueur : ceux qui n'avaient pas le bon mot gagnent.",
+    "La personne Sans mot est éliminée ? Elle a une dernière chance : si elle devine le mot des Joueurs, elle gagne seule."
+  ],
+  "options": {
+    "countOfWrongWords": {
+      "label": "Faux mot (mot presque pareil)",
+      "values": ["1", "2", "🎲 1 à 2"]
+    },
+    "hasPlayerWithoutWord": {
+      "label": "Un joueur n'a pas de mot",
+      "values": ["Non", "Oui"]
+    }
+  },
+  "roles": {
+    "player": {
+      "name": "Joueur",
+      "knows": "A le même mot que presque tout le monde.",
+      "goal": "éliminer ceux qui n'ont pas le bon mot."
+    },
+    "wrongWord": {
+      "name": "Faux mot",
+      "knows": "A un mot presque pareil, sans le savoir.",
+      "goal": "le comprendre grâce aux indices, puis ne pas se faire éliminer."
+    },
+    "withoutWord": {
+      "name": "Sans mot",
+      "knows": "N'a pas de mot, et le sait.",
+      "goal": "faire semblant, et deviner le mot des Joueurs."
+    }
+  },
+  "missionOfPlayer": "Donne un indice sur ton mot, sans être trop clair. Écoute les autres : ont-ils le même mot, ou as-tu le Faux mot ? Tu gagnes si ton camp gagne.",
+  "missionWithoutWord": "Écoute les autres et invente un indice. Tu gagnes si tu restes jusqu'au bout. Éliminé ? Devine leur mot pour gagner quand même.",
+  "taskOfTurn": "Donne un indice sur ton mot, sans être trop clair.",
+  "taskOfVote": "Qui n'a pas le même mot que les autres ? Discutez, puis à 3, montrez quelqu'un du doigt. Touchez le prénom le plus montré.",
+  "labelOfLap": "Tour {lap}",
+  "buttonToEliminate": "Éliminer {name}",
+  "buttonToKeepEveryone": "Égalité : personne ne sort",
+  "titleOfRoleShown": "{name} : {role}",
+  "labelOfPlayerOut": "Éliminé",
+  "labelOfNext": "La suite",
+  "lineWhenRoundGoesOn": "La partie continue : quelqu'un n'a toujours pas le bon mot !",
+  "buttonToGoOn": "Continuer",
+  "labelOfLastChance": "Dernière chance",
+  "lineOfLastChance": "{name}, dis à voix haute le mot des Joueurs. Les autres disent si c'est juste.",
+  "buttonWhenGuessIsWrong": "C'est faux",
+  "buttonWhenGuessIsRight": "C'est juste",
+  "titleWhenPlayersWin": "🏆 Les Joueurs gagnent !",
+  "titleWhenIntrudersWin": "🏆 Les Joueurs ont perdu !",
+  "titleWhenGuessIsRight": "🏆 Mot deviné !",
+  "labelOfWinners": "Gagné : {names}"
+}

@@ -15,6 +15,10 @@ import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
+import { OPTIONS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/optionsOfUndercover.ts';
+import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
+import { rolesInPlayOfUndercover } from '@/01_game_undercover/03_functions_pure/rolesInPlayOfUndercover.ts';
+import { roundOfUndercover } from '@/01_game_undercover/03_functions_pure/roundOfUndercover.ts';
 
 export const GAMES_OF_TABLE: Game[] = [
   {
@@ -38,6 +42,17 @@ export const GAMES_OF_TABLE: Game[] = [
     texts: TEXTS_OF_FAKE_ARTIST,
     rolesInPlay: rolesInPlayOfFakeArtist,
     dealRound: roundOfFakeArtist,
+  },
+  {
+    id: 'undercover',
+    kind: 'roles',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
+    emoji: '🥸',
+    accentHue: 35,
+    options: OPTIONS_OF_UNDERCOVER,
+    texts: TEXTS_OF_UNDERCOVER,
+    rolesInPlay: rolesInPlayOfUndercover,
+    dealRound: roundOfUndercover,
   },
   {
     id: 'linq',

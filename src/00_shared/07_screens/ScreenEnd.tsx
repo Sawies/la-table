@@ -7,6 +7,7 @@ import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { clockOfSeconds } from '@/00_shared/03_functions_pure/clockOfSeconds.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
+import { linesOfPlayers } from '@/00_shared/03_functions_pure/linesOfPlayers.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { startTickingEverySecond } from '@/00_shared/04_functions_external/startTickingEverySecond.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
@@ -43,18 +44,6 @@ function phasesOfTurn(round: Round | null, indexOfTurn: number, nameOfPhase: str
   if (round.secondsOfTurn === WITHOUT_TIME) return round.phases;
   if (indexOfTurn >= round.turns.length) return [];
   return [{ name: nameOfPhase, seconds: round.secondsOfTurn }];
-}
-
-function linesOfPlayers(round: Round, names: string[], areRolesShown: boolean, texts: TextsOfTable): string[] {
-  const lines: string[] = [];
-  for (const indexOfPlayer of round.orderOfPlayers) {
-    const { trueRole: role, secretWord } = round.cards[indexOfPlayer];
-    const name = names[indexOfPlayer];
-    if (!areRolesShown) lines.push(name);
-    else if (secretWord === null) lines.push(fillTemplate(texts.labelOfPlayerRevealed, { name, role }));
-    else lines.push(fillTemplate(texts.labelOfPlayerRevealedWithWord, { name, role, word: secretWord }));
-  }
-  return lines;
 }
 
 export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {

@@ -1,0 +1,64 @@
+{
+  "name": "Undercover",
+  "description": "Almost everyone has the same word. Eliminate the person whose word is slightly different!",
+  "goal": "Almost everyone has the same word. Eliminate those who do not have it, one vote after another.",
+  "steps": [
+    "Everyone looks at their word in secret. Be careful: you may have the Wrong word, and the phone does not tell you!",
+    "In turn, give a clue about your word. Example: for “Cat”, say “It sleeps a lot”.",
+    "Do not be too clear: those without the right word listen to you to pretend.",
+    "Everyone has spoken? Vote: the person with the most fingers pointed at them is eliminated, and the phone tells their role.",
+    "Start again with those who are left, until a side wins."
+  ],
+  "endings": [
+    "All those without the right word are eliminated: the Players win.",
+    "Only one Player is left: those without the right word win.",
+    "The person with No word is eliminated? They get one last chance: if they guess the word of the Players, they win alone."
+  ],
+  "options": {
+    "countOfWrongWords": {
+      "label": "Wrong words (almost the same)",
+      "values": ["1", "2", "🎲 1 to 2"]
+    },
+    "hasPlayerWithoutWord": {
+      "label": "One player has no word",
+      "values": ["No", "Yes"]
+    }
+  },
+  "roles": {
+    "player": {
+      "name": "Player",
+      "knows": "Has the same word as almost everyone.",
+      "goal": "eliminate those who do not have the right word."
+    },
+    "wrongWord": {
+      "name": "Wrong word",
+      "knows": "Has almost the same word, without knowing it.",
+      "goal": "understand it with the clues, then avoid being eliminated."
+    },
+    "withoutWord": {
+      "name": "No word",
+      "knows": "Has no word, and knows it.",
+      "goal": "pretend, and guess the word of the Players."
+    }
+  },
+  "missionOfPlayer": "Give a clue about your word, without being too clear. Listen to the others: do they have the same word, or do you have the Wrong word? You win if your side wins.",
+  "missionWithoutWord": "Listen to the others and make up a clue. You win if you stay until the end. Eliminated? Guess their word to win anyway.",
+  "taskOfTurn": "Give a clue about your word, without being too clear.",
+  "taskOfVote": "Who does not have the same word as the others? Talk about it, then on 3, point at someone. Tap the name with the most fingers.",
+  "labelOfLap": "Lap {lap}",
+  "buttonToEliminate": "Eliminate {name}",
+  "buttonToKeepEveryone": "Tie: nobody leaves",
+  "titleOfRoleShown": "{name}: {role}",
+  "labelOfPlayerOut": "Eliminated",
+  "labelOfNext": "What comes next",
+  "lineWhenRoundGoesOn": "The round goes on: someone still does not have the right word!",
+  "buttonToGoOn": "Go on",
+  "labelOfLastChance": "Last chance",
+  "lineOfLastChance": "{name}, say the word of the Players out loud. The others tell if it is right.",
+  "buttonWhenGuessIsWrong": "It is wrong",
+  "buttonWhenGuessIsRight": "It is right",
+  "titleWhenPlayersWin": "🏆 The Players win!",
+  "titleWhenIntrudersWin": "🏆 The Players have lost!",
+  "titleWhenGuessIsRight": "🏆 Word guessed!",
+  "labelOfWinners": "Won: {names}"
+}

@@ -1,0 +1,282 @@
+[
+  {
+    "word": "Cat",
+    "otherWord": "Dog"
+  },
+  {
+    "word": "Coffee",
+    "otherWord": "Tea"
+  },
+  {
+    "word": "Beach",
+    "otherWord": "Swimming pool"
+  },
+  {
+    "word": "Pizza",
+    "otherWord": "Pie"
+  },
+  {
+    "word": "Pancake",
+    "otherWord": "Waffle"
+  },
+  {
+    "word": "Plane",
+    "otherWord": "Helicopter"
+  },
+  {
+    "word": "Motorbike",
+    "otherWord": "Bicycle"
+  },
+  {
+    "word": "Train",
+    "otherWord": "Subway"
+  },
+  {
+    "word": "King",
+    "otherWord": "President"
+  },
+  {
+    "word": "Pirate",
+    "otherWord": "Viking"
+  },
+  {
+    "word": "Vampire",
+    "otherWord": "Werewolf"
+  },
+  {
+    "word": "Ghost",
+    "otherWord": "Zombie"
+  },
+  {
+    "word": "Witch",
+    "otherWord": "Fairy"
+  },
+  {
+    "word": "Guitar",
+    "otherWord": "Violin"
+  },
+  {
+    "word": "Piano",
+    "otherWord": "Accordion"
+  },
+  {
+    "word": "Soccer",
+    "otherWord": "Rugby"
+  },
+  {
+    "word": "Tennis",
+    "otherWord": "Table tennis"
+  },
+  {
+    "word": "Ski",
+    "otherWord": "Sled"
+  },
+  {
+    "word": "Mountain",
+    "otherWord": "Hill"
+  },
+  {
+    "word": "Lake",
+    "otherWord": "River"
+  },
+  {
+    "word": "Forest",
+    "otherWord": "Jungle"
+  },
+  {
+    "word": "Desert",
+    "otherWord": "Savanna"
+  },
+  {
+    "word": "Rain",
+    "otherWord": "Snow"
+  },
+  {
+    "word": "Thunder",
+    "otherWord": "Storm"
+  },
+  {
+    "word": "Sun",
+    "otherWord": "Moon"
+  },
+  {
+    "word": "Summer",
+    "otherWord": "Spring"
+  },
+  {
+    "word": "Christmas",
+    "otherWord": "Birthday"
+  },
+  {
+    "word": "Wedding",
+    "otherWord": "Engagement"
+  },
+  {
+    "word": "Gift",
+    "otherWord": "Surprise"
+  },
+  {
+    "word": "Bed",
+    "otherWord": "Couch"
+  },
+  {
+    "word": "Chair",
+    "otherWord": "Stool"
+  },
+  {
+    "word": "Fork",
+    "otherWord": "Spoon"
+  },
+  {
+    "word": "Plate",
+    "otherWord": "Bowl"
+  },
+  {
+    "word": "Oven",
+    "otherWord": "Microwave"
+  },
+  {
+    "word": "Shower",
+    "otherWord": "Bath"
+  },
+  {
+    "word": "Soap",
+    "otherWord": "Shampoo"
+  },
+  {
+    "word": "Toothbrush",
+    "otherWord": "Comb"
+  },
+  {
+    "word": "Mirror",
+    "otherWord": "Window"
+  },
+  {
+    "word": "Key",
+    "otherWord": "Padlock"
+  },
+  {
+    "word": "Glasses",
+    "otherWord": "Binoculars"
+  },
+  {
+    "word": "Watch",
+    "otherWord": "Clock"
+  },
+  {
+    "word": "Hat",
+    "otherWord": "Cap"
+  },
+  {
+    "word": "Scarf",
+    "otherWord": "Tie"
+  },
+  {
+    "word": "Socks",
+    "otherWord": "Slippers"
+  },
+  {
+    "word": "Pen",
+    "otherWord": "Pencil"
+  },
+  {
+    "word": "Book",
+    "otherWord": "Newspaper"
+  },
+  {
+    "word": "Letter",
+    "otherWord": "Postcard"
+  },
+  {
+    "word": "Phone",
+    "otherWord": "Computer"
+  },
+  {
+    "word": "Photo",
+    "otherWord": "Painting"
+  },
+  {
+    "word": "Cinema",
+    "otherWord": "Theater"
+  },
+  {
+    "word": "Museum",
+    "otherWord": "Library"
+  },
+  {
+    "word": "School",
+    "otherWord": "Office"
+  },
+  {
+    "word": "Doctor",
+    "otherWord": "Dentist"
+  },
+  {
+    "word": "Firefighter",
+    "otherWord": "Police officer"
+  },
+  {
+    "word": "Baker",
+    "otherWord": "Cook"
+  },
+  {
+    "word": "Apple",
+    "otherWord": "Pear"
+  },
+  {
+    "word": "Lemon",
+    "otherWord": "Orange"
+  },
+  {
+    "word": "Strawberry",
+    "otherWord": "Raspberry"
+  },
+  {
+    "word": "Carrot",
+    "otherWord": "Radish"
+  },
+  {
+    "word": "Fries",
+    "otherWord": "Chips"
+  },
+  {
+    "word": "Cheese",
+    "otherWord": "Butter"
+  },
+  {
+    "word": "Honey",
+    "otherWord": "Jam"
+  },
+  {
+    "word": "Wine",
+    "otherWord": "Beer"
+  },
+  {
+    "word": "Ice cream",
+    "otherWord": "Yogurt"
+  },
+  {
+    "word": "Lion",
+    "otherWord": "Tiger"
+  },
+  {
+    "word": "Bee",
+    "otherWord": "Wasp"
+  },
+  {
+    "word": "Shark",
+    "otherWord": "Dolphin"
+  },
+  {
+    "word": "Frog",
+    "otherWord": "Toad"
+  },
+  {
+    "word": "Horse",
+    "otherWord": "Donkey"
+  },
+  {
+    "word": "Chicken",
+    "otherWord": "Duck"
+  }
+]
