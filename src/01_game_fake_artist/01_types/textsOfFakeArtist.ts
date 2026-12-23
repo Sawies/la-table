@@ -5,7 +5,6 @@ export interface TextsOfFakeArtist extends TextsOfGame {
   roleOfUndercover: string;
   roleOfArtist: string;
   missionOfFake: string;
-  missionOfUndercover: string;
   missionOfArtist: string;
   summary: string;
   hintOfDrawing: string;

@@ -47,7 +47,7 @@ function phasesOfTurn(round: Round | null, indexOfTurn: number, nameOfPhase: str
 function linesOfPlayers(round: Round, names: string[], areRolesShown: boolean, texts: TextsOfTable): string[] {
   const lines: string[] = [];
   for (const indexOfPlayer of round.orderOfPlayers) {
-    const { role, secretWord } = round.cards[indexOfPlayer];
+    const { trueRole: role, secretWord } = round.cards[indexOfPlayer];
     const name = names[indexOfPlayer];
     if (!areRolesShown) lines.push(name);
     else if (secretWord === null) lines.push(fillTemplate(texts.labelOfPlayerRevealed, { name, role }));

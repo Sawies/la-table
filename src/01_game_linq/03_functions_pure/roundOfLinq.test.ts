@@ -73,3 +73,12 @@ test('Linq: the fooled spy has the card of a spy, with another word', () => {
   expect(words.length).toBe(3);
   expect(new Set(words).size).toBe(2);
 });
+
+test('Linq: only the word tells the card of the fooled spy from the card of a spy', () => {
+  const { cards } = roundOfLinq(5, 'english', { ...OPTIONS, hasFooledSpy: 1 }, [], () => 0);
+  const spy = cards.find((card) => card.trueRole === 'Spy');
+  const fooledSpy = cards.find((card) => card.trueRole === 'Fooled spy');
+  expect(fooledSpy?.role).toBe('Spy');
+  expect(fooledSpy?.mission).toBe(spy?.mission);
+  expect(fooledSpy?.secretWord).not.toBe(spy?.secretWord);
+});

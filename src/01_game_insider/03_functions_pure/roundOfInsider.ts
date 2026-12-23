@@ -42,18 +42,21 @@ export function roundOfInsider(
   const cardOfMaster: RoleCard = {
     theme: null,
     role: texts.roleOfMaster,
+    trueRole: texts.roleOfMaster,
     secretWord,
     mission: texts.missionOfMaster,
   };
   const cardOfInsider: RoleCard = {
     theme: null,
     role: texts.roleOfInsider,
+    trueRole: texts.roleOfInsider,
     secretWord,
     mission: texts.missionOfInsider,
   };
   const cardOfCitizen: RoleCard = {
     theme: null,
     role: texts.roleOfCitizen,
+    trueRole: texts.roleOfCitizen,
     secretWord: null,
     mission: texts.missionOfCitizen,
   };

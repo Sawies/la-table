@@ -3,7 +3,8 @@
   "description": "Dessinez le même mot, un trait chacun. L'un de vous ne connaît pas le mot.",
   "rules": [
     "Tout le monde voit le thème. Les Artistes voient aussi le mot à dessiner.",
-    "Le Faussaire n'a pas de mot : il fait semblant. Le Sosie a un mot un peu différent.",
+    "Le Faussaire n'a pas de mot : il fait semblant.",
+    "Le Sosie se croit Artiste, mais son mot est un peu différent. Il ne le sait pas !",
     "Chacun son tour, ajoutez un seul trait au même dessin.",
     "À la fin, votez : qui est le Faussaire ? Avec 🎲, il n'y en a peut-être aucun !"
   ],
@@ -33,7 +34,6 @@
   "roleOfUndercover": "Sosie",
   "roleOfArtist": "Artiste",
   "missionOfFake": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, ajoute ton trait et fais semblant de savoir.",
-  "missionOfUndercover": "Attention : ton mot ressemble à celui des Artistes, mais il est différent. Ajoute ton trait sans te faire repérer.",
   "missionOfArtist": "Ajoute un trait qui montre que tu connais le mot, sans le rendre trop facile. Ensuite, trouve le Faussaire.",
   "summary": "Thème : {theme}. Chacun son tour, ajoutez un seul trait au dessin. À la fin, montrez tous le Faussaire du doigt. Faussaires : {countOfFakes}. Sosie : {hasUndercover}.",
   "hintOfDrawing": "Thème : {theme}. Dessine un seul trait, sans lever le doigt.",

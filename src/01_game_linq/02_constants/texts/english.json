@@ -23,6 +23,7 @@
     }
   },
   "roleOfSpy": "Spy",
+  "roleOfFooledSpy": "Fooled spy",
   "roleOfCounterSpy": "Counter-spy",
   "missionOfSpy": "On your turn, say a clue about your word. Another spy must recognize you, but not the other players.",
   "missionOfCounterSpy": "On your turn, make up a clue to pretend. Listen to the others and find the spies.",

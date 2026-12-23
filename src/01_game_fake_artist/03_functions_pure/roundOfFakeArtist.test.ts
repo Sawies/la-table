@@ -12,7 +12,7 @@ test('Fake Artist: one fake without a word, one undercover, the others are artis
   const texts = TEXTS_OF_FAKE_ARTIST.french;
   const roles: string[] = [];
   for (const card of round.cards) {
-    roles.push(card.role);
+    roles.push(card.trueRole);
   }
   const { roleOfArtist, roleOfFake, roleOfUndercover } = texts;
   expect(roles.sort()).toEqual([roleOfArtist, roleOfArtist, roleOfArtist, roleOfFake, roleOfUndercover].sort());
@@ -34,7 +34,7 @@ test('Fake Artist: without the undercover, only the fake artist has no word', ()
   const { roleOfArtist, roleOfFake } = TEXTS_OF_FAKE_ARTIST.english;
   const roles: string[] = [];
   for (const card of round.cards) {
-    roles.push(card.role);
+    roles.push(card.trueRole);
   }
   expect(roles.sort()).toEqual([roleOfArtist, roleOfArtist, roleOfArtist, roleOfFake].sort());
   expect(round.summary.endsWith('Fake Artists: 1. Undercover: No.')).toBe(true);
@@ -60,4 +60,15 @@ test('Fake Artist: the number of fakes follows the option, from none to two at r
     expect(round.cards.length).toBe(4);
     expect(countOfFakes).toBe(expected);
   }
+});
+
+test('Fake Artist: only the word tells the card of the undercover from the card of an artist', () => {
+  const { roleOfArtist, roleOfUndercover } = TEXTS_OF_FAKE_ARTIST.french;
+  const { cards } = roundOfFakeArtist(5, 'french', OPTIONS, [], () => 0.5);
+  const artist = cards.find((card) => card.trueRole === roleOfArtist);
+  const undercover = cards.find((card) => card.trueRole === roleOfUndercover);
+  expect(undercover?.role).toBe(roleOfArtist);
+  expect(undercover?.mission).toBe(artist?.mission);
+  expect(undercover?.theme).toBe(artist?.theme);
+  expect(undercover?.secretWord).not.toBe(artist?.secretWord);
 });

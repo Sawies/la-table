@@ -32,11 +32,18 @@ export function roundOfLinq(
     random
   );
   const [secretWord, wrongWord] = picks;
-  const cardOfSpy: RoleCard = { theme: null, role: texts.roleOfSpy, secretWord, mission: texts.missionOfSpy };
-  const cardOfFooledSpy: RoleCard = { ...cardOfSpy, secretWord: wrongWord };
+  const cardOfSpy: RoleCard = {
+    theme: null,
+    role: texts.roleOfSpy,
+    trueRole: texts.roleOfSpy,
+    secretWord,
+    mission: texts.missionOfSpy,
+  };
+  const cardOfFooledSpy: RoleCard = { ...cardOfSpy, trueRole: texts.roleOfFooledSpy, secretWord: wrongWord };
   const cardOfCounterSpy: RoleCard = {
     theme: null,
     role: texts.roleOfCounterSpy,
+    trueRole: texts.roleOfCounterSpy,
     secretWord: null,
     mission: texts.missionOfCounterSpy,
   };

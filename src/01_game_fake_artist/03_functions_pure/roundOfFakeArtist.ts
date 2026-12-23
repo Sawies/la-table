@@ -37,19 +37,21 @@ export function roundOfFakeArtist(
     random
   );
   const { theme, word, undercover } = picks[0];
-  const cardOfFake: RoleCard = { theme, role: texts.roleOfFake, secretWord: null, mission: texts.missionOfFake };
-  const cardOfUndercover: RoleCard = {
+  const cardOfFake: RoleCard = {
     theme,
-    role: texts.roleOfUndercover,
-    secretWord: undercover,
-    mission: texts.missionOfUndercover,
+    role: texts.roleOfFake,
+    trueRole: texts.roleOfFake,
+    secretWord: null,
+    mission: texts.missionOfFake,
   };
   const cardOfArtist: RoleCard = {
     theme,
     role: texts.roleOfArtist,
+    trueRole: texts.roleOfArtist,
     secretWord: word,
     mission: texts.missionOfArtist,
   };
+  const cardOfUndercover: RoleCard = { ...cardOfArtist, trueRole: texts.roleOfUndercover, secretWord: undercover };
 
   const countOfUndercovers = options.hasUndercover;
   const maximumOfFakes = Math.min(MAXIMUM_COUNT_OF_FAKES, countOfPlayers - countOfUndercovers - 1);

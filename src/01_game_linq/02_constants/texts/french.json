@@ -23,6 +23,7 @@
     }
   },
   "roleOfSpy": "Espion",
+  "roleOfFooledSpy": "Espion piégé",
   "roleOfCounterSpy": "Contre-espion",
   "missionOfSpy": "Quand c'est ton tour, dis un indice sur ton mot. Un autre espion doit te reconnaître, mais pas les autres joueurs.",
   "missionOfCounterSpy": "Quand c'est ton tour, invente un indice pour faire semblant. Écoute bien les autres et trouve les espions.",
