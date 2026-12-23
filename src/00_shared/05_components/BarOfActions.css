@@ -26,3 +26,7 @@
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   pointer-events: auto;
 }
+
+.bar-of-actions--asleep .bar-of-actions__pill {
+  pointer-events: none;
+}

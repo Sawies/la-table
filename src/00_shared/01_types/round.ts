@@ -8,6 +8,7 @@ export interface Round {
   orderOfPlayers: number[];
   turns: TurnOfPlayer[];
   secondsOfTurn: number;
+  hasZoneOfGame: boolean;
   phases: PhaseOfTimer[];
   namesSeenAfter: string[];
 }

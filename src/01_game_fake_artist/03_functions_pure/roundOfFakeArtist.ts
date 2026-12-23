@@ -71,6 +71,7 @@ export function roundOfFakeArtist(
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     secondsOfTurn: options.secondsOfDrawingPerPlayer,
+    hasZoneOfGame: options.isDrawnOnPhone === 1,
     phases: [],
     namesSeenAfter,
   };

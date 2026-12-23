@@ -36,7 +36,7 @@
   "missionOfUndercover": "Careful: your word looks like the word of the Artists, but it is different. Add your stroke without being spotted.",
   "missionOfArtist": "Add a stroke that shows you know the word, without making it too easy. Then find the Fake Artist.",
   "summary": "Theme: {theme}. In turn, add one stroke to the drawing. At the end, all point at the Fake Artist. Fake Artists: {countOfFakes}. Undercover: {hasUndercover}.",
-  "hintOfDrawing": "Draw a single stroke, without lifting your finger.",
+  "hintOfDrawing": "Theme: {theme}. Draw a single stroke, without lifting your finger.",
   "labelOfSheet": "Shared drawing",
   "buttonToEraseStroke": "Redo my stroke"
 }

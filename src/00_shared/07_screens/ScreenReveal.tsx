@@ -1,11 +1,11 @@
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
-import { BarOfActions } from '@/00_shared/05_components/BarOfActions.tsx';
 import { BoxOfRole } from '@/00_shared/05_components/BoxOfRole.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 
 export function ScreenReveal() {
   const language = useStoreOfTable((store) => store.language);
@@ -33,12 +33,12 @@ export function ScreenReveal() {
           labelOfMission={texts.labelOfMission}
         />
       </Panel>
-      <BarOfActions>
+      <BarAfterWait>
         <Button
           label={isLastPlayer ? texts.buttonToHideAndStart : texts.buttonToHideAndPass}
           onPress={passToNextPlayer}
         />
-      </BarOfActions>
+      </BarAfterWait>
     </>
   );
 }

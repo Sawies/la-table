@@ -78,6 +78,7 @@ export function roundOfInsider(
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfQuestions, options.countOfLaps),
     secondsOfTurn: WITHOUT_TIME,
+    hasZoneOfGame: false,
     phases: phasesOfQuestions(texts.nameOfPhaseOfQuestions, options.secondsOfQuestions),
     namesSeenAfter,
   };

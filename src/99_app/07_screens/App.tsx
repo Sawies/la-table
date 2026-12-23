@@ -1,9 +1,8 @@
 import { useEffect, type ReactElement } from 'react';
-import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import { indexOfGameWithId } from '@/00_shared/03_functions_pure/indexOfGameWithId.ts';
-import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { writeAccentHueOfPage } from '@/00_shared/04_functions_external/accentOfPage.ts';
+import { keepScreenAwake } from '@/00_shared/04_functions_external/keepScreenAwake.ts';
 import { writeLanguageOfPage } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ScreenEnd } from '@/00_shared/07_screens/ScreenEnd.tsx';
@@ -18,16 +17,13 @@ import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 
 const SCREENS_OF_PLAY: Record<string, () => ReactElement | null> = { flags: ScreenOfFlags };
 
-const ZONES_OF_GAMES: Record<string, (zone: { options: ValuesOfOptions }) => ReactElement | null> = {
+const ZONES_OF_GAMES: Record<string, () => ReactElement | null> = {
   fake_artist: ZoneOfDrawing,
 };
 
-function ZoneOfChosenGame({ indexOfGame }: { indexOfGame: number }) {
-  const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
-  const game = GAMES_OF_TABLE[indexOfGame];
-  const Zone = ZONES_OF_GAMES[game.id];
-  if (Zone === undefined) return null;
-  return <Zone options={valuesOfOptionsCompleted(game.options, optionsOfGames[game.id])} />;
+function zoneOfGame(indexOfGame: number) {
+  const Zone = ZONES_OF_GAMES[GAMES_OF_TABLE[indexOfGame].id];
+  return Zone === undefined ? null : <Zone />;
 }
 
 function screenOfPlay(keyOfScreen: string, indexOfGame: number) {
@@ -39,8 +35,7 @@ function screenOf(screen: NameOfScreen, keyOfScreen: string, indexOfGame: number
   if (screen === 'play') return screenOfPlay(keyOfScreen, indexOfGame);
   if (screen === 'pass') return <ScreenPass key={keyOfScreen} />;
   if (screen === 'reveal') return <ScreenReveal key={keyOfScreen} />;
-  if (screen === 'end')
-    return <ScreenEnd key={keyOfScreen} zoneOfGame={<ZoneOfChosenGame indexOfGame={indexOfGame} />} />;
+  if (screen === 'end') return <ScreenEnd key={keyOfScreen} zoneOfGame={zoneOfGame(indexOfGame)} />;
   return <ScreenSetup key={keyOfScreen} games={GAMES_OF_TABLE} />;
 }
 
@@ -51,6 +46,12 @@ export function App() {
   const idOfGame = useStoreOfTable((store) => store.idOfGame);
   const indexOfGame = indexOfGameWithId(GAMES_OF_TABLE, idOfGame);
   const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
+
+  const isPlaying = screen !== 'setup';
+
+  useEffect(() => {
+    if (isPlaying) return keepScreenAwake();
+  }, [isPlaying]);
 
   useEffect(() => {
     writeLanguageOfPage(language);

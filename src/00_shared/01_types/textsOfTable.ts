@@ -23,6 +23,8 @@ export interface TextsOfTable {
   labelOfTurn: string;
   hintOfPass: string;
   labelToLeaveRound: string;
+  buttonToStay: string;
+  buttonToLeaveRound: string;
   buttonToSeeRole: string;
   buttonToHideAndPass: string;
   buttonToHideAndStart: string;

@@ -36,7 +36,7 @@
   "missionOfUndercover": "Attention : ton mot ressemble à celui des Artistes, mais il est différent. Ajoute ton trait sans te faire repérer.",
   "missionOfArtist": "Ajoute un trait qui montre que tu connais le mot, sans le rendre trop facile. Ensuite, trouve le Faussaire.",
   "summary": "Thème : {theme}. Chacun son tour, ajoutez un seul trait au dessin. À la fin, montrez tous le Faussaire du doigt. Faussaires : {countOfFakes}. Sosie : {hasUndercover}.",
-  "hintOfDrawing": "Dessine un seul trait, sans lever le doigt.",
+  "hintOfDrawing": "Thème : {theme}. Dessine un seul trait, sans lever le doigt.",
   "labelOfSheet": "Dessin commun",
   "buttonToEraseStroke": "Refaire mon trait"
 }
