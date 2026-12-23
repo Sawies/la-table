@@ -7,7 +7,7 @@ export interface TextsOfFlags extends TextsOfGame {
   labelOfWho: string;
   labelOfCorrection: string;
   labelOfAnswer: string;
-  labelOfSolver: string;
+  labelOfSolvers: string;
   labelOfNobody: string;
   buttonToShowLetter: string;
   buttonToShowAnswer: string;

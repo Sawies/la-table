@@ -1,5 +1,5 @@
 {
-  "name": "Link",
+  "name": "Complices Secrets",
   "description": "Des Complices ont le même mot secret, les autres n'ont rien. Trouvez qui est ensemble grâce aux indices !",
   "goal": "Des Complices ont le même mot secret, mais ils ne savent pas qui sont les autres. Trouvez les Complices, même si vous en êtes un !",
   "steps": [
@@ -10,11 +10,7 @@
     "Tout le monde a parlé ? À 3, montrez tous du doigt un Complice (pas vous-même).",
     "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
-  "endings": [
-    "Vous avez montré un Complice : vous gagnez !",
-    "Vous avez montré quelqu'un d'autre : vous perdez.",
-    "S'il n'y a qu'un seul Complice, il gagne si personne ne le montre."
-  ],
+  "endings": ["Vous avez montré un Complice : vous gagnez !", "Vous avez montré quelqu'un d'autre : vous perdez."],
   "roles": {
     "partner": {
       "name": "Complice",
@@ -30,7 +26,7 @@
   "options": {
     "countOfSpies": {
       "label": "Complices (même mot)",
-      "values": ["1", "2", "3", "🎲 1 à 3"]
+      "values": ["2", "3", "🎲 2 à 3"]
     },
     "countOfLaps": {
       "label": "Indices par joueur",

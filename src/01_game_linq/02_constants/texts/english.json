@@ -1,5 +1,5 @@
 {
-  "name": "Link",
+  "name": "Secret Partners",
   "description": "Some Partners share a secret word, the others have nothing. Find who is together with the clues!",
   "goal": "Some Partners have the same secret word, but they do not know who the others are. Find the Partners, even if you are one!",
   "steps": [
@@ -10,11 +10,7 @@
     "Everyone has spoken? On 3, all point at a Partner (not yourself).",
     "Tap “Reveal the roles to all” to see who was who."
   ],
-  "endings": [
-    "You pointed at a Partner: you win!",
-    "You pointed at someone else: you lose.",
-    "If there is only one Partner, they win if nobody points at them."
-  ],
+  "endings": ["You pointed at a Partner: you win!", "You pointed at someone else: you lose."],
   "roles": {
     "partner": {
       "name": "Partner",
@@ -30,7 +26,7 @@
   "options": {
     "countOfSpies": {
       "label": "Partners (same word)",
-      "values": ["1", "2", "3", "🎲 1 to 3"]
+      "values": ["2", "3", "🎲 2 to 3"]
     },
     "countOfLaps": {
       "label": "Clues per player",

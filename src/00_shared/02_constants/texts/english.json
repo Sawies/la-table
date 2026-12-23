@@ -12,7 +12,7 @@
   "titleOfSettings": "Settings",
   "labelToOpenSettings": "Open settings",
   "labelToCloseSettings": "Close",
-  "labelOfRules": "Rules",
+  "labelOfRules": "Rules: {name}",
   "labelOfGoal": "Goal of the game",
   "labelOfSteps": "How to play",
   "labelOfEndings": "Who wins?",

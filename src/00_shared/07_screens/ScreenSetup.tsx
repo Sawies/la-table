@@ -32,19 +32,16 @@ export function ScreenSetup({ games }: PropertiesOfScreenSetup) {
   const panels = [
     {
       name: texts.nameOfPanelGames,
-      title: texts.nameOfPanelGames,
       picture: pictureOfDice,
       content: <ContentOfGames games={games} indexOfPanelAfterChoice={INDEX_OF_PANEL_OF_ROUND} />,
     },
     {
       name: texts.nameOfPanelRound,
-      title: game.emoji + ' ' + game.texts[language].name,
       picture: pictureOfDocument,
       content: <ContentOfRound game={game} />,
     },
     {
       name: texts.nameOfPanelPlayers,
-      title: texts.nameOfPanelPlayers,
       picture: pictureOfPlayers,
       content: <ContentOfPlayers game={game} />,
     },
@@ -60,7 +57,7 @@ export function ScreenSetup({ games }: PropertiesOfScreenSetup) {
       <ButtonOfSettings />
       <RailOfPanels indexOfPanel={indexOfPanel} onSettle={choosePanel} onMount={setRail}>
         {panels.map((panel) => (
-          <Panel key={panel.name} title={panel.title} picture={panel.picture}>
+          <Panel key={panel.name} title={panel.name} picture={panel.picture}>
             {panel.content}
           </Panel>
         ))}

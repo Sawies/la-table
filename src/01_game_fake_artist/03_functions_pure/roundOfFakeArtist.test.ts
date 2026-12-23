@@ -17,7 +17,7 @@ test('Fake Artist: one impostor without a word, one wrong word, the others are p
   expect(roles.sort()).toEqual([player.name, player.name, player.name, impostor.name, wrongWord.name].sort());
 });
 
-test('Fake Artist: two laps of one stroke per player, without a timer', () => {
+test('Fake Artist: two laps, without a timer', () => {
   const round = roundOfFakeArtist(5, 'english', OPTIONS, [], () => 0);
   expect(round.turns.length).toBe(10);
   expect(round.secondsOfTurn).toBe(WITHOUT_TIME);

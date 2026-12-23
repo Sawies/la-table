@@ -7,7 +7,6 @@ export interface TextsOfFakeArtist extends TextsOfGameOfRoles {
   missionOfImpostor: string;
   missionOfPlayer: string;
   lineOfTheme: string;
-  lineOfThemeAndStrokes: string;
   labelOfSheet: string;
   labelOfColor: string;
   labelOfPalette: string;

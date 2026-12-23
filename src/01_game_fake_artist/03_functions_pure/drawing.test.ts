@@ -1,10 +1,9 @@
 import { expect, test } from 'bun:test';
-import { WITHOUT_LIMIT } from '@/00_shared/02_constants/options.ts';
 import type { StrokeOfDrawing } from '@/01_game_fake_artist/01_types/strokeOfDrawing.ts';
 import { COLORS_OF_ARTISTS } from '@/01_game_fake_artist/02_constants/colorsOfArtists.ts';
 import {
   colorOfArtist,
-  countOfStrokesLeft,
+  hasStrokeOfTurn,
   pointInsideSheet,
   strokesWithoutLastOfTurn,
   strokesWithoutTurn,
@@ -16,10 +15,10 @@ function strokeOfTurn(indexOfTurn: number): StrokeOfDrawing {
 
 const STROKES = [strokeOfTurn(0), strokeOfTurn(1), strokeOfTurn(1)];
 
-test('strokes are free without a limit, counted with one', () => {
-  expect(countOfStrokesLeft(STROKES, 1, WITHOUT_LIMIT)).toBe(Infinity);
-  expect(countOfStrokesLeft(STROKES, 1, 3)).toBe(1);
-  expect(countOfStrokesLeft(STROKES, 1, 1)).toBe(0);
+test('a turn can only undo once it has drawn', () => {
+  expect(hasStrokeOfTurn(STROKES, 1)).toBe(true);
+  expect(hasStrokeOfTurn(STROKES, 2)).toBe(false);
+  expect(hasStrokeOfTurn([], 0)).toBe(false);
 });
 
 test('undo removes the last stroke, but never the stroke of another player', () => {

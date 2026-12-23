@@ -72,8 +72,7 @@ export function makeStateOfFlags(
     lettersShown: [],
     secondsSinceLetter: 0,
     points: Array<number>(countOfPlayers).fill(0),
-    indexOfSolver: null,
-    pointsWon: 0,
+    indexesOfSolvers: [],
     phase: 'guessing',
   };
 }
@@ -121,18 +120,17 @@ export function tickFlag(state: StateOfFlags, random: () => number): StateOfFlag
   return { ...state, secondsSinceLetter };
 }
 
-export function canClaimFlag(state: StateOfFlags): boolean {
-  return state.phase === 'guessing' || (state.phase === 'revealed' && state.indexOfSolver !== null);
-}
-
-export function claimFlag(state: StateOfFlags, indexOfPlayer: number): StateOfFlags {
-  if (!canClaimFlag(state)) return state;
-  const { indexOfSolver } = state;
-  const pointsWon = indexOfSolver === null ? pointsOfFind(state) : state.pointsWon;
-  const points = [...state.points];
-  if (indexOfSolver !== null) points[indexOfSolver] -= pointsWon;
-  points[indexOfPlayer] += pointsWon;
-  return { ...state, points, indexOfSolver: indexOfPlayer, pointsWon, phase: 'revealed' };
+export function toggleSolver(state: StateOfFlags, indexOfPlayer: number): StateOfFlags {
+  if (state.phase === 'finished') return state;
+  const isSolver = state.indexesOfSolvers.includes(indexOfPlayer);
+  const otherSolvers = state.indexesOfSolvers.filter((indexOfSolver) => indexOfSolver !== indexOfPlayer);
+  const change = isSolver ? -pointsOfFind(state) : pointsOfFind(state);
+  return {
+    ...state,
+    points: state.points.with(indexOfPlayer, state.points[indexOfPlayer] + change),
+    indexesOfSolvers: isSolver ? otherSolvers : [...otherSolvers, indexOfPlayer],
+    phase: 'revealed',
+  };
 }
 
 export function skipFlag(state: StateOfFlags): StateOfFlags {
@@ -148,8 +146,7 @@ export function goToNextFlag(state: StateOfFlags): StateOfFlags {
     indexOfFlag: state.indexOfFlag + 1,
     lettersShown: [],
     secondsSinceLetter: 0,
-    indexOfSolver: null,
-    pointsWon: 0,
+    indexesOfSolvers: [],
     phase: 'guessing',
   };
 }

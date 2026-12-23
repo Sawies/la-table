@@ -50,7 +50,7 @@ test('Linq: at least one player is not a partner', () => {
   expect(countOfPartners).toBe(2);
 });
 
-test('Linq: a count at random always gives at least one partner and one player without word', () => {
+test('Linq: a count at random always gives at least two partners and one player without word', () => {
   const options = { ...OPTIONS, countOfSpies: COUNT_AT_RANDOM };
   for (const number of [0, 0.3, 0.6, 0.99]) {
     const round = roundOfLinq(4, 'french', options, [], () => number);
@@ -58,8 +58,8 @@ test('Linq: a count at random always gives at least one partner and one player w
     for (const card of round.cards) {
       if (card.secretWord !== null) words.push(card.secretWord);
     }
-    expect(words.length).toBeGreaterThanOrEqual(1);
+    expect(words.length).toBeGreaterThanOrEqual(2);
     expect(words.length).toBeLessThanOrEqual(3);
-    expect(round.rolesInPlay[0].count).toBe('🎲 1 à 3');
+    expect(round.rolesInPlay[0].count).toBe('🎲 2 à 3');
   }
 });

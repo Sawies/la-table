@@ -1,13 +1,13 @@
 {
-  "name": "Devine le drapeau",
+  "name": "Drapeaux Éclair",
   "description": "Soyez le premier à nommer le pays. Le téléphone reste au milieu de la table.",
   "goal": "Reconnaître le pays d'un drapeau avant tous les autres.",
   "steps": [
     "Posez le téléphone au milieu de la table : tout le monde voit le drapeau.",
     "Vous savez ? Criez le nom du pays !",
-    "Touchez le prénom de la première personne qui a trouvé : elle gagne les points.",
+    "Touchez le prénom de la première personne qui a trouvé : elle gagne les points. Une erreur ? Touchez encore pour corriger.",
     "Personne ne sait ? Touchez « + 1 lettre » pour avoir un indice. Le drapeau vaut alors moins de points.",
-    "Toujours rien ? Touchez « Réponse », puis passez au drapeau suivant."
+    "Toujours rien ? Touchez « Réponse ». Quelqu'un l'avait quand même ? Touchez un ou plusieurs prénoms, sinon passez au drapeau suivant."
   ],
   "endings": [
     "Un drapeau rapporte de 1 à 3 points. Moins il y a de lettres montrées, plus il rapporte.",
@@ -35,9 +35,9 @@
   "labelOfWorth": "Vaut {count} pts maintenant",
   "labelOfNextLetter": "Prochaine lettre dans {count} s",
   "labelOfWho": "Qui l’a trouvé ?",
-  "labelOfCorrection": "Erreur ? Touchez le bon prénom.",
+  "labelOfCorrection": "Qui marque ? Touchez un ou plusieurs prénoms, ou personne.",
   "labelOfAnswer": "Réponse : {country}",
-  "labelOfSolver": "Trouvé par {name} · +{count}",
+  "labelOfSolvers": "Trouvé par {name} · +{count}",
   "labelOfNobody": "Personne ne l’a trouvé",
   "buttonToShowLetter": "+ 1 lettre",
   "buttonToShowAnswer": "Réponse",

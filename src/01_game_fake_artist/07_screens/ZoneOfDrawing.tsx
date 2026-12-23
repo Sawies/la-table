@@ -5,14 +5,9 @@ import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import type { TextsOfFakeArtist } from '@/01_game_fake_artist/01_types/textsOfFakeArtist.ts';
 import { COLORS_OF_ARTISTS } from '@/01_game_fake_artist/02_constants/colorsOfArtists.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
-import {
-  colorOfArtist,
-  countOfStrokesLeft,
-  countOfStrokesOfTurn,
-} from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
+import { colorOfArtist, hasStrokeOfTurn } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 import { NamesOfArtists } from '@/01_game_fake_artist/05_components/NamesOfArtists.tsx';
 import { PaletteOfColors } from '@/01_game_fake_artist/05_components/PaletteOfColors.tsx';
 import { ToolsOfDrawing } from '@/01_game_fake_artist/05_components/ToolsOfDrawing.tsx';
@@ -30,11 +25,6 @@ function artistsOfNames(names: string[]) {
     artists.push({ name, color: colorOfArtist(index) });
   }
   return artists;
-}
-
-function lineOfHelp(texts: TextsOfFakeArtist, theme: string, strokesLeft: number): string {
-  if (strokesLeft === Infinity) return fillTemplate(texts.lineOfTheme, { theme });
-  return fillTemplate(texts.lineOfThemeAndStrokes, { theme, count: strokesLeft });
 }
 
 export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
@@ -77,18 +67,11 @@ export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
     );
   }
 
-  const strokesLeft = countOfStrokesLeft(strokes, indexOfTurn, options.countOfStrokes);
-
   return (
     <div className="zone-of-drawing zone-of-drawing--playing">
-      <p className="zone-of-drawing__help">{lineOfHelp(texts, round.cards[0].theme ?? '', strokesLeft)}</p>
+      <p className="zone-of-drawing__help">{fillTemplate(texts.lineOfTheme, { theme: round.cards[0].theme ?? '' })}</p>
       <div className="zone-of-drawing__place">
-        <SheetOfDrawing
-          strokes={strokes}
-          label={texts.labelOfSheet}
-          colorOfPen={strokesLeft === 0 ? null : color}
-          onStroke={addStroke}
-        />
+        <SheetOfDrawing strokes={strokes} label={texts.labelOfSheet} colorOfPen={color} onStroke={addStroke} />
       </div>
       {areColorsFree ? (
         <PaletteOfColors
@@ -103,7 +86,7 @@ export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
         labelOfColor={texts.labelOfColor}
         labelToUndo={texts.buttonToUndoStroke}
         labelToErase={texts.buttonToEraseTurn}
-        isDisabled={countOfStrokesOfTurn(strokes, indexOfTurn) === 0}
+        isDisabled={!hasStrokeOfTurn(strokes, indexOfTurn)}
         onUndo={() => undo(indexOfTurn)}
         onErase={() => eraseTurn(indexOfTurn)}
       />

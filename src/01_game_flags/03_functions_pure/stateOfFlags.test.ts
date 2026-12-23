@@ -2,7 +2,6 @@ import { expect, test } from 'bun:test';
 import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import type { FlagToGuess } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import {
-  claimFlag,
   goToNextFlag,
   lettersOfName,
   makeStateOfFlags,
@@ -12,6 +11,7 @@ import {
   skipFlag,
   slotsOfName,
   tickFlag,
+  toggleSolver,
   wordsOfSlots,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
 
@@ -62,7 +62,7 @@ test('the answer shows by itself when the last letter appears', () => {
   const state = stateAfterHints(5);
   expect(state.lettersShown.length).toBe(5);
   expect(state.phase).toBe('revealed');
-  expect(state.indexOfSolver).toBeNull();
+  expect(state.indexesOfSolvers).toEqual([]);
   expect(state.points).toEqual([0, 0, 0]);
 });
 
@@ -78,24 +78,31 @@ test('a find is worth less and less as letters appear', () => {
 });
 
 test('claiming gives the points of the moment and shows the answer', () => {
-  const state = claimFlag(stateAfterHints(2), 1);
+  const state = toggleSolver(stateAfterHints(2), 1);
   expect(state.points).toEqual([0, 2, 0]);
-  expect(state.indexOfSolver).toBe(1);
-  expect(state.pointsWon).toBe(2);
+  expect(state.indexesOfSolvers).toEqual([1]);
   expect(state.phase).toBe('revealed');
 });
 
-test('a second claim corrects a wrong tap: the points move to the other player', () => {
-  const wrong = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false), 0);
-  const corrected = claimFlag(wrong, 2);
-  expect(corrected.points).toEqual([0, 0, 3]);
-  expect(corrected.indexOfSolver).toBe(2);
-  expect(claimFlag(corrected, 2).points).toEqual([0, 0, 3]);
+test('a wrong tap is taken back, then another player gets the points', () => {
+  const wrong = toggleSolver(stateAfterHints(0), 0);
+  const nobody = toggleSolver(wrong, 0);
+  expect(nobody.points).toEqual([0, 0, 0]);
+  expect(nobody.indexesOfSolvers).toEqual([]);
+  expect(nobody.phase).toBe('revealed');
+  expect(toggleSolver(nobody, 2).points).toEqual([0, 0, 3]);
 });
 
-test('nobody can claim once the answer was asked', () => {
-  const skipped = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false));
-  expect(claimFlag(skipped, 1)).toBe(skipped);
+test('once the answer is asked, several players can still get the points', () => {
+  const skipped = skipFlag(stateAfterHints(2));
+  const both = toggleSolver(toggleSolver(skipped, 0), 2);
+  expect(both.points).toEqual([2, 0, 2]);
+  expect(both.indexesOfSolvers).toEqual([0, 2]);
+  expect(goToNextFlag(both).points).toEqual([2, 0, 2]);
+});
+
+test('an answer shown by the last letter is still worth one point', () => {
+  expect(toggleSolver(stateAfterHints(5), 1).points).toEqual([0, 1, 0]);
 });
 
 test('skipping shows the answer without a point', () => {
@@ -105,11 +112,11 @@ test('skipping shows the answer without a point', () => {
 });
 
 test('the next flag starts clean, then the game ends', () => {
-  const next = goToNextFlag(claimFlag(stateAfterHints(1, 2), 0));
+  const next = goToNextFlag(toggleSolver(stateAfterHints(1, 2), 0));
   expect(next.indexOfFlag).toBe(1);
   expect(next.lettersShown).toEqual([]);
   expect(next.secondsSinceLetter).toBe(0);
-  expect(next.indexOfSolver).toBeNull();
+  expect(next.indexesOfSolvers).toEqual([]);
   expect(next.phase).toBe('guessing');
   expect(goToNextFlag(skipFlag(next)).phase).toBe('finished');
 });
@@ -128,7 +135,7 @@ test('only the last flag multiplies its points', () => {
   expect(pointsOfFind(first)).toBe(3);
   const last = goToNextFlag(skipFlag(first));
   expect(pointsOfFind(last)).toBe(6);
-  expect(claimFlag(last, 1).points).toEqual([0, 6, 0]);
+  expect(toggleSolver(last, 1).points).toEqual([0, 6, 0]);
 });
 
 test('without a timer, letters only appear on demand', () => {

@@ -1,5 +1,5 @@
 {
-  "name": "The Fake Artist",
+  "name": "The Lying Brush",
   "description": "All draw the same word, in turn. But one Impostor does not know the word!",
   "goal": "You all draw the same word, except one or more people. Find who does not have the right word!",
   "steps": [
@@ -45,10 +45,6 @@
       "label": "One player has a wrong word",
       "values": ["No", "Yes"]
     },
-    "countOfStrokes": {
-      "label": "Strokes per turn",
-      "values": ["Unlimited", "1", "2", "3"]
-    },
     "areColorsFree": {
       "label": "Colors",
       "values": ["One per player", "Free"]
@@ -64,7 +60,6 @@
   },
   "labelOfSheet": "Shared drawing",
   "lineOfTheme": "Theme: {theme}",
-  "lineOfThemeAndStrokes": "Theme: {theme} · Strokes left: {count}",
   "labelOfColor": "Your color",
   "buttonToUndoStroke": "Undo",
   "buttonToEraseTurn": "Erase all",

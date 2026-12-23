@@ -23,13 +23,9 @@
     background 0.2s ease;
 }
 
-.buttons-of-players__button:active:not(:disabled) {
+.buttons-of-players__button:active {
   transform: scale(0.94);
   transition-duration: 0.08s;
-}
-
-.buttons-of-players__button:disabled {
-  cursor: default;
 }
 
 .buttons-of-players__button.is-highlighted {

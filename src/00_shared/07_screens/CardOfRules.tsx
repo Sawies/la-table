@@ -1,5 +1,6 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
+import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { BlockFoldable } from '@/00_shared/05_components/BlockFoldable.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
@@ -12,10 +13,10 @@ interface PropertiesOfCardOfRules {
 export function CardOfRules({ game }: PropertiesOfCardOfRules) {
   const language = useStoreOfTable((store) => store.language);
   const texts = TEXTS_OF_TABLE[language];
-  const { goal, steps, endings } = game.texts[language];
+  const { name, goal, steps, endings } = game.texts[language];
 
   return (
-    <Card title={texts.labelOfRules}>
+    <Card title={fillTemplate(texts.labelOfRules, { name })}>
       <BlockFoldable title={texts.labelOfGoal} isOpenAtStart>
         <p>{goal}</p>
       </BlockFoldable>

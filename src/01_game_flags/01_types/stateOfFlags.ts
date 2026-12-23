@@ -19,7 +19,6 @@ export interface StateOfFlags {
   lettersShown: string[];
   secondsSinceLetter: number;
   points: number[];
-  indexOfSolver: number | null;
-  pointsWon: number;
+  indexesOfSolvers: number[];
   phase: PhaseOfFlags;
 }

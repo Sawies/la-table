@@ -5,17 +5,16 @@ import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { startTickingEverySecond } from '@/00_shared/04_functions_external/startTickingEverySecond.ts';
 import { BarOfTime } from '@/00_shared/05_components/BarOfTime.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
-import { ButtonsOfPlayers } from '@/00_shared/05_components/ButtonsOfPlayers.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { ScreenOfScores } from '@/00_shared/07_screens/ScreenOfScores.tsx';
 import type { StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
+import type { TextsOfFlags } from '@/01_game_flags/01_types/textsOfFlags.ts';
 import { FLAGS } from '@/01_game_flags/02_constants/flags.ts';
 import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import {
-  canClaimFlag,
   hasTimedLetters,
   isOnLastFlag,
   pointsOfFind,
@@ -27,6 +26,7 @@ import { viewOfFlag } from '@/01_game_flags/03_functions_pure/viewOfFlag.ts';
 import { shapesOfFlag } from '@/01_game_flags/03_functions_pure/shapesOfFlag.ts';
 import { Flag } from '@/01_game_flags/05_components/Flag.tsx';
 import { SlotsOfName } from '@/01_game_flags/05_components/SlotsOfName.tsx';
+import { PlayersAfterWait } from '@/01_game_flags/07_screens/PlayersAfterWait.tsx';
 import { useStoreOfFlags } from '@/01_game_flags/06_stores/storeOfFlags.ts';
 
 function buttonsOfPlayers(state: StateOfFlags, names: string[], labelOfPoints: string) {
@@ -35,10 +35,16 @@ function buttonsOfPlayers(state: StateOfFlags, names: string[], labelOfPoints: s
     buttons.push({
       name: names[index],
       detail: fillTemplate(labelOfPoints, { count: state.points[index] }),
-      isHighlighted: index === state.indexOfSolver,
+      isHighlighted: state.indexesOfSolvers.includes(index),
     });
   }
   return buttons;
+}
+
+function labelOfSolvers(state: StateOfFlags, names: string[], texts: TextsOfFlags): string {
+  if (state.indexesOfSolvers.length === 0) return texts.labelOfNobody;
+  const namesOfSolvers = state.indexesOfSolvers.map((indexOfSolver) => names[indexOfSolver]);
+  return fillTemplate(texts.labelOfSolvers, { name: namesOfSolvers.join(', '), count: pointsOfFind(state) });
 }
 
 export function ScreenOfFlags() {
@@ -47,7 +53,7 @@ export function ScreenOfFlags() {
   const state = useStoreOfFlags((store) => store.state);
   const tick = useStoreOfFlags((store) => store.tick);
   const showLetter = useStoreOfFlags((store) => store.showLetter);
-  const claim = useStoreOfFlags((store) => store.claim);
+  const toggleSolver = useStoreOfFlags((store) => store.toggleSolver);
   const skip = useStoreOfFlags((store) => store.skip);
   const goToNext = useStoreOfFlags((store) => store.goToNext);
   const textsOfTable = TEXTS_OF_TABLE[language];
@@ -69,16 +75,12 @@ export function ScreenOfFlags() {
   const isRevealed = state.phase === 'revealed';
   const labelOfFlag = fillTemplate(texts.labelOfFlag, { position: state.indexOfFlag + 1, count: state.flags.length });
   const labelOfWorth = fillTemplate(texts.labelOfWorth, { count: pointsOfFind(state) });
-  const labelOfSolver =
-    state.indexOfSolver === null
-      ? texts.labelOfNobody
-      : fillTemplate(texts.labelOfSolver, { name: names[state.indexOfSolver], count: state.pointsWon });
 
   return (
     <>
       <Panel
         title={isRevealed ? fillTemplate(texts.labelOfAnswer, { country: flag.name }) : labelOfFlag}
-        subtitle={isRevealed ? labelOfSolver : labelOfWorth}>
+        subtitle={isRevealed ? labelOfSolvers(state, names, texts) : labelOfWorth}>
         <Flag shapes={shapes} view={viewOfFlag(state)} label={labelOfFlag} />
         <SlotsOfName words={wordsOfSlots(slotsOfName(flag.name, state.lettersShown, isRevealed))} label={labelOfFlag} />
         {isRevealed || !hasTimedLetters(state) ? null : (
@@ -88,11 +90,12 @@ export function ScreenOfFlags() {
             label={fillTemplate(texts.labelOfNextLetter, { count: secondsBeforeNextHint(state) })}
           />
         )}
-        <Card title={state.indexOfSolver === null ? texts.labelOfWho : texts.labelOfCorrection}>
-          <ButtonsOfPlayers
+        <Card title={isRevealed ? texts.labelOfCorrection : texts.labelOfWho}>
+          <PlayersAfterWait
+            key={state.indexOfFlag + '-' + state.phase}
+            isWaitingAtStart={isRevealed}
             buttons={buttonsOfPlayers(state, names, textsOfTable.labelOfPoints)}
-            isDisabled={!canClaimFlag(state)}
-            onChoose={claim}
+            onChoose={toggleSolver}
           />
         </Card>
       </Panel>

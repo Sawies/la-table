@@ -1,13 +1,13 @@
 {
-  "name": "Guess the Flag",
+  "name": "Lightning Flags",
   "description": "Be the first to name the country. The phone stays in the middle of the table.",
   "goal": "Recognize the country of a flag before all the others.",
   "steps": [
     "Put the phone in the middle of the table: everyone sees the flag.",
     "You know it? Shout the name of the country!",
-    "Tap the name of the first person who found it: they win the points.",
+    "Tap the name of the first person who found it: they win the points. A mistake? Tap again to correct it.",
     "Nobody knows? Tap “+ 1 letter” to get a clue. The flag is then worth fewer points.",
-    "Still nothing? Tap “Answer”, then go to the next flag."
+    "Still nothing? Tap “Answer”. Someone had it after all? Tap one or more names, or go to the next flag."
   ],
   "endings": [
     "A flag is worth 1 to 3 points. The fewer letters shown, the more it is worth.",
@@ -35,9 +35,9 @@
   "labelOfWorth": "Worth {count} pts now",
   "labelOfNextLetter": "Next letter in {count} s",
   "labelOfWho": "Who found it?",
-  "labelOfCorrection": "Mistake? Tap the right name.",
+  "labelOfCorrection": "Who scores? Tap one or more names, or nobody.",
   "labelOfAnswer": "It was {country}",
-  "labelOfSolver": "Found by {name} · +{count}",
+  "labelOfSolvers": "Found by {name} · +{count}",
   "labelOfNobody": "Nobody found it",
   "buttonToShowLetter": "+ 1 letter",
   "buttonToShowAnswer": "Answer",

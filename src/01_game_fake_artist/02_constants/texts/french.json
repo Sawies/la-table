@@ -1,5 +1,5 @@
 {
-  "name": "Le Faux Artiste",
+  "name": "Le Pinceau Menteur",
   "description": "Dessinez tous le même mot, chacun son tour. Mais un Intrus ne connaît pas le mot !",
   "goal": "Vous dessinez tous le même mot, sauf une ou plusieurs personnes. Trouvez qui n'a pas le bon mot !",
   "steps": [
@@ -45,10 +45,6 @@
       "label": "Un joueur a un faux mot",
       "values": ["Non", "Oui"]
     },
-    "countOfStrokes": {
-      "label": "Traits par tour",
-      "values": ["Illimités", "1", "2", "3"]
-    },
     "areColorsFree": {
       "label": "Couleurs",
       "values": ["Une par joueur", "Au choix"]
@@ -64,7 +60,6 @@
   },
   "labelOfSheet": "Dessin commun",
   "lineOfTheme": "Thème : {theme}",
-  "lineOfThemeAndStrokes": "Thème : {theme} · Traits restants : {count}",
   "labelOfColor": "Ta couleur",
   "buttonToUndoStroke": "Annuler",
   "buttonToEraseTurn": "Tout effacer",

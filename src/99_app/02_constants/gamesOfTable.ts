@@ -107,7 +107,7 @@ export const GAMES_OF_TABLE: Game[] = [
     kind: 'play',
     stage: 'test',
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS,
-    emoji: '📡',
+    emoji: '🎯',
     accentHue: 188,
     options: OPTIONS_OF_SAME_WAVE,
     texts: TEXTS_OF_SAME_WAVE,

@@ -12,7 +12,7 @@
   "titleOfSettings": "Réglages",
   "labelToOpenSettings": "Ouvrir les réglages",
   "labelToCloseSettings": "Fermer",
-  "labelOfRules": "Règles",
+  "labelOfRules": "Règles : {name}",
   "labelOfGoal": "But du jeu",
   "labelOfSteps": "Comment on joue",
   "labelOfEndings": "Qui gagne ?",

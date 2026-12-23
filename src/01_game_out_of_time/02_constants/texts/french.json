@@ -1,5 +1,5 @@
 {
-  "name": "Temps écoulé",
+  "name": "Dis-le, Mime-le",
   "description": "Deux équipes, un chrono, et toujours les mêmes mots : d'abord on parle, puis un seul mot, puis on mime.",
   "goal": "Faire deviner le plus de mots possible à votre équipe avant la fin du chrono.",
   "steps": [
@@ -59,7 +59,7 @@
   "labelOfScores": "Les points",
   "buttonToStartRound": "Commencer la manche",
   "labelOfTeamInTurn": "{team} jouent",
-  "hintOfPass": "Toi seul regardes l'écran. Le chrono part dès que tu touches le bouton !",
+  "hintOfPass": "Personne d'autre ne regarde l'écran. Le chrono part dès que tu touches le bouton !",
   "buttonToStartTurn": "Lancer le chrono",
   "titleOfTime": "⏳ {count} s",
   "labelOfTime": "Encore {count} secondes",

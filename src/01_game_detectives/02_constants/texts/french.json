@@ -1,5 +1,5 @@
 {
-  "name": "Club des détectives",
+  "name": "Tableaux Suspects",
   "description": "Posez des images qui font penser au mot secret. Mais un Intrus ne connaît pas le mot !",
   "goal": "Tout le monde connaît le mot secret, sauf l'Intrus. Trouvez l'Intrus grâce aux images que chacun pose.",
   "steps": [
