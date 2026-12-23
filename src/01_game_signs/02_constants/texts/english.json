@@ -1,0 +1,72 @@
+{
+  "name": "Kemps of Gestures",
+  "description": "Some pairs share the same secret gesture. Find your Partner without getting caught!",
+  "goal": "Partners share the same secret gesture, two by two. They must spot each other before the others unmask them.",
+  "steps": [
+    "Everyone looks at their gesture in secret on the phone.",
+    "The phone stays in the middle. Chat normally, all together, about the topic on the screen.",
+    "While you chat, do your gesture several times, as if nothing was going on.",
+    "Spotted a pair, yours or someone else's? Say “Stop!” and tap the button.",
+    "Point at the two people: the phone says if they are a real pair.",
+    "Wrong? You cannot say “Stop!” again until the end."
+  ],
+  "endings": [
+    "You find your Partner: you both win.",
+    "You unmask another pair: you win, and that pair loses.",
+    "The round stops when every pair is found, or when only two people are left."
+  ],
+  "options": {
+    "countOfDuos": {
+      "label": "Pairs of Partners",
+      "values": ["1 pair", "2 pairs", "3 pairs", "🎲 1 to 3 pairs"]
+    },
+    "gesturesOfOthers": {
+      "label": "The others",
+      "values": ["A gesture to mislead", "No gesture"]
+    }
+  },
+  "roles": {
+    "partner": {
+      "name": "Partner",
+      "knows": "Has the same gesture as someone else, without knowing who.",
+      "goal": "find their Partner before getting unmasked."
+    },
+    "decoy": {
+      "name": "Player",
+      "knows": "Has a gesture nobody else has, to mislead everyone.",
+      "goal": "make people believe in a fake pair, and unmask the real ones."
+    },
+    "withoutGesture": {
+      "name": "Player",
+      "knows": "Has no gesture.",
+      "goal": "watch, and unmask the pairs."
+    }
+  },
+  "labelOfGesture": "Your gesture",
+  "withoutGesture": "None",
+  "missionOfPartner": "Someone has the same gesture as you. Do it discreetly while you chat, and look for who does it too. Found them? Say “Stop!”.",
+  "missionOfDecoy": "Nobody else has this gesture. Do it anyway to spread doubt, and look for the two people who do the same one. Found them? Say “Stop!”.",
+  "missionWithoutGesture": "You have no gesture. Watch the others and look for the two people who do the same one. Found them? Say “Stop!”.",
+  "taskOfTurn": "Chat all together and do your gesture as if nothing was going on. Spotted a pair? Say “Stop!”.",
+  "taskOfVote": "Point at the two people who share a gesture.",
+  "titleOfTalk": "Chat and watch",
+  "labelOfDuosLeft": "Pairs to find: {count}",
+  "buttonToCall": "Stop! A pair!",
+  "titleOfCaller": "Who said “Stop!”?",
+  "lineOfCaller": "Tap your name.",
+  "titleOfDuo": "{name}, point at the pair",
+  "lineOfDuo": "Tap the two people who share a gesture. Is it your own pair? Tap your name too.",
+  "buttonToGoBack": "Back",
+  "buttonToCheck": "Check",
+  "titleWhenFound": "🎉 Pair reunited!",
+  "titleWhenUnmasked": "🔍 Pair unmasked!",
+  "titleWhenWrong": "❌ Not a pair",
+  "labelOfAnswer": "Result",
+  "lineWhenFound": "{first} and {second} had the same gesture: “{gesture}”. They both win!",
+  "lineWhenUnmasked": "{name} unmasked {first} and {second}. Their gesture: “{gesture}”.",
+  "lineWhenWrong": "{first} and {second} do not share a gesture. {name} can no longer say “Stop!”, but keeps playing.",
+  "buttonToGoOn": "Continue",
+  "titleOfEnd": "🏆 End of the round",
+  "labelOfWinners": "Won: {names}",
+  "labelWithoutWinner": "Nobody won"
+}

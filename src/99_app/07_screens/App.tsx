@@ -18,7 +18,9 @@ import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
 import { ScreenOfRumor } from '@/01_game_rumor/07_screens/ScreenOfRumor.tsx';
 import { ScreenOfOutOfTime } from '@/01_game_out_of_time/07_screens/ScreenOfOutOfTime.tsx';
 import { ScreenOfSameWave } from '@/01_game_same_wave/07_screens/ScreenOfSameWave.tsx';
+import { ScreenOfSigns } from '@/01_game_signs/07_screens/ScreenOfSigns.tsx';
 import { ScreenOfUndercover } from '@/01_game_undercover/07_screens/ScreenOfUndercover.tsx';
+import { ScreenOfWink } from '@/01_game_wink/07_screens/ScreenOfWink.tsx';
 import { EVENTS_OF_TAPS, MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
 import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 
@@ -31,7 +33,12 @@ const SCREENS_OF_PLAY: Record<string, () => ReactElement | null> = {
 
 type PartOfGame = (properties: { options: ValuesOfOptions }) => ReactElement | null;
 
-const ENDS_OF_GAMES: Record<string, PartOfGame> = { detectives: ScreenOfDetectives, undercover: ScreenOfUndercover };
+const ENDS_OF_GAMES: Record<string, PartOfGame> = {
+  detectives: ScreenOfDetectives,
+  undercover: ScreenOfUndercover,
+  signs: ScreenOfSigns,
+  wink: ScreenOfWink,
+};
 
 const ZONES_OF_GAMES: Record<string, PartOfGame> = { fake_artist: ZoneOfDrawing };
 

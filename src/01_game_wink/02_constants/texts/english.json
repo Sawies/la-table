@@ -1,0 +1,69 @@
+{
+  "name": "The Sleepy Wink",
+  "description": "The Sandman puts people to sleep with a wink. Unmask them before everyone nods off! Best with 6 or more.",
+  "goal": "Someone is the Sandman: their wink sends you to sleep. Find out who before everybody is asleep.",
+  "steps": [
+    "Everyone looks at their role in secret on the phone.",
+    "Sit in a circle, the phone in the middle. Chat about the topic on the screen and look each other in the eye. No staring at the floor!",
+    "Someone winks at you? Count to 5 in your head, then say “I am falling asleep”. Do not say who it was!",
+    "Tap the name of the person who falls asleep. They stop talking and cannot accuse.",
+    "You know who it is? Say “I accuse!” and tap the button.",
+    "Wrong? You fall asleep too."
+  ],
+  "endings": [
+    "Every Sandman is unmasked: the Players win, even the sleeping ones.",
+    "Only one Player is still awake: the Sandmen win."
+  ],
+  "options": {
+    "countOfSandmen": {
+      "label": "Sandmen",
+      "values": ["1", "2 (from 7 players)", "🎲 1 to 2"]
+    },
+    "countOfAccusers": {
+      "label": "To accuse",
+      "values": ["Alone", "Two together"]
+    }
+  },
+  "roles": {
+    "sandman": {
+      "name": "Sandman",
+      "knows": "Puts one person to sleep with a wink. Never falls asleep from a wink.",
+      "goal": "put everyone to sleep without being seen."
+    },
+    "player": {
+      "name": "Player",
+      "knows": "Falls asleep when someone winks at them.",
+      "goal": "see who is winking, and accuse them."
+    }
+  },
+  "labelOfPower": "Your power",
+  "powerOfSandman": "Wink",
+  "powerOfPlayer": "None",
+  "missionOfSandman": "Wink at one person at a time, when nobody else is looking. If someone winks at you, do not fall asleep: they are another Sandman!",
+  "missionOfPlayer": "Look the others in the eye. Someone winked at you? Count to 5, then say “I am falling asleep”. Saw who does it? Say “I accuse!”. Never wink yourself.",
+  "taskOfTurn": "Chat and look each other in the eye. Someone winked at you? Count to 5, then fall asleep.",
+  "taskOfVote": "Point at the person who is winking.",
+  "titleOfTalk": "Keep your eyes open",
+  "labelOfAwake": "Awake: {count}",
+  "labelOfWhoSleeps": "Who falls asleep?",
+  "buttonToFallAsleep": "{name} falls asleep",
+  "buttonToAccuse": "I accuse!",
+  "titleOfAccuser": "Who is accusing?",
+  "titleOfAccusers": "Who are the two accusers?",
+  "lineOfAccuser": "Tap your name. Careful: if you are wrong, you fall asleep.",
+  "lineOfAccusers": "It takes two to accuse. Careful: if you are wrong, you both fall asleep.",
+  "titleOfSuspect": "Who is winking?",
+  "lineOfSuspect": "Accused by {names}. Tap the suspect.",
+  "buttonToChooseSuspect": "Choose the suspect",
+  "buttonToGoBack": "Back",
+  "buttonToCheck": "Check",
+  "titleWhenRight": "🎉 Well spotted!",
+  "titleWhenWrong": "❌ Wrong!",
+  "labelOfAnswer": "Result",
+  "lineWhenRight": "{suspect} was a Sandman, and leaves the game.",
+  "lineWhenWrong": "{suspect} is not a Sandman. Good night, {names}!",
+  "buttonToGoOn": "Continue",
+  "titleWhenPlayersWin": "🏆 The Players win!",
+  "titleWhenSandmenWin": "💤 Everyone is asleep!",
+  "labelOfWinners": "Won: {names}"
+}

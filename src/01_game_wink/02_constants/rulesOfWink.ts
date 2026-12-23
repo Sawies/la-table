@@ -1,0 +1,3 @@
+export const MINIMUM_COUNT_OF_SANDMEN = 1;
+export const MAXIMUM_COUNT_OF_SANDMEN = 2;
+export const COUNT_OF_PLAYERS_FOR_ONE_SANDMAN = 3;

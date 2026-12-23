@@ -1,19 +1,17 @@
 import { useState } from 'react';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
+import { buttonsOfPlayers, namesJoined } from '@/00_shared/03_functions_pure/buttonsOfPlayers.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
-import { linesOfPlayers } from '@/00_shared/03_functions_pure/linesOfPlayers.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { ButtonsOfPlayers } from '@/00_shared/05_components/ButtonsOfPlayers.tsx';
-import { Card } from '@/00_shared/05_components/Card.tsx';
 import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
-import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
+import { ScreenOfWinners } from '@/00_shared/07_screens/ScreenOfWinners.tsx';
 import type { StateOfUndercover } from '@/01_game_undercover/01_types/stateOfUndercover.ts';
 import type { TextsOfUndercover } from '@/01_game_undercover/01_types/textsOfUndercover.ts';
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
@@ -32,22 +30,6 @@ interface PropertiesOfPlayOfUndercover {
   round: Round;
 }
 
-function buttonsOfVote(playersLeft: number[], names: string[], indexOfSuspect: number | null) {
-  const buttons = [];
-  for (const indexOfPlayer of playersLeft) {
-    buttons.push({ name: names[indexOfPlayer], isHighlighted: indexOfPlayer === indexOfSuspect });
-  }
-  return buttons;
-}
-
-function namesOfWinners(state: StateOfUndercover, names: string[]): string {
-  const winners: string[] = [];
-  for (const indexOfPlayer of indexesOfWinners(state)) {
-    winners.push(names[indexOfPlayer]);
-  }
-  return winners.join(', ');
-}
-
 function titleOfEnd(state: StateOfUndercover, texts: TextsOfUndercover): string {
   if (state.winners === 'guesser') return texts.titleWhenGuessIsRight;
   if (state.winners === 'players') return texts.titleWhenPlayersWin;
@@ -57,7 +39,6 @@ function titleOfEnd(state: StateOfUndercover, texts: TextsOfUndercover): string 
 function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
-  const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const textsOfTable = TEXTS_OF_TABLE[language];
   const texts = TEXTS_OF_UNDERCOVER[language];
   const [state, setState] = useState(() =>
@@ -99,7 +80,7 @@ function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
         <Panel title={textsOfTable.titleOfVote} subtitle={labelOfLap}>
           <CardOfText title={textsOfTable.labelOfTaskOfVote} text={round.taskOfVote} />
           <ButtonsOfPlayers
-            buttons={buttonsOfVote(state.playersLeft, names, indexOfSuspect)}
+            buttons={buttonsOfPlayers(state.playersLeft, names, indexOfSuspect === null ? [] : [indexOfSuspect])}
             onChoose={(position) => setIndexOfSuspect(state.playersLeft[position])}
           />
         </Panel>
@@ -119,18 +100,12 @@ function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
 
   if (state.phase === 'finished') {
     return (
-      <>
-        <Panel
-          title={titleOfEnd(state, texts)}
-          subtitle={fillTemplate(texts.labelOfWinners, { names: namesOfWinners(state, names) })}>
-          <Card title={textsOfTable.labelOfRolesRevealed}>
-            <ListNumbered lines={linesOfPlayers(round, names, true, textsOfTable)} />
-          </Card>
-        </Panel>
-        <BarAfterWait key={keyOfBar}>
-          <Button label={textsOfTable.buttonToStartNewRound} look="success" onPress={backToSetup} />
-        </BarAfterWait>
-      </>
+      <ScreenOfWinners
+        round={round}
+        names={names}
+        title={titleOfEnd(state, texts)}
+        labelOfWinners={fillTemplate(texts.labelOfWinners, { names: namesJoined(indexesOfWinners(state), names) })}
+      />
     );
   }
 

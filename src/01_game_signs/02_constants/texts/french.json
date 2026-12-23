@@ -1,0 +1,72 @@
+{
+  "name": "Le Kem's des Gestes",
+  "description": "Des duos ont le même geste secret. Retrouvez votre Complice sans vous faire griller !",
+  "goal": "Des Complices ont le même geste secret, par deux. Ils doivent se reconnaître sans que les autres les démasquent.",
+  "steps": [
+    "Chacun regarde son geste en cachette sur le téléphone.",
+    "Le téléphone reste au milieu. Parlez normalement, tous ensemble, du sujet affiché.",
+    "Pendant la discussion, faites votre geste plusieurs fois, l'air de rien.",
+    "Vous avez repéré un duo, le vôtre ou celui des autres ? Dites « Stop ! » et touchez le bouton.",
+    "Montrez les deux personnes : le téléphone dit si c'est un vrai duo.",
+    "Vous vous trompez ? Vous ne pouvez plus dire « Stop ! » jusqu'à la fin."
+  ],
+  "endings": [
+    "Vous trouvez votre Complice : vous gagnez tous les deux.",
+    "Vous démasquez un autre duo : vous gagnez, et ce duo a perdu.",
+    "La manche s'arrête quand tous les duos sont trouvés, ou quand il ne reste que deux personnes."
+  ],
+  "options": {
+    "countOfDuos": {
+      "label": "Duos de Complices",
+      "values": ["1 duo", "2 duos", "3 duos", "🎲 1 à 3 duos"]
+    },
+    "gesturesOfOthers": {
+      "label": "Les autres",
+      "values": ["Un geste pour tromper", "Aucun geste"]
+    }
+  },
+  "roles": {
+    "partner": {
+      "name": "Complice",
+      "knows": "A le même geste qu'une autre personne, sans savoir qui.",
+      "goal": "trouver son Complice avant de se faire démasquer."
+    },
+    "decoy": {
+      "name": "Joueur",
+      "knows": "A un geste que personne d'autre n'a, pour tromper tout le monde.",
+      "goal": "faire croire à un faux duo, et démasquer les vrais."
+    },
+    "withoutGesture": {
+      "name": "Joueur",
+      "knows": "N'a pas de geste.",
+      "goal": "observer, et démasquer les duos."
+    }
+  },
+  "labelOfGesture": "Ton geste",
+  "withoutGesture": "Aucun",
+  "missionOfPartner": "Quelqu'un a le même geste que toi. Fais-le discrètement en parlant, et cherche qui le fait aussi. Trouvé ? Dis « Stop ! ».",
+  "missionOfDecoy": "Personne d'autre n'a ce geste. Fais-le quand même pour semer le doute, et cherche les deux personnes qui font le même. Trouvé ? Dis « Stop ! ».",
+  "missionWithoutGesture": "Tu n'as pas de geste. Regarde bien les autres et cherche les deux personnes qui font le même. Trouvé ? Dis « Stop ! ».",
+  "taskOfTurn": "Parlez tous ensemble et faites votre geste l'air de rien. Un duo repéré ? Dites « Stop ! ».",
+  "taskOfVote": "Montrez les deux personnes qui ont le même geste.",
+  "titleOfTalk": "Parlez et observez",
+  "labelOfDuosLeft": "Duos à trouver : {count}",
+  "buttonToCall": "Stop ! Un duo !",
+  "titleOfCaller": "Qui a dit « Stop ! » ?",
+  "lineOfCaller": "Touche ton prénom.",
+  "titleOfDuo": "{name}, montre le duo",
+  "lineOfDuo": "Touche les deux personnes qui ont le même geste. C'est ton duo ? Touche aussi ton prénom.",
+  "buttonToGoBack": "Retour",
+  "buttonToCheck": "Vérifier",
+  "titleWhenFound": "🎉 Duo réuni !",
+  "titleWhenUnmasked": "🔍 Duo démasqué !",
+  "titleWhenWrong": "❌ Ce n'est pas un duo",
+  "labelOfAnswer": "Résultat",
+  "lineWhenFound": "{first} et {second} avaient le même geste : « {gesture} ». Ils gagnent tous les deux !",
+  "lineWhenUnmasked": "{name} a démasqué {first} et {second}. Leur geste : « {gesture} ».",
+  "lineWhenWrong": "{first} et {second} n'ont pas le même geste. {name} ne peut plus dire « Stop ! », mais continue de jouer.",
+  "buttonToGoOn": "Continuer",
+  "titleOfEnd": "🏆 Fin de la manche",
+  "labelOfWinners": "Gagné : {names}",
+  "labelWithoutWinner": "Personne n'a gagné"
+}

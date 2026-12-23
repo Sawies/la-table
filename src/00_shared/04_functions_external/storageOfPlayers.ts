@@ -1,28 +1,18 @@
-import { KEY_OF_SAVED_NAMES_OF_PLAYERS } from '@/00_shared/00_meta/keysOfStorage.ts';
-
-function isListOfTexts(value: unknown): value is string[] {
-  if (!Array.isArray(value)) return false;
-  for (const item of value) {
-    if (typeof item !== 'string') return false;
-  }
-  return true;
-}
+import { KEY_OF_SAVED_NAMES_OF_PLAYERS, KEY_OF_SAVED_REGULARS } from '@/00_shared/00_meta/keysOfStorage.ts';
+import { readSavedTexts, writeSavedTexts } from '@/00_shared/04_functions_external/storageOfTexts.ts';
 
 export function readSavedNamesOfPlayers(): string[] | null {
-  try {
-    const savedText = localStorage.getItem(KEY_OF_SAVED_NAMES_OF_PLAYERS);
-    if (savedText === null) return null;
-    const savedValue: unknown = JSON.parse(savedText);
-    return isListOfTexts(savedValue) ? savedValue : null;
-  } catch {
-    return null;
-  }
+  return readSavedTexts(KEY_OF_SAVED_NAMES_OF_PLAYERS);
 }
 
 export function writeSavedNamesOfPlayers(names: string[]): void {
-  try {
-    localStorage.setItem(KEY_OF_SAVED_NAMES_OF_PLAYERS, JSON.stringify(names));
-  } catch {
-    return;
-  }
+  writeSavedTexts(KEY_OF_SAVED_NAMES_OF_PLAYERS, names);
+}
+
+export function readSavedRegulars(): string[] | null {
+  return readSavedTexts(KEY_OF_SAVED_REGULARS);
+}
+
+export function writeSavedRegulars(names: string[]): void {
+  writeSavedTexts(KEY_OF_SAVED_REGULARS, names);
 }

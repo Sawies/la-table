@@ -10,6 +10,7 @@ import pictureOfClose from '@/00_shared/05_components/assets/icons/close.svg';
 import pictureOfPlus from '@/00_shared/05_components/assets/icons/plus.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ButtonOfStart } from '@/00_shared/07_screens/ButtonOfStart.tsx';
+import { CardOfRegulars } from '@/00_shared/07_screens/CardOfRegulars.tsx';
 import './ContentOfPlayers.css';
 
 interface PropertiesOfContentOfPlayers {
@@ -26,6 +27,11 @@ export function ContentOfPlayers({ game }: PropertiesOfContentOfPlayers) {
   const filledNames = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
   const canRemovePlayer = namesOfPlayers.length > game.minimumCountOfPlayers;
 
+  function freeSeat(position: number) {
+    if (canRemovePlayer) removePlayer(position);
+    else renamePlayer(position, '');
+  }
+
   return (
     <>
       <Card title={fillTemplate(texts.labelOfPlayers, { count: namesOfPlayers.length })}>
@@ -36,18 +42,19 @@ export function ContentOfPlayers({ game }: PropertiesOfContentOfPlayers) {
               placeholder={nameOfPlayerByDefault(position, texts.nameOfPlayerByDefault)}
               onChange={(newName) => renamePlayer(position, newName)}
             />
-            {canRemovePlayer ? (
+            {canRemovePlayer || name !== '' ? (
               <ButtonOfIcon
                 picture={pictureOfClose}
                 look="danger"
                 label={fillTemplate(texts.labelToRemovePlayer, { name: filledNames[position] })}
-                onPress={() => removePlayer(position)}
+                onPress={() => freeSeat(position)}
               />
             ) : null}
           </div>
         ))}
         <Button label={texts.buttonToAddPlayer} look="quiet" picture={pictureOfPlus} onPress={addPlayer} />
       </Card>
+      <CardOfRegulars />
       <ButtonOfStart game={game} />
     </>
   );

@@ -29,8 +29,8 @@ export function ScreenReveal() {
           card={card}
           lineOfTheme={lineOfTheme}
           labelOfRole={texts.labelOfRole}
-          labelOfWord={texts.labelOfWord}
-          labelOfNoWord={texts.labelOfNoWord}
+          labelOfWord={card.labelOfWord ?? texts.labelOfWord}
+          labelOfNoWord={card.labelOfNoWord ?? texts.labelOfNoWord}
         />
         <CardOfText title={texts.labelOfMission} text={card.mission} />
       </Panel>

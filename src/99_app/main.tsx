@@ -6,6 +6,7 @@ import '@/00_shared/05_components/styles/variablesShadow.css';
 import '@/00_shared/05_components/styles/materials.css';
 import '@/00_shared/05_components/styles/layout.css';
 import '@/00_shared/05_components/styles/basics.css';
+import '@/00_shared/05_components/styles/transitions.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from '@/99_app/07_screens/App.tsx';

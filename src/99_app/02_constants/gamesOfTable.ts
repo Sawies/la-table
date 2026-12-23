@@ -34,6 +34,14 @@ import { OPTIONS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/options
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
 import { rolesInPlayOfUndercover } from '@/01_game_undercover/03_functions_pure/rolesInPlayOfUndercover.ts';
 import { roundOfUndercover } from '@/01_game_undercover/03_functions_pure/roundOfUndercover.ts';
+import { OPTIONS_OF_SIGNS } from '@/01_game_signs/02_constants/optionsOfSigns.ts';
+import { TEXTS_OF_SIGNS } from '@/01_game_signs/02_constants/textsOfSigns.ts';
+import { rolesInPlayOfSigns } from '@/01_game_signs/03_functions_pure/rolesInPlayOfSigns.ts';
+import { roundOfSigns } from '@/01_game_signs/03_functions_pure/roundOfSigns.ts';
+import { OPTIONS_OF_WINK } from '@/01_game_wink/02_constants/optionsOfWink.ts';
+import { TEXTS_OF_WINK } from '@/01_game_wink/02_constants/textsOfWink.ts';
+import { rolesInPlayOfWink } from '@/01_game_wink/03_functions_pure/rolesInPlayOfWink.ts';
+import { roundOfWink } from '@/01_game_wink/03_functions_pure/roundOfWink.ts';
 
 export const GAMES_OF_TABLE: Game[] = [
   {
@@ -134,5 +142,29 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_RUMOR,
     texts: TEXTS_OF_RUMOR,
     startPlay: startRumor,
+  },
+  {
+    id: 'signs',
+    kind: 'roles',
+    isInTest: true,
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
+    emoji: '🤞',
+    accentHue: 50,
+    options: OPTIONS_OF_SIGNS,
+    texts: TEXTS_OF_SIGNS,
+    rolesInPlay: rolesInPlayOfSigns,
+    dealRound: roundOfSigns,
+  },
+  {
+    id: 'wink',
+    kind: 'roles',
+    isInTest: true,
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
+    emoji: '😉',
+    accentHue: 255,
+    options: OPTIONS_OF_WINK,
+    texts: TEXTS_OF_WINK,
+    rolesInPlay: rolesInPlayOfWink,
+    dealRound: roundOfWink,
   },
 ];

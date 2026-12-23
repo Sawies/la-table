@@ -26,6 +26,12 @@ export interface TextsOfTable {
   labelOfPlayers: string;
   buttonToAddPlayer: string;
   labelToRemovePlayer: string;
+  titleOfRegulars: string;
+  titleWhenForgetting: string;
+  labelToSeat: string;
+  labelToForget: string;
+  buttonToForget: string;
+  buttonToStopForgetting: string;
   buttonToStartRound: string;
   labelOfMissingPlayers: string;
   titleOfPass: string;
@@ -50,6 +56,8 @@ export interface TextsOfTable {
   buttonToPlayOneMoreLap: string;
   labelOfTaskOfTurn: string;
   labelOfTaskOfVote: string;
+  labelOfTopic: string;
+  buttonToChangeTopic: string;
   labelOfOrder: string;
   labelOfRolesRevealed: string;
   buttonToRevealRoles: string;

@@ -6,21 +6,27 @@ import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
+import { namesWithRegular, regularsWithPlayers } from '@/00_shared/03_functions_pure/regulars.ts';
 import { turnsWithOneMoreLap } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
 import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
 import { readSavedLanguage, writeSavedLanguage } from '@/00_shared/04_functions_external/storageOfLanguage.ts';
 import { readSavedOptions, writeSavedOptions } from '@/00_shared/04_functions_external/storageOfOptions.ts';
+import { changeScreenSmoothly } from '@/00_shared/04_functions_external/changeScreenSmoothly.ts';
+import { keepSavedData } from '@/00_shared/04_functions_external/keepSavedData.ts';
 import {
   readSavedNamesOfPlayers,
+  readSavedRegulars,
   writeSavedNamesOfPlayers,
+  writeSavedRegulars,
 } from '@/00_shared/04_functions_external/storageOfPlayers.ts';
 
 interface StoreOfTable {
   language: Language;
   background: NameOfBackground;
   namesOfPlayers: string[];
+  regulars: string[];
   idOfGame: string;
   optionsOfGames: Record<string, ValuesOfOptions>;
   indexOfPanel: number;
@@ -33,6 +39,8 @@ interface StoreOfTable {
   renamePlayer: (position: number, name: string) => void;
   addPlayer: () => void;
   removePlayer: (position: number) => void;
+  seatRegular: (name: string) => void;
+  forgetRegular: (name: string) => void;
   chooseGame: (idOfGame: string) => void;
   chooseOption: (idOfGame: string, idOfOption: string, value: number) => void;
   choosePanel: (indexOfPanel: number) => void;
@@ -45,9 +53,21 @@ interface StoreOfTable {
   backToSetup: () => void;
 }
 
+function saveNames(namesOfPlayers: string[]): { namesOfPlayers: string[] } {
+  writeSavedNamesOfPlayers(namesOfPlayers);
+  return { namesOfPlayers };
+}
+
+function saveRegulars(regulars: string[]): { regulars: string[] } {
+  writeSavedRegulars(regulars);
+  void keepSavedData();
+  return { regulars };
+}
+
 export const useStoreOfTable = create<StoreOfTable>((set) => ({
   language: readSavedLanguage() ?? readLanguageOfBrowser(),
   namesOfPlayers: readSavedNamesOfPlayers() ?? Array<string>(DEFAULT_COUNT_OF_PLAYERS).fill(''),
+  regulars: readSavedRegulars() ?? [],
   background: readSavedBackground() ?? DEFAULT_NAME_OF_BACKGROUND,
   idOfGame: readSavedIdOfGame() ?? '',
   optionsOfGames: readSavedOptions() ?? {},
@@ -67,15 +87,19 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
     set({ background });
   },
 
-  renamePlayer: (position, name) => set((store) => ({ namesOfPlayers: store.namesOfPlayers.with(position, name) })),
+  renamePlayer: (position, name) => set((store) => saveNames(store.namesOfPlayers.with(position, name))),
 
-  addPlayer: () => set((store) => ({ namesOfPlayers: [...store.namesOfPlayers, ''] })),
+  addPlayer: () => set((store) => saveNames([...store.namesOfPlayers, ''])),
 
   removePlayer: (position) =>
     set((store) => {
       if (store.namesOfPlayers.length <= MINIMUM_COUNT_OF_PLAYERS) return store;
-      return { namesOfPlayers: store.namesOfPlayers.toSpliced(position, 1) };
+      return saveNames(store.namesOfPlayers.toSpliced(position, 1));
     }),
+
+  seatRegular: (name) => set((store) => saveNames(namesWithRegular(store.namesOfPlayers, name))),
+
+  forgetRegular: (name) => set((store) => saveRegulars(store.regulars.filter((regular) => regular !== name))),
 
   chooseGame: (idOfGame) => {
     writeSavedIdOfGame(idOfGame);
@@ -92,17 +116,15 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
 
   choosePanel: (indexOfPanel) => set({ indexOfPanel }),
 
-  startRound: (round) =>
-    set((store) => {
-      writeSavedNamesOfPlayers(store.namesOfPlayers);
-      return { round, screen: 'pass', indexOfPlayer: 0, indexOfTurn: 0 };
-    }),
+  startRound: (round) => {
+    set((store) => saveRegulars(regularsWithPlayers(store.regulars, store.namesOfPlayers)));
+    changeScreenSmoothly('to_game', () => set({ round, screen: 'pass', indexOfPlayer: 0, indexOfTurn: 0 }));
+  },
 
-  startPlay: () =>
-    set((store) => {
-      writeSavedNamesOfPlayers(store.namesOfPlayers);
-      return { round: null, screen: 'play', indexOfPlayer: 0 };
-    }),
+  startPlay: () => {
+    set((store) => saveRegulars(regularsWithPlayers(store.regulars, store.namesOfPlayers)));
+    changeScreenSmoothly('to_game', () => set({ round: null, screen: 'play', indexOfPlayer: 0 }));
+  },
 
   revealCard: () => set({ screen: 'reveal' }),
 
@@ -121,5 +143,5 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
       return { round: { ...store.round, turns: turnsWithOneMoreLap(store.round.turns) } };
     }),
 
-  backToSetup: () => set({ screen: 'setup', round: null }),
+  backToSetup: () => changeScreenSmoothly('to_setup', () => set({ screen: 'setup', round: null })),
 }));

@@ -1,0 +1,31 @@
+::view-transition-old(root) {
+  animation: leaveScreen 0.18s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: enterScreen 0.3s ease-out both;
+}
+
+:root[data-transition='to_game'] {
+  --scale-of-screen-leaving: 1.05;
+  --scale-of-screen-entering: 0.95;
+}
+
+:root[data-transition='to_setup'] {
+  --scale-of-screen-leaving: 0.95;
+  --scale-of-screen-entering: 1.05;
+}
+
+@keyframes leaveScreen {
+  to {
+    opacity: 0;
+    transform: scale(var(--scale-of-screen-leaving));
+  }
+}
+
+@keyframes enterScreen {
+  from {
+    opacity: 0;
+    transform: scale(var(--scale-of-screen-entering));
+  }
+}
