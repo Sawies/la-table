@@ -1,5 +1,5 @@
 {
-  "name": "Insider",
+  "name": "The Insider",
   "description": "Find the secret word by asking questions. But one Insider already knows it!",
   "goal": "First, find the secret word all together. Then, find the Insider: the person who already knew the word.",
   "steps": [
