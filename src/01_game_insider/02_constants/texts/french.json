@@ -6,12 +6,17 @@
     "Le Traître connaît aussi le mot, mais personne ne le sait. Il aide à le trouver sans se faire repérer.",
     "Si personne ne trouve le mot, tout le monde perd.",
     "Mot trouvé ? Votez : qui est le Traître ? S'il n'est pas démasqué, il gagne.",
-    "Avec 🎲, il n'y a peut-être aucun Traître !"
+    "Avec 🎲, il n'y a peut-être aucun Traître !",
+    "Le Témoin connaît seulement la première lettre du mot. Ne le confondez pas avec le Traître !"
   ],
   "options": {
     "countOfInsiders": {
       "label": "Traîtres",
       "values": ["1", "2", "🎲 0 à 2"]
+    },
+    "hasWitness": {
+      "label": "Témoin",
+      "values": ["Non", "Oui"]
     },
     "countOfLaps": {
       "label": "Questions",
@@ -28,6 +33,8 @@
   "missionOfMaster": "Dis à tous que tu es le maître du jeu. Réponds aux questions seulement par oui, non ou je ne sais pas.",
   "missionOfInsider": "Tu connais le mot, mais cache-le ! Pose des questions qui aident les autres à le trouver, sans te faire repérer.",
   "missionOfCitizen": "Pose des questions au maître du jeu pour trouver le mot. Ensuite, trouve qui le connaissait déjà : c'est le Traître.",
-  "summary": "Le maître du jeu se montre et répond par oui, non ou je ne sais pas. Mot trouvé ? Votez : qui est le Traître ? Traîtres en jeu : {countOfInsiders}.",
-  "nameOfPhaseOfQuestions": "Questions"
+  "summary": "Le maître du jeu se montre et répond par oui, non ou je ne sais pas. Mot trouvé ? Votez : qui est le Traître ? Traîtres en jeu : {countOfInsiders}. Témoin : {hasWitness}.",
+  "nameOfPhaseOfQuestions": "Questions",
+  "roleOfWitness": "Témoin",
+  "missionOfWitness": "Tu connais seulement la première lettre du mot. Sers-t'en pour aider, mais attention : on peut te prendre pour le Traître !"
 }

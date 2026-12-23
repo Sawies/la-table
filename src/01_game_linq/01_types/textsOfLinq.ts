@@ -4,7 +4,9 @@ export interface TextsOfLinq extends TextsOfGame {
   roleOfSpy: string;
   roleOfFooledSpy: string;
   roleOfCounterSpy: string;
+  roleOfAgent: string;
   missionOfSpy: string;
   missionOfCounterSpy: string;
+  missionOfAgent: string;
   summary: string;
 }

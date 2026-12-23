@@ -24,6 +24,7 @@ import {
   slotsOfName,
   wordsOfSlots,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
+import { viewOfFlag } from '@/01_game_flags/03_functions_pure/viewOfFlag.ts';
 import { shapesOfFlag } from '@/01_game_flags/03_functions_pure/shapesOfFlag.ts';
 import { BarOfNextLetter } from '@/01_game_flags/05_components/BarOfNextLetter.tsx';
 import { ButtonsOfPlayers } from '@/01_game_flags/05_components/ButtonsOfPlayers.tsx';
@@ -116,7 +117,7 @@ export function ScreenOfFlags() {
       <Panel
         title={isRevealed ? fillTemplate(texts.labelOfAnswer, { country: flag.name }) : labelOfFlag}
         subtitle={isRevealed ? labelOfSolver : labelOfWorth}>
-        <Flag shapes={shapes} label={labelOfFlag} />
+        <Flag shapes={shapes} view={viewOfFlag(state)} label={labelOfFlag} />
         <SlotsOfName words={wordsOfSlots(slotsOfName(flag.name, state.lettersShown, isRevealed))} label={labelOfFlag} />
         {isRevealed || !hasTimedLetters(state) ? null : (
           <BarOfNextLetter

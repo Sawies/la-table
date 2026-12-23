@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { Point } from '@/00_shared/01_types/point.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
@@ -6,6 +6,7 @@ import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import type { TextsOfFakeArtist } from '@/01_game_fake_artist/01_types/textsOfFakeArtist.ts';
+import { COLORS_OF_ARTISTS } from '@/01_game_fake_artist/02_constants/colorsOfArtists.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
 import {
   colorOfArtist,
@@ -13,6 +14,7 @@ import {
   countOfStrokesOfTurn,
 } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 import { NamesOfArtists } from '@/01_game_fake_artist/05_components/NamesOfArtists.tsx';
+import { PaletteOfColors } from '@/01_game_fake_artist/05_components/PaletteOfColors.tsx';
 import { ToolsOfDrawing } from '@/01_game_fake_artist/05_components/ToolsOfDrawing.tsx';
 import { useStoreOfDrawing } from '@/01_game_fake_artist/06_stores/storeOfDrawing.ts';
 import { SheetOfDrawing } from '@/01_game_fake_artist/07_screens/SheetOfDrawing.tsx';
@@ -46,7 +48,11 @@ export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
   const eraseTurn = useStoreOfDrawing((store) => store.eraseTurn);
   const clear = useStoreOfDrawing((store) => store.clear);
   const texts = TEXTS_OF_FAKE_ARTIST[language];
+  const [colorChosen, setColorChosen] = useState<string | null>(null);
+  const areColorsFree = options.areColorsFree === 1;
   const indexOfPlayer = round?.turns.at(indexOfTurn)?.indexOfPlayer ?? null;
+  const colorOfPlayer = colorOfArtist(indexOfPlayer ?? 0);
+  const color = areColorsFree ? (colorChosen ?? colorOfPlayer) : colorOfPlayer;
 
   useEffect(() => {
     clear();
@@ -54,9 +60,9 @@ export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
 
   const addStroke = useCallback(
     (points: Point[]) => {
-      if (indexOfPlayer !== null) add({ indexOfTurn, indexOfPlayer, points });
+      add({ indexOfTurn, color, points });
     },
-    [add, indexOfTurn, indexOfPlayer]
+    [add, indexOfTurn, color]
   );
 
   if (round === null) return null;
@@ -66,12 +72,11 @@ export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
     return (
       <div className="zone-of-drawing">
         <SheetOfDrawing strokes={strokes} label={texts.labelOfSheet} colorOfPen={null} onStroke={addStroke} />
-        <NamesOfArtists artists={artistsOfNames(names)} />
+        {areColorsFree ? null : <NamesOfArtists artists={artistsOfNames(names)} />}
       </div>
     );
   }
 
-  const color = colorOfArtist(indexOfPlayer);
   const strokesLeft = countOfStrokesLeft(strokes, indexOfTurn, options.countOfStrokes);
 
   return (
@@ -85,6 +90,14 @@ export function ZoneOfDrawing({ options }: PropertiesOfZoneOfDrawing) {
           onStroke={addStroke}
         />
       </div>
+      {areColorsFree ? (
+        <PaletteOfColors
+          colors={COLORS_OF_ARTISTS}
+          colorChosen={color}
+          label={texts.labelOfPalette}
+          onChoose={setColorChosen}
+        />
+      ) : null}
       <ToolsOfDrawing
         color={color}
         labelOfColor={texts.labelOfColor}

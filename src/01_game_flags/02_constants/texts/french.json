@@ -5,12 +5,17 @@
     "Posez le téléphone au milieu : tout le monde voit le drapeau.",
     "Criez le nom du pays ! Touchez ensuite le prénom de celui qui a trouvé.",
     "Bloqués ? Touchez « + 1 lettre ». Trop dur ? Touchez « Réponse ».",
-    "Moins il y a de lettres, plus vous gagnez : jusqu'à 3 points."
+    "Moins il y a de lettres, plus vous gagnez : jusqu'à 3 points.",
+    "Zoomé : on ne voit qu'un petit bout du drapeau. Chaque lettre en montre un peu plus."
   ],
   "options": {
     "countOfFlags": {
       "label": "Nombre de drapeaux",
       "values": ["5", "10", "15", "20"]
+    },
+    "isZoomed": {
+      "label": "Drapeau",
+      "values": ["Entier", "Zoomé"]
     },
     "secondsBetweenHints": {
       "label": "Chrono entre les lettres",

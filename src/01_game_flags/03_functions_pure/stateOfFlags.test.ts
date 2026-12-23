@@ -28,7 +28,7 @@ const SECONDS_BETWEEN_HINTS = 10;
 
 function stateAfterHints(countOfHints: number, extraSeconds = 0) {
   const seconds = countOfHints * SECONDS_BETWEEN_HINTS + extraSeconds;
-  let state = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1);
+  let state = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false);
   for (let second = 0; second < seconds; second++) state = tickFlag(state, FIRST_RANDOM);
   return state;
 }
@@ -88,7 +88,7 @@ test('claiming gives the points of the moment and shows the answer', () => {
 });
 
 test('a second claim corrects a wrong tap: the points move to the other player', () => {
-  const wrong = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), 0);
+  const wrong = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false), 0);
   const corrected = claimFlag(wrong, 2);
   expect(corrected.points).toEqual([0, 0, 3]);
   expect(corrected.indexOfSolver).toBe(2);
@@ -96,12 +96,12 @@ test('a second claim corrects a wrong tap: the points move to the other player',
 });
 
 test('nobody can claim once the answer was asked', () => {
-  const skipped = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1));
+  const skipped = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false));
   expect(claimFlag(skipped, 1)).toBe(skipped);
 });
 
 test('skipping shows the answer without a point', () => {
-  const state = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1));
+  const state = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false));
   expect(state.phase).toBe('revealed');
   expect(state.points).toEqual([0, 0, 0]);
 });
@@ -117,17 +117,17 @@ test('the next flag starts clean, then the game ends', () => {
 });
 
 test('players are ranked by points', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), points: [1, 3, 2] };
+  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false), points: [1, 3, 2] };
   expect(indexesOfPlayersByRank(state)).toEqual([1, 2, 0]);
 });
 
 test('a tie at the top has several winners', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), points: [2, 3, 3] };
+  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false), points: [2, 3, 3] };
   expect(indexesOfWinners(state)).toEqual([1, 2]);
 });
 
 test('the time between letters follows the option', () => {
-  let state = makeStateOfFlags(3, FLAGS, 5, 1);
+  let state = makeStateOfFlags(3, FLAGS, 5, 1, false);
   for (let second = 0; second < 5; second++) {
     state = tickFlag(state, () => 0);
   }
@@ -136,7 +136,7 @@ test('the time between letters follows the option', () => {
 });
 
 test('only the last flag multiplies its points', () => {
-  const first = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 2);
+  const first = makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 2, false);
   expect(pointsOfFind(first)).toBe(3);
   const last = goToNextFlag(skipFlag(first));
   expect(pointsOfFind(last)).toBe(6);
@@ -144,7 +144,7 @@ test('only the last flag multiplies its points', () => {
 });
 
 test('without a timer, letters only appear on demand', () => {
-  const start = makeStateOfFlags(3, FLAGS, WITHOUT_TIME, 1);
+  const start = makeStateOfFlags(3, FLAGS, WITHOUT_TIME, 1, false);
   expect(tickFlag(start, FIRST_RANDOM)).toBe(start);
   expect(showLetter(start, FIRST_RANDOM).lettersShown).toEqual(['I']);
 });
@@ -156,7 +156,7 @@ test('a letter on demand starts the wait again', () => {
 });
 
 test('the last letter on demand shows the answer', () => {
-  let state = makeStateOfFlags(3, FLAGS, WITHOUT_TIME, 1);
+  let state = makeStateOfFlags(3, FLAGS, WITHOUT_TIME, 1, false);
   for (let count = 0; count < 5; count++) state = showLetter(state, FIRST_RANDOM);
   expect(state.phase).toBe('revealed');
   expect(showLetter(state, FIRST_RANDOM)).toBe(state);

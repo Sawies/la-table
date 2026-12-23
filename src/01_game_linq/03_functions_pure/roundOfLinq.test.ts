@@ -60,7 +60,7 @@ test('Linq: a count at random always gives at least one spy and one counter-spy'
     }
     expect(words.length).toBeGreaterThanOrEqual(2);
     expect(words.length).toBeLessThanOrEqual(3);
-    expect(round.summary.endsWith('Espions : 🎲 1 à 3. Espion piégé : Oui.')).toBe(true);
+    expect(round.summary.includes('Espions : 🎲 1 à 3. Espion piégé : Oui.')).toBe(true);
   }
 });
 
@@ -81,4 +81,21 @@ test('Linq: only the word tells the card of the fooled spy from the card of a sp
   expect(fooledSpy?.role).toBe('Spy');
   expect(fooledSpy?.mission).toBe(spy?.mission);
   expect(fooledSpy?.secretWord).not.toBe(spy?.secretWord);
+});
+
+test('Linq: with secret roles, every card looks the same and only the spies share a word', () => {
+  const options = { ...OPTIONS, areRolesSecret: 1, hasFooledSpy: 1 };
+  const { cards, summary } = roundOfLinq(12, 'french', options, [], () => 0.5);
+  const words = new Set<string | null>();
+  let countOfSpies = 0;
+  for (const card of cards) {
+    expect(card.role).toBe('Agent');
+    expect(card.mission).toBe(cards[0].mission);
+    expect(card.secretWord).not.toBeNull();
+    if (card.trueRole === 'Espion') countOfSpies += 1;
+    words.add(card.secretWord);
+  }
+  expect(countOfSpies).toBe(2);
+  expect(words.size).toBe(11);
+  expect(summary).toContain('Espion piégé : Non.');
 });

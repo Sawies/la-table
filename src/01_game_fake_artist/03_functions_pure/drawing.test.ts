@@ -11,7 +11,7 @@ import {
 } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 
 function strokeOfTurn(indexOfTurn: number): StrokeOfDrawing {
-  return { indexOfTurn, indexOfPlayer: indexOfTurn, points: [{ x: indexOfTurn, y: 0 }] };
+  return { indexOfTurn, color: colorOfArtist(indexOfTurn), points: [{ x: indexOfTurn, y: 0 }] };
 }
 
 const STROKES = [strokeOfTurn(0), strokeOfTurn(1), strokeOfTurn(1)];

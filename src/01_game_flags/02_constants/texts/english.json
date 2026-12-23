@@ -5,12 +5,17 @@
     "Put the phone in the middle: everyone sees the flag.",
     "Shout the name of the country! Then tap the name of whoever found it.",
     "Stuck? Tap “+ 1 letter”. Too hard? Tap “Answer”.",
-    "The fewer letters shown, the more you win: up to 3 points."
+    "The fewer letters shown, the more you win: up to 3 points.",
+    "Zoomed in: only a small piece of the flag shows. Each letter shows a bit more."
   ],
   "options": {
     "countOfFlags": {
       "label": "Number of flags",
       "values": ["5", "10", "15", "20"]
+    },
+    "isZoomed": {
+      "label": "Flag",
+      "values": ["Whole", "Zoomed in"]
     },
     "secondsBetweenHints": {
       "label": "Timer between letters",

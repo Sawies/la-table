@@ -60,12 +60,14 @@ export function makeStateOfFlags(
   countOfPlayers: number,
   flags: FlagToGuess[],
   secondsBetweenHints: number,
-  multiplierOfLastFlag: number
+  multiplierOfLastFlag: number,
+  isZoomed: boolean
 ): StateOfFlags {
   return {
     flags,
     secondsBetweenHints,
     multiplierOfLastFlag,
+    isZoomed,
     indexOfFlag: 0,
     lettersShown: [],
     secondsSinceLetter: 0,

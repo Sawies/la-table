@@ -3,6 +3,7 @@ import './Flag.css';
 
 interface PropertiesOfFlag {
   shapes: ShapeOfFlag[];
+  view: string;
   label: string;
 }
 
@@ -23,9 +24,9 @@ function elementOfShape(shape: ShapeOfFlag, key: number) {
   return <polygon key={key} points={shape.points} fill={shape.color} />;
 }
 
-export function Flag({ shapes, label }: PropertiesOfFlag) {
+export function Flag({ shapes, view, label }: PropertiesOfFlag) {
   return (
-    <svg className="flag" viewBox="0 0 30 20" role="img" aria-label={label}>
+    <svg className="flag" viewBox={view} role="img" aria-label={label}>
       {shapes.map((shape, key) => elementOfShape(shape, key))}
     </svg>
   );

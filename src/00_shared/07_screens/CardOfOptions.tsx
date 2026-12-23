@@ -2,7 +2,7 @@ import type { Game } from '@/00_shared/01_types/game.ts';
 import type { OptionOfGame } from '@/00_shared/01_types/optionOfGame.ts';
 import type { TextsOfOption } from '@/00_shared/01_types/textsOfGame.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
-import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
+import { optionsThatMatter, valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { GroupOfChoices } from '@/00_shared/05_components/GroupOfChoices.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
@@ -39,5 +39,9 @@ export function CardOfOptions({ game }: PropertiesOfCardOfOptions) {
     );
   }
 
-  return <Card title={TEXTS_OF_TABLE[language].labelOfOptions}>{game.options.map(groupOfOption)}</Card>;
+  return (
+    <Card title={TEXTS_OF_TABLE[language].labelOfOptions}>
+      {optionsThatMatter(game.options, values).map(groupOfOption)}
+    </Card>
+  );
 }

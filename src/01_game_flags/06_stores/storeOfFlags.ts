@@ -40,9 +40,9 @@ export function startFlags(
   random: () => number
 ): string[] {
   const { picks, namesSeen: namesSeenAfter } = flagsToGuess(language, options.countOfFlags, namesSeen, random);
-  const { secondsBetweenHints, multiplierOfLastFlag } = options;
+  const { secondsBetweenHints, multiplierOfLastFlag, isZoomed } = options;
   useStoreOfFlags.setState({
-    state: makeStateOfFlags(countOfPlayers, picks, secondsBetweenHints, multiplierOfLastFlag),
+    state: makeStateOfFlags(countOfPlayers, picks, secondsBetweenHints, multiplierOfLastFlag, isZoomed === 1),
   });
   return namesSeenAfter;
 }

@@ -14,6 +14,7 @@ export interface StateOfFlags {
   flags: FlagToGuess[];
   secondsBetweenHints: number;
   multiplierOfLastFlag: number;
+  isZoomed: boolean;
   indexOfFlag: number;
   lettersShown: string[];
   secondsSinceLetter: number;

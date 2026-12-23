@@ -26,3 +26,12 @@ export function labelsOfOptionsChosen(
   }
   return labels;
 }
+
+export function optionsThatMatter(definitions: OptionOfGame[], values: ValuesOfOptions): OptionOfGame[] {
+  const options: OptionOfGame[] = [];
+  for (const definition of definitions) {
+    const { onlyWhen } = definition;
+    if (onlyWhen === undefined || values[onlyWhen.id] === onlyWhen.value) options.push(definition);
+  }
+  return options;
+}

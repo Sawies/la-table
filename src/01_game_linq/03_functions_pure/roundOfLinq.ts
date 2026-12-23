@@ -23,23 +23,26 @@ export function roundOfLinq(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_LINQ[language];
-  const countOfFooledSpies = options.hasFooledSpy;
+  const areRolesSecret = options.areRolesSecret === 1;
+  const countOfFooledSpies = areRolesSecret ? 0 : options.hasFooledSpy;
+  const maximumOfSpies = Math.min(MAXIMUM_COUNT_OF_SPIES, countOfPlayers - countOfFooledSpies - 1);
+  const countOfSpies = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_SPIES, maximumOfSpies, random);
+  const countOfWrongWords = areRolesSecret ? countOfPlayers - countOfSpies : countOfFooledSpies;
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(
     WORDS_OF_LINQ[language],
     nameOfWord,
     namesSeen,
-    1 + countOfFooledSpies,
+    1 + countOfWrongWords,
     random
   );
-  const [secretWord, wrongWord] = picks;
+  const [secretWord, ...wrongWords] = picks;
   const cardOfSpy: RoleCard = {
     theme: null,
-    role: texts.roleOfSpy,
+    role: areRolesSecret ? texts.roleOfAgent : texts.roleOfSpy,
     trueRole: texts.roleOfSpy,
     secretWord,
-    mission: texts.missionOfSpy,
+    mission: areRolesSecret ? texts.missionOfAgent : texts.missionOfSpy,
   };
-  const cardOfFooledSpy: RoleCard = { ...cardOfSpy, trueRole: texts.roleOfFooledSpy, secretWord: wrongWord };
   const cardOfCounterSpy: RoleCard = {
     theme: null,
     role: texts.roleOfCounterSpy,
@@ -48,21 +51,23 @@ export function roundOfLinq(
     mission: texts.missionOfCounterSpy,
   };
 
-  const maximumOfSpies = Math.min(MAXIMUM_COUNT_OF_SPIES, countOfPlayers - countOfFooledSpies - 1);
-  const countOfSpies = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_SPIES, maximumOfSpies, random);
   const cards: RoleCard[] = [];
   while (cards.length < countOfSpies) {
     cards.push(cardOfSpy);
   }
-  if (countOfFooledSpies === 1) cards.push(cardOfFooledSpy);
+  const trueRoleOfWrongWords = areRolesSecret ? texts.roleOfCounterSpy : texts.roleOfFooledSpy;
+  for (const wrongWord of wrongWords) {
+    cards.push({ ...cardOfSpy, trueRole: trueRoleOfWrongWords, secretWord: wrongWord });
+  }
   while (cards.length < countOfPlayers) {
     cards.push(cardOfCounterSpy);
   }
 
+  const optionsPlayed = { ...options, hasFooledSpy: countOfFooledSpies };
   const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
     cards: shuffle(cards, random),
-    summary: fillTemplate(texts.summary, labelsOfOptionsChosen(OPTIONS_OF_LINQ, texts.options, options)),
+    summary: fillTemplate(texts.summary, labelsOfOptionsChosen(OPTIONS_OF_LINQ, texts.options, optionsPlayed)),
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     secondsOfTurn: WITHOUT_TIME,

@@ -1,0 +1,34 @@
+.palette-of-colors {
+  display: flex;
+  flex: none;
+}
+
+.palette-of-colors__color {
+  display: flex;
+  height: var(--size-of-touch);
+  min-width: 0;
+  padding: 0;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.palette-of-colors__color:focus-visible {
+  outline: 2px solid var(--accent-color);
+}
+
+.palette-of-colors__ink {
+  width: var(--space-20);
+  height: var(--space-20);
+  flex: none;
+  border: 2px solid var(--white);
+  border-radius: var(--radius-rounded);
+  transition: transform 0.2s var(--easing-of-bounce);
+}
+
+.palette-of-colors__color.is-chosen .palette-of-colors__ink {
+  transform: scale(1.35);
+}

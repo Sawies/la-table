@@ -5,7 +5,7 @@ import {
   THICKNESS_OF_STROKE,
   WIDTH_OF_SHEET,
 } from '@/01_game_fake_artist/02_constants/sheetOfDrawing.ts';
-import { colorOfArtist, middleOfPoints } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
+import { middleOfPoints } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 
 function prepareInk(canvas: HTMLCanvasElement, color: string): CanvasRenderingContext2D | null {
   const context = canvas.getContext('2d');
@@ -54,7 +54,7 @@ export function drawNewestPoint(canvas: HTMLCanvasElement, points: Point[], colo
 }
 
 function drawStroke(canvas: HTMLCanvasElement, stroke: StrokeOfDrawing): void {
-  const context = prepareInk(canvas, colorOfArtist(stroke.indexOfPlayer));
+  const context = prepareInk(canvas, stroke.color);
   if (context === null) return;
   drawDot(context, stroke.points[0]);
   for (let index = 1; index < stroke.points.length; index += 1) {

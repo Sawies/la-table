@@ -78,3 +78,11 @@ test('Insider: the game master answers, so they get no turn to ask', () => {
     expect(round.cards[turn.indexOfPlayer].role).not.toBe(TEXTS_OF_INSIDER.english.roleOfMaster);
   }
 });
+
+test('Insider: the witness only gets a letter, even with four players and two insiders', () => {
+  const options = { ...OPTIONS, countOfInsiders: 2, hasWitness: 1 };
+  const { cards } = roundOfInsider(4, 'french', options, [], () => 0.5);
+  const witness = cards.find((card) => card.role === TEXTS_OF_INSIDER.french.roleOfWitness);
+  expect(cards.length).toBe(4);
+  expect(witness?.secretWord?.length).toBe(2);
+});

@@ -5,7 +5,7 @@
     "Tout le monde voit le thème. Les Artistes voient aussi le mot à dessiner.",
     "L'Imposteur n'a pas de mot : il fait semblant.",
     "Le Sosie se croit Artiste, mais son mot est un peu différent. Il ne le sait pas !",
-    "Chacun son tour, dessinez sur la même feuille, avec votre couleur.",
+    "Chacun son tour, dessinez sur la même feuille.",
     "À la fin, votez : qui n'avait pas le bon mot ? Avec 🎲, il n'y a peut-être aucun Imposteur !"
   ],
   "options": {
@@ -24,6 +24,10 @@
     "countOfStrokes": {
       "label": "Traits par tour",
       "values": ["Illimités", "1", "2", "3"]
+    },
+    "areColorsFree": {
+      "label": "Couleurs",
+      "values": ["Une par joueur", "Au choix"]
     },
     "countOfLaps": {
       "label": "Tours",
@@ -45,5 +49,6 @@
   "lineOfThemeAndStrokes": "Thème : {theme} · Traits restants : {count}",
   "labelOfColor": "Ta couleur",
   "buttonToUndoStroke": "Annuler",
-  "buttonToEraseTurn": "Tout effacer"
+  "buttonToEraseTurn": "Tout effacer",
+  "labelOfPalette": "Couleur"
 }

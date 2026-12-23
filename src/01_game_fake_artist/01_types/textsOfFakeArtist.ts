@@ -11,6 +11,7 @@ export interface TextsOfFakeArtist extends TextsOfGame {
   lineOfThemeAndStrokes: string;
   labelOfSheet: string;
   labelOfColor: string;
+  labelOfPalette: string;
   buttonToUndoStroke: string;
   buttonToEraseTurn: string;
 }

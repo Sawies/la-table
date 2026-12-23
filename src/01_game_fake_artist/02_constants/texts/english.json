@@ -5,7 +5,7 @@
     "Everyone sees the theme. The Artists also see the word to draw.",
     "The Impostor has no word: they pretend.",
     "The Undercover feels like an Artist, but their word is slightly different. They do not know it!",
-    "In turn, draw on the same sheet, with your own color.",
+    "In turn, draw on the same sheet.",
     "At the end, vote: who did not have the right word? With 🎲, there may be no Impostor at all!"
   ],
   "options": {
@@ -24,6 +24,10 @@
     "countOfStrokes": {
       "label": "Strokes per turn",
       "values": ["Unlimited", "1", "2", "3"]
+    },
+    "areColorsFree": {
+      "label": "Colors",
+      "values": ["One per player", "Free"]
     },
     "countOfLaps": {
       "label": "Laps",
@@ -45,5 +49,6 @@
   "lineOfThemeAndStrokes": "Theme: {theme} · Strokes left: {count}",
   "labelOfColor": "Your color",
   "buttonToUndoStroke": "Undo",
-  "buttonToEraseTurn": "Erase all"
+  "buttonToEraseTurn": "Erase all",
+  "labelOfPalette": "Color"
 }

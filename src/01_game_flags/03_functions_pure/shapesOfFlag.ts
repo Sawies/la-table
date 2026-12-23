@@ -1,8 +1,7 @@
 import type { ShapeOfFlag } from '@/01_game_flags/01_types/shapeOfFlag.ts';
 import { COLORS_OF_FLAGS } from '@/01_game_flags/02_constants/colorsOfFlags.ts';
+import { HEIGHT_OF_FLAG, WIDTH_OF_FLAG } from '@/01_game_flags/02_constants/sizeOfFlag.ts';
 
-const WIDTH_OF_FLAG = 30;
-const HEIGHT_OF_FLAG = 20;
 const OVERLAP_OF_STRIPES = 0.05;
 const COUNT_OF_STAR_POINTS = 5;
 const RATIO_OF_STAR_INSIDE = 0.382;

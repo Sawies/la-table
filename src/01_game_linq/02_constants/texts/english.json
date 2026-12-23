@@ -6,12 +6,17 @@
     "In turn, say a single clue word.",
     "The spies try to recognize each other. The counter-spies look for the spies.",
     "At the end, vote: who are the spies? A lone spy wins if nobody finds them.",
-    "The fooled spy feels like a spy, but their word is wrong. They do not know it!"
+    "The fooled spy feels like a spy, but their word is wrong. They do not know it!",
+    "Secret roles: everyone has a word, but only the spies have the same one. Guess who you are!"
   ],
   "options": {
     "countOfSpies": {
       "label": "Spies",
       "values": ["1", "2", "3", "🎲 1 to 3"]
+    },
+    "areRolesSecret": {
+      "label": "Roles",
+      "values": ["Known", "Secret"]
     },
     "hasFooledSpy": {
       "label": "Fooled spy",
@@ -27,5 +32,7 @@
   "roleOfCounterSpy": "Counter-spy",
   "missionOfSpy": "On your turn, say a clue about your word. Another spy must recognize you, but not the other players.",
   "missionOfCounterSpy": "On your turn, make up a clue to pretend. Listen to the others and find the spies.",
-  "summary": "In turn, say a single clue word. At the end, all point at the spies. Spies: {countOfSpies}. Fooled spy: {hasFooledSpy}."
+  "summary": "In turn, say a single clue word. At the end, all point at the spies. Spies: {countOfSpies}. Fooled spy: {hasFooledSpy}. Roles: {areRolesSecret}.",
+  "roleOfAgent": "Agent",
+  "missionOfAgent": "Nobody knows their true role! Say a clue about your word. If another player seems to have the same word as you, you are both spies."
 }
