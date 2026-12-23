@@ -119,10 +119,17 @@ export function tickFlag(state: StateOfFlags, random: () => number): StateOfFlag
   return { ...state, secondsSinceLetter };
 }
 
+export function canClaimFlag(state: StateOfFlags): boolean {
+  return state.phase === 'guessing' || (state.phase === 'revealed' && state.indexOfSolver !== null);
+}
+
 export function claimFlag(state: StateOfFlags, indexOfPlayer: number): StateOfFlags {
-  if (state.phase !== 'guessing') return state;
-  const pointsWon = pointsOfFind(state);
-  const points = state.points.with(indexOfPlayer, state.points[indexOfPlayer] + pointsWon);
+  if (!canClaimFlag(state)) return state;
+  const { indexOfSolver } = state;
+  const pointsWon = indexOfSolver === null ? pointsOfFind(state) : state.pointsWon;
+  const points = [...state.points];
+  if (indexOfSolver !== null) points[indexOfSolver] -= pointsWon;
+  points[indexOfPlayer] += pointsWon;
   return { ...state, points, indexOfSolver: indexOfPlayer, pointsWon, phase: 'revealed' };
 }
 

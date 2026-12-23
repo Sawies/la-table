@@ -25,6 +25,7 @@
   "labelOfWorth": "Worth {count} pts now",
   "labelOfNextLetter": "Next letter in {count} s",
   "labelOfWho": "Who found it?",
+  "labelOfCorrection": "Mistake? Tap the right name.",
   "labelOfPoints": "{count} pts",
   "labelOfAnswer": "It was {country}",
   "labelOfSolver": "Found by {name} · +{count}",

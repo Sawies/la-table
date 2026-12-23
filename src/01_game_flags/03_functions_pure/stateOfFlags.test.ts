@@ -87,9 +87,17 @@ test('claiming gives the points of the moment and shows the answer', () => {
   expect(state.phase).toBe('revealed');
 });
 
-test('a second claim on the same flag changes nothing', () => {
-  const once = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), 0);
-  expect(claimFlag(once, 2)).toBe(once);
+test('a second claim corrects a wrong tap: the points move to the other player', () => {
+  const wrong = claimFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1), 0);
+  const corrected = claimFlag(wrong, 2);
+  expect(corrected.points).toEqual([0, 0, 3]);
+  expect(corrected.indexOfSolver).toBe(2);
+  expect(claimFlag(corrected, 2).points).toEqual([0, 0, 3]);
+});
+
+test('nobody can claim once the answer was asked', () => {
+  const skipped = skipFlag(makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1));
+  expect(claimFlag(skipped, 1)).toBe(skipped);
 });
 
 test('skipping shows the answer without a point', () => {

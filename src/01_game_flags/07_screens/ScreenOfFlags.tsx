@@ -3,18 +3,18 @@ import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { startTickingEverySecond } from '@/00_shared/04_functions_external/startTickingEverySecond.ts';
-import { BarOfActions } from '@/00_shared/05_components/BarOfActions.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
-import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
-import pictureOfClose from '@/00_shared/05_components/assets/icons/close.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
+import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import type { StateOfFlags } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import type { TextsOfFlags } from '@/01_game_flags/01_types/textsOfFlags.ts';
 import { FLAGS } from '@/01_game_flags/02_constants/flags.ts';
 import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import {
+  canClaimFlag,
   hasTimedLetters,
   indexesOfPlayersByRank,
   indexesOfWinners,
@@ -87,7 +87,6 @@ export function ScreenOfFlags() {
 
   if (state === null) return null;
   const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
-  const leaveButton = <ButtonOfIcon picture={pictureOfClose} label={texts.buttonToLeave} onPress={backToSetup} />;
 
   if (state.phase === 'finished') {
     return (
@@ -95,9 +94,9 @@ export function ScreenOfFlags() {
         <Panel title={texts.titleOfResults} subtitle={labelOfWinners(state, names, texts)}>
           <ListOfScores rows={rowsOfScores(state, names, texts)} />
         </Panel>
-        <BarOfActions>
+        <BarAfterWait>
           <Button label={texts.buttonToLeave} look="success" onPress={backToSetup} />
-        </BarOfActions>
+        </BarAfterWait>
       </>
     );
   }
@@ -126,12 +125,15 @@ export function ScreenOfFlags() {
             label={fillTemplate(texts.labelOfNextLetter, { count: secondsBeforeNextHint(state) })}
           />
         )}
-        <Card title={texts.labelOfWho}>
-          <ButtonsOfPlayers buttons={buttonsOfPlayers(state, names, texts)} isDisabled={isRevealed} onChoose={claim} />
+        <Card title={state.indexOfSolver === null ? texts.labelOfWho : texts.labelOfCorrection}>
+          <ButtonsOfPlayers
+            buttons={buttonsOfPlayers(state, names, texts)}
+            isDisabled={!canClaimFlag(state)}
+            onChoose={claim}
+          />
         </Card>
       </Panel>
-      <BarOfActions>
-        {leaveButton}
+      <BarOfPlay key={state.indexOfFlag + '-' + state.phase}>
         {isRevealed ? (
           <Button label={isOnLastFlag(state) ? texts.buttonToSeeResults : texts.buttonToNextFlag} onPress={goToNext} />
         ) : (
@@ -140,7 +142,7 @@ export function ScreenOfFlags() {
             <Button label={texts.buttonToShowAnswer} look="quiet" onPress={skip} />
           </>
         )}
-      </BarOfActions>
+      </BarOfPlay>
     </>
   );
 }
