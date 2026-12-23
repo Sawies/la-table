@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
+import { COUNT_AT_RANDOM, WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
@@ -43,11 +43,6 @@ test('Insider: the secret word comes from the list of the chosen language', () =
   }
 });
 
-test('Insider: the question time follows the option', () => {
-  const round = roundOfInsider(4, 'english', { ...OPTIONS, secondsOfQuestions: 180 }, [], () => 0);
-  expect(round.phases[0]?.seconds).toBe(180);
-});
-
 test('Insider: the number of insiders follows the option, from none to two at random', () => {
   const cases = [
     { chosen: 0, number: 0.99, expected: 0 },
@@ -66,28 +61,6 @@ test('Insider: the number of insiders follows the option, from none to two at ra
   }
 });
 
-test('Insider: no timer and no turns unless they are chosen', () => {
-  const round = roundOfInsider(4, 'english', OPTIONS, [], () => 0);
-  expect(round.phases).toEqual([]);
-  expect(round.turns).toEqual([]);
-});
-
-test('Insider: the game master answers, so they get no turn to ask', () => {
-  const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfLaps: 2 }, [], () => 0.5);
-  expect(round.turns.length).toBe(8);
-  for (const turn of round.turns) {
-    expect(round.cards[turn.indexOfPlayer].role).not.toBe(TEXTS_OF_INSIDER.english.roles.master.name);
-  }
-});
-
-test('Insider: the witness only gets a letter, even with four players and two insiders', () => {
-  const options = { ...OPTIONS, countOfInsiders: 2, hasWitness: 1 };
-  const { cards } = roundOfInsider(4, 'french', options, [], () => 0.5);
-  const witness = cards.find((card) => card.role === TEXTS_OF_INSIDER.french.roles.witness.name);
-  expect(cards.length).toBe(4);
-  expect(witness?.secretWord?.length).toBe(2);
-});
-
 test('Insider: without any insider chosen, nobody is asked to look for one', () => {
   const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: 0 }, [], () => 0.5);
   expect(round.taskOfVote).not.toContain('Insider');
@@ -99,4 +72,10 @@ test('Insider: without any insider chosen, nobody is asked to look for one', () 
 test('Insider: a count at random never tells that there is no insider', () => {
   const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: COUNT_AT_RANDOM }, [], () => 0);
   expect(round.taskOfVote).toBe(TEXTS_OF_INSIDER.english.taskOfVote);
+});
+
+test('Insider: no turns and no time, the table plays as it likes', () => {
+  const round = roundOfInsider(4, 'english', OPTIONS, [], () => 0);
+  expect(round.turns).toEqual([]);
+  expect(round.secondsOfTurn).toBe(WITHOUT_TIME);
 });

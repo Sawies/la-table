@@ -1,7 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import type { PhaseOfTimer } from '@/00_shared/01_types/phaseOfTimer.ts';
-import type { Round } from '@/00_shared/01_types/round.ts';
-import type { StateOfTimer } from '@/00_shared/01_types/stateOfTimer.ts';
 import type { TextsOfTable } from '@/00_shared/01_types/textsOfTable.ts';
 import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
@@ -13,7 +10,7 @@ import { startTickingEverySecond } from '@/00_shared/04_functions_external/start
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
-import { ClockOfPhases } from '@/00_shared/05_components/ClockOfPhases.tsx';
+import { ClockOfTurn } from '@/00_shared/05_components/ClockOfTurn.tsx';
 import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
@@ -21,29 +18,17 @@ import { useStoreOfTimer } from '@/00_shared/06_stores/storeOfTimer.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
+import { ClockOfTable } from '@/00_shared/07_screens/ClockOfTable.tsx';
 
 interface PropertiesOfScreenEnd {
   zoneOfGame: ReactNode;
 }
 
-function labelOfToggle(
-  timer: StateOfTimer,
-  isRunning: boolean,
-  secondsOfFirstPhase: number,
-  texts: TextsOfTable
-): string {
-  if (timer.isFinished) return texts.labelOfFinishedTimer;
+function labelOfToggle(secondsLeft: number, secondsOfTurn: number, isRunning: boolean, texts: TextsOfTable): string {
+  if (secondsLeft === 0) return texts.labelOfFinishedTimer;
   if (isRunning) return texts.buttonToPauseTimer;
-  const isUntouched = timer.indexOfPhase === 0 && timer.secondsLeft === secondsOfFirstPhase;
-  if (isUntouched) return texts.buttonToStartTimer;
+  if (secondsLeft === secondsOfTurn) return texts.buttonToStartTimer;
   return texts.buttonToResumeTimer;
-}
-
-function phasesOfTurn(round: Round | null, indexOfTurn: number, nameOfPhase: string): PhaseOfTimer[] {
-  if (round === null) return [];
-  if (round.secondsOfTurn === WITHOUT_TIME) return round.phases;
-  if (indexOfTurn >= round.turns.length) return [];
-  return [{ name: nameOfPhase, seconds: round.secondsOfTurn }];
 }
 
 export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
@@ -54,23 +39,22 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
   const goToNextTurn = useStoreOfTable((store) => store.goToNextTurn);
   const playOneMoreLap = useStoreOfTable((store) => store.playOneMoreLap);
   const backToSetup = useStoreOfTable((store) => store.backToSetup);
-  const phases = useStoreOfTimer((store) => store.phases);
-  const timer = useStoreOfTimer((store) => store.timer);
+  const secondsLeft = useStoreOfTimer((store) => store.secondsLeft);
   const isRunning = useStoreOfTimer((store) => store.isRunning);
-  const loadPhases = useStoreOfTimer((store) => store.loadPhases);
+  const loadSeconds = useStoreOfTimer((store) => store.loadSeconds);
   const toggleRunning = useStoreOfTimer((store) => store.toggleRunning);
   const restart = useStoreOfTimer((store) => store.restart);
   const tick = useStoreOfTimer((store) => store.tick);
   const [areRolesShown, setAreRolesShown] = useState(false);
   const texts = TEXTS_OF_TABLE[language];
-  const isTurnTimed = round !== null && round.secondsOfTurn !== WITHOUT_TIME;
-  const indexOfTimedTurn = isTurnTimed ? indexOfTurn : 0;
+  const isTurnTimed = round !== null && round.secondsOfTurn !== WITHOUT_TIME && indexOfTurn < round.turns.length;
+  const secondsOfTurn = isTurnTimed ? round.secondsOfTurn : WITHOUT_TIME;
   const isClockAutomatic = isTurnTimed && (round.hasZoneOfGame || indexOfTurn > 0);
 
   useEffect(() => {
-    loadPhases(phasesOfTurn(round, indexOfTimedTurn, texts.nameOfPhaseOfTurn));
+    loadSeconds(secondsOfTurn);
     if (isClockAutomatic) toggleRunning();
-  }, [round, indexOfTimedTurn, isClockAutomatic, texts, loadPhases, toggleRunning]);
+  }, [indexOfTurn, secondsOfTurn, isClockAutomatic, loadSeconds, toggleRunning]);
 
   useEffect(() => {
     if (!isRunning) return;
@@ -79,43 +63,43 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
 
   if (round === null) return null;
   const names = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
-  const nameOfPhase = timer.isFinished ? texts.labelOfTimeOver : (phases[timer.indexOfPhase]?.name ?? '');
   const turn = round.turns.at(indexOfTurn) ?? null;
-  const isTimeToPlay = turn !== null || round.turns.length === 0;
-  const isTimeToVote = turn === null;
+  const isTableFree = round.turns.length === 0;
   const isPlayingInZone = round.hasZoneOfGame && turn !== null;
-  const titleWithoutTurn = round.turns.length === 0 ? texts.titleOfStart : texts.titleOfVote;
+  const titleWithoutTurn = isTableFree ? texts.titleOfStart : texts.titleOfVote;
   const title = turn === null ? titleWithoutTurn : fillTemplate(texts.titleOfTurn, { name: names[turn.indexOfPlayer] });
   const labelOfLap =
     turn === null ? undefined : fillTemplate(texts.labelOfLap, { position: turn.lap, count: turn.countOfLaps });
-
-  const labelOfClock = timer.isFinished ? texts.labelOfTimeOver : '⏱️ ' + clockOfSeconds(timer.secondsLeft);
-  const isClockInSubtitle = isPlayingInZone && phases.length > 0;
+  const labelOfClock = secondsLeft === 0 ? texts.labelOfTimeOver : '⏱️ ' + clockOfSeconds(secondsLeft);
+  const isListShown = areRolesShown || !isTableFree;
 
   return (
     <>
       <Panel
         title={title}
-        subtitle={isClockInSubtitle ? labelOfLap + ' · ' + labelOfClock : labelOfLap}
+        subtitle={isPlayingInZone && isTurnTimed ? labelOfLap + ' · ' + labelOfClock : labelOfLap}
         isStill={isPlayingInZone}>
         {round.hasZoneOfGame ? zoneOfGame : null}
-        {phases.length === 0 || isPlayingInZone ? null : (
-          <ClockOfPhases
-            nameOfPhase={nameOfPhase}
-            clock={clockOfSeconds(timer.secondsLeft)}
-            labelOfToggle={labelOfToggle(timer, isRunning, phases[0].seconds, texts)}
+        {isTableFree ? <ClockOfTable /> : null}
+        {isTurnTimed && !isPlayingInZone ? (
+          <ClockOfTurn
+            title={secondsLeft === 0 ? texts.labelOfTimeOver : texts.labelOfTimeOfTurn}
+            clock={clockOfSeconds(secondsLeft)}
+            labelOfToggle={labelOfToggle(secondsLeft, secondsOfTurn, isRunning, texts)}
             labelOfRestart={texts.buttonToRestartTimer}
             onToggle={toggleRunning}
             onRestart={restart}
           />
-        )}
+        ) : null}
         {isPlayingInZone ? null : (
           <>
-            {isTimeToPlay ? <CardOfText title={texts.labelOfTaskOfTurn} text={round.taskOfTurn} /> : null}
-            {isTimeToVote ? <CardOfText title={texts.labelOfTaskOfVote} text={round.taskOfVote} /> : null}
+            {turn !== null || isTableFree ? (
+              <CardOfText title={texts.labelOfTaskOfTurn} text={round.taskOfTurn} />
+            ) : null}
+            {turn === null ? <CardOfText title={texts.labelOfTaskOfVote} text={round.taskOfVote} /> : null}
             {areRolesShown ? null : <CardOfRoles rolesInPlay={round.rolesInPlay} />}
-            <Card title={areRolesShown ? texts.labelOfRolesRevealed : texts.labelOfOrder}>
-              <ListNumbered lines={linesOfPlayers(round, names, areRolesShown, texts)} />
+            <Card title={isListShown && !areRolesShown ? texts.labelOfOrder : texts.labelOfRolesRevealed}>
+              {isListShown ? <ListNumbered lines={linesOfPlayers(round, names, areRolesShown, texts)} /> : null}
               {areRolesShown ? null : (
                 <Button label={texts.buttonToRevealRoles} look="quiet" onPress={() => setAreRolesShown(true)} />
               )}
@@ -125,7 +109,7 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
       </Panel>
       {turn === null ? (
         <BarAfterWait key="finished">
-          {round.turns.length === 0 || areRolesShown ? null : (
+          {isTableFree || areRolesShown ? null : (
             <Button label={texts.buttonToPlayOneMoreLap} look="quiet" onPress={playOneMoreLap} />
           )}
           <Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />

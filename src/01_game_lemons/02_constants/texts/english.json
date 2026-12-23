@@ -1,0 +1,18 @@
+{
+  "name": "The Lemon Game",
+  "description": "One number each, one sentence not to miss.",
+  "goal": "Your number becomes your name. When you are called, answer at once with the right sentence, faster and faster.",
+  "steps": [
+    "Sit in a circle and count: 1, 2, 3… Everyone keeps their number.",
+    "The sentence always has three parts: your number of lemons, “half a lemon”, then the number of the person you call.",
+    "Number 1 starts. To call number 4, they say: “One lemon, half a lemon, four lemons!”",
+    "Number 4 answers right away and calls someone else: “Four lemons, half a lemon, two lemons!”",
+    "Tap the beat on the table and speed up."
+  ],
+  "endings": [
+    "You hesitate, you stumble, or you call a number that is out: you lose a life. Everyone has three.",
+    "No life left? You are out, and your number becomes a trap: nobody may call it any more.",
+    "The last person in the game wins. Spicier: after each mistake, everyone changes number."
+  ],
+  "options": {}
+}

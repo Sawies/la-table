@@ -6,5 +6,9 @@
   "ethnoGuessr": {
     "name": "EthnoGuessr",
     "description": "Devinez l'origine d'un visage. Site en anglais."
+  },
+  "makeItMeme": {
+    "name": "Make it Meme",
+    "description": "Inventez des mèmes et votez. Un téléphone chacun."
   }
 }

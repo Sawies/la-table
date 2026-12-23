@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-import { WITHOUT_TURNS } from '@/00_shared/02_constants/options.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import {
   orderFromPlayerWithWord,
@@ -28,7 +27,6 @@ test('each lap gives one turn to each player', () => {
     { indexOfPlayer: 1, lap: 2, countOfLaps: 2 },
     { indexOfPlayer: 0, lap: 2, countOfLaps: 2 },
   ]);
-  expect(turnsOfPlayers([0, 1], WITHOUT_TURNS)).toEqual([]);
 });
 
 test('one more lap gives the same turns as if it was chosen from the start', () => {

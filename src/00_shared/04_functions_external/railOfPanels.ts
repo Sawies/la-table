@@ -14,6 +14,7 @@ export interface OptionsOfRail {
 
 export interface ControllerOfRail {
   moveTo: (indexOfPanel: number) => void;
+  measureAgain: () => void;
   stop: () => void;
 }
 
@@ -116,6 +117,12 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     centerWindow(indexOfPanel, true);
   }
 
+  function measureAgain(): void {
+    if (!isPlaced) return;
+    measureGroup();
+    centerWindow(options.getIndexOfPanel(), true);
+  }
+
   identifierOfFrame = requestAnimationFrame(() => {
     identifierOfFrame = requestAnimationFrame(placeWhenMeasurable);
   });
@@ -131,5 +138,5 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     observerOfRail.disconnect();
   }
 
-  return { moveTo, stop };
+  return { moveTo, measureAgain, stop };
 }

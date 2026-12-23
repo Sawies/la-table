@@ -74,7 +74,6 @@ export function roundOfUndercover(
     turns: [],
     secondsOfTurn: WITHOUT_TIME,
     hasZoneOfGame: false,
-    phases: [],
     namesSeenAfter,
   };
 }

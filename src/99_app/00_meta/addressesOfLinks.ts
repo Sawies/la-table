@@ -9,3 +9,8 @@ export const ADDRESSES_OF_ETHNO_GUESSR: Record<Language, string> = {
   english: 'https://www.ethnoguessr.org/',
   french: 'https://www.ethnoguessr.org/',
 };
+
+export const ADDRESSES_OF_MAKE_IT_MEME: Record<Language, string> = {
+  english: 'https://makeitmeme.com/',
+  french: 'https://makeitmeme.com/fr/',
+};

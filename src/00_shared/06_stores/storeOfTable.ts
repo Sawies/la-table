@@ -5,8 +5,8 @@ import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
-import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
-import { namesWithRegular, regularsWithPlayers } from '@/00_shared/03_functions_pure/regulars.ts';
+import { DEFAULT_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
+import { namesWithFreeSeat, namesWithRegular, regularsWithPlayers } from '@/00_shared/03_functions_pure/regulars.ts';
 import { turnsWithOneMoreLap } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
@@ -38,7 +38,7 @@ interface StoreOfTable {
   chooseBackground: (background: NameOfBackground) => void;
   renamePlayer: (position: number, name: string) => void;
   addPlayer: () => void;
-  removePlayer: (position: number) => void;
+  freeSeat: (position: number, minimumOfSeats: number) => void;
   seatRegular: (name: string) => void;
   forgetRegular: (name: string) => void;
   chooseGame: (idOfGame: string) => void;
@@ -91,11 +91,8 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
 
   addPlayer: () => set((store) => saveNames([...store.namesOfPlayers, ''])),
 
-  removePlayer: (position) =>
-    set((store) => {
-      if (store.namesOfPlayers.length <= MINIMUM_COUNT_OF_PLAYERS) return store;
-      return saveNames(store.namesOfPlayers.toSpliced(position, 1));
-    }),
+  freeSeat: (position, minimumOfSeats) =>
+    set((store) => saveNames(namesWithFreeSeat(store.namesOfPlayers, position, minimumOfSeats))),
 
   seatRegular: (name) => set((store) => saveNames(namesWithRegular(store.namesOfPlayers, name))),
 

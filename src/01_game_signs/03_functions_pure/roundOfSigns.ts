@@ -69,7 +69,6 @@ export function roundOfSigns(
     turns: [],
     secondsOfTurn: WITHOUT_TIME,
     hasZoneOfGame: false,
-    phases: [],
     namesSeenAfter,
   };
 }

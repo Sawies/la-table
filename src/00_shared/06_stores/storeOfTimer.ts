@@ -1,32 +1,29 @@
 import { create } from 'zustand';
-import type { PhaseOfTimer } from '@/00_shared/01_types/phaseOfTimer.ts';
-import type { StateOfTimer } from '@/00_shared/01_types/stateOfTimer.ts';
-import { startingStateOfTimer, stateOfTimerAfterOneSecond } from '@/00_shared/03_functions_pure/timerOfPhases.ts';
 
 interface StoreOfTimer {
-  phases: PhaseOfTimer[];
-  timer: StateOfTimer;
+  secondsInTotal: number;
+  secondsLeft: number;
   isRunning: boolean;
-  loadPhases: (phases: PhaseOfTimer[]) => void;
+  loadSeconds: (seconds: number) => void;
   toggleRunning: () => void;
   restart: () => void;
   tick: () => void;
 }
 
 export const useStoreOfTimer = create<StoreOfTimer>((set) => ({
-  phases: [],
-  timer: startingStateOfTimer([]),
+  secondsInTotal: 0,
+  secondsLeft: 0,
   isRunning: false,
 
-  loadPhases: (phases) => set({ phases, timer: startingStateOfTimer(phases), isRunning: false }),
+  loadSeconds: (seconds) => set({ secondsInTotal: seconds, secondsLeft: seconds, isRunning: false }),
 
-  toggleRunning: () => set((store) => ({ isRunning: !store.isRunning && !store.timer.isFinished })),
+  toggleRunning: () => set((store) => ({ isRunning: !store.isRunning && store.secondsLeft > 0 })),
 
-  restart: () => set((store) => ({ timer: startingStateOfTimer(store.phases), isRunning: false })),
+  restart: () => set((store) => ({ secondsLeft: store.secondsInTotal, isRunning: false })),
 
   tick: () =>
     set((store) => {
-      const timer = stateOfTimerAfterOneSecond(store.timer, store.phases);
-      return { timer, isRunning: store.isRunning && !timer.isFinished };
+      const secondsLeft = Math.max(0, store.secondsLeft - 1);
+      return { secondsLeft, isRunning: store.isRunning && secondsLeft > 0 };
     }),
 }));

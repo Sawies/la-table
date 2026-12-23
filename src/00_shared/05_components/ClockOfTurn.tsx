@@ -3,10 +3,10 @@ import { ButtonOfIcon } from '@/00_shared/05_components/ButtonOfIcon.tsx';
 import { Icon } from '@/00_shared/05_components/Icon.tsx';
 import pictureOfClock from '@/00_shared/05_components/assets/icons/clock.svg';
 import pictureOfRefresh from '@/00_shared/05_components/assets/icons/refresh.svg';
-import './ClockOfPhases.css';
+import './ClockOfTurn.css';
 
-interface PropertiesOfClockOfPhases {
-  nameOfPhase: string;
+interface PropertiesOfClockOfTurn {
+  title: string;
   clock: string;
   labelOfToggle: string;
   labelOfRestart: string;
@@ -14,21 +14,21 @@ interface PropertiesOfClockOfPhases {
   onRestart: () => void;
 }
 
-export function ClockOfPhases({
-  nameOfPhase,
+export function ClockOfTurn({
+  title,
   clock,
   labelOfToggle,
   labelOfRestart,
   onToggle,
   onRestart,
-}: PropertiesOfClockOfPhases) {
+}: PropertiesOfClockOfTurn) {
   return (
-    <section className="clock-of-phases">
-      <p className="clock-of-phases__phase">
-        <Icon picture={pictureOfClock} /> {nameOfPhase}
+    <section className="clock-of-turn">
+      <p className="clock-of-turn__title">
+        <Icon picture={pictureOfClock} /> {title}
       </p>
-      <p className="clock-of-phases__clock">{clock}</p>
-      <div className="clock-of-phases__buttons">
+      <p className="clock-of-turn__clock">{clock}</p>
+      <div className="clock-of-turn__buttons">
         <Button label={labelOfToggle} onPress={onToggle} />
         <ButtonOfIcon picture={pictureOfRefresh} label={labelOfRestart} onPress={onRestart} />
       </div>

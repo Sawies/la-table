@@ -1,0 +1,18 @@
+{
+  "name": "Le Jeu des Citrons",
+  "description": "Un numéro chacun, une phrase à ne pas rater.",
+  "goal": "Votre numéro devient votre nom. Quand on vous appelle, répondez aussitôt avec la bonne phrase, de plus en plus vite.",
+  "steps": [
+    "Asseyez-vous en rond et comptez : 1, 2, 3… Chacun garde son numéro.",
+    "La phrase a toujours trois morceaux : votre numéro de citrons, « un demi-citron », puis le numéro de la personne que vous appelez.",
+    "Le 1 commence. Pour appeler le 4, il dit : « Un citron, un demi-citron, quatre citrons ! »",
+    "Le 4 répond tout de suite et appelle quelqu'un d'autre : « Quatre citrons, un demi-citron, deux citrons ! »",
+    "Tapez le rythme sur la table et accélérez."
+  ],
+  "endings": [
+    "Vous hésitez, vous bafouillez, ou vous appelez un numéro qui n'existe plus : vous perdez une vie. Chacun en a trois.",
+    "Plus de vie ? Vous sortez, et votre numéro devient un piège : personne ne doit plus l'appeler.",
+    "La dernière personne en jeu gagne. Plus corsé : après chaque erreur, tout le monde change de numéro."
+  ],
+  "options": {}
+}

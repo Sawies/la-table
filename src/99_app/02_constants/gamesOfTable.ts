@@ -17,6 +17,8 @@ import { rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesI
 import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
 import { MINIMUM_COUNT_OF_PLAYERS_OF_KEMS } from '@/01_game_kems/02_constants/rulesOfKems.ts';
 import { TEXTS_OF_KEMS } from '@/01_game_kems/02_constants/textsOfKems.ts';
+import { MINIMUM_COUNT_OF_PLAYERS_OF_LEMONS } from '@/01_game_lemons/02_constants/rulesOfLemons.ts';
+import { TEXTS_OF_LEMONS } from '@/01_game_lemons/02_constants/textsOfLemons.ts';
 import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
@@ -177,5 +179,14 @@ export const GAMES_OF_TABLE: Game[] = [
     accentHue: 145,
     options: [],
     texts: TEXTS_OF_KEMS,
+  },
+  {
+    id: 'lemons',
+    kind: 'without_phone',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_LEMONS,
+    emoji: '🍋',
+    accentHue: 95,
+    options: [],
+    texts: TEXTS_OF_LEMONS,
   },
 ];

@@ -21,7 +21,6 @@ test('Linq: two partners share the same word, the others get a neutral card', ()
 test('Linq: one clue each by default, without a timer', () => {
   const round = roundOfLinq(4, 'french', OPTIONS, [], () => 0);
   expect(round.turns.length).toBe(4);
-  expect(round.phases).toEqual([]);
 });
 
 test('a word that was seen comes back only after the others', () => {

@@ -10,7 +10,6 @@ export function rolesInPlayOfInsider(language: Language, options: ValuesOfOption
   const labels = labelsOfOptionsChosen(OPTIONS_OF_INSIDER, textsOfOptions, options);
   const roles: RoleInPlay[] = [{ texts: texts.master, count: '1' }];
   if (options.countOfInsiders !== 0) roles.push({ texts: texts.insider, count: labels.countOfInsiders });
-  if (options.hasWitness === 1) roles.push({ texts: texts.witness, count: '1' });
   roles.push({ texts: texts.player, count: null });
   return roles;
 }

@@ -34,9 +34,9 @@ test('a new round starts from the first turn', () => {
   store.backToSetup();
 });
 
-test('the table never goes below 2 players', () => {
+test('the table never goes below the seats of the game', () => {
   for (let attempt = 0; attempt < 10; attempt += 1) {
-    useStoreOfTable.getState().removePlayer(0);
+    useStoreOfTable.getState().freeSeat(0, 2);
   }
   expect(useStoreOfTable.getState().namesOfPlayers.length).toBe(2);
 });

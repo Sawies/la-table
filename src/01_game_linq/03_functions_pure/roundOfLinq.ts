@@ -57,7 +57,6 @@ export function roundOfLinq(
     turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     secondsOfTurn: WITHOUT_TIME,
     hasZoneOfGame: false,
-    phases: [],
     namesSeenAfter,
   };
 }

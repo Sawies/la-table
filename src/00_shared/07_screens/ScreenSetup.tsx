@@ -7,10 +7,12 @@ import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import pictureOfDice from '@/00_shared/05_components/assets/icons/dice.svg';
 import pictureOfDocument from '@/00_shared/05_components/assets/icons/document.svg';
 import pictureOfPlayers from '@/00_shared/05_components/assets/icons/players.svg';
+import pictureOfStar from '@/00_shared/05_components/assets/icons/star.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ButtonOfSettings } from '@/00_shared/07_screens/ButtonOfSettings.tsx';
 import { ContentOfGames } from '@/00_shared/07_screens/ContentOfGames.tsx';
 import { ContentOfPlayers } from '@/00_shared/07_screens/ContentOfPlayers.tsx';
+import { ContentOfRegulars } from '@/00_shared/07_screens/ContentOfRegulars.tsx';
 import { ContentOfRound } from '@/00_shared/07_screens/ContentOfRound.tsx';
 import { NavigationOfPanels } from '@/00_shared/07_screens/NavigationOfPanels.tsx';
 import { RailOfPanels } from '@/00_shared/07_screens/RailOfPanels.tsx';
@@ -42,12 +44,21 @@ export function ScreenSetup({ games, links }: PropertiesOfScreenSetup) {
       picture: pictureOfDocument,
       content: <ContentOfRound game={game} />,
     },
-    {
-      name: texts.nameOfPanelPlayers,
-      picture: pictureOfPlayers,
-      content: <ContentOfPlayers game={game} />,
-    },
   ];
+  if (game.kind !== 'without_phone') {
+    panels.push(
+      {
+        name: texts.nameOfPanelPlayers,
+        picture: pictureOfPlayers,
+        content: <ContentOfPlayers game={game} />,
+      },
+      {
+        name: texts.nameOfPanelRegulars,
+        picture: pictureOfStar,
+        content: <ContentOfRegulars game={game} />,
+      }
+    );
+  }
 
   const itemsOfNavigation = [];
   for (const panel of panels) {
@@ -57,7 +68,7 @@ export function ScreenSetup({ games, links }: PropertiesOfScreenSetup) {
   return (
     <>
       <ButtonOfSettings />
-      <RailOfPanels indexOfPanel={indexOfPanel} onSettle={choosePanel} onMount={setRail}>
+      <RailOfPanels countOfPanels={panels.length} indexOfPanel={indexOfPanel} onSettle={choosePanel} onMount={setRail}>
         {panels.map((panel) => (
           <Panel key={panel.name} title={panel.name} picture={panel.picture}>
             {panel.content}

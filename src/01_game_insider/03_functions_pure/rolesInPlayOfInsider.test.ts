@@ -18,10 +18,9 @@ function namesAndCounts(options: ValuesOfOptions): string[] {
 
 test('Insider: only the roles that can be dealt are explained, with their number', () => {
   expect(namesAndCounts({ countOfInsiders: 0 })).toEqual(['Game master: 1', 'Player: others']);
-  expect(namesAndCounts({ countOfInsiders: COUNT_AT_RANDOM, hasWitness: 1 })).toEqual([
+  expect(namesAndCounts({ countOfInsiders: COUNT_AT_RANDOM })).toEqual([
     'Game master: 1',
     'Insider: 🎲 0 to 2',
-    'Witness: 1',
     'Player: others',
   ]);
 });

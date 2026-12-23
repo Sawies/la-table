@@ -7,6 +7,7 @@ export interface TextsOfTable {
   nameOfPanelGames: string;
   nameOfPanelRound: string;
   nameOfPanelPlayers: string;
+  nameOfPanelRegulars: string;
   labelOfTest: string;
   titleOfBonus: string;
   titleOfSettings: string;
@@ -29,6 +30,8 @@ export interface TextsOfTable {
   labelToRemovePlayer: string;
   titleOfRegulars: string;
   titleWhenForgetting: string;
+  hintOfRegulars: string;
+  hintWithoutRegulars: string;
   labelToSeat: string;
   labelToForget: string;
   buttonToForget: string;
@@ -65,8 +68,9 @@ export interface TextsOfTable {
   buttonToRevealRoles: string;
   labelOfPlayerRevealed: string;
   labelOfPlayerRevealedWithWord: string;
-  nameOfPhaseOfTurn: string;
+  labelOfTimeOfTurn: string;
   labelOfTimeOver: string;
+  labelOfClockOfTable: string;
   buttonToStartTimer: string;
   buttonToPauseTimer: string;
   buttonToResumeTimer: string;

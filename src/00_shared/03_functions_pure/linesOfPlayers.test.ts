@@ -15,7 +15,6 @@ const ROUND: Round = {
   turns: [],
   secondsOfTurn: 0,
   hasZoneOfGame: false,
-  phases: [],
   namesSeenAfter: [],
 };
 

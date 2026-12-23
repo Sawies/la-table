@@ -1,4 +1,4 @@
-.clock-of-phases {
+.clock-of-turn {
   display: flex;
   padding: var(--space-24) var(--space-16) var(--space-16);
   flex-direction: column;
@@ -11,20 +11,20 @@
   box-shadow: var(--material-card-shadow);
 }
 
-.clock-of-phases__phase {
+.clock-of-turn__title {
   font-size: var(--font-size-l);
   font-weight: var(--font-weight-bold);
   color: var(--accent-color);
 }
 
-.clock-of-phases__clock {
+.clock-of-turn__clock {
   font-size: 64px;
   font-weight: var(--font-weight-bold);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.clock-of-phases__buttons {
+.clock-of-turn__buttons {
   display: flex;
   width: 100%;
   align-items: center;

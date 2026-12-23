@@ -5,13 +5,13 @@
   "steps": [
     "Everyone looks at their role in secret on the phone.",
     "The Game master tells everyone who they are. They know the secret word.",
-    "Ask them questions to find the word. Example: “Can you eat it?” They only answer: yes, no or I do not know.",
+    "Ask them as many questions as you like, in any order. Example: “Can you eat it?” They only answer: yes, no or I do not know.",
     "Someone says the right word? The questions are over.",
     "Talk about it: who already knew the word? On 3, all point at someone.",
     "Tap “Reveal the roles to all” to see who was who."
   ],
   "endings": [
-    "The word is not found: everyone loses.",
+    "You give up without finding the word: everyone loses.",
     "The word is found and so is the Insider: all the others win.",
     "The word is found, but not the Insider: the Insider wins.",
     "With 🎲, there may be no Insider at all. So you can also vote “nobody”."
@@ -31,38 +31,19 @@
       "name": "Player",
       "knows": "Does not know the word.",
       "goal": "find the word, then the Insider if there is one."
-    },
-    "witness": {
-      "name": "Witness",
-      "knows": "Only knows the first letter of the word.",
-      "goal": "help to find the word. Wins with the Players."
     }
   },
   "options": {
     "countOfInsiders": {
       "label": "Insiders (know the word)",
       "values": ["0", "1", "2", "🎲 0 to 2"]
-    },
-    "hasWitness": {
-      "label": "Witness (knows the first letter)",
-      "values": ["No", "Yes"]
-    },
-    "countOfLaps": {
-      "label": "Questions",
-      "values": ["Free", "1 lap", "2 laps", "3 laps"]
-    },
-    "secondsOfQuestions": {
-      "label": "Timer",
-      "values": ["None", "3 min", "5 min", "7 min", "10 min"]
     }
   },
-  "nameOfPhaseOfQuestions": "Questions",
   "missionOfMaster": "Tell everyone you are the Game master. Answer the questions with: yes, no or I do not know. You win with the Players.",
   "missionOfInsider": "Help the others find the word, without showing that you know it. You win if the word is found and nobody catches you.",
   "missionOfPlayer": "Ask questions to find the word. Then look for the Insider: they already knew the word. You win if you all find both.",
   "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word. You win if you all find the word.",
-  "missionOfWitness": "You only know the first letter of the word. Help the others, without saying that you know it. You win with the Players.",
-  "taskOfTurn": "The Game master shows up. Ask them questions to find the word. They only answer: yes, no or I do not know.",
-  "taskOfVote": "Word found? Talk about it, then on 3, all point at the person who already knew it: the Insider. Word not found? Everyone loses.",
-  "taskOfVoteWithoutInsider": "Word found? You all win together! Word not found? Everyone loses."
+  "taskOfTurn": "The Game master shows up. Ask them your questions, in any order and with no limit, to find the word. They only answer: yes, no or I do not know.",
+  "taskOfVote": "Word found? Talk about it, then on 3, all point at the person who already knew the word: the Insider. If you give up without finding the word, everyone loses.",
+  "taskOfVoteWithoutInsider": "Word found? You all win together! If you give up without finding the word, everyone loses."
 }

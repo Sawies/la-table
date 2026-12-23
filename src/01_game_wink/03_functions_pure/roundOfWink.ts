@@ -60,7 +60,6 @@ export function roundOfWink(
     turns: [],
     secondsOfTurn: WITHOUT_TIME,
     hasZoneOfGame: false,
-    phases: [],
     namesSeenAfter: namesSeen,
   };
 }

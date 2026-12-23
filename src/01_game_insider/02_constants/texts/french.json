@@ -5,13 +5,13 @@
   "steps": [
     "Chacun regarde son rôle en cachette sur le téléphone.",
     "Le Maître du jeu dit à tous que c'est lui. Il connaît le mot secret.",
-    "Posez-lui des questions pour trouver le mot. Exemple : « Est-ce que ça se mange ? » Il répond seulement : oui, non ou je ne sais pas.",
+    "Posez-lui autant de questions que vous voulez, dans l'ordre que vous voulez. Exemple : « Est-ce que ça se mange ? » Il répond seulement : oui, non ou je ne sais pas.",
     "Quelqu'un dit le bon mot ? Les questions sont finies.",
     "Discutez : qui connaissait déjà le mot ? À 3, montrez tous quelqu'un du doigt.",
     "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
   "endings": [
-    "Le mot n'est pas trouvé : tout le monde perd.",
+    "Vous abandonnez sans trouver le mot : tout le monde perd.",
     "Le mot est trouvé et l'Intrus aussi : tous les autres gagnent.",
     "Le mot est trouvé, mais pas l'Intrus : l'Intrus gagne.",
     "Avec 🎲, il n'y a peut-être aucun Intrus. Vous pouvez donc voter « personne »."
@@ -31,38 +31,19 @@
       "name": "Joueur",
       "knows": "Ne connaît pas le mot.",
       "goal": "trouver le mot, puis l'Intrus s'il y en a un."
-    },
-    "witness": {
-      "name": "Témoin",
-      "knows": "Connaît seulement la première lettre du mot.",
-      "goal": "aider à trouver le mot. Gagne avec les Joueurs."
     }
   },
   "options": {
     "countOfInsiders": {
       "label": "Intrus (connaît le mot)",
       "values": ["0", "1", "2", "🎲 0 à 2"]
-    },
-    "hasWitness": {
-      "label": "Témoin (connaît la première lettre)",
-      "values": ["Non", "Oui"]
-    },
-    "countOfLaps": {
-      "label": "Questions",
-      "values": ["Libres", "1 tour", "2 tours", "3 tours"]
-    },
-    "secondsOfQuestions": {
-      "label": "Chrono",
-      "values": ["Sans", "3 min", "5 min", "7 min", "10 min"]
     }
   },
-  "nameOfPhaseOfQuestions": "Questions",
   "missionOfMaster": "Dis à tous que tu es le Maître du jeu. Réponds aux questions par : oui, non ou je ne sais pas. Tu gagnes avec les Joueurs.",
   "missionOfInsider": "Aide les autres à trouver le mot, sans montrer que tu le connais. Tu gagnes si le mot est trouvé et si personne ne te démasque.",
   "missionOfPlayer": "Pose des questions pour trouver le mot. Ensuite, cherche l'Intrus : il connaissait déjà le mot. Tu gagnes si vous trouvez les deux.",
   "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot. Tu gagnes si vous trouvez le mot.",
-  "missionOfWitness": "Tu connais seulement la première lettre du mot. Aide les autres, sans dire que tu la connais. Tu gagnes avec les Joueurs.",
-  "taskOfTurn": "Le Maître du jeu se montre. Posez-lui des questions pour trouver le mot. Il répond seulement : oui, non ou je ne sais pas.",
-  "taskOfVote": "Mot trouvé ? Discutez, puis à 3, montrez tous du doigt la personne qui le connaissait déjà : l'Intrus. Mot pas trouvé ? Tout le monde perd.",
-  "taskOfVoteWithoutInsider": "Mot trouvé ? Vous gagnez tous ensemble ! Mot pas trouvé ? Tout le monde perd."
+  "taskOfTurn": "Le Maître du jeu se montre. Posez-lui vos questions, sans ordre ni limite, pour trouver le mot. Il répond seulement : oui, non ou je ne sais pas.",
+  "taskOfVote": "Mot trouvé ? Discutez, puis à 3, montrez tous du doigt la personne qui connaissait déjà le mot : l'Intrus. Si vous abandonnez sans trouver le mot, tout le monde perd.",
+  "taskOfVoteWithoutInsider": "Mot trouvé ? Vous gagnez tous ensemble ! Si vous abandonnez sans trouver le mot, tout le monde perd."
 }

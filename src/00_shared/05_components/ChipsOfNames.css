@@ -21,6 +21,11 @@
   transition: transform 0.3s var(--easing-of-bounce);
 }
 
+.chips-of-names__chip--chosen {
+  border-color: var(--accent-color);
+  background: var(--accent-background);
+}
+
 .chips-of-names__chip--danger {
   color: var(--danger-color);
   background: var(--danger-background);
