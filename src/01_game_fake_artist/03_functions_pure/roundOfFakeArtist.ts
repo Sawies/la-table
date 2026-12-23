@@ -10,8 +10,8 @@ import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { OPTIONS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/optionsOfFakeArtist.ts';
 import {
-  MAXIMUM_COUNT_OF_FAKES,
-  MINIMUM_COUNT_OF_FAKES,
+  MAXIMUM_COUNT_OF_IMPOSTORS,
+  MINIMUM_COUNT_OF_IMPOSTORS,
 } from '@/01_game_fake_artist/02_constants/rulesOfFakeArtist.ts';
 import type { ThemeOfFakeArtist } from '@/01_game_fake_artist/01_types/themeOfFakeArtist.ts';
 import { TEXTS_OF_FAKE_ARTIST } from '@/01_game_fake_artist/02_constants/textsOfFakeArtist.ts';
@@ -37,12 +37,12 @@ export function roundOfFakeArtist(
     random
   );
   const { theme, word, undercover } = picks[0];
-  const cardOfFake: RoleCard = {
+  const cardOfImpostor: RoleCard = {
     theme,
-    role: texts.roleOfFake,
-    trueRole: texts.roleOfFake,
+    role: texts.roleOfImpostor,
+    trueRole: texts.roleOfImpostor,
     secretWord: null,
-    mission: texts.missionOfFake,
+    mission: texts.missionOfImpostor,
   };
   const cardOfArtist: RoleCard = {
     theme,
@@ -54,11 +54,16 @@ export function roundOfFakeArtist(
   const cardOfUndercover: RoleCard = { ...cardOfArtist, trueRole: texts.roleOfUndercover, secretWord: undercover };
 
   const countOfUndercovers = options.hasUndercover;
-  const maximumOfFakes = Math.min(MAXIMUM_COUNT_OF_FAKES, countOfPlayers - countOfUndercovers - 1);
-  const countOfFakes = countOfRole(options.countOfFakes, MINIMUM_COUNT_OF_FAKES, maximumOfFakes, random);
+  const maximumOfImpostors = Math.min(MAXIMUM_COUNT_OF_IMPOSTORS, countOfPlayers - countOfUndercovers - 1);
+  const countOfImpostors = countOfRole(
+    options.countOfImpostors,
+    MINIMUM_COUNT_OF_IMPOSTORS,
+    maximumOfImpostors,
+    random
+  );
   const cards: RoleCard[] = [];
-  while (cards.length < countOfFakes) {
-    cards.push(cardOfFake);
+  while (cards.length < countOfImpostors) {
+    cards.push(cardOfImpostor);
   }
   if (countOfUndercovers === 1) cards.push(cardOfUndercover);
   while (cards.length < countOfPlayers) {

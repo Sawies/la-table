@@ -3,19 +3,19 @@
   "description": "Dessinez le même mot, un trait chacun. L'un de vous ne connaît pas le mot.",
   "rules": [
     "Tout le monde voit le thème. Les Artistes voient aussi le mot à dessiner.",
-    "Le Faussaire n'a pas de mot : il fait semblant.",
+    "L'Imposteur n'a pas de mot : il fait semblant.",
     "Le Sosie se croit Artiste, mais son mot est un peu différent. Il ne le sait pas !",
     "Chacun son tour, ajoutez un seul trait au même dessin.",
-    "À la fin, votez : qui est le Faussaire ? Avec 🎲, il n'y en a peut-être aucun !"
+    "À la fin, votez : qui n'avait pas le bon mot ? Avec 🎲, il n'y a peut-être aucun Imposteur !"
   ],
   "options": {
     "isDrawnOnPhone": {
       "label": "Dessiner sur",
       "values": ["Ce téléphone", "Papier"]
     },
-    "countOfFakes": {
-      "label": "Faussaires",
-      "values": ["1", "2", "🎲 0 à 2"]
+    "countOfImpostors": {
+      "label": "Imposteurs",
+      "values": ["0", "1", "2", "🎲 0 à 2"]
     },
     "hasUndercover": {
       "label": "Sosie",
@@ -30,12 +30,12 @@
       "values": ["Sans", "10 s", "20 s", "30 s"]
     }
   },
-  "roleOfFake": "Faussaire",
+  "roleOfImpostor": "Imposteur",
   "roleOfUndercover": "Sosie",
   "roleOfArtist": "Artiste",
-  "missionOfFake": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, ajoute ton trait et fais semblant de savoir.",
-  "missionOfArtist": "Ajoute un trait qui montre que tu connais le mot, sans le rendre trop facile. Ensuite, trouve le Faussaire.",
-  "summary": "Thème : {theme}. Chacun son tour, ajoutez un seul trait au dessin. À la fin, montrez tous le Faussaire du doigt. Faussaires : {countOfFakes}. Sosie : {hasUndercover}.",
+  "missionOfImpostor": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, ajoute ton trait et fais semblant de savoir.",
+  "missionOfArtist": "Ajoute un trait qui montre que tu connais le mot, sans le rendre trop facile. Ensuite, trouve qui n'a pas le bon mot.",
+  "summary": "Thème : {theme}. Chacun son tour, ajoutez un seul trait au dessin. À la fin, montrez tous du doigt celui qui n'avait pas le bon mot. Imposteurs : {countOfImpostors}. Sosie : {hasUndercover}.",
   "hintOfDrawing": "Thème : {theme}. Dessine un seul trait, sans lever le doigt.",
   "labelOfSheet": "Dessin commun",
   "buttonToEraseStroke": "Refaire mon trait"
