@@ -24,8 +24,10 @@ Skills live in `.agents/skills/` (`.claude/skills` points there). Even for a sma
 | a doc or a skill that is wrong, redundant, too long; after a change of tree or rule | `context-hygiene` |
 
 ## State
-- ✅ **Games**: Insider, Fake Artist, Linq (roles: setup → pass the phone → role → end of round, with a phase timer) and Guess the Flag (played on screen: a race to name the flag, one phone left on the table, a letter appears every few seconds with a bar to see it coming, points fall as letters show). Player names persist between rounds.
-- ✅ **Options**: each game lists its variants as options (`optionsOf<Game>.ts`: values and a default), shown in the Table panel, saved in the browser; the round functions receive the chosen values. A count of secret roles can be drawn at random (`🎲`, the value `COUNT_AT_RANDOM`) by `countOfRole`; the end screen recalls the chosen options, never the drawn count.
+- ✅ **Games**: Insider, Fake Artist, Linq (roles: setup → pass the phone → role → play turn by turn → vote → reveal the roles) and Guess the Flag (played on screen: a race to name the flag, one phone left on the table, a letter appears on demand, or every few seconds with a bar to see it coming, points fall as letters show). Player names persist between rounds.
+- ✅ **Options**: each game lists its variants as options (`optionsOf<Game>.ts`: values and a default), shown in the Table panel, saved in the browser; the round functions receive the chosen values. A count of secret roles can be drawn at random (`🎲`, the value `COUNT_AT_RANDOM`) by `countOfRole`; the end screen recalls the chosen options, never the drawn count. **Time is always an option, off by default** (`WITHOUT_TIME`): turns pace the games (`turnsOfPlayers`, from a random first player), never a clock imposed on the table.
+- ✅ **Role card**: always the same three blocks, readable by everyone: the role, the word (white, the biggest), what the player must do (`mission`).
+- ✅ **Zone of a game**: a game can add its own zone to the end screen (`ZONES_OF_GAMES` in `src/99_app/07_screens/App.tsx`), like the drawing sheet of Fake Artist (one stroke per turn, one color per player).
 - ✅ **Mobile first**: a rail of two swipeable panels (Games, Table with the rules and the players) with a glass bottom bar whose pill follows the scroll; on a wide screen several panels show side by side, the pill widens, then disappears once every panel is visible. The gear at the top right opens the settings popup. One accent color per game. Sizes mirror the SA2 project. Backgrounds chosen in the settings: particles, worms, rain, water, space, leaves, swell, none. Words, themes and flags rotate: what was dealt is remembered in the browser, so nothing comes back before the whole list is used.
 - ✅ **Multilingual**: English and French, chosen in Games; one file per language, ready for more.
 - ✅ **The original prototype** lives on the `vybe-origine` branch (`git show vybe-origine:index.html`). A source of ideas, never code to copy.
@@ -44,17 +46,17 @@ src/
 ├── translations.test.ts       checks every language has its files, with the same keys
 ├── 00_shared/                 the toolbox: the 8 slots, always
 │   ├── 00_meta/               keysOfStorage
-│   ├── 01_types/              Game, OptionOfGame, Round, RoleCard, Particle, Point, PhaseOfTimer, StateOfTimer, StateOfIndicator, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
+│   ├── 01_types/              Game, OptionOfGame, Round, RoleCard, TurnOfPlayer, Particle, Point, PhaseOfTimer, StateOfTimer, StateOfIndicator, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
 │   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, space, leaves, swell, rail, backgrounds, options, languages, texts/ (english.json, french.json), textsOfTable
-│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, indexOfGameWithId, nameOfWord, countOfRole, optionsOfGame, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, groupOfPanels, geometryOfNavigation
+│   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, indexOfGameWithId, nameOfWord, countOfRole, turnsOfPlayers, optionsOfGame, fillTemplate, namesOfPlayers, clockOfSeconds, timerOfPhases, particles, groupOfPanels, geometryOfNavigation
 │   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startLoopOfCanvas, readerOfColorEverySecond, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, indicatorOfNavigation, followerOfRail, measureOfNavigation, bounceOfItem, prefersReducedMotion, storageOfPlayers, storageOfLanguage, storageOfBackground, storageOfNamesSeen, storageOfGame, storageOfOptions, languageOfPage, accentOfPage, colorsOfPage
 │   ├── 05_components/         Panel, NavBar, Modal, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, ChipsOfChoices, GroupOfChoices, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, ListNumbered
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics
-│   ├── 06_stores/             storeOfTable (language, background, players, game, options, panel, round, screen), storeOfTimer
+│   ├── 06_stores/             storeOfTable (language, background, players, game, options, panel, round, turn, screen), storeOfTimer
 │   └── 07_screens/            ScreenSetup (RailOfPanels, NavigationOfPanels, ContentOfGames, ContentOfTable, CardOfOptions, ButtonOfSettings), ScreenPass, ScreenReveal, ScreenEnd
 ├── 01_game_insider/           01_types (textsOfInsider), 02_constants (texts/, words/, textsOfInsider, wordsOfInsider, optionsOfInsider, rulesOfInsider), 03_functions_pure (roundOfInsider)
-├── 01_game_fake_artist/       the same slots; themes/ and ThemeOfFakeArtist instead of words
+├── 01_game_fake_artist/       the same slots; themes/ and ThemeOfFakeArtist instead of words; StrokeOfDrawing, drawing, SheetOfDrawing, NamesOfArtists, storeOfDrawing, ZoneOfDrawing
 ├── 01_game_flags/             a game played on screen: countries/, flags (drawn from short lines), stateOfFlags, Flag, ButtonsOfPlayers, BarOfNextLetter, storeOfFlags, ScreenOfFlags
 ├── 01_game_linq/              the same slots
 └── 99_app/                    main.tsx mounts React ; 02_constants/gamesOfTable ; 07_screens (App picks the screen; BackgroundOfCanvas), 02_constants/makersOfBackgrounds
