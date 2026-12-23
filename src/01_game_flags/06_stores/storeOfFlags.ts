@@ -8,6 +8,7 @@ import {
   flagsToGuess,
   goToNextFlag,
   makeStateOfFlags,
+  showLetter,
   skipFlag,
   tickFlag,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
@@ -15,6 +16,7 @@ import {
 interface StoreOfFlags {
   state: StateOfFlags | null;
   tick: () => void;
+  showLetter: () => void;
   claim: (indexOfPlayer: number) => void;
   skip: () => void;
   goToNext: () => void;
@@ -23,6 +25,7 @@ interface StoreOfFlags {
 export const useStoreOfFlags = create<StoreOfFlags>((set) => ({
   state: null,
   tick: () => set((store) => (store.state === null ? store : { state: tickFlag(store.state, randomNumber) })),
+  showLetter: () => set((store) => (store.state === null ? store : { state: showLetter(store.state, randomNumber) })),
   claim: (indexOfPlayer) =>
     set((store) => (store.state === null ? store : { state: claimFlag(store.state, indexOfPlayer) })),
   skip: () => set((store) => (store.state === null ? store : { state: skipFlag(store.state) })),

@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import type { FlagToGuess } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import {
   claimFlag,
@@ -9,9 +10,11 @@ import {
   makeStateOfFlags,
   pointsOfFind,
   secondsBeforeNextHint,
+  showLetter,
   skipFlag,
   slotsOfName,
   tickFlag,
+  wordsOfSlots,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
 
 const FLAGS: FlagToGuess[] = [
@@ -99,7 +102,7 @@ test('the next flag starts clean, then the game ends', () => {
   const next = goToNextFlag(claimFlag(stateAfterHints(1, 2), 0));
   expect(next.indexOfFlag).toBe(1);
   expect(next.lettersShown).toEqual([]);
-  expect(next.secondsOfFlag).toBe(0);
+  expect(next.secondsSinceLetter).toBe(0);
   expect(next.indexOfSolver).toBeNull();
   expect(next.phase).toBe('guessing');
   expect(goToNextFlag(skipFlag(next)).phase).toBe('finished');
@@ -130,4 +133,30 @@ test('only the last flag multiplies its points', () => {
   const last = goToNextFlag(skipFlag(first));
   expect(pointsOfFind(last)).toBe(6);
   expect(claimFlag(last, 1).points).toEqual([0, 6, 0]);
+});
+
+test('without a timer, letters only appear on demand', () => {
+  const start = makeStateOfFlags(3, FLAGS, WITHOUT_TIME, 1);
+  expect(tickFlag(start, FIRST_RANDOM)).toBe(start);
+  expect(showLetter(start, FIRST_RANDOM).lettersShown).toEqual(['I']);
+});
+
+test('a letter on demand starts the wait again', () => {
+  const state = showLetter(stateAfterHints(0, 7), FIRST_RANDOM);
+  expect(state.lettersShown.length).toBe(1);
+  expect(secondsBeforeNextHint(state)).toBe(SECONDS_BETWEEN_HINTS);
+});
+
+test('the last letter on demand shows the answer', () => {
+  let state = makeStateOfFlags(3, FLAGS, WITHOUT_TIME, 1);
+  for (let count = 0; count < 5; count++) state = showLetter(state, FIRST_RANDOM);
+  expect(state.phase).toBe('revealed');
+  expect(showLetter(state, FIRST_RANDOM)).toBe(state);
+});
+
+test('the words of a name stay apart', () => {
+  const words = wordsOfSlots(slotsOfName('Arabie du Sud', [], false));
+  const lengths: number[] = [];
+  for (const word of words) lengths.push(word.length);
+  expect(lengths).toEqual([6, 2, 3]);
 });

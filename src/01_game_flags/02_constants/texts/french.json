@@ -1,11 +1,11 @@
 {
   "name": "Devine le drapeau",
-  "description": "Une course pour nommer le drapeau. Un seul téléphone posé sur la table, personne ne le passe.",
+  "description": "Soyez le premier à nommer le pays. Le téléphone reste au milieu de la table.",
   "rules": [
-    "Pose le téléphone au milieu de la table. Un drapeau apparaît : tout le monde le voit.",
-    "Crie le pays le premier ! Une nouvelle lettre s’affiche de temps en temps : surveille la barre.",
-    "Plus tu réponds tôt, plus tu gagnes : jusqu’à 3 points, de moins en moins à chaque lettre.",
-    "Touche le prénom de celui qui a trouvé. Le meilleur score à la fin gagne."
+    "Posez le téléphone au milieu : tout le monde voit le drapeau.",
+    "Criez le nom du pays ! Touchez ensuite le prénom de celui qui a trouvé.",
+    "Bloqués ? Touchez « + 1 lettre ». Trop dur ? Touchez « Réponse ».",
+    "Moins il y a de lettres, plus vous gagnez : jusqu'à 3 points."
   ],
   "options": {
     "countOfFlags": {
@@ -13,8 +13,8 @@
       "values": ["5", "10", "15", "20"]
     },
     "secondsBetweenHints": {
-      "label": "Temps entre les lettres",
-      "values": ["5 s", "10 s", "15 s"]
+      "label": "Chrono entre les lettres",
+      "values": ["Sans", "5 s", "10 s", "15 s"]
     },
     "multiplierOfLastFlag": {
       "label": "Points du dernier drapeau",
@@ -32,7 +32,8 @@
   "titleOfResults": "🏆 Résultats",
   "labelOfWinner": "Gagnant : {name}",
   "labelOfDraw": "Égalité : {name}",
-  "buttonToSkipFlag": "Personne ne sait",
+  "buttonToShowLetter": "+ 1 lettre",
+  "buttonToShowAnswer": "Réponse",
   "buttonToNextFlag": "Drapeau suivant",
   "buttonToSeeResults": "Voir les résultats",
   "buttonToLeave": "Retour à la table"

@@ -16,7 +16,7 @@ export interface StateOfFlags {
   multiplierOfLastFlag: number;
   indexOfFlag: number;
   lettersShown: string[];
-  secondsOfFlag: number;
+  secondsSinceLetter: number;
   points: number[];
   indexOfSolver: number | null;
   pointsWon: number;

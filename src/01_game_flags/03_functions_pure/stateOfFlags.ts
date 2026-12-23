@@ -1,4 +1,5 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
+import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { pickOne } from '@/00_shared/03_functions_pure/pickOne.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import type { PicksUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
@@ -33,6 +34,15 @@ export function slotsOfName(name: string, lettersTried: string[], isEverythingSh
   return slots;
 }
 
+export function wordsOfSlots(slots: SlotOfName[]): SlotOfName[][] {
+  const words: SlotOfName[][] = [[]];
+  for (const slot of slots) {
+    if (slot.character === ' ') words.push([]);
+    else words[words.length - 1].push(slot);
+  }
+  return words;
+}
+
 function codeOfFlag(flag: FlagToGuess): string {
   return flag.code;
 }
@@ -58,7 +68,7 @@ export function makeStateOfFlags(
     multiplierOfLastFlag,
     indexOfFlag: 0,
     lettersShown: [],
-    secondsOfFlag: 0,
+    secondsSinceLetter: 0,
     points: Array<number>(countOfPlayers).fill(0),
     indexOfSolver: null,
     pointsWon: 0,
@@ -86,20 +96,27 @@ export function pointsOfFind(state: StateOfFlags): number {
   return multiplier * Math.max(1, points);
 }
 
+export function hasTimedLetters(state: StateOfFlags): boolean {
+  return state.secondsBetweenHints !== WITHOUT_TIME;
+}
+
 export function secondsBeforeNextHint(state: StateOfFlags): number {
-  return state.secondsBetweenHints - (state.secondsOfFlag % state.secondsBetweenHints);
+  return state.secondsBetweenHints - state.secondsSinceLetter;
+}
+
+export function showLetter(state: StateOfFlags, random: () => number): StateOfFlags {
+  if (state.phase !== 'guessing') return state;
+  const hidden = lettersHidden(state);
+  const lettersShown = [...state.lettersShown, pickOne(hidden, random)];
+  const phase = hidden.length === 1 ? 'revealed' : 'guessing';
+  return { ...state, secondsSinceLetter: 0, lettersShown, phase };
 }
 
 export function tickFlag(state: StateOfFlags, random: () => number): StateOfFlags {
-  if (state.phase !== 'guessing') return state;
-  const secondsOfFlag = state.secondsOfFlag + 1;
-  if (secondsOfFlag % state.secondsBetweenHints !== 0) return { ...state, secondsOfFlag };
-  const hidden = lettersHidden(state);
-  if (hidden.length === 0) return { ...state, secondsOfFlag, phase: 'revealed' };
-  const letter = pickOne(hidden, random);
-  const lettersShown = [...state.lettersShown, letter];
-  if (hidden.length === 1) return { ...state, secondsOfFlag, lettersShown, phase: 'revealed' };
-  return { ...state, secondsOfFlag, lettersShown };
+  if (state.phase !== 'guessing' || !hasTimedLetters(state)) return state;
+  const secondsSinceLetter = state.secondsSinceLetter + 1;
+  if (secondsSinceLetter >= state.secondsBetweenHints) return showLetter(state, random);
+  return { ...state, secondsSinceLetter };
 }
 
 export function claimFlag(state: StateOfFlags, indexOfPlayer: number): StateOfFlags {
@@ -121,7 +138,7 @@ export function goToNextFlag(state: StateOfFlags): StateOfFlags {
     ...state,
     indexOfFlag: state.indexOfFlag + 1,
     lettersShown: [],
-    secondsOfFlag: 0,
+    secondsSinceLetter: 0,
     indexOfSolver: null,
     pointsWon: 0,
     phase: 'guessing',

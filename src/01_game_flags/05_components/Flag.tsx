@@ -13,6 +13,13 @@ function elementOfShape(shape: ShapeOfFlag, key: number) {
   if (shape.kind === 'circle') {
     return <circle key={key} cx={shape.x} cy={shape.y} r={shape.radius} fill={shape.color} />;
   }
+  if (shape.kind === 'path') {
+    const placement = `translate(${shape.x} ${shape.y}) scale(${shape.scale})`;
+    return <path key={key} d={shape.path} fill={shape.color} transform={placement} />;
+  }
+  if (shape.kind === 'line') {
+    return <path key={key} d={shape.path} fill="none" stroke={shape.color} strokeWidth={shape.width} />;
+  }
   return <polygon key={key} points={shape.points} fill={shape.color} />;
 }
 

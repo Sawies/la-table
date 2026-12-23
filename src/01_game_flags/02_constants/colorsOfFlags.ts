@@ -9,4 +9,7 @@ export const COLORS_OF_FLAGS: Record<string, string> = {
   O: '#ff8200',
   M: '#9e1b32',
   N: '#7b4a1e',
+  A: '#0057b7',
+  U: '#012169',
+  D: '#c09300',
 };

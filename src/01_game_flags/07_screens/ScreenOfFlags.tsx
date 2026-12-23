@@ -15,12 +15,14 @@ import type { TextsOfFlags } from '@/01_game_flags/01_types/textsOfFlags.ts';
 import { FLAGS } from '@/01_game_flags/02_constants/flags.ts';
 import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import {
+  hasTimedLetters,
   indexesOfPlayersByRank,
   indexesOfWinners,
   isOnLastFlag,
   pointsOfFind,
   secondsBeforeNextHint,
   slotsOfName,
+  wordsOfSlots,
 } from '@/01_game_flags/03_functions_pure/stateOfFlags.ts';
 import { shapesOfFlag } from '@/01_game_flags/03_functions_pure/shapesOfFlag.ts';
 import { BarOfNextLetter } from '@/01_game_flags/05_components/BarOfNextLetter.tsx';
@@ -70,17 +72,18 @@ export function ScreenOfFlags() {
   const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const state = useStoreOfFlags((store) => store.state);
   const tick = useStoreOfFlags((store) => store.tick);
+  const showLetter = useStoreOfFlags((store) => store.showLetter);
   const claim = useStoreOfFlags((store) => store.claim);
   const skip = useStoreOfFlags((store) => store.skip);
   const goToNext = useStoreOfFlags((store) => store.goToNext);
   const textsOfTable = TEXTS_OF_TABLE[language];
   const texts = TEXTS_OF_FLAGS[language];
-  const isGuessing = state !== null && state.phase === 'guessing';
+  const isTicking = state !== null && state.phase === 'guessing' && hasTimedLetters(state);
 
   useEffect(() => {
-    if (!isGuessing) return;
+    if (!isTicking) return;
     return startTickingEverySecond(tick);
-  }, [isGuessing, tick]);
+  }, [isTicking, tick]);
 
   if (state === null) return null;
   const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
@@ -115,8 +118,8 @@ export function ScreenOfFlags() {
         title={isRevealed ? fillTemplate(texts.labelOfAnswer, { country: flag.name }) : labelOfFlag}
         subtitle={isRevealed ? labelOfSolver : labelOfWorth}>
         <Flag shapes={shapes} label={labelOfFlag} />
-        <SlotsOfName slots={slotsOfName(flag.name, state.lettersShown, isRevealed)} label={labelOfFlag} />
-        {isRevealed ? null : (
+        <SlotsOfName words={wordsOfSlots(slotsOfName(flag.name, state.lettersShown, isRevealed))} label={labelOfFlag} />
+        {isRevealed || !hasTimedLetters(state) ? null : (
           <BarOfNextLetter
             secondsInTotal={state.secondsBetweenHints}
             restartKey={state.indexOfFlag + '-' + state.lettersShown.length}
@@ -132,7 +135,10 @@ export function ScreenOfFlags() {
         {isRevealed ? (
           <Button label={isOnLastFlag(state) ? texts.buttonToSeeResults : texts.buttonToNextFlag} onPress={goToNext} />
         ) : (
-          <Button label={texts.buttonToSkipFlag} look="quiet" onPress={skip} />
+          <>
+            <Button label={texts.buttonToShowLetter} onPress={showLetter} />
+            <Button label={texts.buttonToShowAnswer} look="quiet" onPress={skip} />
+          </>
         )}
       </BarOfActions>
     </>

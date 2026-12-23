@@ -1,11 +1,11 @@
 {
   "name": "Guess the Flag",
-  "description": "A race to name the flag. One phone on the table, nobody passes it.",
+  "description": "Be the first to name the country. The phone stays in the middle of the table.",
   "rules": [
-    "Put the phone in the middle of the table. A flag appears: everyone sees it.",
-    "Shout the country first! A new letter shows from time to time: watch the bar.",
-    "The sooner you answer, the more points: up to 3, then fewer as letters appear.",
-    "Tap the name of whoever found it. Best score at the end wins."
+    "Put the phone in the middle: everyone sees the flag.",
+    "Shout the name of the country! Then tap the name of whoever found it.",
+    "Stuck? Tap “+ 1 letter”. Too hard? Tap “Answer”.",
+    "The fewer letters shown, the more you win: up to 3 points."
   ],
   "options": {
     "countOfFlags": {
@@ -13,8 +13,8 @@
       "values": ["5", "10", "15", "20"]
     },
     "secondsBetweenHints": {
-      "label": "Time between letters",
-      "values": ["5 s", "10 s", "15 s"]
+      "label": "Timer between letters",
+      "values": ["None", "5 s", "10 s", "15 s"]
     },
     "multiplierOfLastFlag": {
       "label": "Points of the last flag",
@@ -32,7 +32,8 @@
   "titleOfResults": "🏆 Results",
   "labelOfWinner": "Winner: {name}",
   "labelOfDraw": "Draw: {name}",
-  "buttonToSkipFlag": "Nobody knows",
+  "buttonToShowLetter": "+ 1 letter",
+  "buttonToShowAnswer": "Answer",
   "buttonToNextFlag": "Next flag",
   "buttonToSeeResults": "See results",
   "buttonToLeave": "Back to the table"

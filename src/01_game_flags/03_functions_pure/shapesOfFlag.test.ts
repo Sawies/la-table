@@ -16,6 +16,15 @@ test('a star has ten corners', () => {
   expect(points.length).toBe(10);
 });
 
+test('a path keeps its place and its size, a line keeps its width', () => {
+  expect(shapesOfFlag('d:R:M0,0L1,1Z:15:10:2')?.[0]).toMatchObject({ kind: 'path', x: 15, y: 10, scale: 2 });
+  expect(shapesOfFlag('l:B:0.5:M0,0L1,1')?.[0]).toMatchObject({ kind: 'line', width: 0.5, path: 'M0,0L1,1' });
+});
+
+test('a grid draws every star', () => {
+  expect(shapesOfFlag('g:W:1:1:0.4:6:5:2:2')?.length).toBe(30);
+});
+
 test('an unknown color or kind gives nothing', () => {
   expect(shapesOfFlag('h:BQR')).toBeNull();
   expect(shapesOfFlag('z:R:1:2')).toBeNull();

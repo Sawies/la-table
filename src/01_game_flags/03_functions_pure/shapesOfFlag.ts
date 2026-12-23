@@ -42,15 +42,33 @@ function stripesOf(direction: string, letters: string): ShapeOfFlag[] | null {
   return stripes;
 }
 
-function pointsOfStar(x: number, y: number, radius: number): string {
+function pointsOfStar(
+  x: number,
+  y: number,
+  radius: number,
+  countOfPoints = COUNT_OF_STAR_POINTS,
+  ratioInside = RATIO_OF_STAR_INSIDE
+): string {
   const points: string[] = [];
-  for (let corner = 0; corner < COUNT_OF_STAR_POINTS * 2; corner++) {
+  for (let corner = 0; corner < countOfPoints * 2; corner++) {
     const isOutside = corner % 2 === 0;
-    const distance = isOutside ? radius : radius * RATIO_OF_STAR_INSIDE;
-    const angle = -Math.PI / 2 + (corner * Math.PI) / COUNT_OF_STAR_POINTS;
+    const distance = isOutside ? radius : radius * ratioInside;
+    const angle = -Math.PI / 2 + (corner * Math.PI) / countOfPoints;
     points.push((x + Math.cos(angle) * distance).toFixed(2) + ',' + (y + Math.sin(angle) * distance).toFixed(2));
   }
   return points.join(' ');
+}
+
+function gridOfStars(color: string, numbers: number[]): ShapeOfFlag[] {
+  const [x, y, radius, columns, rows, stepOfColumns, stepOfRows] = numbers;
+  const stars: ShapeOfFlag[] = [];
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      const points = pointsOfStar(x + column * stepOfColumns, y + row * stepOfRows, radius);
+      stars.push({ kind: 'polygon', color, points });
+    }
+  }
+  return stars;
 }
 
 function shapeOfToken(token: string): ShapeOfFlag[] | null {
@@ -71,9 +89,16 @@ function shapeOfToken(token: string): ShapeOfFlag[] | null {
   if (kind === 'c' && numbers.length === 3) {
     return [{ kind: 'circle', color, x: numbers[0], y: numbers[1], radius: numbers[2] }];
   }
-  if (kind === 's' && numbers.length === 3) {
-    return [{ kind: 'polygon', color, points: pointsOfStar(numbers[0], numbers[1], numbers[2]) }];
+  if (kind === 's' && (numbers.length === 3 || numbers.length === 5)) {
+    const [x, y, radius, countOfPoints, ratioInside] = numbers;
+    return [{ kind: 'polygon', color, points: pointsOfStar(x, y, radius, countOfPoints, ratioInside) }];
   }
+  if (kind === 'g' && numbers.length === 7) return gridOfStars(color, numbers);
+  if (kind === 'd') {
+    const [, x = 0, y = 0, scale = 1] = numbers;
+    return [{ kind: 'path', color, path: parts[2] ?? '', x, y, scale }];
+  }
+  if (kind === 'l') return [{ kind: 'line', color, width: numbers[0], path: parts[3] ?? '' }];
   return null;
 }
 

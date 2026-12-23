@@ -12,7 +12,8 @@ export interface TextsOfFlags extends TextsOfGame {
   titleOfResults: string;
   labelOfWinner: string;
   labelOfDraw: string;
-  buttonToSkipFlag: string;
+  buttonToShowLetter: string;
+  buttonToShowAnswer: string;
   buttonToNextFlag: string;
   buttonToSeeResults: string;
   buttonToLeave: string;

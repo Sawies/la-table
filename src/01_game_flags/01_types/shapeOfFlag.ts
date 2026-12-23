@@ -21,4 +21,20 @@ interface PolygonOfFlag {
   points: string;
 }
 
-export type ShapeOfFlag = RectangleOfFlag | CircleOfFlag | PolygonOfFlag;
+interface PathOfFlag {
+  kind: 'path';
+  color: string;
+  path: string;
+  x: number;
+  y: number;
+  scale: number;
+}
+
+interface LineOfFlag {
+  kind: 'line';
+  color: string;
+  path: string;
+  width: number;
+}
+
+export type ShapeOfFlag = RectangleOfFlag | CircleOfFlag | PolygonOfFlag | PathOfFlag | LineOfFlag;
