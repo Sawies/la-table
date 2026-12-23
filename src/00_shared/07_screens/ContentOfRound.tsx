@@ -13,6 +13,7 @@ interface PropertiesOfContentOfRound {
 
 export function ContentOfRound({ game }: PropertiesOfContentOfRound) {
   const language = useStoreOfTable((store) => store.language);
+  const countOfPlayers = useStoreOfTable((store) => store.namesOfPlayers.length);
   const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
   const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
 
@@ -20,7 +21,7 @@ export function ContentOfRound({ game }: PropertiesOfContentOfRound) {
     <Fragment key={game.id}>
       <CardOfOptions game={game} />
       <CardOfRules game={game} />
-      {game.kind === 'roles' ? <CardOfRoles rolesInPlay={game.rolesInPlay(language, options)} /> : null}
+      {game.kind === 'roles' ? <CardOfRoles rolesInPlay={game.rolesInPlay(language, options, countOfPlayers)} /> : null}
       <ButtonOfStart game={game} />
     </Fragment>
   );

@@ -16,7 +16,7 @@ interface GameOfAnyKind {
 export interface GameOfRoles extends GameOfAnyKind {
   kind: 'roles';
   texts: Record<Language, TextsOfGameOfRoles>;
-  rolesInPlay: (language: Language, options: ValuesOfOptions) => RoleInPlay[];
+  rolesInPlay: (language: Language, options: ValuesOfOptions, countOfPlayers: number) => RoleInPlay[];
   dealRound: (
     countOfPlayers: number,
     language: Language,

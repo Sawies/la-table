@@ -63,7 +63,7 @@ src/
 ├── 01_game_fake_artist/       the same slots; themes/ and ThemeOfFakeArtist instead of words; StrokeOfDrawing, colorsOfArtists, sheetOfDrawing, drawing, inkOfSheet, penOfSheet, SheetOfDrawing, ToolsOfDrawing, PaletteOfColors, NamesOfArtists, storeOfDrawing, ZoneOfDrawing
 ├── 01_game_flags/             a game played on screen: countries/, flags (drawn from short lines), stateOfFlags, viewOfFlag, Flag, BarOfNextLetter, storeOfFlags, ScreenOfFlags
 ├── 01_game_linq/              the same slots
-├── 01_game_undercover/        the same slots; pairs/ and PairOfWords instead of words; stateOfUndercover, ScreenOfUndercover
+├── 01_game_undercover/        the same slots; pairs/ and PairOfWords instead of words; countsOfUndercover, stateOfUndercover, ScreenOfUndercover
 └── 99_app/                    main.tsx mounts React ; 02_constants/gamesOfTable ; 07_screens (App picks the screen; BackgroundOfCanvas), 02_constants/makersOfBackgrounds
 ```
 

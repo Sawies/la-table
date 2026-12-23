@@ -12,16 +12,16 @@
   "endings": [
     "Tous ceux qui n'avaient pas le bon mot sont éliminés : les Joueurs gagnent.",
     "Il ne reste qu'un seul Joueur : ceux qui n'avaient pas le bon mot gagnent.",
-    "La personne Sans mot est éliminée ? Elle a une dernière chance : si elle devine le mot des Joueurs, elle gagne seule."
+    "Une personne Sans mot est éliminée ? Elle a une dernière chance : si elle devine le mot des Joueurs, elle gagne seule."
   ],
   "options": {
     "countOfWrongWords": {
       "label": "Faux mot (mot presque pareil)",
       "values": ["1", "2", "🎲 1 à 2"]
     },
-    "hasPlayerWithoutWord": {
-      "label": "Un joueur n'a pas de mot",
-      "values": ["Non", "Oui"]
+    "countOfPlayersWithoutWord": {
+      "label": "Sans mot (aucun mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
     }
   },
   "roles": {

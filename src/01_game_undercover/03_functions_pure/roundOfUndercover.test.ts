@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/optionsOfUndercover.ts';
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
@@ -28,7 +27,7 @@ test('Undercover: only the word tells the card of the wrong word from the card o
 });
 
 test('Undercover: the player without a word never speaks first', () => {
-  const options = { ...OPTIONS, hasPlayerWithoutWord: 1 };
+  const options = { ...OPTIONS, countOfPlayersWithoutWord: 2 };
   for (const number of [0, 0.2, 0.4, 0.6, 0.8, 0.99]) {
     const { cards, orderOfPlayers } = roundOfUndercover(5, 'french', options, [], () => number);
     expect(cards[orderOfPlayers[0]].secretWord).not.toBeNull();
@@ -36,11 +35,9 @@ test('Undercover: the player without a word never speaks first', () => {
   }
 });
 
-test('Undercover: at least two players always share the word', () => {
-  for (const countOfWrongWords of [1, 2, COUNT_AT_RANDOM]) {
-    const options = { countOfWrongWords, hasPlayerWithoutWord: 1 };
-    const { cards } = roundOfUndercover(4, 'english', options, [], () => 0.99);
-    const players = rolesOfCards(cards, TEXTS).filter((role) => role === 'player');
-    expect(players.length).toBe(2);
-  }
+test('Undercover: several players can be without a word', () => {
+  const options = { countOfWrongWords: 1, countOfPlayersWithoutWord: 3 };
+  const { cards } = roundOfUndercover(8, 'english', options, [], () => 0.5);
+  const withoutWord = cards.filter((card) => card.secretWord === null);
+  expect(withoutWord.length).toBe(3);
 });

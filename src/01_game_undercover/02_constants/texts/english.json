@@ -12,16 +12,16 @@
   "endings": [
     "All those without the right word are eliminated: the Players win.",
     "Only one Player is left: those without the right word win.",
-    "The person with No word is eliminated? They get one last chance: if they guess the word of the Players, they win alone."
+    "A person with No word is eliminated? They get one last chance: if they guess the word of the Players, they win alone."
   ],
   "options": {
     "countOfWrongWords": {
       "label": "Wrong words (almost the same)",
       "values": ["1", "2", "🎲 1 to 2"]
     },
-    "hasPlayerWithoutWord": {
-      "label": "One player has no word",
-      "values": ["No", "Yes"]
+    "countOfPlayersWithoutWord": {
+      "label": "No word at all",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
     }
   },
   "roles": {
