@@ -18,15 +18,18 @@
   "roles": {
     "partner": {
       "name": "Complice",
-      "description": "Il a le même mot que les autres Complices. Son indice doit les aider à le reconnaître, sans aider les autres joueurs."
+      "knows": "A le même mot secret que les autres Complices.",
+      "goal": "reconnaître un autre Complice grâce aux indices."
     },
     "withoutWord": {
       "name": "Sans mot",
-      "description": "Il n'a pas de mot. Il invente un indice et cherche les Complices."
+      "knows": "N'a pas de mot.",
+      "goal": "inventer un indice, puis trouver un Complice."
     },
     "wrongWord": {
       "name": "Faux mot",
-      "description": "Il a un mot, mais pas celui des Complices. Il ne le sait pas !"
+      "knows": "A un autre mot que les Complices, sans le savoir.",
+      "goal": "trouver un Complice."
     }
   },
   "options": {
@@ -48,11 +51,9 @@
     }
   },
   "nameOfSecretRole": "Joueur",
-  "missionOfPartner": "Dis un indice sur ton mot. Un autre Complice doit te reconnaître, mais pas les autres. Ensuite, montre un Complice du doigt.",
-  "missionWithoutWord": "Invente un indice pour faire semblant d'avoir un mot. Écoute bien les autres, puis montre un Complice du doigt.",
-  "missionOfSecretRole": "Dis un indice sur ton mot et écoute les autres. Quelqu'un a le même mot que toi ? Vous êtes Complices ! Sinon, cherche qui sont les Complices.",
+  "missionOfPartner": "Dis un indice sur ton mot, pour qu'un autre Complice te reconnaisse. Tu gagnes si tu montres un autre Complice au vote.",
+  "missionWithoutWord": "Invente un indice pour faire semblant d'avoir un mot. Écoute bien les autres. Tu gagnes si tu montres un Complice au vote.",
+  "missionOfSecretRole": "Dis un indice sur ton mot. Si quelqu'un a le même mot que toi, vous êtes Complices. Tu gagnes si tu montres un Complice au vote.",
   "taskOfTurn": "Dis un seul mot : ton indice. Tu n'as pas de mot ? Invente un indice !",
-  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt un Complice (pas vous-même).",
-  "reminderOfRoles": "Complices : {countOfSpies}. Joueur avec un faux mot : {hasFooledSpy}.",
-  "reminderOfSecretRoles": "Complices : {countOfSpies}. Tous les autres ont un faux mot, et personne ne connaît son rôle."
+  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt un Complice (pas vous-même)."
 }

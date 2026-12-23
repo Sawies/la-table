@@ -19,6 +19,7 @@ import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { useStoreOfTimer } from '@/00_shared/06_stores/storeOfTimer.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
+import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
 
 interface PropertiesOfScreenEnd {
   zoneOfGame: ReactNode;
@@ -123,7 +124,7 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
           <>
             {isTimeToPlay ? <CardOfText title={texts.labelOfTaskOfTurn} text={round.taskOfTurn} /> : null}
             {isTimeToVote ? <CardOfText title={texts.labelOfTaskOfVote} text={round.taskOfVote} /> : null}
-            <CardOfText title={texts.labelOfRolesInPlay} text={round.reminderOfRoles} />
+            {areRolesShown ? null : <CardOfRoles rolesInPlay={round.rolesInPlay} />}
             <Card title={areRolesShown ? texts.labelOfRolesRevealed : texts.labelOfOrder}>
               <ListNumbered lines={linesOfPlayers(round, names, areRolesShown, texts)} />
               {areRolesShown ? null : (

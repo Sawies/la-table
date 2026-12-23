@@ -36,7 +36,7 @@ test('Fake Artist: without the wrong word, only the impostor differs', () => {
     roles.push(card.trueRole);
   }
   expect(roles.sort()).toEqual([player.name, player.name, player.name, impostor.name].sort());
-  expect(round.reminderOfRoles).toBe('Impostors: 1. Player with a wrong word: No.');
+  expect(round.rolesInPlay.length).toBe(2);
 });
 
 test('Fake Artist: the drawing time follows the option', () => {

@@ -18,15 +18,18 @@
   "roles": {
     "player": {
       "name": "Player",
-      "description": "They know the word. They draw it, then look for who does not have the right word."
+      "knows": "Knows the word to draw.",
+      "goal": "find who does not have the right word."
     },
     "impostor": {
       "name": "Impostor",
-      "description": "They have no word, they only see the theme. They pretend to know."
+      "knows": "Has no word. Only sees the theme.",
+      "goal": "pretend to know, without being caught."
     },
     "wrongWord": {
       "name": "Wrong word",
-      "description": "Their word is slightly different from the others, but they do not know it: they feel like a Player."
+      "knows": "Has a slightly different word, without knowing it.",
+      "goal": "the same as a Player, because this person feels like a Player."
     }
   },
   "options": {
@@ -66,9 +69,8 @@
   "buttonToUndoStroke": "Undo",
   "buttonToEraseTurn": "Erase all",
   "labelOfPalette": "Color",
-  "missionOfImpostor": "You have no word, but the others have one. Look at their drawing, draw a small piece and pretend you know.",
-  "missionOfPlayer": "Draw a small piece of your word, without making it too easy to guess. Then look for who does not have the same word as you.",
+  "missionOfImpostor": "The others have a word, you do not. Look at their drawings, draw a small piece and pretend. You win if the others pick the wrong person.",
+  "missionOfPlayer": "Draw a small piece of your word, without showing too much. You win if you all find who does not have the same word as the others.",
   "taskOfTurn": "Theme: {theme}. Add a small piece to the drawing, then pass the sheet on.",
-  "taskOfVote": "Talk about it, then on 3, all point at a person who did not have the right word.",
-  "reminderOfRoles": "Impostors: {countOfImpostors}. Player with a wrong word: {hasUndercover}."
+  "taskOfVote": "Talk about it, then on 3, all point at a person who did not have the right word."
 }

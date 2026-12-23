@@ -4,16 +4,14 @@ import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
-import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
-import { labelsOfOptionsChosen } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
-import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { MAXIMUM_COUNT_OF_PARTNERS, MINIMUM_COUNT_OF_PARTNERS } from '@/01_game_linq/02_constants/rulesOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
+import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 
 export function roundOfLinq(
   countOfPlayers: number,
@@ -62,13 +60,12 @@ export function roundOfLinq(
     cards.push(cardWithoutWord);
   }
 
-  const reminderOfRoles = areRolesSecret ? texts.reminderOfSecretRoles : texts.reminderOfRoles;
   const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
     cards: shuffle(cards, random),
     taskOfTurn: texts.taskOfTurn,
     taskOfVote: texts.taskOfVote,
-    reminderOfRoles: fillTemplate(reminderOfRoles, labelsOfOptionsChosen(OPTIONS_OF_LINQ, texts.options, options)),
+    rolesInPlay: rolesInPlayOfLinq(language, options),
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     secondsOfTurn: WITHOUT_TIME,

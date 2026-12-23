@@ -8,5 +8,4 @@ export interface TextsOfLinq extends TextsOfGameOfRoles {
   missionOfPartner: string;
   missionWithoutWord: string;
   missionOfSecretRole: string;
-  reminderOfSecretRoles: string;
 }

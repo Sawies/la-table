@@ -19,19 +19,23 @@
   "roles": {
     "master": {
       "name": "Maître du jeu",
-      "description": "Il connaît le mot et répond aux questions. Tout le monde sait que c'est lui."
+      "knows": "Connaît le mot. Tout le monde sait qui c'est.",
+      "goal": "répondre aux questions pour faire trouver le mot."
     },
     "insider": {
       "name": "Intrus",
-      "description": "Il connaît le mot, mais il le cache. Il aide les autres à le trouver, sans se faire repérer."
+      "knows": "Connaît le mot, mais personne ne le sait.",
+      "goal": "aider à trouver le mot sans se faire démasquer."
     },
     "player": {
       "name": "Joueur",
-      "description": "Il ne connaît pas le mot. Il pose des questions pour le trouver, puis il cherche l'Intrus."
+      "knows": "Ne connaît pas le mot.",
+      "goal": "trouver le mot, puis l'Intrus s'il y en a un."
     },
     "witness": {
       "name": "Témoin",
-      "description": "Il connaît seulement la première lettre du mot. Ne le confondez pas avec l'Intrus !"
+      "knows": "Connaît seulement la première lettre du mot.",
+      "goal": "aider à trouver le mot. Gagne avec les Joueurs."
     }
   },
   "options": {
@@ -53,13 +57,12 @@
     }
   },
   "nameOfPhaseOfQuestions": "Questions",
-  "missionOfMaster": "Dis à tous que tu es le Maître du jeu. Réponds aux questions seulement par : oui, non ou je ne sais pas.",
-  "missionOfInsider": "Tu connais déjà le mot, mais ne le dis à personne ! Pose des questions qui aident les autres à le trouver, sans te faire repérer.",
-  "missionOfPlayer": "Pose des questions au Maître du jeu pour trouver le mot. Ensuite, cherche si quelqu'un le connaissait déjà : c'est l'Intrus.",
-  "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot, avec l'aide de tous les autres joueurs.",
-  "missionOfWitness": "Tu connais seulement la première lettre du mot. Aide les autres, mais attention : on peut te prendre pour l'Intrus !",
+  "missionOfMaster": "Dis à tous que tu es le Maître du jeu. Réponds aux questions par : oui, non ou je ne sais pas. Tu gagnes avec les Joueurs.",
+  "missionOfInsider": "Aide les autres à trouver le mot, sans montrer que tu le connais. Tu gagnes si le mot est trouvé et si personne ne te démasque.",
+  "missionOfPlayer": "Pose des questions pour trouver le mot. Ensuite, cherche l'Intrus : il connaissait déjà le mot. Tu gagnes si vous trouvez les deux.",
+  "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot. Tu gagnes si vous trouvez le mot.",
+  "missionOfWitness": "Tu connais seulement la première lettre du mot. Aide les autres, sans dire que tu la connais. Tu gagnes avec les Joueurs.",
   "taskOfTurn": "Le Maître du jeu se montre. Posez-lui des questions pour trouver le mot. Il répond seulement : oui, non ou je ne sais pas.",
   "taskOfVote": "Mot trouvé ? Discutez, puis à 3, montrez tous du doigt la personne qui le connaissait déjà : l'Intrus. Mot pas trouvé ? Tout le monde perd.",
-  "taskOfVoteWithoutInsider": "Mot trouvé ? Vous gagnez tous ensemble ! Mot pas trouvé ? Tout le monde perd.",
-  "reminderOfRoles": "Intrus : {countOfInsiders}. Témoin : {hasWitness}."
+  "taskOfVoteWithoutInsider": "Mot trouvé ? Vous gagnez tous ensemble ! Mot pas trouvé ? Tout le monde perd."
 }

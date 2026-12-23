@@ -1,0 +1,36 @@
+.list-of-roles {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--space-12);
+  list-style: none;
+}
+
+.list-of-roles__role {
+  display: flex;
+  padding: var(--space-12) var(--space-16);
+  flex-direction: column;
+  gap: var(--space-4);
+  border-radius: var(--radius-element);
+  line-height: 1.4;
+  background: var(--material-raised);
+}
+
+.list-of-roles__headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.list-of-roles__name {
+  font-size: var(--font-size-reading);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-warm);
+}
+
+.list-of-roles__count {
+  font-size: var(--font-size-m);
+  text-align: right;
+}

@@ -1,27 +1,35 @@
-import type { GameOfRoles } from '@/00_shared/01_types/game.ts';
+import type { RoleInPlay } from '@/00_shared/01_types/roleInPlay.ts';
+import type { TextsOfTable } from '@/00_shared/01_types/textsOfTable.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
-import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
-import { BlockFoldable } from '@/00_shared/05_components/BlockFoldable.tsx';
+import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { Card } from '@/00_shared/05_components/Card.tsx';
+import { ListOfRoles } from '@/00_shared/05_components/ListOfRoles.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 
 interface PropertiesOfCardOfRoles {
-  game: GameOfRoles;
+  rolesInPlay: RoleInPlay[];
 }
 
-export function CardOfRoles({ game }: PropertiesOfCardOfRoles) {
+function rowsOfRoles(rolesInPlay: RoleInPlay[], texts: TextsOfTable) {
+  const rows = [];
+  for (const { texts: textsOfRole, count } of rolesInPlay) {
+    rows.push({
+      name: textsOfRole.name,
+      count: count === null ? texts.labelOfAllTheOthers : fillTemplate(texts.labelOfCountOfRole, { count }),
+      knows: textsOfRole.knows,
+      goal: fillTemplate(texts.labelOfGoalOfRole, { goal: textsOfRole.goal }),
+    });
+  }
+  return rows;
+}
+
+export function CardOfRoles({ rolesInPlay }: PropertiesOfCardOfRoles) {
   const language = useStoreOfTable((store) => store.language);
-  const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
-  const { roles } = game.texts[language];
-  const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
+  const texts = TEXTS_OF_TABLE[language];
 
   return (
-    <Card title={TEXTS_OF_TABLE[language].labelOfRolesInPlay}>
-      {game.rolesInPlay(options).map((idOfRole) => (
-        <BlockFoldable key={idOfRole} title={roles[idOfRole].name}>
-          <p>{roles[idOfRole].description}</p>
-        </BlockFoldable>
-      ))}
+    <Card title={texts.labelOfRolesInPlay}>
+      <ListOfRoles rows={rowsOfRoles(rolesInPlay, texts)} />
     </Card>
   );
 }

@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 import type { Game } from '@/00_shared/01_types/game.ts';
+import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
+import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ButtonOfStart } from '@/00_shared/07_screens/ButtonOfStart.tsx';
 import { CardOfOptions } from '@/00_shared/07_screens/CardOfOptions.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
@@ -10,11 +12,15 @@ interface PropertiesOfContentOfRound {
 }
 
 export function ContentOfRound({ game }: PropertiesOfContentOfRound) {
+  const language = useStoreOfTable((store) => store.language);
+  const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
+  const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
+
   return (
     <Fragment key={game.id}>
       <CardOfOptions game={game} />
       <CardOfRules game={game} />
-      {game.kind === 'roles' ? <CardOfRoles game={game} /> : null}
+      {game.kind === 'roles' ? <CardOfRoles rolesInPlay={game.rolesInPlay(language, options)} /> : null}
       <ButtonOfStart game={game} />
     </Fragment>
   );

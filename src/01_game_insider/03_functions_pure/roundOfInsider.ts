@@ -5,17 +5,15 @@ import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
-import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
-import { labelsOfOptionsChosen } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { hintOfWord } from '@/01_game_insider/03_functions_pure/hintOfWord.ts';
-import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
 import { MAXIMUM_COUNT_OF_INSIDERS, MINIMUM_COUNT_OF_INSIDERS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
+import { rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesInPlayOfInsider.ts';
 
 function orderWithout(orderOfPlayers: number[], indexOfPlayerLeftOut: number): number[] {
   const order: number[] = [];
@@ -89,10 +87,7 @@ export function roundOfInsider(
     cards: cardsOfPlayers,
     taskOfTurn: texts.taskOfTurn,
     taskOfVote: isWithoutInsider ? texts.taskOfVoteWithoutInsider : texts.taskOfVote,
-    reminderOfRoles: fillTemplate(
-      texts.reminderOfRoles,
-      labelsOfOptionsChosen(OPTIONS_OF_INSIDER, texts.options, options)
-    ),
+    rolesInPlay: rolesInPlayOfInsider(language, options),
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfQuestions, options.countOfLaps),
     secondsOfTurn: WITHOUT_TIME,

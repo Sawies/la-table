@@ -18,15 +18,18 @@
   "roles": {
     "player": {
       "name": "Joueur",
-      "description": "Il connaît le mot. Il le dessine, puis il cherche qui n'a pas le bon mot."
+      "knows": "Connaît le mot à dessiner.",
+      "goal": "trouver qui n'a pas le bon mot."
     },
     "impostor": {
       "name": "Intrus",
-      "description": "Il n'a pas de mot, il voit seulement le thème. Il fait semblant de savoir."
+      "knows": "N'a pas de mot. Voit seulement le thème.",
+      "goal": "faire semblant de savoir, sans se faire démasquer."
     },
     "wrongWord": {
       "name": "Faux mot",
-      "description": "Son mot est un peu différent de celui des autres, mais il ne le sait pas : il se croit Joueur."
+      "knows": "A un mot un peu différent, sans le savoir.",
+      "goal": "le même qu'un Joueur, car cette personne se croit Joueur."
     }
   },
   "options": {
@@ -66,9 +69,8 @@
   "buttonToUndoStroke": "Annuler",
   "buttonToEraseTurn": "Tout effacer",
   "labelOfPalette": "Couleur",
-  "missionOfImpostor": "Tu n'as pas de mot, mais les autres en ont un. Regarde leur dessin, dessine un petit bout et fais semblant de savoir.",
-  "missionOfPlayer": "Dessine un petit bout de ton mot, sans le rendre trop facile à deviner. Ensuite, cherche qui n'a pas le même mot que toi.",
+  "missionOfImpostor": "Les autres ont un mot, pas toi. Regarde leurs dessins, dessine un petit bout et fais semblant. Tu gagnes si les autres se trompent de personne.",
+  "missionOfPlayer": "Dessine un petit bout de ton mot, sans trop en montrer. Tu gagnes si vous trouvez qui n'a pas le même mot que les autres.",
   "taskOfTurn": "Thème : {theme}. Ajoute un petit bout au dessin, puis passe la feuille au suivant.",
-  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt une personne qui n'avait pas le bon mot.",
-  "reminderOfRoles": "Intrus : {countOfImpostors}. Joueur avec un faux mot : {hasUndercover}."
+  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt une personne qui n'avait pas le bon mot."
 }

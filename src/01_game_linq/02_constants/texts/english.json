@@ -18,15 +18,18 @@
   "roles": {
     "partner": {
       "name": "Partner",
-      "description": "They have the same word as the other Partners. Their clue must help these recognize them, without helping the other players."
+      "knows": "Has the same secret word as the other Partners.",
+      "goal": "recognize another Partner with the clues."
     },
     "withoutWord": {
       "name": "No word",
-      "description": "They have no word. They make up a clue and look for the Partners."
+      "knows": "Has no word.",
+      "goal": "make up a clue, then find a Partner."
     },
     "wrongWord": {
       "name": "Wrong word",
-      "description": "They have a word, but not the one of the Partners. They do not know it!"
+      "knows": "Has another word than the Partners, without knowing it.",
+      "goal": "find a Partner."
     }
   },
   "options": {
@@ -48,11 +51,9 @@
     }
   },
   "nameOfSecretRole": "Player",
-  "missionOfPartner": "Say a clue about your word. Another Partner must recognize you, but not the others. Then point at a Partner.",
-  "missionWithoutWord": "Make up a clue to pretend you have a word. Listen to the others, then point at a Partner.",
-  "missionOfSecretRole": "Say a clue about your word and listen to the others. Someone has the same word as you? You are Partners! If not, find who the Partners are.",
+  "missionOfPartner": "Say a clue about your word, so that another Partner recognizes you. You win if you point at another Partner in the vote.",
+  "missionWithoutWord": "Make up a clue to pretend you have a word. Listen to the others. You win if you point at a Partner in the vote.",
+  "missionOfSecretRole": "Say a clue about your word. If someone has the same word as you, you are Partners. You win if you point at a Partner in the vote.",
   "taskOfTurn": "Say a single word: your clue. You have no word? Make up a clue!",
-  "taskOfVote": "Talk about it, then on 3, all point at a Partner (not yourself).",
-  "reminderOfRoles": "Partners: {countOfSpies}. Player with a wrong word: {hasFooledSpy}.",
-  "reminderOfSecretRoles": "Partners: {countOfSpies}. All the others have a wrong word, and nobody knows their role."
+  "taskOfVote": "Talk about it, then on 3, all point at a Partner (not yourself)."
 }

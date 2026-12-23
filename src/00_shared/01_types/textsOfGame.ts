@@ -5,7 +5,8 @@ export interface TextsOfOption {
 
 export interface TextsOfRole {
   name: string;
-  description: string;
+  knows: string;
+  goal: string;
 }
 
 export interface TextsOfGame {
@@ -21,5 +22,4 @@ export interface TextsOfGameOfRoles extends TextsOfGame {
   roles: Record<string, TextsOfRole>;
   taskOfTurn: string;
   taskOfVote: string;
-  reminderOfRoles: string;
 }

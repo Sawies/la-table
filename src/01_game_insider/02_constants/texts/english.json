@@ -19,19 +19,23 @@
   "roles": {
     "master": {
       "name": "Game master",
-      "description": "They know the word and answer the questions. Everyone knows who they are."
+      "knows": "Knows the word. Everyone knows who it is.",
+      "goal": "answer the questions so that the word is found."
     },
     "insider": {
       "name": "Insider",
-      "description": "They know the word, but hide it. They help the others find it, without being spotted."
+      "knows": "Knows the word, but nobody knows it.",
+      "goal": "help to find the word without being caught."
     },
     "player": {
       "name": "Player",
-      "description": "They do not know the word. They ask questions to find it, then look for the Insider."
+      "knows": "Does not know the word.",
+      "goal": "find the word, then the Insider if there is one."
     },
     "witness": {
       "name": "Witness",
-      "description": "They only know the first letter of the word. Do not take them for the Insider!"
+      "knows": "Only knows the first letter of the word.",
+      "goal": "help to find the word. Wins with the Players."
     }
   },
   "options": {
@@ -53,13 +57,12 @@
     }
   },
   "nameOfPhaseOfQuestions": "Questions",
-  "missionOfMaster": "Tell everyone you are the Game master. Answer the questions only with: yes, no or I do not know.",
-  "missionOfInsider": "You already know the word, but do not tell anyone! Ask questions that help the others find it, without being spotted.",
-  "missionOfPlayer": "Ask the Game master questions to find the word. Then look for someone who already knew it: the Insider.",
-  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word, together with all the other players.",
-  "missionOfWitness": "You only know the first letter of the word. Help the others, but be careful: they may take you for the Insider!",
+  "missionOfMaster": "Tell everyone you are the Game master. Answer the questions with: yes, no or I do not know. You win with the Players.",
+  "missionOfInsider": "Help the others find the word, without showing that you know it. You win if the word is found and nobody catches you.",
+  "missionOfPlayer": "Ask questions to find the word. Then look for the Insider: they already knew the word. You win if you all find both.",
+  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word. You win if you all find the word.",
+  "missionOfWitness": "You only know the first letter of the word. Help the others, without saying that you know it. You win with the Players.",
   "taskOfTurn": "The Game master shows up. Ask them questions to find the word. They only answer: yes, no or I do not know.",
   "taskOfVote": "Word found? Talk about it, then on 3, all point at the person who already knew it: the Insider. Word not found? Everyone loses.",
-  "taskOfVoteWithoutInsider": "Word found? You all win together! Word not found? Everyone loses.",
-  "reminderOfRoles": "Insiders: {countOfInsiders}. Witness: {hasWitness}."
+  "taskOfVoteWithoutInsider": "Word found? You all win together! Word not found? Everyone loses."
 }

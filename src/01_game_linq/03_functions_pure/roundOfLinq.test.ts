@@ -60,7 +60,7 @@ test('Linq: a count at random always gives at least one partner and one player w
     }
     expect(words.length).toBeGreaterThanOrEqual(2);
     expect(words.length).toBeLessThanOrEqual(3);
-    expect(round.reminderOfRoles).toBe('Complices : 🎲 1 à 3. Joueur avec un faux mot : Oui.');
+    expect(round.rolesInPlay[0].count).toBe('🎲 1 à 3');
   }
 });
 
@@ -85,7 +85,7 @@ test('Linq: only the word tells the card of the wrong word from the card of a pa
 
 test('Linq: with secret roles, every card looks the same and only the partners share a word', () => {
   const options = { ...OPTIONS, areRolesSecret: 1, hasFooledSpy: 1 };
-  const { cards, reminderOfRoles } = roundOfLinq(12, 'french', options, [], () => 0.5);
+  const { cards } = roundOfLinq(12, 'french', options, [], () => 0.5);
   const words = new Set<string | null>();
   let countOfPartners = 0;
   for (const card of cards) {
@@ -97,5 +97,4 @@ test('Linq: with secret roles, every card looks the same and only the partners s
   }
   expect(countOfPartners).toBe(2);
   expect(words.size).toBe(11);
-  expect(reminderOfRoles).toStartWith('Complices : 2. Tous les autres ont un faux mot');
 });
