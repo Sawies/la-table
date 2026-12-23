@@ -1,0 +1,58 @@
+{
+  "name": "Sur la même onde",
+  "description": "Un seul indice pour faire viser juste toute la table. Êtes-vous vraiment sur la même longueur d'onde ?",
+  "goal": "Faire deviner à toute la table l'endroit exact d'une cible cachée, avec un seul indice. Vous jouez tous ensemble !",
+  "steps": [
+    "Le téléphone montre à une seule personne une ligne entre deux contraires, par exemple « Froid » et « Chaud », avec une cible cachée quelque part dessus.",
+    "Cette personne donne à voix haute un seul indice qui tombe pile à l'endroit de la cible. Exemple : la cible est presque tout à droite, vers « Chaud » ? Dites « Un volcan ».",
+    "Elle cache la cible, puis pose le téléphone au milieu de la table. Maintenant, elle se tait !",
+    "Les autres discutent et font glisser l'aiguille à l'endroit où ils imaginent la cible.",
+    "Découvrez la cible, comptez les points, puis passez le téléphone à la personne suivante."
+  ],
+  "endings": [
+    "Plus l'aiguille est près du centre de la cible, plus vous marquez : 4, 3, 2 ou 0 points.",
+    "Tous les points vont à la table. À la fin, le téléphone vous dit si vous êtes télépathes… ou pas du tout.",
+    "Il montre aussi qui a donné les meilleurs indices."
+  ],
+  "options": {
+    "countOfLaps": {
+      "label": "Indices par personne",
+      "values": ["1", "2", "3"]
+    },
+    "widthOfZone": {
+      "label": "Taille de la cible",
+      "values": ["Grande", "Normale", "Minuscule"]
+    }
+  },
+  "labelOfTurn": "Indice {position} / {count}",
+  "hintOfPass": "Tu vas voir la cible. Personne d'autre ne doit regarder !",
+  "buttonToSeeTarget": "Voir la cible",
+  "titleOfTarget": "Fais viser le 4",
+  "subtitleOfTarget": "Toi seul vois la cible",
+  "lineOfClue": "Dis à voix haute une chose qui se place pile sur le 4, entre « {left} » et « {right} ». Un seul indice, sans chiffre !",
+  "buttonToChangeScale": "Autre ligne",
+  "buttonToHideTarget": "Cacher la cible",
+  "titleOfGuess": "Où est la cible ?",
+  "subtitleOfGuess": "{name} ne dit plus rien !",
+  "lineOfGuess": "Posez le téléphone au milieu. Discutez de l'indice, puis faites glisser l'aiguille.",
+  "labelOfNeedle": "Aiguille entre « {left} » et « {right} »",
+  "buttonToReveal": "Découvrir la cible",
+  "titlesOfPoints": {
+    "0": "🙈 À côté… 0 point",
+    "2": "🙂 Pas loin : +2",
+    "3": "😮 Tout près : +3",
+    "4": "🎯 En plein dans le mille : +4"
+  },
+  "labelOfTotal": "Total de la table : {points} / {maximum}",
+  "labelOfClueGiven": "L'indice de {name}",
+  "lineOfDefense": "Alors, bon indice ou pas ? {name} a le droit de se défendre !",
+  "buttonToNextTurn": "Au suivant",
+  "buttonToSeeResults": "Voir les résultats",
+  "verdicts": [
+    "📵 Aucun réseau. Vous vous connaissez, au moins ?",
+    "📻 Ça grésille un peu, mais on capte quelque chose.",
+    "📶 Belle réception : vous vous comprenez bien !",
+    "🔮 Télépathes ! C'en est presque inquiétant."
+  ],
+  "labelOfBestClues": "Points gagnés grâce aux indices de"
+}

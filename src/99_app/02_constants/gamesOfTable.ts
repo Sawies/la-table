@@ -19,6 +19,9 @@ import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
+import { OPTIONS_OF_SAME_WAVE } from '@/01_game_same_wave/02_constants/optionsOfSameWave.ts';
+import { TEXTS_OF_SAME_WAVE } from '@/01_game_same_wave/02_constants/textsOfSameWave.ts';
+import { startSameWave } from '@/01_game_same_wave/06_stores/storeOfSameWave.ts';
 import { OPTIONS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/optionsOfUndercover.ts';
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
 import { rolesInPlayOfUndercover } from '@/01_game_undercover/03_functions_pure/rolesInPlayOfUndercover.ts';
@@ -90,5 +93,16 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_FLAGS,
     texts: TEXTS_OF_FLAGS,
     startPlay: startFlags,
+  },
+  {
+    id: 'same_wave',
+    kind: 'play',
+    stage: 'test',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS,
+    emoji: '📡',
+    accentHue: 188,
+    options: OPTIONS_OF_SAME_WAVE,
+    texts: TEXTS_OF_SAME_WAVE,
+    startPlay: startSameWave,
   },
 ];

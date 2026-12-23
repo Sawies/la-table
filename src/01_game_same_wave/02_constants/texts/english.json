@@ -1,0 +1,58 @@
+{
+  "name": "Same Wave",
+  "description": "One single clue to make the whole table aim right. Are you really on the same wavelength?",
+  "goal": "Make the whole table find the exact place of a hidden target, with one single clue. You all play together!",
+  "steps": [
+    "The phone shows one person a line between two opposites, for example “Cold” and “Hot”, with a target hidden somewhere on it.",
+    "That person says out loud one clue that falls right on the target. Example: the target is almost at the far right, near “Hot”? Say “A volcano”.",
+    "They hide the target, then put the phone in the middle of the table. From now on, not a word from them!",
+    "The others talk it over and slide the needle to where they think the target is.",
+    "Show the target, count the points, then pass the phone to the next person."
+  ],
+  "endings": [
+    "The closer the needle is to the center of the target, the more you score: 4, 3, 2 or 0 points.",
+    "All the points go to the table. At the end, the phone tells you if you can read minds… or not at all.",
+    "It also shows who gave the best clues."
+  ],
+  "options": {
+    "countOfLaps": {
+      "label": "Clues per person",
+      "values": ["1", "2", "3"]
+    },
+    "widthOfZone": {
+      "label": "Size of the target",
+      "values": ["Big", "Normal", "Tiny"]
+    }
+  },
+  "labelOfTurn": "Clue {position} / {count}",
+  "hintOfPass": "You are about to see the target. Nobody else may look!",
+  "buttonToSeeTarget": "See the target",
+  "titleOfTarget": "Make them aim at the 4",
+  "subtitleOfTarget": "Only you can see the target",
+  "lineOfClue": "Say out loud one thing that sits right on the 4, between “{left}” and “{right}”. One clue only, no numbers!",
+  "buttonToChangeScale": "Other line",
+  "buttonToHideTarget": "Hide the target",
+  "titleOfGuess": "Where is the target?",
+  "subtitleOfGuess": "Not a word from {name}!",
+  "lineOfGuess": "Put the phone in the middle. Talk about the clue, then slide the needle.",
+  "labelOfNeedle": "Needle between “{left}” and “{right}”",
+  "buttonToReveal": "Show the target",
+  "titlesOfPoints": {
+    "0": "🙈 Missed… 0 points",
+    "2": "🙂 Not far: +2",
+    "3": "😮 So close: +3",
+    "4": "🎯 Bull's-eye: +4"
+  },
+  "labelOfTotal": "Total of the table: {points} / {maximum}",
+  "labelOfClueGiven": "The clue of {name}",
+  "lineOfDefense": "So, good clue or not? {name} may plead their case!",
+  "buttonToNextTurn": "Next player",
+  "buttonToSeeResults": "See results",
+  "verdicts": [
+    "📵 No signal. Have you people even met?",
+    "📻 A lot of static, but something gets through.",
+    "📶 Great reception: you understand each other well!",
+    "🔮 Mind readers! It is almost scary."
+  ],
+  "labelOfBestClues": "Points won thanks to the clues of"
+}
