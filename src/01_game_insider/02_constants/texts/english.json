@@ -1,21 +1,46 @@
 {
   "name": "Insider",
-  "description": "Find the secret word by asking questions. One of you already knows it and hides it.",
-  "rules": [
-    "The game master knows the secret word. Ask them questions: they answer yes, no or I do not know.",
-    "The Insider knows the word too, but nobody knows it. They help to find it without being spotted.",
-    "If nobody finds the word, everyone loses.",
-    "Word found? Vote: who is the Insider? If they are not caught, they win.",
-    "With 🎲, there may be no Insider at all!",
-    "The Witness only knows the first letter of the word. Do not take them for the Insider!"
+  "description": "Find the secret word by asking questions. But one Insider already knows it!",
+  "goal": "First, find the secret word all together. Then, find the Insider: the person who already knew the word.",
+  "steps": [
+    "Everyone looks at their role in secret on the phone.",
+    "The Game master tells everyone who they are. They know the secret word.",
+    "Ask them questions to find the word. Example: “Can you eat it?” They only answer: yes, no or I do not know.",
+    "Someone says the right word? The questions are over.",
+    "Talk about it: who already knew the word? On 3, all point at someone.",
+    "Tap “Reveal the roles to all” to see who was who."
   ],
+  "endings": [
+    "The word is not found: everyone loses.",
+    "The word is found and so is the Insider: all the others win.",
+    "The word is found, but not the Insider: the Insider wins.",
+    "With 🎲, there may be no Insider at all. So you can also vote “nobody”."
+  ],
+  "roles": {
+    "master": {
+      "name": "Game master",
+      "description": "They know the word and answer the questions. Everyone knows who they are."
+    },
+    "insider": {
+      "name": "Insider",
+      "description": "They know the word, but hide it. They help the others find it, without being spotted."
+    },
+    "player": {
+      "name": "Player",
+      "description": "They do not know the word. They ask questions to find it, then look for the Insider."
+    },
+    "witness": {
+      "name": "Witness",
+      "description": "They only know the first letter of the word. Do not take them for the Insider!"
+    }
+  },
   "options": {
     "countOfInsiders": {
-      "label": "Insiders",
-      "values": ["1", "2", "🎲 0 to 2"]
+      "label": "Insiders (know the word)",
+      "values": ["0", "1", "2", "🎲 0 to 2"]
     },
     "hasWitness": {
-      "label": "Witness",
+      "label": "Witness (knows the first letter)",
       "values": ["No", "Yes"]
     },
     "countOfLaps": {
@@ -27,14 +52,14 @@
       "values": ["None", "3 min", "5 min", "7 min", "10 min"]
     }
   },
-  "roleOfMaster": "Game master",
-  "roleOfInsider": "Insider",
-  "roleOfCitizen": "Citizen",
-  "missionOfMaster": "Tell everyone you are the game master. Answer the questions only with yes, no or I do not know.",
-  "missionOfInsider": "You know the word, but hide it! Ask questions that help the others find it, without being spotted.",
-  "missionOfCitizen": "Ask the game master questions to find the word. Then find who already knew it: that is the Insider.",
-  "summary": "The game master shows up and answers yes, no or I do not know. Word found? Vote: who is the Insider? Insiders in play: {countOfInsiders}. Witness: {hasWitness}.",
   "nameOfPhaseOfQuestions": "Questions",
-  "roleOfWitness": "Witness",
-  "missionOfWitness": "You only know the first letter of the word. Use it to help, but be careful: they may take you for the Insider!"
+  "missionOfMaster": "Tell everyone you are the Game master. Answer the questions only with: yes, no or I do not know.",
+  "missionOfInsider": "You already know the word, but do not tell anyone! Ask questions that help the others find it, without being spotted.",
+  "missionOfPlayer": "Ask the Game master questions to find the word. Then look for someone who already knew it: the Insider.",
+  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word, together with all the other players.",
+  "missionOfWitness": "You only know the first letter of the word. Help the others, but be careful: they may take you for the Insider!",
+  "taskOfTurn": "The Game master shows up. Ask them questions to find the word. They only answer: yes, no or I do not know.",
+  "taskOfVote": "Word found? Talk about it, then on 3, all point at the person who already knew it: the Insider. Word not found? Everyone loses.",
+  "taskOfVoteWithoutInsider": "Word found? You all win together! Word not found? Everyone loses.",
+  "reminderOfRoles": "Insiders: {countOfInsiders}. Witness: {hasWitness}."
 }

@@ -1,14 +1,14 @@
-import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
+import type { TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
 
-export interface TextsOfInsider extends TextsOfGame {
-  roleOfMaster: string;
-  roleOfInsider: string;
-  roleOfCitizen: string;
-  roleOfWitness: string;
+export type IdOfRoleOfInsider = 'master' | 'insider' | 'player' | 'witness';
+
+export interface TextsOfInsider extends TextsOfGameOfRoles {
+  roles: Record<IdOfRoleOfInsider, TextsOfRole>;
   missionOfMaster: string;
   missionOfInsider: string;
-  missionOfCitizen: string;
+  missionOfPlayer: string;
+  missionOfPlayerWithoutInsider: string;
   missionOfWitness: string;
-  summary: string;
+  taskOfVoteWithoutInsider: string;
   nameOfPhaseOfQuestions: string;
 }

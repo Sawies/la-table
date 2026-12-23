@@ -38,34 +38,34 @@ export function roundOfInsider(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_INSIDER[language];
+  const isWithoutInsider = options.countOfInsiders === 0;
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_INSIDER[language], nameOfWord, namesSeen, 1, random);
   const secretWord = picks[0];
   const cardOfMaster: RoleCard = {
     theme: null,
-    role: texts.roleOfMaster,
-    trueRole: texts.roleOfMaster,
+    role: texts.roles.master.name,
+    trueRole: texts.roles.master.name,
     secretWord,
     mission: texts.missionOfMaster,
   };
   const cardOfInsider: RoleCard = {
     theme: null,
-    role: texts.roleOfInsider,
-    trueRole: texts.roleOfInsider,
+    role: texts.roles.insider.name,
+    trueRole: texts.roles.insider.name,
     secretWord,
     mission: texts.missionOfInsider,
   };
-  const cardOfCitizen: RoleCard = {
+  const cardOfPlayer: RoleCard = {
     theme: null,
-    role: texts.roleOfCitizen,
-    trueRole: texts.roleOfCitizen,
+    role: texts.roles.player.name,
+    trueRole: texts.roles.player.name,
     secretWord: null,
-    mission: texts.missionOfCitizen,
+    mission: isWithoutInsider ? texts.missionOfPlayerWithoutInsider : texts.missionOfPlayer,
   };
-
   const cardOfWitness: RoleCard = {
     theme: null,
-    role: texts.roleOfWitness,
-    trueRole: texts.roleOfWitness,
+    role: texts.roles.witness.name,
+    trueRole: texts.roles.witness.name,
     secretWord: hintOfWord(secretWord),
     mission: texts.missionOfWitness,
   };
@@ -78,7 +78,7 @@ export function roundOfInsider(
   }
   if (options.hasWitness === 1) cards.push(cardOfWitness);
   while (cards.length < countOfPlayers) {
-    cards.push(cardOfCitizen);
+    cards.push(cardOfPlayer);
   }
 
   const cardsOfPlayers = shuffle(cards, random);
@@ -87,7 +87,12 @@ export function roundOfInsider(
 
   return {
     cards: cardsOfPlayers,
-    summary: fillTemplate(texts.summary, labelsOfOptionsChosen(OPTIONS_OF_INSIDER, texts.options, options)),
+    taskOfTurn: texts.taskOfTurn,
+    taskOfVote: isWithoutInsider ? texts.taskOfVoteWithoutInsider : texts.taskOfVote,
+    reminderOfRoles: fillTemplate(
+      texts.reminderOfRoles,
+      labelsOfOptionsChosen(OPTIONS_OF_INSIDER, texts.options, options)
+    ),
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfQuestions, options.countOfLaps),
     secondsOfTurn: WITHOUT_TIME,

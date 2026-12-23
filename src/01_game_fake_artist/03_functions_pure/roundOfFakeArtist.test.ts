@@ -7,15 +7,14 @@ import { roundOfFakeArtist } from '@/01_game_fake_artist/03_functions_pure/round
 
 const OPTIONS = valuesOfOptionsCompleted(OPTIONS_OF_FAKE_ARTIST, undefined);
 
-test('Fake Artist: one fake without a word, one undercover, the others are artists', () => {
+test('Fake Artist: one impostor without a word, one wrong word, the others are players', () => {
   const round = roundOfFakeArtist(5, 'french', OPTIONS, [], () => 0.5);
-  const texts = TEXTS_OF_FAKE_ARTIST.french;
+  const { player, impostor, wrongWord } = TEXTS_OF_FAKE_ARTIST.french.roles;
   const roles: string[] = [];
   for (const card of round.cards) {
     roles.push(card.trueRole);
   }
-  const { roleOfArtist, roleOfImpostor, roleOfUndercover } = texts;
-  expect(roles.sort()).toEqual([roleOfArtist, roleOfArtist, roleOfArtist, roleOfImpostor, roleOfUndercover].sort());
+  expect(roles.sort()).toEqual([player.name, player.name, player.name, impostor.name, wrongWord.name].sort());
 });
 
 test('Fake Artist: two laps of one stroke per player, without a timer', () => {
@@ -24,20 +23,20 @@ test('Fake Artist: two laps of one stroke per player, without a timer', () => {
   expect(round.secondsOfTurn).toBe(WITHOUT_TIME);
 });
 
-test('Fake Artist: the summary speaks the chosen language', () => {
+test('Fake Artist: the task of the turn tells the theme in the chosen language', () => {
   const round = roundOfFakeArtist(4, 'french', OPTIONS, [], () => 0);
-  expect(round.summary.startsWith('Thème : ')).toBe(true);
+  expect(round.taskOfTurn.startsWith('Thème : ')).toBe(true);
 });
 
-test('Fake Artist: without the undercover, only the fake artist has no word', () => {
+test('Fake Artist: without the wrong word, only the impostor differs', () => {
   const round = roundOfFakeArtist(4, 'english', { ...OPTIONS, hasUndercover: 0 }, [], () => 0);
-  const { roleOfArtist, roleOfImpostor } = TEXTS_OF_FAKE_ARTIST.english;
+  const { player, impostor } = TEXTS_OF_FAKE_ARTIST.english.roles;
   const roles: string[] = [];
   for (const card of round.cards) {
     roles.push(card.trueRole);
   }
-  expect(roles.sort()).toEqual([roleOfArtist, roleOfArtist, roleOfArtist, roleOfImpostor].sort());
-  expect(round.summary.endsWith('Impostors: 1. Undercover: No.')).toBe(true);
+  expect(roles.sort()).toEqual([player.name, player.name, player.name, impostor.name].sort());
+  expect(round.reminderOfRoles).toBe('Impostors: 1. Player with a wrong word: No.');
 });
 
 test('Fake Artist: the drawing time follows the option', () => {
@@ -63,13 +62,13 @@ test('Fake Artist: the number of impostors follows the option, from none to two 
   }
 });
 
-test('Fake Artist: only the word tells the card of the undercover from the card of an artist', () => {
-  const { roleOfArtist, roleOfUndercover } = TEXTS_OF_FAKE_ARTIST.french;
+test('Fake Artist: only the word tells the card of the wrong word from the card of a player', () => {
+  const { player, wrongWord } = TEXTS_OF_FAKE_ARTIST.french.roles;
   const { cards } = roundOfFakeArtist(5, 'french', OPTIONS, [], () => 0.5);
-  const artist = cards.find((card) => card.trueRole === roleOfArtist);
-  const undercover = cards.find((card) => card.trueRole === roleOfUndercover);
-  expect(undercover?.role).toBe(roleOfArtist);
-  expect(undercover?.mission).toBe(artist?.mission);
-  expect(undercover?.theme).toBe(artist?.theme);
-  expect(undercover?.secretWord).not.toBe(artist?.secretWord);
+  const cardOfPlayer = cards.find((card) => card.trueRole === player.name);
+  const cardOfWrongWord = cards.find((card) => card.trueRole === wrongWord.name);
+  expect(cardOfWrongWord?.role).toBe(player.name);
+  expect(cardOfWrongWord?.mission).toBe(cardOfPlayer?.mission);
+  expect(cardOfWrongWord?.theme).toBe(cardOfPlayer?.theme);
+  expect(cardOfWrongWord?.secretWord).not.toBe(cardOfPlayer?.secretWord);
 });

@@ -1,12 +1,17 @@
 {
   "name": "Devine le drapeau",
   "description": "Soyez le premier à nommer le pays. Le téléphone reste au milieu de la table.",
-  "rules": [
-    "Posez le téléphone au milieu : tout le monde voit le drapeau.",
-    "Criez le nom du pays ! Touchez ensuite le prénom de celui qui a trouvé.",
-    "Bloqués ? Touchez « + 1 lettre ». Trop dur ? Touchez « Réponse ».",
-    "Moins il y a de lettres, plus vous gagnez : jusqu'à 3 points.",
-    "Zoomé : on ne voit qu'un petit bout du drapeau. Chaque lettre en montre un peu plus."
+  "goal": "Reconnaître le pays d'un drapeau avant tous les autres.",
+  "steps": [
+    "Posez le téléphone au milieu de la table : tout le monde voit le drapeau.",
+    "Vous savez ? Criez le nom du pays !",
+    "Touchez le prénom de la première personne qui a trouvé : elle gagne les points.",
+    "Personne ne sait ? Touchez « + 1 lettre » pour avoir un indice. Le drapeau vaut alors moins de points.",
+    "Toujours rien ? Touchez « Réponse », puis passez au drapeau suivant."
+  ],
+  "endings": [
+    "Un drapeau rapporte de 1 à 3 points. Moins il y a de lettres montrées, plus il rapporte.",
+    "Après le dernier drapeau, la personne qui a le plus de points gagne."
   ],
   "options": {
     "countOfFlags": {
@@ -15,7 +20,7 @@
     },
     "isZoomed": {
       "label": "Drapeau",
-      "values": ["Entier", "Zoomé"]
+      "values": ["Entier", "Un petit bout"]
     },
     "secondsBetweenHints": {
       "label": "Chrono entre les lettres",

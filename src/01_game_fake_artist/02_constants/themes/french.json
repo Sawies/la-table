@@ -2,146 +2,146 @@
   {
     "theme": "Cuisine",
     "word": "Fouet",
-    "undercover": "Spatule"
+    "wrongWord": "Spatule"
   },
   {
     "theme": "Transport",
     "word": "Hélicoptère",
-    "undercover": "Avion"
+    "wrongWord": "Avion"
   },
   {
     "theme": "Nourriture",
     "word": "Sushi",
-    "undercover": "Maki"
+    "wrongWord": "Maki"
   },
   {
     "theme": "Animal",
     "word": "Caméléon",
-    "undercover": "Lézard"
+    "wrongWord": "Lézard"
   },
   {
     "theme": "Objet",
     "word": "Télescope",
-    "undercover": "Jumelles"
+    "wrongWord": "Jumelles"
   },
   {
     "theme": "Lieu",
     "word": "Volcan",
-    "undercover": "Canyon"
+    "wrongWord": "Canyon"
   },
   {
     "theme": "Monuments",
     "word": "Tour Eiffel",
-    "undercover": "Arc de Triomphe"
+    "wrongWord": "Arc de Triomphe"
   },
   {
     "theme": "Musique",
     "word": "Guitare",
-    "undercover": "Basse"
+    "wrongWord": "Basse"
   },
   {
     "theme": "Sport",
     "word": "Tennis",
-    "undercover": "Badminton"
+    "wrongWord": "Badminton"
   },
   {
     "theme": "Nature",
     "word": "Cascade",
-    "undercover": "Rivière"
+    "wrongWord": "Rivière"
   },
   {
     "theme": "Vêtement",
     "word": "Bonnet",
-    "undercover": "Casquette"
+    "wrongWord": "Casquette"
   },
   {
     "theme": "Maison",
     "word": "Canapé",
-    "undercover": "Fauteuil"
+    "wrongWord": "Fauteuil"
   },
   {
     "theme": "Outil",
     "word": "Marteau",
-    "undercover": "Maillet"
+    "wrongWord": "Maillet"
   },
   {
     "theme": "Cuisine",
     "word": "Passe-légumes",
-    "undercover": "Entonnoir"
+    "wrongWord": "Entonnoir"
   },
   {
     "theme": "Animal",
     "word": "Hérisson",
-    "undercover": "Porc-épic"
+    "wrongWord": "Porc-épic"
   },
   {
     "theme": "Objet",
     "word": "Cadenas",
-    "undercover": "Serrure"
+    "wrongWord": "Serrure"
   },
   {
     "theme": "Lieu",
     "word": "Phare",
-    "undercover": "Tour"
+    "wrongWord": "Tour"
   },
   {
     "theme": "Transport",
     "word": "Trottinette",
-    "undercover": "Vélo"
+    "wrongWord": "Vélo"
   },
   {
     "theme": "Nourriture",
     "word": "Croissant",
-    "undercover": "Pain au chocolat"
+    "wrongWord": "Pain au chocolat"
   },
   {
     "theme": "Sport",
     "word": "Trampoline",
-    "undercover": "Lit"
+    "wrongWord": "Lit"
   },
   {
     "theme": "Nature",
     "word": "Champignon",
-    "undercover": "Parapluie"
+    "wrongWord": "Parapluie"
   },
   {
     "theme": "Corps",
     "word": "Oreille",
-    "undercover": "Escargot"
+    "wrongWord": "Escargot"
   },
   {
     "theme": "Fête",
     "word": "Piñata",
-    "undercover": "Ballon"
+    "wrongWord": "Ballon"
   },
   {
     "theme": "Métier",
     "word": "Pompier",
-    "undercover": "Plombier"
+    "wrongWord": "Plombier"
   },
   {
     "theme": "Météo",
     "word": "Arc-en-ciel",
-    "undercover": "Pont"
+    "wrongWord": "Pont"
   },
   {
     "theme": "Musique",
     "word": "Violon",
-    "undercover": "Guitare"
+    "wrongWord": "Guitare"
   },
   {
     "theme": "Maison",
     "word": "Lustre",
-    "undercover": "Lampe"
+    "wrongWord": "Lampe"
   },
   {
     "theme": "Monuments",
     "word": "Mont-Saint-Michel",
-    "undercover": "Château"
+    "wrongWord": "Château"
   },
   {
     "theme": "Animal",
     "word": "Pieuvre",
-    "undercover": "Araignée"
+    "wrongWord": "Araignée"
   }
 ]

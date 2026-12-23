@@ -7,17 +7,9 @@ interface PropertiesOfBoxOfRole {
   labelOfRole: string;
   labelOfWord: string;
   labelOfNoWord: string;
-  labelOfMission: string;
 }
 
-export function BoxOfRole({
-  card,
-  lineOfTheme,
-  labelOfRole,
-  labelOfWord,
-  labelOfNoWord,
-  labelOfMission,
-}: PropertiesOfBoxOfRole) {
+export function BoxOfRole({ card, lineOfTheme, labelOfRole, labelOfWord, labelOfNoWord }: PropertiesOfBoxOfRole) {
   const classOfWord = 'box-of-role__word' + (card.secretWord === null ? ' box-of-role__word--missing' : '');
 
   return (
@@ -30,10 +22,6 @@ export function BoxOfRole({
         <p className="box-of-role__label">{labelOfWord}</p>
         <p className="box-of-role__name-of-word">{card.secretWord ?? labelOfNoWord}</p>
         {lineOfTheme === null ? null : <p className="box-of-role__theme">{lineOfTheme}</p>}
-      </section>
-      <section>
-        <p className="box-of-role__label">{labelOfMission}</p>
-        <p className="box-of-role__mission">{card.mission}</p>
       </section>
     </div>
   );

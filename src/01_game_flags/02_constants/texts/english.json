@@ -1,12 +1,17 @@
 {
   "name": "Guess the Flag",
   "description": "Be the first to name the country. The phone stays in the middle of the table.",
-  "rules": [
-    "Put the phone in the middle: everyone sees the flag.",
-    "Shout the name of the country! Then tap the name of whoever found it.",
-    "Stuck? Tap “+ 1 letter”. Too hard? Tap “Answer”.",
-    "The fewer letters shown, the more you win: up to 3 points.",
-    "Zoomed in: only a small piece of the flag shows. Each letter shows a bit more."
+  "goal": "Recognize the country of a flag before all the others.",
+  "steps": [
+    "Put the phone in the middle of the table: everyone sees the flag.",
+    "You know it? Shout the name of the country!",
+    "Tap the name of the first person who found it: they win the points.",
+    "Nobody knows? Tap “+ 1 letter” to get a clue. The flag is then worth fewer points.",
+    "Still nothing? Tap “Answer”, then go to the next flag."
+  ],
+  "endings": [
+    "A flag is worth 1 to 3 points. The fewer letters shown, the more it is worth.",
+    "After the last flag, the person with the most points wins."
   ],
   "options": {
     "countOfFlags": {
@@ -15,7 +20,7 @@
     },
     "isZoomed": {
       "label": "Flag",
-      "values": ["Whole", "Zoomed in"]
+      "values": ["Whole", "A small piece"]
     },
     "secondsBetweenHints": {
       "label": "Timer between letters",

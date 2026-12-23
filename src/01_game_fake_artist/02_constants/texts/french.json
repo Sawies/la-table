@@ -1,24 +1,45 @@
 {
   "name": "Fake Artist",
-  "description": "Dessinez le même mot, chacun son tour. L'un de vous ne connaît pas le mot.",
-  "rules": [
-    "Tout le monde voit le thème. Les Artistes voient aussi le mot à dessiner.",
-    "L'Imposteur n'a pas de mot : il fait semblant.",
-    "Le Sosie se croit Artiste, mais son mot est un peu différent. Il ne le sait pas !",
-    "Chacun son tour, dessinez sur la même feuille.",
-    "À la fin, votez : qui n'avait pas le bon mot ? Avec 🎲, il n'y a peut-être aucun Imposteur !"
+  "description": "Dessinez tous le même mot, chacun son tour. Mais un Intrus ne connaît pas le mot !",
+  "goal": "Vous dessinez tous le même mot, sauf une ou plusieurs personnes. Trouvez qui n'a pas le bon mot !",
+  "steps": [
+    "Chacun regarde son mot en cachette sur le téléphone. L'Intrus, lui, n'a pas de mot.",
+    "Chacun son tour, ajoutez un petit bout au même dessin.",
+    "Montrez que vous connaissez le mot, mais ne dessinez pas trop bien : sinon l'Intrus va deviner !",
+    "Tout le monde a dessiné ? Discutez : qui n'avait pas le bon mot ? À 3, montrez tous quelqu'un du doigt.",
+    "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
+  "endings": [
+    "Regardez qui est le plus montré du doigt.",
+    "Cette personne n'avait pas le bon mot : tous ceux qui avaient le bon mot gagnent.",
+    "Cette personne avait le bon mot : ceux qui ne l'avaient pas gagnent.",
+    "Avec 🎲, il n'y a peut-être aucun Intrus. Vous pouvez donc voter « personne »."
+  ],
+  "roles": {
+    "player": {
+      "name": "Joueur",
+      "description": "Il connaît le mot. Il le dessine, puis il cherche qui n'a pas le bon mot."
+    },
+    "impostor": {
+      "name": "Intrus",
+      "description": "Il n'a pas de mot, il voit seulement le thème. Il fait semblant de savoir."
+    },
+    "wrongWord": {
+      "name": "Faux mot",
+      "description": "Son mot est un peu différent de celui des autres, mais il ne le sait pas : il se croit Joueur."
+    }
+  },
   "options": {
     "isDrawnOnPhone": {
       "label": "Dessiner sur",
       "values": ["Ce téléphone", "Papier"]
     },
     "countOfImpostors": {
-      "label": "Imposteurs",
+      "label": "Intrus (sans mot)",
       "values": ["0", "1", "2", "🎲 0 à 2"]
     },
     "hasUndercover": {
-      "label": "Sosie",
+      "label": "Un joueur a un faux mot",
       "values": ["Non", "Oui"]
     },
     "countOfStrokes": {
@@ -38,17 +59,16 @@
       "values": ["Sans", "10 s", "20 s", "30 s"]
     }
   },
-  "roleOfImpostor": "Imposteur",
-  "roleOfUndercover": "Sosie",
-  "roleOfArtist": "Artiste",
-  "missionOfImpostor": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, dessine un peu et fais semblant de savoir.",
-  "missionOfArtist": "Dessine juste assez pour montrer que tu connais le mot, sans le rendre trop facile. Ensuite, trouve qui n'a pas le bon mot.",
-  "summary": "Thème : {theme}. Chacun son tour, dessinez sur la même feuille. À la fin, montrez tous du doigt celui qui n'avait pas le bon mot. Imposteurs : {countOfImpostors}. Sosie : {hasUndercover}.",
   "labelOfSheet": "Dessin commun",
   "lineOfTheme": "Thème : {theme}",
   "lineOfThemeAndStrokes": "Thème : {theme} · Traits restants : {count}",
   "labelOfColor": "Ta couleur",
   "buttonToUndoStroke": "Annuler",
   "buttonToEraseTurn": "Tout effacer",
-  "labelOfPalette": "Couleur"
+  "labelOfPalette": "Couleur",
+  "missionOfImpostor": "Tu n'as pas de mot, mais les autres en ont un. Regarde leur dessin, dessine un petit bout et fais semblant de savoir.",
+  "missionOfPlayer": "Dessine un petit bout de ton mot, sans le rendre trop facile à deviner. Ensuite, cherche qui n'a pas le même mot que toi.",
+  "taskOfTurn": "Thème : {theme}. Ajoute un petit bout au dessin, puis passe la feuille au suivant.",
+  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt une personne qui n'avait pas le bon mot.",
+  "reminderOfRoles": "Intrus : {countOfImpostors}. Joueur avec un faux mot : {hasUndercover}."
 }

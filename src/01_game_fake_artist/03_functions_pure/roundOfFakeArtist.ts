@@ -36,25 +36,25 @@ export function roundOfFakeArtist(
     1,
     random
   );
-  const { theme, word, undercover } = picks[0];
+  const { theme, word, wrongWord } = picks[0];
   const cardOfImpostor: RoleCard = {
     theme,
-    role: texts.roleOfImpostor,
-    trueRole: texts.roleOfImpostor,
+    role: texts.roles.impostor.name,
+    trueRole: texts.roles.impostor.name,
     secretWord: null,
     mission: texts.missionOfImpostor,
   };
-  const cardOfArtist: RoleCard = {
+  const cardOfPlayer: RoleCard = {
     theme,
-    role: texts.roleOfArtist,
-    trueRole: texts.roleOfArtist,
+    role: texts.roles.player.name,
+    trueRole: texts.roles.player.name,
     secretWord: word,
-    mission: texts.missionOfArtist,
+    mission: texts.missionOfPlayer,
   };
-  const cardOfUndercover: RoleCard = { ...cardOfArtist, trueRole: texts.roleOfUndercover, secretWord: undercover };
+  const cardOfWrongWord: RoleCard = { ...cardOfPlayer, trueRole: texts.roles.wrongWord.name, secretWord: wrongWord };
 
-  const countOfUndercovers = options.hasUndercover;
-  const maximumOfImpostors = Math.min(MAXIMUM_COUNT_OF_IMPOSTORS, countOfPlayers - countOfUndercovers - 1);
+  const countOfWrongWords = options.hasUndercover;
+  const maximumOfImpostors = Math.min(MAXIMUM_COUNT_OF_IMPOSTORS, countOfPlayers - countOfWrongWords - 1);
   const countOfImpostors = countOfRole(
     options.countOfImpostors,
     MINIMUM_COUNT_OF_IMPOSTORS,
@@ -65,16 +65,18 @@ export function roundOfFakeArtist(
   while (cards.length < countOfImpostors) {
     cards.push(cardOfImpostor);
   }
-  if (countOfUndercovers === 1) cards.push(cardOfUndercover);
+  if (countOfWrongWords === 1) cards.push(cardOfWrongWord);
   while (cards.length < countOfPlayers) {
-    cards.push(cardOfArtist);
+    cards.push(cardOfPlayer);
   }
 
   const labelsOfOptions = labelsOfOptionsChosen(OPTIONS_OF_FAKE_ARTIST, texts.options, options);
   const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
     cards: shuffle(cards, random),
-    summary: fillTemplate(texts.summary, { ...labelsOfOptions, theme }),
+    taskOfTurn: fillTemplate(texts.taskOfTurn, { theme }),
+    taskOfVote: texts.taskOfVote,
+    reminderOfRoles: fillTemplate(texts.reminderOfRoles, labelsOfOptions),
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     secondsOfTurn: options.secondsOfDrawingPerPlayer,

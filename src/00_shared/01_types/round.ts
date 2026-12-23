@@ -4,7 +4,9 @@ import type { TurnOfPlayer } from '@/00_shared/01_types/turnOfPlayer.ts';
 
 export interface Round {
   cards: RoleCard[];
-  summary: string;
+  taskOfTurn: string;
+  taskOfVote: string;
+  reminderOfRoles: string;
   orderOfPlayers: number[];
   turns: TurnOfPlayer[];
   secondsOfTurn: number;

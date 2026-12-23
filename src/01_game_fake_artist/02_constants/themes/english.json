@@ -2,146 +2,146 @@
   {
     "theme": "Kitchen",
     "word": "Whisk",
-    "undercover": "Spatula"
+    "wrongWord": "Spatula"
   },
   {
     "theme": "Transport",
     "word": "Helicopter",
-    "undercover": "Plane"
+    "wrongWord": "Plane"
   },
   {
     "theme": "Food",
     "word": "Sushi",
-    "undercover": "Maki"
+    "wrongWord": "Maki"
   },
   {
     "theme": "Animal",
     "word": "Chameleon",
-    "undercover": "Lizard"
+    "wrongWord": "Lizard"
   },
   {
     "theme": "Object",
     "word": "Telescope",
-    "undercover": "Binoculars"
+    "wrongWord": "Binoculars"
   },
   {
     "theme": "Place",
     "word": "Volcano",
-    "undercover": "Canyon"
+    "wrongWord": "Canyon"
   },
   {
     "theme": "Monuments",
     "word": "Big Ben",
-    "undercover": "Tower Bridge"
+    "wrongWord": "Tower Bridge"
   },
   {
     "theme": "Music",
     "word": "Guitar",
-    "undercover": "Bass"
+    "wrongWord": "Bass"
   },
   {
     "theme": "Sport",
     "word": "Tennis",
-    "undercover": "Badminton"
+    "wrongWord": "Badminton"
   },
   {
     "theme": "Nature",
     "word": "Waterfall",
-    "undercover": "River"
+    "wrongWord": "River"
   },
   {
     "theme": "Clothing",
     "word": "Beanie",
-    "undercover": "Cap"
+    "wrongWord": "Cap"
   },
   {
     "theme": "Home",
     "word": "Sofa",
-    "undercover": "Armchair"
+    "wrongWord": "Armchair"
   },
   {
     "theme": "Tool",
     "word": "Hammer",
-    "undercover": "Mallet"
+    "wrongWord": "Mallet"
   },
   {
     "theme": "Kitchen",
     "word": "Ladle",
-    "undercover": "Funnel"
+    "wrongWord": "Funnel"
   },
   {
     "theme": "Animal",
     "word": "Hedgehog",
-    "undercover": "Porcupine"
+    "wrongWord": "Porcupine"
   },
   {
     "theme": "Object",
     "word": "Padlock",
-    "undercover": "Lock"
+    "wrongWord": "Lock"
   },
   {
     "theme": "Place",
     "word": "Lighthouse",
-    "undercover": "Tower"
+    "wrongWord": "Tower"
   },
   {
     "theme": "Transport",
     "word": "Scooter",
-    "undercover": "Bicycle"
+    "wrongWord": "Bicycle"
   },
   {
     "theme": "Food",
     "word": "Croissant",
-    "undercover": "Pretzel"
+    "wrongWord": "Pretzel"
   },
   {
     "theme": "Sport",
     "word": "Trampoline",
-    "undercover": "Bed"
+    "wrongWord": "Bed"
   },
   {
     "theme": "Nature",
     "word": "Mushroom",
-    "undercover": "Umbrella"
+    "wrongWord": "Umbrella"
   },
   {
     "theme": "Body",
     "word": "Ear",
-    "undercover": "Snail"
+    "wrongWord": "Snail"
   },
   {
     "theme": "Party",
     "word": "Piñata",
-    "undercover": "Balloon"
+    "wrongWord": "Balloon"
   },
   {
     "theme": "Job",
     "word": "Firefighter",
-    "undercover": "Plumber"
+    "wrongWord": "Plumber"
   },
   {
     "theme": "Weather",
     "word": "Rainbow",
-    "undercover": "Bridge"
+    "wrongWord": "Bridge"
   },
   {
     "theme": "Music",
     "word": "Violin",
-    "undercover": "Guitar"
+    "wrongWord": "Guitar"
   },
   {
     "theme": "Home",
     "word": "Chandelier",
-    "undercover": "Lamp"
+    "wrongWord": "Lamp"
   },
   {
     "theme": "Monuments",
     "word": "Statue of Liberty",
-    "undercover": "Lighthouse"
+    "wrongWord": "Lighthouse"
   },
   {
     "theme": "Animal",
     "word": "Octopus",
-    "undercover": "Spider"
+    "wrongWord": "Spider"
   }
 ]

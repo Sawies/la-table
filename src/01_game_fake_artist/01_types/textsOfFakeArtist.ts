@@ -1,12 +1,11 @@
-import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
+import type { TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
 
-export interface TextsOfFakeArtist extends TextsOfGame {
-  roleOfImpostor: string;
-  roleOfUndercover: string;
-  roleOfArtist: string;
+export type IdOfRoleOfFakeArtist = 'player' | 'impostor' | 'wrongWord';
+
+export interface TextsOfFakeArtist extends TextsOfGameOfRoles {
+  roles: Record<IdOfRoleOfFakeArtist, TextsOfRole>;
   missionOfImpostor: string;
-  missionOfArtist: string;
-  summary: string;
+  missionOfPlayer: string;
   lineOfTheme: string;
   lineOfThemeAndStrokes: string;
   labelOfSheet: string;

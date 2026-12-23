@@ -1,25 +1,45 @@
 {
   "name": "Linq",
-  "description": "Des espions ont le même mot secret. Ils doivent se reconnaître sans se faire repérer.",
-  "rules": [
-    "Les espions ont le même mot secret. Les contre-espions n'ont pas de mot.",
-    "Chacun son tour, dites un seul mot indice.",
-    "Les espions cherchent à se reconnaître. Les contre-espions cherchent les espions.",
-    "À la fin, votez : qui sont les espions ? Un espion seul gagne si personne ne le trouve.",
-    "L'espion piégé se croit espion, mais son mot est faux. Il ne le sait pas !",
-    "Rôles secrets : tout le monde a un mot, mais seuls les espions ont le même. À vous de deviner qui vous êtes !"
+  "description": "Des Complices ont le même mot secret. Trouvez qui ils sont grâce aux indices !",
+  "goal": "Des Complices ont le même mot secret, mais ils ne savent pas qui sont les autres. Trouvez les Complices, même si vous en êtes un !",
+  "steps": [
+    "Chacun regarde sa carte en cachette sur le téléphone.",
+    "Chacun son tour, dites un seul mot : c'est votre indice. Exemple : pour « Plage », dites « Sable ».",
+    "Pas de mot sur votre carte ? Inventez un indice pour faire semblant.",
+    "Écoutez bien : deux indices qui vont ensemble, ce sont peut-être deux Complices !",
+    "Tout le monde a parlé ? À 3, montrez tous du doigt un Complice (pas vous-même).",
+    "Touchez « Révéler les rôles à tous » pour voir qui était qui."
   ],
+  "endings": [
+    "Vous avez montré un Complice : vous gagnez !",
+    "Vous avez montré quelqu'un d'autre : vous perdez.",
+    "S'il n'y a qu'un seul Complice, il gagne si personne ne le montre."
+  ],
+  "roles": {
+    "partner": {
+      "name": "Complice",
+      "description": "Il a le même mot que les autres Complices. Son indice doit les aider à le reconnaître, sans aider les autres joueurs."
+    },
+    "withoutWord": {
+      "name": "Sans mot",
+      "description": "Il n'a pas de mot. Il invente un indice et cherche les Complices."
+    },
+    "wrongWord": {
+      "name": "Faux mot",
+      "description": "Il a un mot, mais pas celui des Complices. Il ne le sait pas !"
+    }
+  },
   "options": {
     "countOfSpies": {
-      "label": "Espions",
+      "label": "Complices (même mot)",
       "values": ["1", "2", "3", "🎲 1 à 3"]
     },
     "areRolesSecret": {
-      "label": "Rôles",
-      "values": ["Connus", "Secrets"]
+      "label": "Chacun connaît son rôle",
+      "values": ["Oui", "Non"]
     },
     "hasFooledSpy": {
-      "label": "Espion piégé",
+      "label": "Un joueur a un faux mot",
       "values": ["Non", "Oui"]
     },
     "countOfLaps": {
@@ -27,12 +47,12 @@
       "values": ["1", "2", "3"]
     }
   },
-  "roleOfSpy": "Espion",
-  "roleOfFooledSpy": "Espion piégé",
-  "roleOfCounterSpy": "Contre-espion",
-  "missionOfSpy": "Quand c'est ton tour, dis un indice sur ton mot. Un autre espion doit te reconnaître, mais pas les autres joueurs.",
-  "missionOfCounterSpy": "Quand c'est ton tour, invente un indice pour faire semblant. Écoute bien les autres et trouve les espions.",
-  "summary": "Chacun son tour, dites un seul mot indice. À la fin, montrez tous les espions du doigt. Espions : {countOfSpies}. Espion piégé : {hasFooledSpy}. Rôles : {areRolesSecret}.",
-  "roleOfAgent": "Agent",
-  "missionOfAgent": "Personne ne connaît son vrai rôle ! Dis un indice sur ton mot. Si un autre joueur semble avoir le même mot que toi, vous êtes espions."
+  "nameOfSecretRole": "Joueur",
+  "missionOfPartner": "Dis un indice sur ton mot. Un autre Complice doit te reconnaître, mais pas les autres. Ensuite, montre un Complice du doigt.",
+  "missionWithoutWord": "Invente un indice pour faire semblant d'avoir un mot. Écoute bien les autres, puis montre un Complice du doigt.",
+  "missionOfSecretRole": "Dis un indice sur ton mot et écoute les autres. Quelqu'un a le même mot que toi ? Vous êtes Complices ! Sinon, cherche qui sont les Complices.",
+  "taskOfTurn": "Dis un seul mot : ton indice. Tu n'as pas de mot ? Invente un indice !",
+  "taskOfVote": "Discutez, puis à 3, montrez tous du doigt un Complice (pas vous-même).",
+  "reminderOfRoles": "Complices : {countOfSpies}. Joueur avec un faux mot : {hasFooledSpy}.",
+  "reminderOfSecretRoles": "Complices : {countOfSpies}. Tous les autres ont un faux mot, et personne ne connaît son rôle."
 }

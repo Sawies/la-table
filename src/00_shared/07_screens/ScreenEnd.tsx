@@ -11,6 +11,7 @@ import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPla
 import { startTickingEverySecond } from '@/00_shared/04_functions_external/startTickingEverySecond.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
+import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
 import { ClockOfPhases } from '@/00_shared/05_components/ClockOfPhases.tsx';
 import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
@@ -18,7 +19,6 @@ import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { useStoreOfTimer } from '@/00_shared/06_stores/storeOfTimer.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
-import './ScreenEnd.css';
 
 interface PropertiesOfScreenEnd {
   zoneOfGame: ReactNode;
@@ -91,6 +91,8 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
   const names = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
   const nameOfPhase = timer.isFinished ? texts.labelOfTimeOver : (phases[timer.indexOfPhase]?.name ?? '');
   const turn = round.turns.at(indexOfTurn) ?? null;
+  const isTimeToPlay = turn !== null || round.turns.length === 0;
+  const isTimeToVote = turn === null;
   const isPlayingInZone = round.hasZoneOfGame && turn !== null;
   const titleWithoutTurn = round.turns.length === 0 ? texts.titleOfStart : texts.titleOfVote;
   const title = turn === null ? titleWithoutTurn : fillTemplate(texts.titleOfTurn, { name: names[turn.indexOfPlayer] });
@@ -119,10 +121,10 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
         )}
         {isPlayingInZone ? null : (
           <>
-            <Card title={texts.labelOfSummary}>
-              <p className="screen-end__summary">{round.summary}</p>
-            </Card>
-            <Card title={areRolesShown ? texts.labelOfRoles : texts.labelOfOrder}>
+            {isTimeToPlay ? <CardOfText title={texts.labelOfTaskOfTurn} text={round.taskOfTurn} /> : null}
+            {isTimeToVote ? <CardOfText title={texts.labelOfTaskOfVote} text={round.taskOfVote} /> : null}
+            <CardOfText title={texts.labelOfRolesInPlay} text={round.reminderOfRoles} />
+            <Card title={areRolesShown ? texts.labelOfRolesRevealed : texts.labelOfOrder}>
               <ListNumbered lines={linesOfPlayers(round, names, areRolesShown, texts)} />
               {areRolesShown ? null : (
                 <Button label={texts.buttonToRevealRoles} look="quiet" onPress={() => setAreRolesShown(true)} />

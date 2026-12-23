@@ -1,24 +1,45 @@
 {
   "name": "Fake Artist",
-  "description": "Draw the same word, in turn. One of you does not know the word.",
-  "rules": [
-    "Everyone sees the theme. The Artists also see the word to draw.",
-    "The Impostor has no word: they pretend.",
-    "The Undercover feels like an Artist, but their word is slightly different. They do not know it!",
-    "In turn, draw on the same sheet.",
-    "At the end, vote: who did not have the right word? With 🎲, there may be no Impostor at all!"
+  "description": "All draw the same word, in turn. But one Impostor does not know the word!",
+  "goal": "You all draw the same word, except one or more people. Find who does not have the right word!",
+  "steps": [
+    "Everyone looks at their word in secret on the phone. The Impostor has no word.",
+    "In turn, add a small piece to the same drawing.",
+    "Show that you know the word, but do not draw too well: the Impostor would guess it!",
+    "Everyone has drawn? Talk about it: who did not have the right word? On 3, all point at someone.",
+    "Tap “Reveal the roles to all” to see who was who."
   ],
+  "endings": [
+    "See who gets the most fingers pointed at them.",
+    "This person did not have the right word: everyone who had it wins.",
+    "This person had the right word: those who did not have it win.",
+    "With 🎲, there may be no Impostor at all. So you can also vote “nobody”."
+  ],
+  "roles": {
+    "player": {
+      "name": "Player",
+      "description": "They know the word. They draw it, then look for who does not have the right word."
+    },
+    "impostor": {
+      "name": "Impostor",
+      "description": "They have no word, they only see the theme. They pretend to know."
+    },
+    "wrongWord": {
+      "name": "Wrong word",
+      "description": "Their word is slightly different from the others, but they do not know it: they feel like a Player."
+    }
+  },
   "options": {
     "isDrawnOnPhone": {
       "label": "Draw on",
       "values": ["This phone", "Paper"]
     },
     "countOfImpostors": {
-      "label": "Impostors",
+      "label": "Impostors (no word)",
       "values": ["0", "1", "2", "🎲 0 to 2"]
     },
     "hasUndercover": {
-      "label": "Undercover",
+      "label": "One player has a wrong word",
       "values": ["No", "Yes"]
     },
     "countOfStrokes": {
@@ -38,17 +59,16 @@
       "values": ["None", "10 s", "20 s", "30 s"]
     }
   },
-  "roleOfImpostor": "Impostor",
-  "roleOfUndercover": "Undercover",
-  "roleOfArtist": "Artist",
-  "missionOfImpostor": "You do not know the word, but the others do. Look at their drawing, draw a little and pretend you know.",
-  "missionOfArtist": "Draw just enough to show you know the word, without making it too easy. Then find who does not have the right word.",
-  "summary": "Theme: {theme}. In turn, draw on the same sheet. At the end, all point at whoever did not have the right word. Impostors: {countOfImpostors}. Undercover: {hasUndercover}.",
   "labelOfSheet": "Shared drawing",
   "lineOfTheme": "Theme: {theme}",
   "lineOfThemeAndStrokes": "Theme: {theme} · Strokes left: {count}",
   "labelOfColor": "Your color",
   "buttonToUndoStroke": "Undo",
   "buttonToEraseTurn": "Erase all",
-  "labelOfPalette": "Color"
+  "labelOfPalette": "Color",
+  "missionOfImpostor": "You have no word, but the others have one. Look at their drawing, draw a small piece and pretend you know.",
+  "missionOfPlayer": "Draw a small piece of your word, without making it too easy to guess. Then look for who does not have the same word as you.",
+  "taskOfTurn": "Theme: {theme}. Add a small piece to the drawing, then pass the sheet on.",
+  "taskOfVote": "Talk about it, then on 3, all point at a person who did not have the right word.",
+  "reminderOfRoles": "Impostors: {countOfImpostors}. Player with a wrong word: {hasUndercover}."
 }

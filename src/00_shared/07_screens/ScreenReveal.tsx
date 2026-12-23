@@ -3,6 +3,7 @@ import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { BoxOfRole } from '@/00_shared/05_components/BoxOfRole.tsx';
 import { Button } from '@/00_shared/05_components/Button.tsx';
+import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
@@ -30,8 +31,8 @@ export function ScreenReveal() {
           labelOfRole={texts.labelOfRole}
           labelOfWord={texts.labelOfWord}
           labelOfNoWord={texts.labelOfNoWord}
-          labelOfMission={texts.labelOfMission}
         />
+        <CardOfText title={texts.labelOfMission} text={card.mission} />
       </Panel>
       <BarAfterWait>
         <Button

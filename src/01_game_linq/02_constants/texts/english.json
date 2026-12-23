@@ -1,25 +1,45 @@
 {
   "name": "Linq",
-  "description": "Spies share a secret word. They must recognize each other without being spotted.",
-  "rules": [
-    "The spies have the same secret word. The counter-spies have no word.",
-    "In turn, say a single clue word.",
-    "The spies try to recognize each other. The counter-spies look for the spies.",
-    "At the end, vote: who are the spies? A lone spy wins if nobody finds them.",
-    "The fooled spy feels like a spy, but their word is wrong. They do not know it!",
-    "Secret roles: everyone has a word, but only the spies have the same one. Guess who you are!"
+  "description": "Some Partners share a secret word. Find who they are with the clues!",
+  "goal": "Some Partners have the same secret word, but they do not know who the others are. Find the Partners, even if you are one!",
+  "steps": [
+    "Everyone looks at their card in secret on the phone.",
+    "In turn, say a single word: it is your clue. Example: for “Beach”, say “Sand”.",
+    "No word on your card? Make up a clue to pretend.",
+    "Listen well: two clues that go together may be two Partners!",
+    "Everyone has spoken? On 3, all point at a Partner (not yourself).",
+    "Tap “Reveal the roles to all” to see who was who."
   ],
+  "endings": [
+    "You pointed at a Partner: you win!",
+    "You pointed at someone else: you lose.",
+    "If there is only one Partner, they win if nobody points at them."
+  ],
+  "roles": {
+    "partner": {
+      "name": "Partner",
+      "description": "They have the same word as the other Partners. Their clue must help these recognize them, without helping the other players."
+    },
+    "withoutWord": {
+      "name": "No word",
+      "description": "They have no word. They make up a clue and look for the Partners."
+    },
+    "wrongWord": {
+      "name": "Wrong word",
+      "description": "They have a word, but not the one of the Partners. They do not know it!"
+    }
+  },
   "options": {
     "countOfSpies": {
-      "label": "Spies",
+      "label": "Partners (same word)",
       "values": ["1", "2", "3", "🎲 1 to 3"]
     },
     "areRolesSecret": {
-      "label": "Roles",
-      "values": ["Known", "Secret"]
+      "label": "Everyone knows their role",
+      "values": ["Yes", "No"]
     },
     "hasFooledSpy": {
-      "label": "Fooled spy",
+      "label": "One player has a wrong word",
       "values": ["No", "Yes"]
     },
     "countOfLaps": {
@@ -27,12 +47,12 @@
       "values": ["1", "2", "3"]
     }
   },
-  "roleOfSpy": "Spy",
-  "roleOfFooledSpy": "Fooled spy",
-  "roleOfCounterSpy": "Counter-spy",
-  "missionOfSpy": "On your turn, say a clue about your word. Another spy must recognize you, but not the other players.",
-  "missionOfCounterSpy": "On your turn, make up a clue to pretend. Listen to the others and find the spies.",
-  "summary": "In turn, say a single clue word. At the end, all point at the spies. Spies: {countOfSpies}. Fooled spy: {hasFooledSpy}. Roles: {areRolesSecret}.",
-  "roleOfAgent": "Agent",
-  "missionOfAgent": "Nobody knows their true role! Say a clue about your word. If another player seems to have the same word as you, you are both spies."
+  "nameOfSecretRole": "Player",
+  "missionOfPartner": "Say a clue about your word. Another Partner must recognize you, but not the others. Then point at a Partner.",
+  "missionWithoutWord": "Make up a clue to pretend you have a word. Listen to the others, then point at a Partner.",
+  "missionOfSecretRole": "Say a clue about your word and listen to the others. Someone has the same word as you? You are Partners! If not, find who the Partners are.",
+  "taskOfTurn": "Say a single word: your clue. You have no word? Make up a clue!",
+  "taskOfVote": "Talk about it, then on 3, all point at a Partner (not yourself).",
+  "reminderOfRoles": "Partners: {countOfSpies}. Player with a wrong word: {hasFooledSpy}.",
+  "reminderOfSecretRoles": "Partners: {countOfSpies}. All the others have a wrong word, and nobody knows their role."
 }

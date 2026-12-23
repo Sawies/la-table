@@ -1,0 +1,9 @@
+.button-of-start {
+  position: sticky;
+  bottom: var(--space-under-panel);
+}
+
+.button-of-start__missing {
+  text-align: center;
+  color: var(--muted-text-color);
+}
