@@ -1,11 +1,11 @@
 {
   "name": "Fake Artist",
-  "description": "Dessinez le même mot, un trait chacun. L'un de vous ne connaît pas le mot.",
+  "description": "Dessinez le même mot, chacun son tour. L'un de vous ne connaît pas le mot.",
   "rules": [
     "Tout le monde voit le thème. Les Artistes voient aussi le mot à dessiner.",
     "L'Imposteur n'a pas de mot : il fait semblant.",
     "Le Sosie se croit Artiste, mais son mot est un peu différent. Il ne le sait pas !",
-    "Chacun son tour, ajoutez un seul trait au même dessin.",
+    "Chacun son tour, dessinez sur la même feuille, avec votre couleur.",
     "À la fin, votez : qui n'avait pas le bon mot ? Avec 🎲, il n'y a peut-être aucun Imposteur !"
   ],
   "options": {
@@ -21,22 +21,29 @@
       "label": "Sosie",
       "values": ["Non", "Oui"]
     },
+    "countOfStrokes": {
+      "label": "Traits par tour",
+      "values": ["Illimités", "1", "2", "3"]
+    },
     "countOfLaps": {
-      "label": "Traits par joueur",
+      "label": "Tours",
       "values": ["1", "2", "3"]
     },
     "secondsOfDrawingPerPlayer": {
-      "label": "Chrono par trait",
+      "label": "Chrono par tour",
       "values": ["Sans", "10 s", "20 s", "30 s"]
     }
   },
   "roleOfImpostor": "Imposteur",
   "roleOfUndercover": "Sosie",
   "roleOfArtist": "Artiste",
-  "missionOfImpostor": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, ajoute ton trait et fais semblant de savoir.",
-  "missionOfArtist": "Ajoute un trait qui montre que tu connais le mot, sans le rendre trop facile. Ensuite, trouve qui n'a pas le bon mot.",
-  "summary": "Thème : {theme}. Chacun son tour, ajoutez un seul trait au dessin. À la fin, montrez tous du doigt celui qui n'avait pas le bon mot. Imposteurs : {countOfImpostors}. Sosie : {hasUndercover}.",
-  "hintOfDrawing": "Thème : {theme}. Dessine un seul trait, sans lever le doigt.",
+  "missionOfImpostor": "Tu ne connais pas le mot, mais les autres oui. Regarde leur dessin, dessine un peu et fais semblant de savoir.",
+  "missionOfArtist": "Dessine juste assez pour montrer que tu connais le mot, sans le rendre trop facile. Ensuite, trouve qui n'a pas le bon mot.",
+  "summary": "Thème : {theme}. Chacun son tour, dessinez sur la même feuille. À la fin, montrez tous du doigt celui qui n'avait pas le bon mot. Imposteurs : {countOfImpostors}. Sosie : {hasUndercover}.",
   "labelOfSheet": "Dessin commun",
-  "buttonToEraseStroke": "Refaire mon trait"
+  "lineOfTheme": "Thème : {theme}",
+  "lineOfThemeAndStrokes": "Thème : {theme} · Traits restants : {count}",
+  "labelOfColor": "Ta couleur",
+  "buttonToUndoStroke": "Annuler",
+  "buttonToEraseTurn": "Tout effacer"
 }

@@ -1,0 +1,7 @@
+.sheet-of-drawing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-block);
+  background: var(--white);
+}

@@ -1,11 +1,11 @@
 {
   "name": "Fake Artist",
-  "description": "Draw the same word, one stroke each. One of you does not know the word.",
+  "description": "Draw the same word, in turn. One of you does not know the word.",
   "rules": [
     "Everyone sees the theme. The Artists also see the word to draw.",
     "The Impostor has no word: they pretend.",
     "The Undercover feels like an Artist, but their word is slightly different. They do not know it!",
-    "In turn, add one stroke to the same drawing.",
+    "In turn, draw on the same sheet, with your own color.",
     "At the end, vote: who did not have the right word? With 🎲, there may be no Impostor at all!"
   ],
   "options": {
@@ -21,22 +21,29 @@
       "label": "Undercover",
       "values": ["No", "Yes"]
     },
+    "countOfStrokes": {
+      "label": "Strokes per turn",
+      "values": ["Unlimited", "1", "2", "3"]
+    },
     "countOfLaps": {
-      "label": "Strokes per player",
+      "label": "Laps",
       "values": ["1", "2", "3"]
     },
     "secondsOfDrawingPerPlayer": {
-      "label": "Timer per stroke",
+      "label": "Timer per turn",
       "values": ["None", "10 s", "20 s", "30 s"]
     }
   },
   "roleOfImpostor": "Impostor",
   "roleOfUndercover": "Undercover",
   "roleOfArtist": "Artist",
-  "missionOfImpostor": "You do not know the word, but the others do. Look at their drawing, add your stroke and pretend you know.",
-  "missionOfArtist": "Add a stroke that shows you know the word, without making it too easy. Then find who does not have the right word.",
-  "summary": "Theme: {theme}. In turn, add one stroke to the drawing. At the end, all point at whoever did not have the right word. Impostors: {countOfImpostors}. Undercover: {hasUndercover}.",
-  "hintOfDrawing": "Theme: {theme}. Draw a single stroke, without lifting your finger.",
+  "missionOfImpostor": "You do not know the word, but the others do. Look at their drawing, draw a little and pretend you know.",
+  "missionOfArtist": "Draw just enough to show you know the word, without making it too easy. Then find who does not have the right word.",
+  "summary": "Theme: {theme}. In turn, draw on the same sheet. At the end, all point at whoever did not have the right word. Impostors: {countOfImpostors}. Undercover: {hasUndercover}.",
   "labelOfSheet": "Shared drawing",
-  "buttonToEraseStroke": "Redo my stroke"
+  "lineOfTheme": "Theme: {theme}",
+  "lineOfThemeAndStrokes": "Theme: {theme} · Strokes left: {count}",
+  "labelOfColor": "Your color",
+  "buttonToUndoStroke": "Undo",
+  "buttonToEraseTurn": "Erase all"
 }

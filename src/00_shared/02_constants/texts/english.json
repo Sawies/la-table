@@ -45,6 +45,7 @@
   "titleOfVote": "🗳️ Vote!",
   "labelOfLap": "Lap {position} / {count}",
   "buttonToNextTurn": "Next player",
+  "buttonToPlayOneMoreLap": "One more lap",
   "labelOfSummary": "What to do",
   "labelOfOrder": "Order of the players",
   "labelOfRoles": "Who was who?",

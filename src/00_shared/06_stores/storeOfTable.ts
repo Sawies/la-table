@@ -6,6 +6,7 @@ import type { NameOfScreen } from '@/00_shared/01_types/nameOfScreen.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
+import { turnsWithOneMoreLap } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
 import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
@@ -40,6 +41,7 @@ interface StoreOfTable {
   revealCard: () => void;
   passToNextPlayer: () => void;
   goToNextTurn: () => void;
+  playOneMoreLap: () => void;
   backToSetup: () => void;
 }
 
@@ -112,6 +114,12 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
     }),
 
   goToNextTurn: () => set((store) => ({ indexOfTurn: store.indexOfTurn + 1 })),
+
+  playOneMoreLap: () =>
+    set((store) => {
+      if (store.round === null) return store;
+      return { round: { ...store.round, turns: turnsWithOneMoreLap(store.round.turns) } };
+    }),
 
   backToSetup: () => set({ screen: 'setup', round: null }),
 }));

@@ -62,6 +62,7 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
   const round = useStoreOfTable((store) => store.round);
   const indexOfTurn = useStoreOfTable((store) => store.indexOfTurn);
   const goToNextTurn = useStoreOfTable((store) => store.goToNextTurn);
+  const playOneMoreLap = useStoreOfTable((store) => store.playOneMoreLap);
   const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const phases = useStoreOfTimer((store) => store.phases);
   const timer = useStoreOfTimer((store) => store.timer);
@@ -74,11 +75,12 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
   const texts = TEXTS_OF_TABLE[language];
   const isTurnTimed = round !== null && round.secondsOfTurn !== WITHOUT_TIME;
   const indexOfTimedTurn = isTurnTimed ? indexOfTurn : 0;
+  const isClockAutomatic = isTurnTimed && (round.hasZoneOfGame || indexOfTurn > 0);
 
   useEffect(() => {
     loadPhases(phasesOfTurn(round, indexOfTimedTurn, texts.nameOfPhaseOfTurn));
-    if (indexOfTimedTurn > 0) toggleRunning();
-  }, [round, indexOfTimedTurn, texts, loadPhases, toggleRunning]);
+    if (isClockAutomatic) toggleRunning();
+  }, [round, indexOfTimedTurn, isClockAutomatic, texts, loadPhases, toggleRunning]);
 
   useEffect(() => {
     if (!isRunning) return;
@@ -95,11 +97,17 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
   const labelOfLap =
     turn === null ? undefined : fillTemplate(texts.labelOfLap, { position: turn.lap, count: turn.countOfLaps });
 
+  const labelOfClock = timer.isFinished ? texts.labelOfTimeOver : '⏱️ ' + clockOfSeconds(timer.secondsLeft);
+  const isClockInSubtitle = isPlayingInZone && phases.length > 0;
+
   return (
     <>
-      <Panel title={title} subtitle={labelOfLap}>
+      <Panel
+        title={title}
+        subtitle={isClockInSubtitle ? labelOfLap + ' · ' + labelOfClock : labelOfLap}
+        isStill={isPlayingInZone}>
         {round.hasZoneOfGame ? zoneOfGame : null}
-        {phases.length === 0 ? null : (
+        {phases.length === 0 || isPlayingInZone ? null : (
           <ClockOfPhases
             nameOfPhase={nameOfPhase}
             clock={clockOfSeconds(timer.secondsLeft)}
@@ -125,6 +133,9 @@ export function ScreenEnd({ zoneOfGame }: PropertiesOfScreenEnd) {
       </Panel>
       {turn === null ? (
         <BarAfterWait key="finished">
+          {round.turns.length === 0 || areRolesShown ? null : (
+            <Button label={texts.buttonToPlayOneMoreLap} look="quiet" onPress={playOneMoreLap} />
+          )}
           <Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />
         </BarAfterWait>
       ) : (

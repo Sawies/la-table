@@ -38,6 +38,7 @@ export interface TextsOfTable {
   titleOfVote: string;
   labelOfLap: string;
   buttonToNextTurn: string;
+  buttonToPlayOneMoreLap: string;
   labelOfSummary: string;
   labelOfOrder: string;
   labelOfRoles: string;

@@ -9,6 +9,17 @@ export function orderFromRandomPlayer(countOfPlayers: number, random: () => numb
   return order;
 }
 
+export function turnsWithOneMoreLap(turns: TurnOfPlayer[]): TurnOfPlayer[] {
+  const countOfLaps = (turns.at(-1)?.countOfLaps ?? 0) + 1;
+  const allTurns: TurnOfPlayer[] = [];
+  const turnsOfNewLap: TurnOfPlayer[] = [];
+  for (const turn of turns) {
+    allTurns.push({ ...turn, countOfLaps });
+    if (turn.lap === 1) turnsOfNewLap.push({ ...turn, lap: countOfLaps, countOfLaps });
+  }
+  return [...allTurns, ...turnsOfNewLap];
+}
+
 export function turnsOfPlayers(orderOfPlayers: number[], countOfLaps: number): TurnOfPlayer[] {
   const turns: TurnOfPlayer[] = [];
   for (let lap = 1; lap <= countOfLaps; lap += 1) {

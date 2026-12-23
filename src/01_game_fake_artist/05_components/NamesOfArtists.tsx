@@ -1,24 +1,20 @@
-import type { CSSProperties } from 'react';
 import './NamesOfArtists.css';
 
 interface ArtistOfSheet {
   name: string;
-  hue: number;
+  color: string;
 }
 
 interface PropertiesOfNamesOfArtists {
   artists: ArtistOfSheet[];
 }
 
-function styleOfHue(hue: number): CSSProperties {
-  return { '--hue-of-player': hue } as CSSProperties;
-}
-
 export function NamesOfArtists({ artists }: PropertiesOfNamesOfArtists) {
   return (
     <ul className="names-of-artists">
       {artists.map((artist) => (
-        <li key={artist.name} className="names-of-artists__artist" style={styleOfHue(artist.hue)}>
+        <li key={artist.name} className="names-of-artists__artist">
+          <span className="names-of-artists__color" style={{ background: artist.color }} />
           {artist.name}
         </li>
       ))}

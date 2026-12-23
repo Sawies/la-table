@@ -1,6 +1,10 @@
 import { expect, test } from 'bun:test';
 import { WITHOUT_TURNS } from '@/00_shared/02_constants/options.ts';
-import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
+import {
+  orderFromRandomPlayer,
+  turnsOfPlayers,
+  turnsWithOneMoreLap,
+} from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 
 test('the order starts from a random player and goes around the table', () => {
   expect(orderFromRandomPlayer(4, () => 0)).toEqual([0, 1, 2, 3]);
@@ -16,4 +20,9 @@ test('each lap gives one turn to each player', () => {
     { indexOfPlayer: 0, lap: 2, countOfLaps: 2 },
   ]);
   expect(turnsOfPlayers([0, 1], WITHOUT_TURNS)).toEqual([]);
+});
+
+test('one more lap gives the same turns as if it was chosen from the start', () => {
+  expect(turnsWithOneMoreLap(turnsOfPlayers([2, 0, 1], 1))).toEqual(turnsOfPlayers([2, 0, 1], 2));
+  expect(turnsWithOneMoreLap(turnsOfPlayers([2, 0, 1], 2))).toEqual(turnsOfPlayers([2, 0, 1], 3));
 });

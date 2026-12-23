@@ -8,11 +8,12 @@ interface PropertiesOfButton {
   onPress: () => void;
   look?: LookOfButton;
   picture?: string;
+  isDisabled?: boolean;
 }
 
-export function Button({ label, onPress, look = 'main', picture }: PropertiesOfButton) {
+export function Button({ label, onPress, look = 'main', picture, isDisabled = false }: PropertiesOfButton) {
   return (
-    <button type="button" className={'button button--' + look} onClick={onPress}>
+    <button type="button" disabled={isDisabled} className={'button button--' + look} onClick={onPress}>
       {picture === undefined ? null : <Icon picture={picture} />}
       {label}
     </button>

@@ -7,7 +7,10 @@ export interface TextsOfFakeArtist extends TextsOfGame {
   missionOfImpostor: string;
   missionOfArtist: string;
   summary: string;
-  hintOfDrawing: string;
+  lineOfTheme: string;
+  lineOfThemeAndStrokes: string;
   labelOfSheet: string;
-  buttonToEraseStroke: string;
+  labelOfColor: string;
+  buttonToUndoStroke: string;
+  buttonToEraseTurn: string;
 }
