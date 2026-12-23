@@ -1,6 +1,6 @@
 {
   "name": "Linq",
-  "description": "Des Complices ont le même mot secret. Trouvez qui ils sont grâce aux indices !",
+  "description": "Des Complices ont le même mot secret, les autres n'ont rien. Trouvez qui est ensemble grâce aux indices !",
   "goal": "Des Complices ont le même mot secret, mais ils ne savent pas qui sont les autres. Trouvez les Complices, même si vous en êtes un !",
   "steps": [
     "Chacun regarde sa carte en cachette sur le téléphone.",
@@ -25,11 +25,6 @@
       "name": "Sans mot",
       "knows": "N'a pas de mot.",
       "goal": "inventer un indice, puis trouver un Complice."
-    },
-    "wrongWord": {
-      "name": "Faux mot",
-      "knows": "A un autre mot que les Complices, sans le savoir.",
-      "goal": "trouver un Complice."
     }
   },
   "options": {
@@ -37,23 +32,13 @@
       "label": "Complices (même mot)",
       "values": ["1", "2", "3", "🎲 1 à 3"]
     },
-    "areRolesSecret": {
-      "label": "Chacun connaît son rôle",
-      "values": ["Oui", "Non"]
-    },
-    "hasFooledSpy": {
-      "label": "Un joueur a un faux mot",
-      "values": ["Non", "Oui"]
-    },
     "countOfLaps": {
       "label": "Indices par joueur",
       "values": ["1", "2", "3"]
     }
   },
-  "nameOfSecretRole": "Joueur",
   "missionOfPartner": "Dis un indice sur ton mot, pour qu'un autre Complice te reconnaisse. Tu gagnes si tu montres un autre Complice au vote.",
   "missionWithoutWord": "Invente un indice pour faire semblant d'avoir un mot. Écoute bien les autres. Tu gagnes si tu montres un Complice au vote.",
-  "missionOfSecretRole": "Dis un indice sur ton mot. Si quelqu'un a le même mot que toi, vous êtes Complices. Tu gagnes si tu montres un Complice au vote.",
   "taskOfTurn": "Dis un seul mot : ton indice. Tu n'as pas de mot ? Invente un indice !",
   "taskOfVote": "Discutez, puis à 3, montrez tous du doigt un Complice (pas vous-même)."
 }

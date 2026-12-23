@@ -21,25 +21,15 @@ export function roundOfLinq(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_LINQ[language];
-  const areRolesSecret = options.areRolesSecret === 1;
-  const countOfWrongWordsChosen = areRolesSecret ? 0 : options.hasFooledSpy;
-  const maximumOfPartners = Math.min(MAXIMUM_COUNT_OF_PARTNERS, countOfPlayers - countOfWrongWordsChosen - 1);
+  const maximumOfPartners = Math.min(MAXIMUM_COUNT_OF_PARTNERS, countOfPlayers - 1);
   const countOfPartners = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_PARTNERS, maximumOfPartners, random);
-  const countOfWrongWords = areRolesSecret ? countOfPlayers - countOfPartners : countOfWrongWordsChosen;
-  const { picks, namesSeen: namesSeenAfter } = pickUnseen(
-    WORDS_OF_LINQ[language],
-    nameOfWord,
-    namesSeen,
-    1 + countOfWrongWords,
-    random
-  );
-  const [secretWord, ...wrongWords] = picks;
+  const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_LINQ[language], nameOfWord, namesSeen, 1, random);
   const cardOfPartner: RoleCard = {
     theme: null,
-    role: areRolesSecret ? texts.nameOfSecretRole : texts.roles.partner.name,
+    role: texts.roles.partner.name,
     trueRole: texts.roles.partner.name,
-    secretWord,
-    mission: areRolesSecret ? texts.missionOfSecretRole : texts.missionOfPartner,
+    secretWord: picks[0],
+    mission: texts.missionOfPartner,
   };
   const cardWithoutWord: RoleCard = {
     theme: null,
@@ -52,9 +42,6 @@ export function roundOfLinq(
   const cards: RoleCard[] = [];
   while (cards.length < countOfPartners) {
     cards.push(cardOfPartner);
-  }
-  for (const wrongWord of wrongWords) {
-    cards.push({ ...cardOfPartner, trueRole: texts.roles.wrongWord.name, secretWord: wrongWord });
   }
   while (cards.length < countOfPlayers) {
     cards.push(cardWithoutWord);

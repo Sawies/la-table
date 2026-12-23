@@ -1,6 +1,6 @@
 {
   "name": "Linq",
-  "description": "Some Partners share a secret word. Find who they are with the clues!",
+  "description": "Some Partners share a secret word, the others have nothing. Find who is together with the clues!",
   "goal": "Some Partners have the same secret word, but they do not know who the others are. Find the Partners, even if you are one!",
   "steps": [
     "Everyone looks at their card in secret on the phone.",
@@ -25,11 +25,6 @@
       "name": "No word",
       "knows": "Has no word.",
       "goal": "make up a clue, then find a Partner."
-    },
-    "wrongWord": {
-      "name": "Wrong word",
-      "knows": "Has another word than the Partners, without knowing it.",
-      "goal": "find a Partner."
     }
   },
   "options": {
@@ -37,23 +32,13 @@
       "label": "Partners (same word)",
       "values": ["1", "2", "3", "🎲 1 to 3"]
     },
-    "areRolesSecret": {
-      "label": "Everyone knows their role",
-      "values": ["Yes", "No"]
-    },
-    "hasFooledSpy": {
-      "label": "One player has a wrong word",
-      "values": ["No", "Yes"]
-    },
     "countOfLaps": {
       "label": "Clues per player",
       "values": ["1", "2", "3"]
     }
   },
-  "nameOfSecretRole": "Player",
   "missionOfPartner": "Say a clue about your word, so that another Partner recognizes you. You win if you point at another Partner in the vote.",
   "missionWithoutWord": "Make up a clue to pretend you have a word. Listen to the others. You win if you point at a Partner in the vote.",
-  "missionOfSecretRole": "Say a clue about your word. If someone has the same word as you, you are Partners. You win if you point at a Partner in the vote.",
   "taskOfTurn": "Say a single word: your clue. You have no word? Make up a clue!",
   "taskOfVote": "Talk about it, then on 3, all point at a Partner (not yourself)."
 }
