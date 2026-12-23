@@ -1,0 +1,2 @@
+export const COUNT_OF_TEAMS = 2;
+export const MINIMUM_COUNT_OF_PLAYERS_OF_OUT_OF_TIME = 4;

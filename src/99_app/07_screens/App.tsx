@@ -15,6 +15,7 @@ import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
 import { ZoneOfDrawing } from '@/01_game_fake_artist/07_screens/ZoneOfDrawing.tsx';
 import { ScreenOfDetectives } from '@/01_game_detectives/07_screens/ScreenOfDetectives.tsx';
 import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
+import { ScreenOfOutOfTime } from '@/01_game_out_of_time/07_screens/ScreenOfOutOfTime.tsx';
 import { ScreenOfSameWave } from '@/01_game_same_wave/07_screens/ScreenOfSameWave.tsx';
 import { ScreenOfUndercover } from '@/01_game_undercover/07_screens/ScreenOfUndercover.tsx';
 import { EVENTS_OF_TAPS, MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
@@ -23,6 +24,7 @@ import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 const SCREENS_OF_PLAY: Record<string, () => ReactElement | null> = {
   flags: ScreenOfFlags,
   same_wave: ScreenOfSameWave,
+  out_of_time: ScreenOfOutOfTime,
 };
 
 type PartOfGame = (properties: { options: ValuesOfOptions }) => ReactElement | null;

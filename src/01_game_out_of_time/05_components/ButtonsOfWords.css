@@ -1,0 +1,38 @@
+.buttons-of-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.buttons-of-words__button {
+  display: flex;
+  min-height: var(--size-of-touch);
+  padding: var(--space-8) var(--space-12);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  border: 1px solid var(--border-color-layer-2);
+  border-radius: var(--radius-element);
+  font: inherit;
+  text-align: left;
+  color: var(--text-color);
+  background: var(--material-raised);
+  cursor: pointer;
+}
+
+.buttons-of-words__button.is-found {
+  border-color: var(--success-color);
+  background: var(--success-background);
+}
+
+.buttons-of-words__word {
+  min-width: 0;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.buttons-of-words__detail {
+  flex: none;
+  font-size: var(--font-size-s);
+  color: var(--muted-text-color);
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Out of Time",
+  "description": "Two teams, a clock, and always the same words: first you talk, then one single word, then you mime.",
+  "goal": "Make your team guess as many words as possible before the clock runs out.",
+  "steps": [
+    "Make two teams. The phone goes from one team to the other, one person at a time.",
+    "You have the phone: make your team guess the word. Got it? Tap “Got it!” and a new word comes. Too hard? Tap “Skip”, it will come back later.",
+    "The clock is over: check the words found, then give the phone to the other team.",
+    "Once every word is found, the round is over. The next one uses the very same words, with a harder rule!",
+    "Round 1: talk freely. Round 2: one single word. Round 3: mime without a sound. Remember the words, they come back!"
+  ],
+  "endings": [
+    "Each word found gives 1 point to the team, in every round.",
+    "After the last round, the team with the most points wins."
+  ],
+  "options": {
+    "countOfWords": {
+      "label": "Number of words",
+      "values": ["10", "20", "30", "40"]
+    },
+    "secondsOfTurn": {
+      "label": "Length of a turn",
+      "values": ["20 s", "30 s", "45 s", "60 s"]
+    },
+    "countOfRounds": {
+      "label": "Rounds",
+      "values": ["3", "4: noises to finish"]
+    }
+  },
+  "namesOfTeams": ["🍋 The Lemons", "🍒 The Cherries"],
+  "rounds": [
+    {
+      "title": "Talk!",
+      "rule": "Say anything you want to make them guess the word, except the word itself or a word of the same family.",
+      "reminder": "Talk, but never say the word"
+    },
+    {
+      "title": "One word!",
+      "rule": "The words are the same as before. But this time, you may only say one single word. Choose it well!",
+      "reminder": "Say one single word"
+    },
+    {
+      "title": "Mime!",
+      "rule": "Still the same words. This time, not a sound: make them guess with gestures only.",
+      "reminder": "Mime, without a sound"
+    },
+    {
+      "title": "Noises!",
+      "rule": "The same words again! Do not move, do not talk: make them guess with noises only.",
+      "reminder": "Noises only"
+    }
+  ],
+  "titleOfTeams": "The two teams",
+  "subtitleOfTeams": "Not happy? Shuffle!",
+  "buttonToShuffleTeams": "Shuffle",
+  "buttonToKeepTeams": "Let's go",
+  "labelOfRound": "Round {position} / {count}",
+  "labelOfRule": "The rule of this round",
+  "labelOfScores": "The points",
+  "buttonToStartRound": "Start the round",
+  "labelOfTeamInTurn": "{team} play",
+  "hintOfPass": "Only you look at the screen. The clock starts as soon as you tap the button!",
+  "buttonToStartTurn": "Start the clock",
+  "titleOfTime": "⏳ {count} s",
+  "labelOfTime": "{count} seconds left",
+  "labelOfWordToGuess": "Make them guess",
+  "labelOfWordsLeft": "Words to find: {count}",
+  "buttonToPassWord": "Skip",
+  "buttonWhenFound": "Got it!",
+  "titleWhenTimeIsOver": "⏰ Out of time!",
+  "titleWhenPileIsEmpty": "🎉 Every word is found!",
+  "labelOfPointsOfTurn": "{team}: +{count}",
+  "labelOfCorrection": "A mistake? Tap the word to fix it.",
+  "labelOfWordFound": "✓ Found",
+  "labelOfWordNotFound": "✗ Not found",
+  "lineOfSecret": "Do not show this screen: the words not found will come back!",
+  "buttonToValidate": "Confirm"
+}

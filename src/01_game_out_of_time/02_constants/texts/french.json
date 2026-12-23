@@ -1,0 +1,78 @@
+{
+  "name": "Temps écoulé",
+  "description": "Deux équipes, un chrono, et toujours les mêmes mots : d'abord on parle, puis un seul mot, puis on mime.",
+  "goal": "Faire deviner le plus de mots possible à votre équipe avant la fin du chrono.",
+  "steps": [
+    "Faites deux équipes. Le téléphone passe d'une équipe à l'autre, une personne à la fois.",
+    "Vous avez le téléphone ? Faites deviner le mot à votre équipe. Trouvé : touchez « Trouvé ! » et un nouveau mot arrive. Trop dur : touchez « Passer », il reviendra plus tard.",
+    "Le chrono est fini : vérifiez les mots trouvés, puis donnez le téléphone à l'autre équipe.",
+    "Quand tous les mots sont trouvés, la manche est finie. La suivante reprend exactement les mêmes mots, avec une règle plus dure !",
+    "Manche 1 : parlez librement. Manche 2 : un seul mot. Manche 3 : mimez sans un bruit. Retenez bien les mots, ils reviennent !"
+  ],
+  "endings": [
+    "Chaque mot trouvé rapporte 1 point à l'équipe, à chaque manche.",
+    "Après la dernière manche, l'équipe qui a le plus de points gagne."
+  ],
+  "options": {
+    "countOfWords": {
+      "label": "Nombre de mots",
+      "values": ["10", "20", "30", "40"]
+    },
+    "secondsOfTurn": {
+      "label": "Durée d'un tour",
+      "values": ["20 s", "30 s", "45 s", "60 s"]
+    },
+    "countOfRounds": {
+      "label": "Manches",
+      "values": ["3", "4 : la dernière en bruitages"]
+    }
+  },
+  "namesOfTeams": ["🍋 Les Citrons", "🍒 Les Cerises"],
+  "rounds": [
+    {
+      "title": "Parlez !",
+      "rule": "Dis tout ce que tu veux pour faire deviner le mot, sauf le mot lui-même ou un mot de la même famille.",
+      "reminder": "Parle, sans dire le mot"
+    },
+    {
+      "title": "Un seul mot !",
+      "rule": "Les mots sont les mêmes qu'avant. Mais cette fois, tu ne dis qu'un seul mot pour faire deviner. Choisis-le bien !",
+      "reminder": "Dis un seul mot"
+    },
+    {
+      "title": "Mimez !",
+      "rule": "Toujours les mêmes mots. Cette fois, plus un bruit : fais deviner seulement avec des gestes.",
+      "reminder": "Mime, sans un bruit"
+    },
+    {
+      "title": "Bruitages !",
+      "rule": "Encore les mêmes mots ! Tu ne bouges plus et tu ne parles plus : fais deviner seulement avec des bruits.",
+      "reminder": "Seulement des bruits"
+    }
+  ],
+  "titleOfTeams": "Les deux équipes",
+  "subtitleOfTeams": "Pas d'accord ? Mélangez !",
+  "buttonToShuffleTeams": "Mélanger",
+  "buttonToKeepTeams": "C'est parti",
+  "labelOfRound": "Manche {position} / {count}",
+  "labelOfRule": "La règle de cette manche",
+  "labelOfScores": "Les points",
+  "buttonToStartRound": "Commencer la manche",
+  "labelOfTeamInTurn": "{team} jouent",
+  "hintOfPass": "Toi seul regardes l'écran. Le chrono part dès que tu touches le bouton !",
+  "buttonToStartTurn": "Lancer le chrono",
+  "titleOfTime": "⏳ {count} s",
+  "labelOfTime": "Encore {count} secondes",
+  "labelOfWordToGuess": "Fais deviner",
+  "labelOfWordsLeft": "Mots à trouver : {count}",
+  "buttonToPassWord": "Passer",
+  "buttonWhenFound": "Trouvé !",
+  "titleWhenTimeIsOver": "⏰ Temps écoulé !",
+  "titleWhenPileIsEmpty": "🎉 Tous les mots sont trouvés !",
+  "labelOfPointsOfTurn": "{team} : +{count}",
+  "labelOfCorrection": "Une erreur ? Touche le mot pour corriger.",
+  "labelOfWordFound": "✓ Trouvé",
+  "labelOfWordNotFound": "✗ Pas trouvé",
+  "lineOfSecret": "Ne montre pas cet écran : les mots pas trouvés vont revenir !",
+  "buttonToValidate": "Valider"
+}

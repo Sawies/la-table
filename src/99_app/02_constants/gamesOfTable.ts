@@ -19,6 +19,10 @@ import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
+import { OPTIONS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/optionsOfOutOfTime.ts';
+import { MINIMUM_COUNT_OF_PLAYERS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/rulesOfOutOfTime.ts';
+import { TEXTS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/textsOfOutOfTime.ts';
+import { startOutOfTime } from '@/01_game_out_of_time/06_stores/storeOfOutOfTime.ts';
 import { OPTIONS_OF_SAME_WAVE } from '@/01_game_same_wave/02_constants/optionsOfSameWave.ts';
 import { TEXTS_OF_SAME_WAVE } from '@/01_game_same_wave/02_constants/textsOfSameWave.ts';
 import { startSameWave } from '@/01_game_same_wave/06_stores/storeOfSameWave.ts';
@@ -104,5 +108,16 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_SAME_WAVE,
     texts: TEXTS_OF_SAME_WAVE,
     startPlay: startSameWave,
+  },
+  {
+    id: 'out_of_time',
+    kind: 'play',
+    stage: 'test',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_OUT_OF_TIME,
+    emoji: '⏳',
+    accentHue: 330,
+    options: OPTIONS_OF_OUT_OF_TIME,
+    texts: TEXTS_OF_OUT_OF_TIME,
+    startPlay: startOutOfTime,
   },
 ];
