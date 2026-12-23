@@ -1,29 +1,48 @@
 {
   "name": "Le Jeu des Citrons",
-  "description": "Un numéro chacun, une phrase à ne pas rater.",
-  "goal": "Votre numéro devient votre nom. Quand on vous appelle, répondez aussitôt avec la bonne phrase, de plus en plus vite.",
+  "description": "Chacun a un numéro. Réponds vite quand on appelle le tien !",
+  "goal": "Chacun a un numéro. Quand quelqu'un dit ton numéro, réponds tout de suite avec la bonne phrase. Si tu te trompes, tu perds une vie.",
   "steps": [
-    "Asseyez-vous en rond et comptez : 1, 2, 3… Chacun garde son numéro.",
-    "La phrase a toujours trois morceaux : votre numéro de citrons, « un demi-citron », puis le numéro de la personne que vous appelez.",
-    "Le 1 commence. Pour appeler le 4, il dit : « Un citron, un demi-citron, quatre citrons ! »",
-    "Le 4 répond tout de suite et appelle quelqu'un d'autre : « Quatre citrons, un demi-citron, deux citrons ! »",
-    "Tapez le rythme sur la table et accélérez."
-  ],
-  "allowed": [
-    "Rappeler tout de suite la personne qui vient de vous appeler.",
-    "Regarder quelqu'un et en appeler un autre, pour tromper.",
-    "Accélérer quand vous voulez."
-  ],
-  "forbidden": [
-    "Changer l'ordre des trois morceaux, ou en oublier un.",
-    "Vous appeler vous-même.",
-    "Appeler le numéro d'une personne qui est sortie.",
-    "Souffler la réponse à quelqu'un."
+    {
+      "title": "Prends un numéro",
+      "text": "Asseyez-vous en rond. Comptez chacun votre tour : 1, 2, 3, 4… Retiens bien ton numéro."
+    },
+    {
+      "title": "Apprends la phrase",
+      "text": "Dis ton numéro, puis « un demi-citron », puis le numéro de quelqu'un d'autre.",
+      "example": "Tu es le 1 et tu appelles le 4 : « Un citron, un demi-citron, quatre citrons ! »"
+    },
+    {
+      "title": "Le numéro 1 commence",
+      "text": "Il dit la phrase et appelle la personne de son choix."
+    },
+    {
+      "title": "On t'appelle ? Réponds",
+      "text": "Dis la phrase tout de suite, et appelle quelqu'un d'autre.",
+      "example": "Tu es le 4 et tu appelles le 2 : « Quatre citrons, un demi-citron, deux citrons ! »"
+    },
+    {
+      "title": "Allez de plus en plus vite",
+      "text": "Tapez dans vos mains pour garder le rythme."
+    }
   ],
   "endings": [
-    "Vous hésitez, vous bafouillez, ou vous appelez un numéro qui n'existe plus : vous perdez une vie. Chacun en a trois.",
-    "Plus de vie ? Vous sortez, et votre numéro devient un piège : personne ne doit plus l'appeler.",
-    "La dernière personne en jeu gagne. Plus corsé : après chaque erreur, tout le monde change de numéro."
+    {
+      "when": "Tu te trompes dans la phrase, ou tu réponds trop tard.",
+      "result": "Tu perds une vie. Chacun a 3 vies."
+    },
+    {
+      "when": "Tu appelles le numéro d'une personne qui est sortie.",
+      "result": "Tu perds une vie."
+    },
+    {
+      "when": "Tu n'as plus de vie.",
+      "result": "Tu sors du jeu."
+    },
+    {
+      "when": "Il ne reste qu'une personne.",
+      "result": "Elle gagne."
+    }
   ],
   "options": {}
 }

@@ -9,7 +9,11 @@ interface PropertiesOfCardOfText {
 export function CardOfText({ title, text }: PropertiesOfCardOfText) {
   return (
     <Card title={title}>
-      <p className="card-of-text__text">{text}</p>
+      {text.split('\n').map((line) => (
+        <p key={line} className="card-of-text__text">
+          {line}
+        </p>
+      ))}
     </Card>
   );
 }

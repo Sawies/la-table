@@ -1,32 +1,47 @@
 {
   "name": "Kemps of Gestures",
-  "description": "Some pairs share the same secret gesture. Find your Partner without getting caught!",
-  "goal": "Two people have the same secret gesture: they are Partners, but do not know with whom. The Partners must find each other, and the others must unmask them first. There may be several pairs.",
+  "description": "Two people have the same secret gesture. Find your Partner before the others see you!",
+  "goal": "There are one or more pairs. A pair is two Partners: they have the same secret gesture. The two Partners must find each other. The others try to find them first.",
   "steps": [
-    "Everyone looks at their gesture in secret on the phone.",
-    "Put the phone in the middle. Chat all together about the topic on the screen, as usual.",
-    "While you chat, do your gesture from time to time, as if nothing was going on, and watch those of the others.",
-    "You think you spotted two people doing the same gesture? Say “Stop!”. Everyone stops talking.",
-    "Tap the button, your name, then the two people. If it is your own pair, you are one of the two.",
-    "The phone says if it is a real pair, then the chat goes on with those who are left."
-  ],
-  "allowed": [
-    "Doing your gesture whenever you like, as often as you like.",
-    "Doing someone else's gesture to spread doubt.",
-    "Saying “Stop!” whether you are a Partner or not.",
-    "Lying about what you saw."
-  ],
-  "forbidden": [
-    "Saying or describing your gesture, or showing your card.",
-    "Hiding your gesture, for example under the table: people must be able to see it.",
-    "Never doing your gesture, if you have one.",
-    "Saying “Stop!” again after you were wrong."
+    {
+      "title": "Look at your card",
+      "text": "Look at your card and do not show it. It says which gesture you must do, and if someone has the same gesture as you.",
+      "example": "“Scratch your nose”."
+    },
+    {
+      "title": "Talk together",
+      "text": "Put the phone in the middle. A topic is written on it. Talk about this topic all together."
+    },
+    {
+      "title": "Do your gesture",
+      "text": "While you talk, do your gesture from time to time. The others must be able to see it. Do not say that it is your gesture."
+    },
+    {
+      "title": "Watch the others",
+      "text": "Look for two people who do the same gesture. Someone does the same gesture as you? They may be your Partner."
+    },
+    {
+      "title": "Say “Stop!”",
+      "text": "You found a pair? Say “Stop!”. Tap “Stop! A pair!”, then your name, then the two Partners. If you are in the pair, tap your own name too."
+    },
+    {
+      "title": "The phone answers",
+      "text": "It is right: these two Partners are found. It is wrong: you keep talking, but you can no longer say “Stop!”."
+    }
   ],
   "endings": [
-    "You find your Partner: you both win.",
-    "You unmask someone else's pair: you win, and that pair loses.",
-    "You are wrong: you stay in the chat, but you can no longer say “Stop!”.",
-    "The round stops when every pair is found, when nobody can say “Stop!” any more, or when only two people are left."
+    {
+      "when": "You find your Partner.",
+      "result": "You both win."
+    },
+    {
+      "when": "You find two other Partners.",
+      "result": "You win. These two Partners lose."
+    },
+    {
+      "when": "All the Partners are found, only two people are left, or nobody can say “Stop!” any more.",
+      "result": "The round is over."
+    }
   ],
   "options": {
     "countOfDuos": {
@@ -41,27 +56,27 @@
   "roles": {
     "partner": {
       "name": "Partner",
-      "knows": "Has the same gesture as someone else, but does not know who.",
-      "goal": "find their Partner before the others unmask them."
+      "knows": "Has the same gesture as another person. Does not know who.",
+      "goal": "Does their gesture and looks for who does the same one."
     },
     "decoy": {
       "name": "Player",
-      "knows": "Has a gesture nobody else has, and knows it.",
-      "goal": "do their gesture to mislead everyone, and unmask the real pairs."
+      "knows": "Has a gesture that nobody else has.",
+      "goal": "Does their gesture to trick the others. Looks for the Partners."
     },
     "withoutGesture": {
       "name": "Player",
-      "knows": "Has no gesture, and knows it.",
-      "goal": "watch, and unmask the pairs."
+      "knows": "Has no gesture.",
+      "goal": "Watches the others and looks for the Partners."
     }
   },
   "labelOfGesture": "Your gesture",
   "withoutGesture": "None",
-  "missionOfPartner": "Someone has the same gesture as you. Do it from time to time while you chat, and look for who does it too. Found them? Say “Stop!”. You win if you find your Partner, or if you unmask another pair.",
-  "missionOfDecoy": "Nobody else has this gesture. Do it from time to time anyway, to mislead the others. Look for the two people who do the same gesture, then say “Stop!”. You win if you unmask a pair.",
-  "missionWithoutGesture": "You have no gesture. Watch the others and look for the two people who do the same one. Found them? Say “Stop!”. You win if you unmask a pair.",
-  "taskOfTurn": "Chat all together and do your gesture from time to time. You see two people do the same one? Say “Stop!” and tap the button.",
-  "taskOfVote": "Point at the two people who share a gesture.",
+  "missionOfPartner": "Someone has the same gesture as you.\nDo your gesture from time to time. Look for who does the same one.\nYou found them? Say “Stop!”.\nYou win if you find your Partner, or two other Partners.",
+  "missionOfDecoy": "Nobody else has your gesture.\nDo it from time to time to trick the others.\nLook for two people who do the same gesture. You found them? Say “Stop!”.\nYou win if you find two Partners.",
+  "missionWithoutGesture": "You have no gesture.\nLook for two people who do the same gesture.\nYou found them? Say “Stop!”.\nYou win if you find two Partners.",
+  "taskOfTurn": "Talk about the topic all together.\nDo your gesture from time to time.\nYou see two people do the same gesture? Say “Stop!” and tap the button.",
+  "taskOfVote": "Point at the two people who have the same gesture.",
   "titleOfTalk": "Chat and watch",
   "labelOfDuosLeft": "Pairs to find: {count}",
   "buttonToCall": "Stop! A pair!",

@@ -1,17 +1,21 @@
 import type { Point } from '@/00_shared/01_types/point.ts';
+import type { FrameOfDrawing, SizeOfSheet } from '@/01_game_fake_artist/01_types/frameOfDrawing.ts';
 import type { StrokeOfDrawing } from '@/01_game_fake_artist/01_types/strokeOfDrawing.ts';
-import {
-  MAXIMUM_PIXELS_PER_POINT,
-  THICKNESS_OF_STROKE,
-  WIDTH_OF_SHEET,
-} from '@/01_game_fake_artist/02_constants/sheetOfDrawing.ts';
-import { middleOfPoints } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
+import { MAXIMUM_PIXELS_PER_POINT, THICKNESS_OF_STROKE } from '@/01_game_fake_artist/02_constants/sheetOfDrawing.ts';
+import { frameOfFullSheet, middleOfPoints } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 
-function prepareInk(canvas: HTMLCanvasElement, color: string): CanvasRenderingContext2D | null {
+type FrameOfSheet = (size: SizeOfSheet, strokes: StrokeOfDrawing[]) => FrameOfDrawing;
+
+function pixelsPerPoint(): number {
+  return Math.min(window.devicePixelRatio, MAXIMUM_PIXELS_PER_POINT);
+}
+
+function prepareInk(canvas: HTMLCanvasElement, color: string, frame: FrameOfDrawing): CanvasRenderingContext2D | null {
   const context = canvas.getContext('2d');
   if (context === null) return null;
-  const scale = canvas.width / WIDTH_OF_SHEET;
-  context.setTransform(scale, 0, 0, scale, 0, 0);
+  const pixels = pixelsPerPoint();
+  const scale = pixels * frame.scale;
+  context.setTransform(scale, 0, 0, scale, pixels * frame.left, pixels * frame.top);
   context.lineWidth = THICKNESS_OF_STROKE;
   context.lineCap = 'round';
   context.lineJoin = 'round';
@@ -47,14 +51,14 @@ function drawEnd(context: CanvasRenderingContext2D, points: Point[]): void {
 }
 
 export function drawNewestPoint(canvas: HTMLCanvasElement, points: Point[], color: string): void {
-  const context = prepareInk(canvas, color);
+  const context = prepareInk(canvas, color, frameOfFullSheet());
   if (context === null) return;
   if (points.length === 1) drawDot(context, points[0]);
   else drawCurveTo(context, points, points.length - 1);
 }
 
-function drawStroke(canvas: HTMLCanvasElement, stroke: StrokeOfDrawing): void {
-  const context = prepareInk(canvas, stroke.color);
+function drawStroke(canvas: HTMLCanvasElement, stroke: StrokeOfDrawing, frame: FrameOfDrawing): void {
+  const context = prepareInk(canvas, stroke.color, frame);
   if (context === null) return;
   drawDot(context, stroke.points[0]);
   for (let index = 1; index < stroke.points.length; index += 1) {
@@ -63,23 +67,37 @@ function drawStroke(canvas: HTMLCanvasElement, stroke: StrokeOfDrawing): void {
   drawEnd(context, stroke.points);
 }
 
-function redrawSheet(canvas: HTMLCanvasElement, strokes: StrokeOfDrawing[]): void {
-  const pixelsPerPoint = Math.min(window.devicePixelRatio, MAXIMUM_PIXELS_PER_POINT);
-  canvas.width = Math.round(canvas.clientWidth * pixelsPerPoint);
-  canvas.height = Math.round(canvas.clientHeight * pixelsPerPoint);
-  for (const stroke of strokes) {
-    drawStroke(canvas, stroke);
-  }
+function sizeOfCanvas(canvas: HTMLCanvasElement): SizeOfSheet {
+  return { width: canvas.clientWidth, height: canvas.clientHeight };
 }
 
-export function startShowingStrokes(canvas: HTMLCanvasElement, strokes: StrokeOfDrawing[]): () => void {
-  redrawSheet(canvas, strokes);
-  let width = canvas.clientWidth;
+function fitPixels(canvas: HTMLCanvasElement, { width, height }: SizeOfSheet): void {
+  canvas.width = Math.round(width * pixelsPerPoint());
+  canvas.height = Math.round(height * pixelsPerPoint());
+}
+
+export function startShowingStrokes(
+  canvas: HTMLCanvasElement,
+  strokes: StrokeOfDrawing[],
+  frameOfSheet: FrameOfSheet
+): () => void {
+  let size = sizeOfCanvas(canvas);
+
+  function redraw(): void {
+    fitPixels(canvas, size);
+    const frame = frameOfSheet(size, strokes);
+    for (const stroke of strokes) {
+      drawStroke(canvas, stroke, frame);
+    }
+  }
+
   const observer = new ResizeObserver(() => {
-    if (canvas.clientWidth === width) return;
-    width = canvas.clientWidth;
-    redrawSheet(canvas, strokes);
+    const newSize = sizeOfCanvas(canvas);
+    if (newSize.width === size.width && newSize.height === size.height) return;
+    size = newSize;
+    redraw();
   });
+  redraw();
   observer.observe(canvas);
   return () => observer.disconnect();
 }

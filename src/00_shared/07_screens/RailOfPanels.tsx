@@ -3,14 +3,13 @@ import { startSyncingRail, type ControllerOfRail } from '@/00_shared/04_function
 import './RailOfPanels.css';
 
 interface PropertiesOfRailOfPanels {
-  countOfPanels: number;
   indexOfPanel: number;
   onSettle: (indexOfPanel: number) => void;
   onMount: (rail: HTMLElement | null) => void;
   children: ReactNode;
 }
 
-export function RailOfPanels({ countOfPanels, indexOfPanel, onSettle, onMount, children }: PropertiesOfRailOfPanels) {
+export function RailOfPanels({ indexOfPanel, onSettle, onMount, children }: PropertiesOfRailOfPanels) {
   const referenceOfRail = useRef<HTMLElement | null>(null);
   const referenceOfController = useRef<ControllerOfRail | null>(null);
   const referenceOfIndex = useRef(indexOfPanel);
@@ -18,6 +17,11 @@ export function RailOfPanels({ countOfPanels, indexOfPanel, onSettle, onMount, c
   const attachRail = useCallback(
     (rail: HTMLElement | null) => {
       referenceOfRail.current = rail;
+      rail?.children[referenceOfIndex.current].scrollIntoView({
+        inline: 'nearest',
+        block: 'nearest',
+        behavior: 'instant',
+      });
       onMount(rail);
     },
     [onMount]
@@ -27,10 +31,6 @@ export function RailOfPanels({ countOfPanels, indexOfPanel, onSettle, onMount, c
     referenceOfIndex.current = indexOfPanel;
     if (referenceOfController.current !== null) referenceOfController.current.moveTo(indexOfPanel);
   }, [indexOfPanel]);
-
-  useEffect(() => {
-    if (referenceOfController.current !== null) referenceOfController.current.measureAgain();
-  }, [countOfPanels]);
 
   useEffect(() => {
     if (referenceOfRail.current === null) return;

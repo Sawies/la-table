@@ -1,11 +1,7 @@
 import type { Point } from '@/00_shared/01_types/point.ts';
 import { keepPageStillUnder } from '@/00_shared/04_functions_external/keepPageStill.ts';
-import {
-  HEIGHT_OF_SHEET,
-  MINIMUM_DISTANCE_BETWEEN_POINTS,
-  WIDTH_OF_SHEET,
-} from '@/01_game_fake_artist/02_constants/sheetOfDrawing.ts';
-import { distanceOfPoints, pointInsideSheet } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
+import { MINIMUM_DISTANCE_BETWEEN_POINTS } from '@/01_game_fake_artist/02_constants/sheetOfDrawing.ts';
+import { distanceOfPoints } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 import { drawNewestPoint } from '@/01_game_fake_artist/04_functions_external/inkOfSheet.ts';
 
 function positionsOf(event: PointerEvent): PointerEvent[] {
@@ -23,10 +19,7 @@ export function startPenOnSheet(
   let points: Point[] = [];
 
   function addPoint(event: PointerEvent): void {
-    const point = pointInsideSheet({
-      x: ((event.clientX - frame.left) * WIDTH_OF_SHEET) / frame.width,
-      y: ((event.clientY - frame.top) * HEIGHT_OF_SHEET) / frame.height,
-    });
+    const point = { x: event.clientX - frame.left, y: event.clientY - frame.top };
     const last = points.at(-1);
     if (last !== undefined && distanceOfPoints(last, point) < MINIMUM_DISTANCE_BETWEEN_POINTS) return;
     points.push(point);

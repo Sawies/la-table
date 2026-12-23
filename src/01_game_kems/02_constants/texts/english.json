@@ -1,31 +1,64 @@
 {
   "name": "Kemps",
-  "description": "The card classic: a secret signal for two.",
-  "goal": "With a real deck of 52 cards, in teams of two. Collect four matching cards, then tell your partner with a secret signal.",
+  "description": "A card game in teams of two, with a secret signal.",
+  "goal": "You need a real deck of 52 cards. You play in teams of two. Collect four matching cards, then make a secret signal to your partner. They must shout “Kemps!”.",
   "steps": [
-    "Make teams of two, with 4, 6 or 8 players. Partners sit across from each other.",
-    "Each team makes up a secret signal, away from the others.",
-    "Deal four cards to everyone, then lay four cards face up in the middle.",
-    "Everybody plays at once: take a card from the middle and put down one of yours. Always keep four cards in hand.",
-    "Nobody wants the middle cards any more? Set them aside and lay down four new ones.",
-    "Got four cards of the same rank, like four kings? Give your partner the signal, as if nothing was going on.",
-    "Your partner sees it and shouts “Kemps!”. You think another team has made it? Shout “Counter Kemps!”."
-  ],
-  "allowed": [
-    "Taking a card from the middle whenever you like: there are no turns.",
-    "Making fake signals to mislead the other teams.",
-    "Changing your secret signal between two deals, away from the others."
-  ],
-  "forbidden": [
-    "Telling or showing your cards to your partner.",
-    "Holding more than four cards, or taking two cards at once.",
-    "Choosing a signal the others cannot see, like a kick under the table.",
-    "Shouting “Kemps!” for your own cards: it is up to your partner."
+    {
+      "title": "Make teams of two",
+      "text": "You need 4, 6 or 8 players. Sit across from your partner."
+    },
+    {
+      "title": "Choose a secret signal",
+      "text": "Walk away a little with your partner. Choose a signal that the others do not know.",
+      "example": "Touching your ear."
+    },
+    {
+      "title": "Deal the cards",
+      "text": "Give 4 cards to each player. Then put 4 cards in the middle, face up."
+    },
+    {
+      "title": "Swap your cards",
+      "text": "Take a card from the middle and put one of your cards in its place. Everyone plays at the same time. You must always have 4 cards."
+    },
+    {
+      "title": "Change the middle cards",
+      "text": "Nobody wants these cards any more? Take them away and put down 4 new cards."
+    },
+    {
+      "title": "Make your signal",
+      "text": "You have four matching cards? Make your secret signal to your partner.",
+      "example": "Four kings, or four 7s."
+    },
+    {
+      "title": "Shout “Kemps!”",
+      "text": "Your partner makes the signal? Shout “Kemps!”."
+    },
+    {
+      "title": "Shout “Counter Kemps!”",
+      "text": "You think that another team has four matching cards? Point at this team and shout “Counter Kemps!”."
+    },
+    {
+      "title": "Start again",
+      "text": "After each shout, look at the cards and count the points. Shuffle, then deal again."
+    }
   ],
   "endings": [
-    "“Kemps!” and the four cards are there: your team scores a point. If not, it loses one.",
-    "“Counter Kemps!” and the team you named had its four cards: your team scores a point. If not, it loses one.",
-    "After each call, shuffle and deal again. The first team to reach 5 points wins."
+    {
+      "when": "You shout “Kemps!” and your partner has four matching cards.",
+      "result": "Your team wins 1 point."
+    },
+    {
+      "when": "You shout “Counter Kemps!” and the other team has four matching cards.",
+      "result": "Your team wins 1 point."
+    },
+    {
+      "when": "You shout, but there are no four matching cards.",
+      "result": "Your team loses 1 point."
+    },
+    {
+      "when": "A team has 5 points.",
+      "result": "It wins the game."
+    }
   ],
   "options": {}
 }

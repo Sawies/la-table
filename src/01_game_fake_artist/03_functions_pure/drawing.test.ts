@@ -1,46 +1,34 @@
 import { expect, test } from 'bun:test';
 import type { StrokeOfDrawing } from '@/01_game_fake_artist/01_types/strokeOfDrawing.ts';
-import { COLORS_OF_ARTISTS } from '@/01_game_fake_artist/02_constants/colorsOfArtists.ts';
-import {
-  colorOfArtist,
-  hasStrokeOfTurn,
-  pointInsideSheet,
-  strokesWithoutLastOfTurn,
-  strokesWithoutTurn,
-} from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
+import { frameOfFullSheet, frameOfWholeDrawing } from '@/01_game_fake_artist/03_functions_pure/drawing.ts';
 
-function strokeOfTurn(indexOfTurn: number): StrokeOfDrawing {
-  return { indexOfTurn, color: colorOfArtist(indexOfTurn), points: [{ x: indexOfTurn, y: 0 }] };
+const SIZE = { width: 300, height: 300 };
+
+function strokeBetween(start: number, end: number): StrokeOfDrawing {
+  return {
+    color: 'white',
+    points: [
+      { x: start, y: start },
+      { x: end, y: end },
+    ],
+  };
 }
 
-const STROKES = [strokeOfTurn(0), strokeOfTurn(1), strokeOfTurn(1)];
-
-test('a turn can only undo once it has drawn', () => {
-  expect(hasStrokeOfTurn(STROKES, 1)).toBe(true);
-  expect(hasStrokeOfTurn(STROKES, 2)).toBe(false);
-  expect(hasStrokeOfTurn([], 0)).toBe(false);
+test('a small drawing keeps its size and goes to the middle', () => {
+  const { scale, left, top } = frameOfWholeDrawing(SIZE, [strokeBetween(0, 100)]);
+  expect(scale).toBe(1);
+  expect({ left, top }).toEqual({ left: 100, top: 100 });
 });
 
-test('undo removes the last stroke, but never the stroke of another player', () => {
-  const once = strokesWithoutLastOfTurn(STROKES, 1);
-  const twice = strokesWithoutLastOfTurn(once, 1);
-  expect(once.length).toBe(2);
-  expect(twice).toEqual([strokeOfTurn(0)]);
-  expect(strokesWithoutLastOfTurn(twice, 1)).toBe(twice);
+test('a big drawing shrinks until every stroke is visible', () => {
+  const { scale, left, top } = frameOfWholeDrawing(SIZE, [strokeBetween(0, 400), strokeBetween(500, 900)]);
+  expect(scale).toBeLessThan(1);
+  for (const place of [left, top, left + 900 * scale, top + 900 * scale]) {
+    expect(place).toBeGreaterThanOrEqual(0);
+    expect(place).toBeLessThanOrEqual(300);
+  }
 });
 
-test('erasing a turn keeps the drawing of the others', () => {
-  expect(strokesWithoutTurn(STROKES, 1)).toEqual([strokeOfTurn(0)]);
-});
-
-test('a finger that leaves the sheet draws along its edge', () => {
-  expect(pointInsideSheet({ x: -20, y: 900 })).toEqual({ x: 0, y: 400 });
-  expect(pointInsideSheet({ x: 10, y: 20 })).toEqual({ x: 10, y: 20 });
-});
-
-test('twelve players have twelve different colors', () => {
-  const colors = new Set<string>();
-  for (let index = 0; index < 12; index += 1) colors.add(colorOfArtist(index));
-  expect(colors.size).toBe(12);
-  expect(colorOfArtist(COLORS_OF_ARTISTS.length)).toBe(colorOfArtist(0));
+test('an empty sheet has nothing to fit', () => {
+  expect(frameOfWholeDrawing(SIZE, [])).toEqual(frameOfFullSheet());
 });

@@ -1,0 +1,17 @@
+.list-of-endings {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--space-16);
+  list-style: none;
+}
+
+.list-of-endings__result {
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-warm);
+}
+
+.list-of-endings__result::before {
+  content: '→ ';
+}

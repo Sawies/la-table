@@ -1,29 +1,48 @@
 {
   "name": "Aim for the Idea",
-  "description": "One single clue to make the whole table aim right. Are you really on the same wavelength?",
-  "goal": "Only one person knows where the target hides on a line. With one single clue, they must guide the whole table to the right place. You all play together, on the same team.",
+  "description": "One person gives a clue. The others find where the target hides. You all play together!",
+  "goal": "A target hides on a line. Only one person knows where it is. They give a clue, and the others find the place.",
   "steps": [
-    "One person takes the phone, without showing it. They see a line between two opposites, for example “Cold” on the left and “Hot” on the right, and a target somewhere on it.",
-    "They say one single clue out loud, which sits at the same place as the target. Example: the target is almost at the far right, near “Hot”? They say “A volcano”.",
-    "They tap “Hide the target”, then put the phone in the middle of the table.",
-    "The others talk it over and slide the needle to where they think the target hides.",
-    "Once they agree, they show the target and the phone counts the points. Then the phone goes to the next person."
-  ],
-  "allowed": [
-    "Giving an object, a person, a film or a memory as a clue: anything you like.",
-    "Asking for another line if no idea comes.",
-    "For those who guess: talking as much as they want, out loud."
-  ],
-  "forbidden": [
-    "Giving several clues, or explaining yours before the end.",
-    "Saying a number or a place, like “in the middle” or “almost on the right”.",
-    "Using the words written at the ends of the line.",
-    "Once the clue is given: talking, making gestures or faces."
+    {
+      "title": "Look at the target in secret",
+      "text": "Take the phone and do not show it. You see a line. At the left end and at the right end, there are two opposite words. The target is somewhere on the line.",
+      "example": "On the left: “Cold”. On the right: “Hot”. The target is very close to “Hot”."
+    },
+    {
+      "title": "Give a clue",
+      "text": "Say one single thing out loud. This thing must belong at the same place as the target. Do not say a number.",
+      "example": "The target is very close to “Hot”? Say “A volcano”. It is in the middle? Say “A lukewarm bath”."
+    },
+    {
+      "title": "Hide the target",
+      "text": "Tap “Hide the target”. Put the phone in the middle of the table. Now you stop talking."
+    },
+    {
+      "title": "The others search",
+      "text": "They talk together. They slide the needle to the place where the target hides, in their opinion."
+    },
+    {
+      "title": "See the target",
+      "text": "Tap “Show the target”. The phone counts the points. Then it is the turn of the next person."
+    }
   ],
   "endings": [
-    "The closer the needle is to the center of the target, the more you score: 4, 3, 2 or 0 points.",
-    "All the points go to the table: you win or lose together. At the end, the phone gives you its verdict.",
-    "It also shows who gave the best clues."
+    {
+      "when": "The needle is in the middle of the target.",
+      "result": "You all win 4 points."
+    },
+    {
+      "when": "The needle is on the target, but not in the middle.",
+      "result": "You all win 3 or 2 points."
+    },
+    {
+      "when": "The needle is next to the target.",
+      "result": "You win 0 points."
+    },
+    {
+      "when": "Everyone has given their clues.",
+      "result": "The phone shows your points. You all have the same score, because you play together."
+    }
   ],
   "options": {
     "countOfLaps": {
@@ -38,14 +57,14 @@
   "labelOfTurn": "Clue {position} / {count}",
   "hintOfPass": "You are about to see the target. Nobody else may look!",
   "buttonToSeeTarget": "See the target",
-  "titleOfTarget": "Make them aim at the 4",
+  "titleOfTarget": "Here is the target",
   "subtitleOfTarget": "Only you can see the target",
-  "lineOfClue": "Say out loud one thing that sits right on the 4, between “{left}” and “{right}”. One clue only, no numbers!",
+  "lineOfClue": "Say one single thing out loud.\nIt must belong at the same place as the 4, between “{left}” and “{right}”.\nDo not say a number.",
   "buttonToChangeScale": "Other line",
   "buttonToHideTarget": "Hide the target",
   "titleOfGuess": "Where is the target?",
   "subtitleOfGuess": "Not a word from {name}!",
-  "lineOfGuess": "Put the phone in the middle. Talk about the clue, then slide the needle.",
+  "lineOfGuess": "Put the phone in the middle.\nTalk about the clue.\nSlide the needle to the place where you think the target hides.",
   "labelOfNeedle": "Needle between “{left}” and “{right}”",
   "buttonToReveal": "Show the target",
   "titlesOfPoints": {

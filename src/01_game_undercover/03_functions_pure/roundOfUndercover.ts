@@ -2,7 +2,6 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
-import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromPlayerWithWord, orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
@@ -72,8 +71,6 @@ export function roundOfUndercover(
     rolesInPlay: rolesInPlayOfUndercover(language, options, countOfPlayers),
     orderOfPlayers: orderFromPlayerWithWord(orderFromRandomPlayer(countOfPlayers, random), cardsOfPlayers),
     turns: [],
-    secondsOfTurn: WITHOUT_TIME,
-    hasZoneOfGame: false,
     namesSeenAfter,
   };
 }

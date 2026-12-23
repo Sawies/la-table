@@ -1,39 +1,26 @@
 import { Icon } from '@/00_shared/05_components/Icon.tsx';
-import pictureOfCheck from '@/00_shared/05_components/assets/icons/check.svg';
 import pictureOfClose from '@/00_shared/05_components/assets/icons/close.svg';
 import pictureOfPlus from '@/00_shared/05_components/assets/icons/plus.svg';
 import './ChipsOfNames.css';
 
-type LookOfChip = 'quiet' | 'chosen' | 'danger';
-
-const PICTURES_OF_CHIPS: Record<LookOfChip, string> = {
-  quiet: pictureOfPlus,
-  chosen: pictureOfCheck,
-  danger: pictureOfClose,
-};
-
-export interface ChipOfName {
-  name: string;
-  label: string;
-  look: LookOfChip;
-}
-
 interface PropertiesOfChipsOfNames {
-  chips: ChipOfName[];
+  names: string[];
+  look: 'quiet' | 'danger';
+  labelOfName: (name: string) => string;
   onChoose: (name: string) => void;
 }
 
-export function ChipsOfNames({ chips, onChoose }: PropertiesOfChipsOfNames) {
+export function ChipsOfNames({ names, look, labelOfName, onChoose }: PropertiesOfChipsOfNames) {
   return (
     <div className="chips-of-names">
-      {chips.map(({ name, label, look }) => (
+      {names.map((name) => (
         <button
           key={name}
           type="button"
-          aria-label={label}
+          aria-label={labelOfName(name)}
           className={'chips-of-names__chip chips-of-names__chip--' + look}
           onClick={() => onChoose(name)}>
-          <Icon picture={PICTURES_OF_CHIPS[look]} />
+          <Icon picture={look === 'danger' ? pictureOfClose : pictureOfPlus} />
           <span className="chips-of-names__name">{name}</span>
         </button>
       ))}

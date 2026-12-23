@@ -24,3 +24,9 @@ test('the group centers on the focus and stays inside the panels', () => {
   expect(startOfWindow(4, 2, 5)).toBe(3);
   expect(startOfWindow(3, 1, 5)).toBe(3);
 });
+
+test('two panels side by side keep the one on the left of the focus', () => {
+  expect(startOfWindow(0, 2, 3)).toBe(0);
+  expect(startOfWindow(1, 2, 3)).toBe(0);
+  expect(startOfWindow(2, 2, 3)).toBe(1);
+});

@@ -6,7 +6,7 @@ import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
+import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import {
   MAXIMUM_COUNT_OF_IMPOSTORS,
   MINIMUM_COUNT_OF_IMPOSTORS,
@@ -69,16 +69,13 @@ export function roundOfFakeArtist(
     cards.push(cardOfPlayer);
   }
 
-  const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
     cards: shuffle(cards, random),
     taskOfTurn: fillTemplate(texts.taskOfTurn, { theme }),
     taskOfVote: texts.taskOfVote,
     rolesInPlay: rolesInPlayOfFakeArtist(language, options),
-    orderOfPlayers,
-    turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
-    secondsOfTurn: options.secondsOfDrawingPerPlayer,
-    hasZoneOfGame: options.isDrawnOnPhone === 1,
+    orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
+    turns: [],
     namesSeenAfter,
   };
 }

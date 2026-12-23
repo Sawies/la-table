@@ -13,7 +13,7 @@ import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
 import { LINKS_OF_TABLE } from '@/99_app/02_constants/linksOfTable.ts';
-import { ZoneOfDrawing } from '@/01_game_fake_artist/07_screens/ZoneOfDrawing.tsx';
+import { ScreenOfDrawing } from '@/01_game_fake_artist/07_screens/ScreenOfDrawing.tsx';
 import { ScreenOfDetectives } from '@/01_game_detectives/07_screens/ScreenOfDetectives.tsx';
 import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
 import { ScreenOfRumor } from '@/01_game_rumor/07_screens/ScreenOfRumor.tsx';
@@ -36,12 +36,13 @@ type PartOfGame = (properties: { options: ValuesOfOptions }) => ReactElement | n
 
 const ENDS_OF_GAMES: Record<string, PartOfGame> = {
   detectives: ScreenOfDetectives,
+  fake_artist: ScreenOfDrawing,
   undercover: ScreenOfUndercover,
   signs: ScreenOfSigns,
   wink: ScreenOfWink,
 };
 
-const ZONES_OF_GAMES: Record<string, PartOfGame> = { fake_artist: ZoneOfDrawing };
+const ID_OF_GAME_ON_BLACK_SHEET = 'fake_artist';
 
 function EndOfChosenGame({ indexOfGame }: { indexOfGame: number }) {
   const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
@@ -49,8 +50,7 @@ function EndOfChosenGame({ indexOfGame }: { indexOfGame: number }) {
   const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
   const End = ENDS_OF_GAMES[game.id];
   if (End !== undefined) return <End options={options} />;
-  const Zone = ZONES_OF_GAMES[game.id];
-  return <ScreenEnd zoneOfGame={Zone === undefined ? null : <Zone options={options} />} />;
+  return <ScreenEnd />;
 }
 
 function screenOfPlay(keyOfScreen: string, indexOfGame: number) {
@@ -75,6 +75,7 @@ export function App() {
   const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
 
   const isPlaying = screen !== 'setup';
+  const isOnBlackSheet = screen === 'end' && idOfGame === ID_OF_GAME_ON_BLACK_SHEET;
 
   useEffect(() => {
     if (isPlaying) return keepScreenAwake();
@@ -90,7 +91,7 @@ export function App() {
 
   return (
     <>
-      {background === 'none' ? null : (
+      {background === 'none' || isOnBlackSheet ? null : (
         <BackgroundOfCanvas maker={MAKERS_OF_BACKGROUNDS[background]} eventOfTap={EVENTS_OF_TAPS[background]} />
       )}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />

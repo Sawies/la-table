@@ -14,7 +14,6 @@ export interface OptionsOfRail {
 
 export interface ControllerOfRail {
   moveTo: (indexOfPanel: number) => void;
-  measureAgain: () => void;
   stop: () => void;
 }
 
@@ -74,7 +73,7 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     const start = indexOfSnappedStart();
     const count = countOfPanels();
     if (startOfWindow(options.getIndexOfPanel(), sizeOfCurrentGroup, count) === start) return;
-    const indexOfRepresentative = start + Math.floor((sizeOfCurrentGroup - 1) / 2);
+    const indexOfRepresentative = start + Math.floor(sizeOfCurrentGroup / 2);
     if (indexOfRepresentative === options.getIndexOfPanel()) return;
     indexChosenByScroll = indexOfRepresentative;
     options.onChoose(indexOfRepresentative);
@@ -117,12 +116,6 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     centerWindow(indexOfPanel, true);
   }
 
-  function measureAgain(): void {
-    if (!isPlaced) return;
-    measureGroup();
-    centerWindow(options.getIndexOfPanel(), true);
-  }
-
   identifierOfFrame = requestAnimationFrame(() => {
     identifierOfFrame = requestAnimationFrame(placeWhenMeasurable);
   });
@@ -138,5 +131,5 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     observerOfRail.disconnect();
   }
 
-  return { moveTo, measureAgain, stop };
+  return { moveTo, stop };
 }

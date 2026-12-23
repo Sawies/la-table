@@ -1,7 +1,8 @@
 .sheet-of-drawing {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--radius-block);
-  background: var(--white);
+  height: 100%;
+  touch-action: none;
 }

@@ -215,7 +215,7 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
         title={isImpostorCaught(state, round.cards) ? texts.titleWhenPlayersWin : texts.titleWhenImpostorWins}
         subtitle={labelOfAccused}>
         <Card title={textsOfTable.labelOfRolesRevealed}>
-          <ListNumbered lines={linesOfPlayers(round, names, true, textsOfTable)} />
+          <ListNumbered lines={linesOfPlayers(round, names, textsOfTable)} />
         </Card>
       </Panel>
       <BarAfterWait key={keyOfStep + '-bar'}>

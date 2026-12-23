@@ -2,7 +2,6 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
-import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
@@ -63,8 +62,6 @@ export function roundOfInsider(
     rolesInPlay: rolesInPlayOfInsider(language, options),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     turns: [],
-    secondsOfTurn: WITHOUT_TIME,
-    hasZoneOfGame: false,
     namesSeenAfter,
   };
 }

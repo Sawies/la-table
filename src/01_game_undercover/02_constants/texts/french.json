@@ -1,30 +1,56 @@
 {
   "name": "Le Mot de Travers",
-  "description": "Presque tout le monde a le même mot. Éliminez la personne qui a un mot un peu différent !",
-  "goal": "Presque tout le monde a le même mot : ce sont les Joueurs. Les autres ont un mot presque pareil, ou pas de mot du tout. À chaque tour, votez pour éliminer quelqu'un.",
+  "description": "Presque tout le monde a le même mot. Trouvez la personne qui a un autre mot !",
+  "goal": "Presque tout le monde a le même mot secret. Une personne a un mot un peu différent. Trouvez cette personne et faites-la sortir du jeu.",
   "steps": [
-    "Chacun regarde sa carte en cachette. Vous avez peut-être le Faux mot, et le téléphone ne vous le dit pas ! Si vous n'avez pas de mot, votre carte vous le dit.",
-    "Chacun son tour, donnez à voix haute un indice sur votre mot : un mot ou une petite phrase. Exemple : pour « Chat », dites « Il dort beaucoup ».",
-    "Restez un peu flou : ceux qui n'ont pas le bon mot vous écoutent pour faire semblant.",
-    "Tout le monde a parlé ? Discutez, puis à 3, montrez tous quelqu'un du doigt. Touchez le prénom le plus montré : cette personne est éliminée, et le téléphone dit son rôle.",
-    "Recommencez avec ceux qui restent, jusqu'à ce qu'un camp gagne."
-  ],
-  "allowed": [
-    "Mentir sur votre rôle, vous défendre et accuser pendant la discussion.",
-    "Changer de stratégie si vous comprenez que vous avez le Faux mot.",
-    "Donner un indice inventé si vous n'avez pas de mot."
-  ],
-  "forbidden": [
-    "Dire votre mot, un mot de la même famille ou sa traduction.",
-    "Répéter un indice déjà donné, par vous ou par un autre.",
-    "Montrer votre carte.",
-    "Une fois éliminé : donner des indices, voter, ou aider quelqu'un."
+    {
+      "title": "Regarde ta carte",
+      "text": "Regarde ton mot sans le montrer. Attention : c'est peut-être toi qui as le mot différent. Ta carte ne te le dit pas !",
+      "example": "Trois personnes ont le mot « Chat ». Une personne a le mot « Chien »."
+    },
+    {
+      "title": "Donne un indice",
+      "text": "À ton tour, dis un mot ou une petite phrase qui parle de ton mot. Ne dis pas ton mot.",
+      "example": "Ton mot est « Chat » ? Dis « Il dort beaucoup »."
+    },
+    {
+      "title": "Écoute les autres",
+      "text": "Leurs indices ne vont pas avec ton mot ? Alors c'est toi qui as le mot différent. Ne le dis pas. Donne des indices qui ressemblent aux leurs."
+    },
+    {
+      "title": "Votez",
+      "text": "Attendez que tout le monde ait donné un indice. Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre la personne qui a un autre mot, à ton avis."
+    },
+    {
+      "title": "Une personne sort du jeu",
+      "text": "Touche le prénom de la personne la plus montrée. Elle sort du jeu : elle ne donne plus d'indice et elle ne vote plus. Le téléphone montre son rôle."
+    },
+    {
+      "title": "Recommencez",
+      "text": "Ceux qui restent donnent un nouvel indice, puis votent encore."
+    },
+    {
+      "title": "Tu n'as pas de mot ?",
+      "text": "C'est possible si vous l'avez choisi dans les options. Ta carte te le dit. Invente un indice. Si tu sors du jeu, essaie de dire le mot des Joueurs : si c'est juste, tu gagnes."
+    }
   ],
   "endings": [
-    "Tous ceux qui n'avaient pas le bon mot sont éliminés : tous les Joueurs gagnent, même les éliminés.",
-    "Il ne reste qu'un seul Joueur : tous ceux qui n'avaient pas le bon mot gagnent.",
-    "Une personne Sans mot est éliminée ? Elle a une dernière chance : si elle devine le mot des Joueurs, elle gagne seule et la partie s'arrête.",
-    "Égalité au vote : personne ne sort, et un nouveau tour commence."
+    {
+      "when": "Tous ceux qui avaient un autre mot, ou pas de mot, sont sortis.",
+      "result": "Tous les Joueurs gagnent, même ceux qui sont sortis."
+    },
+    {
+      "when": "Il ne reste qu'un seul Joueur.",
+      "result": "Le Faux mot et le Sans mot gagnent."
+    },
+    {
+      "when": "Une personne Sans mot sort, puis dit le bon mot.",
+      "result": "Elle gagne toute seule."
+    },
+    {
+      "when": "Au vote, deux personnes sont à égalité.",
+      "result": "Personne ne sort. Faites un nouveau tour."
+    }
   ],
   "options": {
     "countOfWrongWords": {
@@ -39,34 +65,34 @@
   "roles": {
     "player": {
       "name": "Joueur",
-      "knows": "A le même mot que presque tout le monde.",
-      "goal": "éliminer tous ceux qui n'ont pas ce mot."
+      "knows": "Il voit le même mot que presque tout le monde.",
+      "goal": "Il cherche qui a un autre mot."
     },
     "wrongWord": {
       "name": "Faux mot",
-      "knows": "A un mot presque pareil, mais ne le sait pas : sa carte ne le dit pas.",
-      "goal": "le comprendre en écoutant les indices, puis rester jusqu'au bout."
+      "knows": "Il voit un mot un peu différent. Sa carte ne le dit pas !",
+      "goal": "Il écoute les indices pour comprendre qu'il a un autre mot. Ensuite, il se cache."
     },
     "withoutWord": {
       "name": "Sans mot",
-      "knows": "N'a pas de mot, et le sait.",
-      "goal": "faire semblant d'avoir un mot, et deviner celui des Joueurs."
+      "knows": "Il n'a pas de mot. Sa carte le dit.",
+      "goal": "Il invente des indices et essaie de deviner le mot des Joueurs."
     }
   },
-  "missionOfPlayer": "Donne un indice sur ton mot, sans être trop clair et sans dire le mot. Écoute les autres : ont-ils le même mot que toi ? Si leurs indices ne vont pas avec le tien, tu as peut-être le Faux mot : cache-le. Tu gagnes si ton camp gagne.",
-  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot. Écoute les autres et invente un indice qui va avec les leurs. Tu gagnes s'il ne reste qu'un seul Joueur. Éliminé ? Devine leur mot pour gagner seul.",
-  "taskOfTurn": "Donne un indice à voix haute : un mot ou une petite phrase, mais jamais ton mot. Pas de mot ? Invente un indice.",
-  "taskOfVote": "Qui n'a pas le même mot que les autres ? Discutez, puis à 3, montrez quelqu'un du doigt (pas vous-même). Touchez le prénom le plus montré.",
+  "missionOfPlayer": "Donne un indice sur ton mot. Ne dis jamais ton mot.\nLes indices des autres vont avec ton mot ? Cherche qui a un autre mot.\nLeurs indices ne vont pas avec ton mot ? C'est toi qui as un autre mot : cache-le !",
+  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nÉcoute les autres. Invente un indice qui ressemble aux leurs.\nTu gagnes s'il ne reste qu'un seul Joueur.\nTu sors du jeu ? Devine leur mot pour gagner.",
+  "taskOfTurn": "Dis un mot ou une petite phrase qui parle de ton mot.\nNe dis pas ton mot.\nTu n'as pas de mot ? Invente un indice.",
+  "taskOfVote": "Qui n'a pas le même mot que les autres ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche le prénom de la personne la plus montrée.",
   "labelOfLap": "Tour {lap}",
   "buttonToEliminate": "Éliminer {name}",
   "buttonToKeepEveryone": "Égalité : personne ne sort",
   "titleOfRoleShown": "{name} : {role}",
   "labelOfPlayerOut": "Éliminé",
   "labelOfNext": "La suite",
-  "lineWhenRoundGoesOn": "La partie continue : quelqu'un n'a toujours pas le bon mot !",
+  "lineWhenRoundGoesOn": "La partie continue : il reste quelqu'un qui n'a pas le bon mot.",
   "buttonToGoOn": "Continuer",
   "labelOfLastChance": "Dernière chance",
-  "lineOfLastChance": "{name}, dis à voix haute le mot des Joueurs. Les autres disent si c'est juste.",
+  "lineOfLastChance": "{name}, dis le mot des Joueurs, à ton avis. Les autres disent si c'est juste.",
   "buttonWhenGuessIsWrong": "C'est faux",
   "buttonWhenGuessIsRight": "C'est juste",
   "titleWhenPlayersWin": "🏆 Les Joueurs gagnent !",

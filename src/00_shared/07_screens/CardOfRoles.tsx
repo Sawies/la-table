@@ -17,7 +17,7 @@ function rowsOfRoles(rolesInPlay: RoleInPlay[], texts: TextsOfTable) {
       name: textsOfRole.name,
       count: count === null ? texts.labelOfAllTheOthers : fillTemplate(texts.labelOfCountOfRole, { count }),
       knows: textsOfRole.knows,
-      goal: fillTemplate(texts.labelOfGoalOfRole, { goal: textsOfRole.goal }),
+      goal: textsOfRole.goal,
     });
   }
   return rows;

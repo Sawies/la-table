@@ -1,0 +1,54 @@
+.list-of-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: var(--space-24);
+  list-style: none;
+  counter-reset: step;
+}
+
+.list-of-steps__step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  padding-left: var(--space-40);
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow-wrap: anywhere;
+  counter-increment: step;
+}
+
+.list-of-steps__step::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: var(--space-24);
+  height: var(--space-24);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-rounded);
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-text-color);
+  background: var(--accent-gradient);
+  content: counter(step);
+}
+
+.list-of-steps__title {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-bold);
+}
+
+.list-of-steps__example {
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-element);
+  background: var(--material-raised);
+}
+
+.list-of-steps__label {
+  font-size: var(--font-size-s);
+  font-weight: var(--font-weight-bold);
+  color: var(--accent-warm);
+}

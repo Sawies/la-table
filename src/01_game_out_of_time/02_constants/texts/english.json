@@ -1,30 +1,56 @@
 {
   "name": "Say It, Mime It",
-  "description": "Two teams, a clock, and always the same words: first you talk, then one single word, then you mime.",
-  "goal": "Two teams play against each other. Make your team guess as many words as possible before the clock runs out. In each round, the words are the same, but the rule is harder.",
+  "description": "Two teams, a clock and always the same words: you talk, then you say one word, then you mime.",
+  "goal": "There are two teams. Make your team guess words before the clock runs out. The team that finds the most words wins.",
   "steps": [
-    "The phone makes two teams. They play one after the other, and only one person holds the phone at a time.",
-    "You have the phone? Start the clock and make your team guess the word on the screen, without showing it.",
-    "Your team got it? Tap “Got it!”. Too hard? Tap “Skip”: the word will come back later. Either way, a new word comes.",
-    "The clock is over: correct the list if needed, then give the phone to the other team.",
-    "Every word is found? The round is over. The next one uses the very same words.",
-    "Round 1: talk freely. Round 2: say one single word. Round 3: mime in silence. Round 4, as an option: only make noises."
-  ],
-  "allowed": [
-    "For those who guess: trying as many answers as they like.",
-    "Skipping a word, as many times as you like.",
-    "In round 1: talking and making gestures at the same time."
-  ],
-  "forbidden": [
-    "Saying the word, a part of it, a word of the same family or its translation.",
-    "Spelling the word, or saying which letter it starts with.",
-    "In round 2: adding a gesture or a second word.",
-    "In round 3: talking, making a noise or shaping the words with your lips.",
-    "For the other team: answering, or looking at the screen."
+    {
+      "title": "Make two teams",
+      "text": "The phone makes the teams. You want to change them? Tap “Shuffle”."
+    },
+    {
+      "title": "Make them guess a word",
+      "text": "On your turn, take the phone and tap “Start the clock”. A word shows up. Do not show the screen. Your team must find this word."
+    },
+    {
+      "title": "Go to the next word",
+      "text": "Your team found it? Tap “Got it!”. It is too hard? Tap “Skip”: the word will come back later."
+    },
+    {
+      "title": "The clock is over",
+      "text": "Look at the list. There is a mistake? Tap the word to correct it. Tap “Confirm”, then give the phone to the other team."
+    },
+    {
+      "title": "Round 1: talk",
+      "text": "Say anything you like. But do not say the written word.",
+      "example": "The word is “Firefighter”? Say “They put out fires”."
+    },
+    {
+      "title": "Round 2: say one single word",
+      "text": "The words are the same as in round 1. This time, you may say one single word.",
+      "example": "The word is “Firefighter”? Say “Hose”."
+    },
+    {
+      "title": "Round 3: mime",
+      "text": "The words are the same again. This time, do not talk. Only make gestures."
+    },
+    {
+      "title": "Round 4: make noises",
+      "text": "This round only exists if you chose it in the options. The words are the same again. Do not talk and do not move. Only make noises."
+    }
   ],
   "endings": [
-    "Each word found gives 1 point to the team, in every round.",
-    "After the last round, the team with the most points wins."
+    {
+      "when": "Your team finds a word.",
+      "result": "It wins 1 point."
+    },
+    {
+      "when": "All the words are found.",
+      "result": "The round is over. The next round starts."
+    },
+    {
+      "when": "All the rounds are over.",
+      "result": "The team with the most points wins."
+    }
   ],
   "options": {
     "countOfWords": {
@@ -44,22 +70,22 @@
   "rounds": [
     {
       "title": "Talk!",
-      "rule": "Make them guess the word by talking as much as you like. Forbidden: saying the word, a word of the same family or its translation.",
+      "rule": "Say anything you like to make them guess the word. But do not say the written word.",
       "reminder": "Talk, but never say the word"
     },
     {
       "title": "One word!",
-      "rule": "The words are the same as before. This time, say one single word, without any gesture. Choose it well!",
+      "rule": "The words are the same as before. This time, you may say one single word. Do not make gestures.",
       "reminder": "Say one single word"
     },
     {
       "title": "Mime!",
-      "rule": "Still the same words. This time, make them guess with gestures. Forbidden: talking or making a noise.",
+      "rule": "The words are the same as before. This time, do not talk. Only make gestures.",
       "reminder": "Mime, without a sound"
     },
     {
       "title": "Noises!",
-      "rule": "The same words again. This time, make them guess with noises. Forbidden: talking or making a gesture.",
+      "rule": "The words are the same as before. This time, do not talk and do not move. Only make noises.",
       "reminder": "Noises only"
     }
   ],

@@ -9,14 +9,23 @@ export interface TextsOfRole {
   goal: string;
 }
 
+export interface StepOfGame {
+  title: string;
+  text: string;
+  example?: string;
+}
+
+export interface EndingOfGame {
+  when: string;
+  result: string;
+}
+
 export interface TextsOfGame {
   name: string;
   description: string;
   goal: string;
-  steps: string[];
-  allowed: string[];
-  forbidden: string[];
-  endings: string[];
+  steps: StepOfGame[];
+  endings: EndingOfGame[];
   options: Record<string, TextsOfOption>;
 }
 

@@ -1,30 +1,56 @@
 {
   "name": "The Odd Word",
-  "description": "Almost everyone has the same word. Eliminate the person whose word is slightly different!",
-  "goal": "Almost everyone has the same word: they are the Players. The others have almost the same word, or no word at all. Each lap, vote to eliminate someone.",
+  "description": "Almost everyone has the same word. Find the person who has another word!",
+  "goal": "Almost everyone has the same secret word. One person has a slightly different word. Find this person and send them out of the game.",
   "steps": [
-    "Everyone looks at their card in secret. You may have the Wrong word, and the phone does not tell you! If you have no word, your card tells you.",
-    "In turn, give a clue about your word out loud: one word or a short sentence. Example: for “Cat”, say “It sleeps a lot”.",
-    "Stay a little vague: those without the right word listen to you to pretend.",
-    "Everyone has spoken? Talk about it, then on 3, all point at someone. Tap the name with the most fingers: this person is eliminated, and the phone tells their role.",
-    "Start again with those who are left, until a side wins."
-  ],
-  "allowed": [
-    "Lying about your role, defending yourself and accusing during the talk.",
-    "Changing your plan if you understand that you have the Wrong word.",
-    "Making up a clue if you have no word."
-  ],
-  "forbidden": [
-    "Saying your word, a word of the same family or its translation.",
-    "Repeating a clue already given, by you or by someone else.",
-    "Showing your card.",
-    "Once eliminated: giving clues, voting, or helping anyone."
+    {
+      "title": "Look at your card",
+      "text": "Look at your word and do not show it. Careful: maybe you are the one with the different word. Your card does not tell you!",
+      "example": "Three people have the word “Cat”. One person has the word “Dog”."
+    },
+    {
+      "title": "Give a clue",
+      "text": "On your turn, say one word or a short sentence about your word. Do not say your word.",
+      "example": "Your word is “Cat”? Say “It sleeps a lot”."
+    },
+    {
+      "title": "Listen to the others",
+      "text": "Their clues do not fit your word? Then you are the one with the different word. Do not say so. Give clues that look like theirs."
+    },
+    {
+      "title": "Vote",
+      "text": "Wait until everyone has given a clue. Count to 3. On 3, everyone points at someone. Point at the person who has another word, in your opinion."
+    },
+    {
+      "title": "One person leaves the game",
+      "text": "Tap the name of the person with the most fingers. They leave the game: no more clues and no more votes. The phone shows their role."
+    },
+    {
+      "title": "Start again",
+      "text": "Those who are left give a new clue, then vote again."
+    },
+    {
+      "title": "Do you have no word?",
+      "text": "It can happen if you chose it in the options. Your card tells you. Make up a clue. If you leave the game, try to say the word of the Players: if it is right, you win."
+    }
   ],
   "endings": [
-    "All those without the right word are eliminated: all the Players win, even the eliminated ones.",
-    "Only one Player is left: all those without the right word win.",
-    "A person with No word is eliminated? They get one last chance: if they guess the word of the Players, they win alone and the game stops.",
-    "A tie in the vote: nobody leaves, and a new lap starts."
+    {
+      "when": "Everyone who had another word, or no word, has left.",
+      "result": "All the Players win, even those who left."
+    },
+    {
+      "when": "Only one Player is left.",
+      "result": "The Wrong word and the No word win."
+    },
+    {
+      "when": "A person with No word leaves, then says the right word.",
+      "result": "They win alone."
+    },
+    {
+      "when": "In the vote, two people are tied.",
+      "result": "Nobody leaves. Do a new lap."
+    }
   ],
   "options": {
     "countOfWrongWords": {
@@ -39,34 +65,34 @@
   "roles": {
     "player": {
       "name": "Player",
-      "knows": "Has the same word as almost everyone.",
-      "goal": "eliminate all those who do not have this word."
+      "knows": "Sees the same word as almost everyone.",
+      "goal": "Looks for who has another word."
     },
     "wrongWord": {
       "name": "Wrong word",
-      "knows": "Has almost the same word, but does not know it: their card does not say so.",
-      "goal": "understand it by listening to the clues, then stay until the end."
+      "knows": "Sees a slightly different word. Their card does not say so!",
+      "goal": "Listens to the clues to understand that their word is different. Then hides it."
     },
     "withoutWord": {
       "name": "No word",
-      "knows": "Has no word, and knows it.",
-      "goal": "pretend to have a word, and guess the one of the Players."
+      "knows": "Has no word. Their card says so.",
+      "goal": "Makes up clues and tries to guess the word of the Players."
     }
   },
-  "missionOfPlayer": "Give a clue about your word, without being too clear and without saying the word. Listen to the others: do they have the same word as you? If their clues do not fit yours, you may have the Wrong word: hide it. You win if your side wins.",
-  "missionWithoutWord": "Tell nobody that you have no word. Listen to the others and make up a clue that fits theirs. You win if only one Player is left. Eliminated? Guess their word to win alone.",
-  "taskOfTurn": "Give a clue out loud: one word or a short sentence, but never your word. No word? Make up a clue.",
-  "taskOfVote": "Who does not have the same word as the others? Talk about it, then on 3, point at someone (not yourself). Tap the name with the most fingers.",
+  "missionOfPlayer": "Give a clue about your word. Never say your word.\nThe clues of the others fit your word? Look for who has another word.\nTheir clues do not fit your word? You are the one with another word: hide it!",
+  "missionWithoutWord": "Tell nobody that you have no word.\nListen to the others. Make up a clue that looks like theirs.\nYou win if only one Player is left.\nYou leave the game? Guess their word to win.",
+  "taskOfTurn": "Say one word or a short sentence about your word.\nDo not say your word.\nYou have no word? Make up a clue.",
+  "taskOfVote": "Who does not have the same word as the others?\nCount to 3. On 3, everyone points at someone.\nTap the name of the person with the most fingers.",
   "labelOfLap": "Lap {lap}",
   "buttonToEliminate": "Eliminate {name}",
   "buttonToKeepEveryone": "Tie: nobody leaves",
   "titleOfRoleShown": "{name}: {role}",
   "labelOfPlayerOut": "Eliminated",
   "labelOfNext": "What comes next",
-  "lineWhenRoundGoesOn": "The round goes on: someone still does not have the right word!",
+  "lineWhenRoundGoesOn": "The game goes on: someone who does not have the right word is still here.",
   "buttonToGoOn": "Go on",
   "labelOfLastChance": "Last chance",
-  "lineOfLastChance": "{name}, say the word of the Players out loud. The others tell if it is right.",
+  "lineOfLastChance": "{name}, say what you think is the word of the Players. The others say if it is right.",
   "buttonWhenGuessIsWrong": "It is wrong",
   "buttonWhenGuessIsRight": "It is right",
   "titleWhenPlayersWin": "🏆 The Players win!",

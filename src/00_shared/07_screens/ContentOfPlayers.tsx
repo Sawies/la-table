@@ -1,4 +1,4 @@
-import type { Game } from '@/00_shared/01_types/game.ts';
+import { MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { nameOfPlayerByDefault, namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
@@ -9,14 +9,10 @@ import { TextField } from '@/00_shared/05_components/TextField.tsx';
 import pictureOfClose from '@/00_shared/05_components/assets/icons/close.svg';
 import pictureOfPlus from '@/00_shared/05_components/assets/icons/plus.svg';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { ButtonOfStart } from '@/00_shared/07_screens/ButtonOfStart.tsx';
+import { CardOfRegulars } from '@/00_shared/07_screens/CardOfRegulars.tsx';
 import './ContentOfPlayers.css';
 
-interface PropertiesOfContentOfPlayers {
-  game: Game;
-}
-
-export function ContentOfPlayers({ game }: PropertiesOfContentOfPlayers) {
+export function ContentOfPlayers() {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
   const renamePlayer = useStoreOfTable((store) => store.renamePlayer);
@@ -24,7 +20,7 @@ export function ContentOfPlayers({ game }: PropertiesOfContentOfPlayers) {
   const freeSeat = useStoreOfTable((store) => store.freeSeat);
   const texts = TEXTS_OF_TABLE[language];
   const filledNames = namesOfPlayersFilledIn(namesOfPlayers, texts.nameOfPlayerByDefault);
-  const canRemovePlayer = namesOfPlayers.length > game.minimumCountOfPlayers;
+  const canRemovePlayer = namesOfPlayers.length > MINIMUM_COUNT_OF_PLAYERS;
 
   return (
     <>
@@ -41,14 +37,14 @@ export function ContentOfPlayers({ game }: PropertiesOfContentOfPlayers) {
                 picture={pictureOfClose}
                 look="danger"
                 label={fillTemplate(texts.labelToRemovePlayer, { name: filledNames[position] })}
-                onPress={() => freeSeat(position, game.minimumCountOfPlayers)}
+                onPress={() => freeSeat(position)}
               />
             ) : null}
           </div>
         ))}
         <Button label={texts.buttonToAddPlayer} look="quiet" picture={pictureOfPlus} onPress={addPlayer} />
       </Card>
-      <ButtonOfStart game={game} />
+      <CardOfRegulars />
     </>
   );
 }

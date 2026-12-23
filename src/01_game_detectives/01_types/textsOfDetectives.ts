@@ -8,7 +8,6 @@ export interface TextsOfDetectives extends TextsOfGameOfRoles {
   missionOfImpostor: string;
   labelOfProgress: string;
   labelOfPicture: string;
-  labelOfHand: string;
   labelOfPicturesPlayed: string;
   buttonToPlayPicture: string;
   labelToChoosePicture: string;

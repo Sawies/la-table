@@ -10,6 +10,6 @@ export function sizeOfGroup(
 }
 
 export function startOfWindow(indexOfFocus: number, sizeOfWindow: number, countOfPanels: number): number {
-  const start = indexOfFocus - Math.floor((sizeOfWindow - 1) / 2);
+  const start = indexOfFocus - Math.floor(sizeOfWindow / 2);
   return Math.max(0, Math.min(countOfPanels - sizeOfWindow, start));
 }

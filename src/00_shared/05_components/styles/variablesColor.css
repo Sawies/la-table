@@ -10,6 +10,7 @@
   --border-color-layer-3: hsla(0, 0%, 95%, 0.13);
   --border-color-layer-4: hsla(0, 0%, 95%, 0.18);
 
+  --black: hsl(0, 0%, 0%);
   --white: hsl(0, 0%, 100%);
   --text-color: hsl(0, 0%, 100%);
   --muted-text-color: hsl(240, 2%, 56%);

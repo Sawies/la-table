@@ -2,7 +2,6 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
-import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
@@ -58,8 +57,6 @@ export function roundOfWink(
     rolesInPlay: rolesInPlayOfWink(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     turns: [],
-    secondsOfTurn: WITHOUT_TIME,
-    hasZoneOfGame: false,
     namesSeenAfter: namesSeen,
   };
 }

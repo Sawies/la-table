@@ -1,0 +1,9 @@
+.picture-of-drawing {
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--border-color-layer-2);
+  border-radius: var(--radius-block);
+  background: var(--black);
+}

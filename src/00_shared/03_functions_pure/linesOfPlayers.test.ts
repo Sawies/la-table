@@ -13,13 +13,10 @@ const ROUND: Round = {
   rolesInPlay: [],
   orderOfPlayers: [1, 0],
   turns: [],
-  secondsOfTurn: 0,
-  hasZoneOfGame: false,
   namesSeenAfter: [],
 };
 
-test('the players come in their order, with their true role only once it is shown', () => {
+test('the players come in their order, with their true role', () => {
   const texts = TEXTS_OF_TABLE.english;
-  expect(linesOfPlayers(ROUND, ['Ann', 'Bob'], false, texts)).toEqual(['Bob', 'Ann']);
-  expect(linesOfPlayers(ROUND, ['Ann', 'Bob'], true, texts)).toEqual(['Bob: No word', 'Ann: Wrong word, “Dog”']);
+  expect(linesOfPlayers(ROUND, ['Ann', 'Bob'], texts)).toEqual(['Bob: No word', 'Ann: Wrong word, “Dog”']);
 });

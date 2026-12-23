@@ -7,6 +7,7 @@ import {
   snappedStartOfWindow,
   spanOfPill,
 } from '@/00_shared/03_functions_pure/geometryOfNavigation.ts';
+import { startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
 import { bounceItem } from '@/00_shared/04_functions_external/bounceOfItem.ts';
 import { startFollowingRail } from '@/00_shared/04_functions_external/followerOfRail.ts';
 import {
@@ -145,7 +146,7 @@ export function startIndicatorOfNavigation(options: OptionsOfIndicator): Indicat
     const size = currentSizeOfGroup();
     const validIndex = layout.items[index] === undefined ? 0 : index;
     if (layout.items[validIndex] === undefined) return;
-    const start = snappedStartOfWindow(validIndex, size, layout.items.length);
+    const start = startOfWindow(validIndex, size, layout.items.length);
     const hasMoved = start !== state.startOfRestWindow || size !== state.sizeOfRestGroup;
     state.position = start;
     indicator.style.transition = '';
@@ -165,7 +166,7 @@ export function startIndicatorOfNavigation(options: OptionsOfIndicator): Indicat
     const layout = measure();
     const total = layout.items.length;
     const size = currentSizeOfGroup();
-    const start = snappedStartOfWindow(clamp(getIndexOfPanel(), 0, total - 1), size, total);
+    const start = startOfWindow(clamp(getIndexOfPanel(), 0, total - 1), size, total);
     indicator.style.transition = 'none';
     indicator.classList.remove('nav-bar__indicator--land');
     state.position = start;

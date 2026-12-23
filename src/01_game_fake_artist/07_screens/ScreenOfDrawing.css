@@ -1,0 +1,37 @@
+.screen-of-drawing {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-settings);
+  background: var(--black);
+}
+
+.screen-of-drawing__help {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--space-16));
+  right: var(--space-64);
+  left: var(--space-64);
+  text-align: center;
+  white-space: pre-line;
+  color: var(--muted-text-color);
+  pointer-events: none;
+}
+
+.screen-of-drawing__finish {
+  position: absolute;
+  top: calc(var(--safe-top) + var(--space-8));
+  right: calc(var(--safe-right) + var(--space-8));
+}
+
+.screen-of-drawing__palette {
+  position: absolute;
+  right: var(--space-8);
+  bottom: calc(var(--safe-bottom) + var(--space-12));
+  left: var(--space-8);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.screen-of-drawing__palette > * {
+  pointer-events: auto;
+}

@@ -9,7 +9,5 @@ export interface Round {
   rolesInPlay: RoleInPlay[];
   orderOfPlayers: number[];
   turns: TurnOfPlayer[];
-  secondsOfTurn: number;
-  hasZoneOfGame: boolean;
   namesSeenAfter: string[];
 }

@@ -1,29 +1,48 @@
 {
   "name": "Vise l'Idée",
-  "description": "Un seul indice pour faire viser juste toute la table. Êtes-vous vraiment sur la même longueur d'onde ?",
-  "goal": "Une seule personne sait où se cache la cible sur une ligne. Avec un seul indice, elle doit guider toute la table jusqu'au bon endroit. Vous jouez tous ensemble, dans la même équipe.",
+  "description": "Une personne donne un indice. Les autres trouvent où est la cible cachée. Vous jouez tous ensemble !",
+  "goal": "Une cible est cachée sur une ligne. Une seule personne sait où elle est. Elle donne un indice, et les autres trouvent l'endroit.",
   "steps": [
-    "Une personne prend le téléphone, sans le montrer. Elle voit une ligne entre deux contraires, par exemple « Froid » à gauche et « Chaud » à droite, et une cible quelque part dessus.",
-    "Elle dit à voix haute un seul indice, qui se place au même endroit que la cible. Exemple : la cible est presque tout à droite, vers « Chaud » ? Elle dit « Un volcan ».",
-    "Elle touche « Cacher la cible », puis pose le téléphone au milieu de la table.",
-    "Les autres discutent et font glisser l'aiguille là où ils pensent que se cache la cible.",
-    "Quand ils sont d'accord, ils découvrent la cible et le téléphone compte les points. Le téléphone passe ensuite à la personne suivante."
-  ],
-  "allowed": [
-    "Donner comme indice un objet, une personne, un film, un souvenir : ce que vous voulez.",
-    "Demander une autre ligne si aucune idée ne vient.",
-    "Pour ceux qui devinent : discuter autant qu'ils veulent, à voix haute."
-  ],
-  "forbidden": [
-    "Donner plusieurs indices, ou expliquer le vôtre avant la fin.",
-    "Dire un chiffre ou un endroit, comme « au milieu » ou « presque à droite ».",
-    "Utiliser les mots écrits au bout de la ligne.",
-    "Une fois l'indice donné : parler, faire des gestes ou des grimaces."
+    {
+      "title": "Regarde la cible en secret",
+      "text": "Prends le téléphone et ne le montre pas. Tu vois une ligne. Au bout à gauche et au bout à droite, il y a deux mots contraires. La cible est quelque part sur la ligne.",
+      "example": "À gauche : « Froid ». À droite : « Chaud ». La cible est tout près de « Chaud »."
+    },
+    {
+      "title": "Donne un indice",
+      "text": "Dis une seule chose à voix haute. Cette chose doit aller au même endroit que la cible. Ne dis pas de chiffre.",
+      "example": "La cible est tout près de « Chaud » ? Dis « Un volcan ». Elle est au milieu ? Dis « Un bain tiède »."
+    },
+    {
+      "title": "Cache la cible",
+      "text": "Touche « Cacher la cible ». Pose le téléphone au milieu de la table. Maintenant, tu ne parles plus."
+    },
+    {
+      "title": "Les autres cherchent",
+      "text": "Ils parlent ensemble. Ils font glisser l'aiguille à l'endroit où la cible est cachée, à leur avis."
+    },
+    {
+      "title": "Regardez la cible",
+      "text": "Touchez « Découvrir la cible ». Le téléphone compte les points. Ensuite, c'est à la personne suivante."
+    }
   ],
   "endings": [
-    "Plus l'aiguille est près du centre de la cible, plus vous marquez : 4, 3, 2 ou 0 points.",
-    "Tous les points vont à la table : vous gagnez ou perdez ensemble. À la fin, le téléphone vous donne son verdict.",
-    "Il montre aussi qui a donné les meilleurs indices."
+    {
+      "when": "L'aiguille est au milieu de la cible.",
+      "result": "Vous gagnez 4 points."
+    },
+    {
+      "when": "L'aiguille est sur la cible, mais pas au milieu.",
+      "result": "Vous gagnez 3 ou 2 points."
+    },
+    {
+      "when": "L'aiguille est à côté de la cible.",
+      "result": "Vous gagnez 0 point."
+    },
+    {
+      "when": "Tout le monde a donné ses indices.",
+      "result": "Le téléphone montre vos points. Vous avez tous le même score, car vous jouez ensemble."
+    }
   ],
   "options": {
     "countOfLaps": {
@@ -38,14 +57,14 @@
   "labelOfTurn": "Indice {position} / {count}",
   "hintOfPass": "Tu vas voir la cible. Personne d'autre ne doit regarder !",
   "buttonToSeeTarget": "Voir la cible",
-  "titleOfTarget": "Fais viser le 4",
+  "titleOfTarget": "Voici la cible",
   "subtitleOfTarget": "Toi seul vois la cible",
-  "lineOfClue": "Dis à voix haute une chose qui se place pile sur le 4, entre « {left} » et « {right} ». Un seul indice, sans chiffre !",
+  "lineOfClue": "Dis une seule chose à voix haute.\nElle doit aller au même endroit que le 4, entre « {left} » et « {right} ».\nNe dis pas de chiffre.",
   "buttonToChangeScale": "Autre ligne",
   "buttonToHideTarget": "Cacher la cible",
   "titleOfGuess": "Où est la cible ?",
   "subtitleOfGuess": "{name} ne dit plus rien !",
-  "lineOfGuess": "Posez le téléphone au milieu. Discutez de l'indice, puis faites glisser l'aiguille.",
+  "lineOfGuess": "Posez le téléphone au milieu.\nParlez de l'indice.\nFaites glisser l'aiguille là où la cible est cachée, à votre avis.",
   "labelOfNeedle": "Aiguille entre « {left} » et « {right} »",
   "buttonToReveal": "Découvrir la cible",
   "titlesOfPoints": {

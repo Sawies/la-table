@@ -1,47 +1,71 @@
 {
   "name": "The Whisperer",
-  "description": "Find the secret word by asking questions. But one Insider already knows it!",
-  "goal": "First, find the secret word all together, by asking the Game master questions. Then, find the Insider: the person who already knew the word and was helping you in secret.",
+  "description": "Find a secret word by asking questions. Careful: someone knows it already!",
+  "goal": "Find two things. First, the secret word. Then, the Insider: the person who already knew the word and hid it.",
   "steps": [
-    "Everyone looks at their role in secret. The Game master and the Insider see the secret word, the Players do not.",
-    "The Game master tells everyone who they are. The Insider says nothing.",
-    "Ask the Game master your questions, in any order and with no limit. Example: “Can you eat it?” They only answer: yes, no or I do not know.",
-    "You think you have it? Say the word. If it is right, the questions are over.",
-    "Talk about it: who already knew the word? On 3, all point at someone.",
-    "Tap “Reveal the roles to all” to see who was who."
-  ],
-  "allowed": [
-    "Asking as many questions as you like, and trying as many words as you like.",
-    "For the Insider: asking helpful questions, lying, and even saying the word themselves. But it is risky!",
-    "For the Game master: talking and voting like everyone else at the end."
-  ],
-  "forbidden": [
-    "Asking a question that cannot be answered by yes or no, like “What color is it?”.",
-    "For the Game master: lying, or helping with a hint, a gesture or a face.",
-    "Showing your card, or saying that you already know the word.",
-    "Voting for the Game master or for yourself."
+    {
+      "title": "Look at your card",
+      "text": "The phone goes from hand to hand. Look at your card and do not show it. It says if you are the Game master, the Insider or a Player."
+    },
+    {
+      "title": "The Game master speaks up",
+      "text": "They tell everyone: “It is me.” They know the secret word. The Insider knows the word too, but tells nobody."
+    },
+    {
+      "title": "Ask questions",
+      "text": "Everyone asks the Game master questions. They only answer “yes”, “no” or “I do not know”.",
+      "example": "“Is it an animal?” “Yes.” “Can it fly?” “No.”"
+    },
+    {
+      "title": "Find the word",
+      "text": "You think you know? Say the word out loud. It is wrong: ask more questions. It is right: the questions are over."
+    },
+    {
+      "title": "Look for the Insider",
+      "text": "Talk together. The Insider knew the word from the start. Maybe their questions were too good."
+    },
+    {
+      "title": "Vote",
+      "text": "Count to 3. On 3, everyone points at someone. Point at the person you think is the Insider."
+    },
+    {
+      "title": "See the truth",
+      "text": "Tap “Reveal the roles to all”. The phone shows the card of each player."
+    }
   ],
   "endings": [
-    "You give up without finding the word: everyone loses, even the Insider.",
-    "The word is found, and the person with the most fingers pointed at them is the Insider: all the others win.",
-    "The word is found, but that person is not the Insider, or there is a tie: the Insider wins.",
-    "With 🎲, there may be no Insider at all. So you can also vote “nobody”."
+    {
+      "when": "Nobody finds the word.",
+      "result": "Everyone loses."
+    },
+    {
+      "when": "The word is found. The person with the most fingers is the Insider.",
+      "result": "The Insider loses. All the others win."
+    },
+    {
+      "when": "The word is found. The person with the most fingers is not the Insider, or two people are tied.",
+      "result": "The Insider wins."
+    },
+    {
+      "when": "The word is found. There was no Insider, and you pointed at nobody.",
+      "result": "Everyone wins."
+    }
   ],
   "roles": {
     "master": {
       "name": "Game master",
-      "knows": "Knows the word. Everyone knows who it is.",
-      "goal": "answer the questions, without lying, so that the word is found."
+      "knows": "Sees the secret word. Everyone knows who it is.",
+      "goal": "Answers the questions. Never lies."
     },
     "insider": {
       "name": "Insider",
-      "knows": "Knows the word, but nobody knows who it is.",
-      "goal": "help to find the word without being caught."
+      "knows": "Sees the secret word. Nobody knows who it is.",
+      "goal": "Helps the others find the word, without being noticed."
     },
     "player": {
       "name": "Player",
-      "knows": "Does not know the word.",
-      "goal": "find the word, then the Insider if there is one."
+      "knows": "Does not see the word.",
+      "goal": "Asks questions to find the word. Then looks for the Insider."
     }
   },
   "options": {
@@ -50,11 +74,11 @@
       "values": ["0", "1", "2", "🎲 0 to 2"]
     }
   },
-  "missionOfMaster": "Tell everyone you are the Game master. Answer the questions only with: yes, no or I do not know. Do not lie and do not help. You win with the Players.",
-  "missionOfInsider": "Tell nobody that you know the word. Ask questions that help the others find it. You win if the word is found and nobody catches you.",
-  "missionOfPlayer": "Ask the Game master questions that can be answered by yes or no, to find the word. Then look for the Insider: they already knew the word. You win if you all find both.",
-  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word. You win if you all find the word.",
-  "taskOfTurn": "The Game master shows up. Ask them your questions, in any order and with no limit, to find the word. They only answer: yes, no or I do not know.",
-  "taskOfVote": "Word found? Talk about it, then on 3, all point at the person who already knew the word: the Insider. If you give up without finding the word, everyone loses.",
-  "taskOfVoteWithoutInsider": "Word found? You all win together! If you give up without finding the word, everyone loses."
+  "missionOfMaster": "Tell everyone: “I am the Game master.”\nOnly answer “yes”, “no” or “I do not know”.\nDo not lie. Do not say the word.",
+  "missionOfInsider": "Tell nobody that you know the word.\nAsk questions that help the others find it.\nYou win if the word is found and you do not get the most fingers in the vote.",
+  "missionOfPlayer": "Ask the Game master questions to find the word.\nThen look for the Insider: they already knew the word.\nYou win if you all find the word and the Insider.",
+  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word.\nYou win if you all find the word.",
+  "taskOfTurn": "The Game master says: “It is me.”\nThe others ask them questions to find the word.\nThey only answer “yes”, “no” or “I do not know”.",
+  "taskOfVote": "The word is found? Now look for the Insider: the person who already knew the word.\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
+  "taskOfVoteWithoutInsider": "The word is found? You all win.\nYou cannot find it and you stop? You all lose."
 }

@@ -24,7 +24,7 @@ export function ScreenOfWinners({ round, names, title, labelOfWinners }: Propert
     <>
       <Panel title={title} subtitle={labelOfWinners}>
         <Card title={texts.labelOfRolesRevealed}>
-          <ListNumbered lines={linesOfPlayers(round, names, true, texts)} />
+          <ListNumbered lines={linesOfPlayers(round, names, texts)} />
         </Card>
       </Panel>
       <BarAfterWait key="finished">

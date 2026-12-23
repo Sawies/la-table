@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { COUNT_AT_RANDOM, WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
@@ -74,8 +74,7 @@ test('Insider: a count at random never tells that there is no insider', () => {
   expect(round.taskOfVote).toBe(TEXTS_OF_INSIDER.english.taskOfVote);
 });
 
-test('Insider: no turns and no time, the table plays as it likes', () => {
+test('Insider: no turns are imposed, the table plays as it likes', () => {
   const round = roundOfInsider(4, 'english', OPTIONS, [], () => 0);
   expect(round.turns).toEqual([]);
-  expect(round.secondsOfTurn).toBe(WITHOUT_TIME);
 });

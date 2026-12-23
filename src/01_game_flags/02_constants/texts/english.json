@@ -1,27 +1,42 @@
 {
   "name": "Lightning Flags",
-  "description": "Be the first to name the country. The phone stays in the middle of the table.",
-  "goal": "A flag shows up. Be the first person to say the name of the country.",
+  "description": "A flag shows up. Say the name of the country before the others!",
+  "goal": "A flag shows up. The first person who says the name of the country wins points.",
   "steps": [
-    "Put the phone in the middle of the table: everyone must see the flag.",
-    "You know it? Say the name of the country out loud right away. There are no turns: everybody plays at once.",
-    "Tap the name of the first person who said the right country: they win the points. A mistake? Tap again to correct it.",
-    "Nobody knows? Tap “+ 1 letter”: a letter of the name appears, and the flag is worth fewer points. With the timer, the letters come on their own.",
-    "Still nothing? Tap “Answer”, then go to the next flag."
-  ],
-  "allowed": [
-    "Trying several countries, as many times as you like.",
-    "Giving the points to several people if they answered at the same time.",
-    "Accepting another common name of the same country, like “Holland” for “Netherlands”."
-  ],
-  "forbidden": [
-    "Looking up the answer on another phone.",
-    "Counting an answer given after the full name is shown.",
-    "Asking for a letter while someone still wants to think: agree on it together."
+    {
+      "title": "Put the phone in the middle",
+      "text": "Everyone must see the screen well."
+    },
+    {
+      "title": "Say the name of the country",
+      "text": "You know the flag? Say the country out loud, right away. Everyone plays at the same time."
+    },
+    {
+      "title": "Tap the right name",
+      "text": "Tap the name of the first person who said the right country. They win the points. You tapped the wrong name? Tap it again to remove it."
+    },
+    {
+      "title": "Nobody knows?",
+      "text": "Tap “+ 1 letter”. A letter of the name shows up. But the flag gives fewer points."
+    },
+    {
+      "title": "Still nobody?",
+      "text": "Tap “Answer” to see the country. Then tap “Next flag”."
+    }
   ],
   "endings": [
-    "A flag is worth 1 to 3 points. The fewer letters shown, the more it is worth. An option can make the last flag count double or triple.",
-    "After the last flag, the person with the most points wins."
+    {
+      "when": "You find it without any letter.",
+      "result": "You win 3 points."
+    },
+    {
+      "when": "You find it with some letters.",
+      "result": "You win fewer points: 3, 2 or 1."
+    },
+    {
+      "when": "All the flags are done.",
+      "result": "The person with the most points wins."
+    }
   ],
   "options": {
     "countOfFlags": {

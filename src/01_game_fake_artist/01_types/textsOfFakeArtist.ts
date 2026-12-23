@@ -6,10 +6,9 @@ export interface TextsOfFakeArtist extends TextsOfGameOfRoles {
   roles: Record<IdOfRoleOfFakeArtist, TextsOfRole>;
   missionOfImpostor: string;
   missionOfPlayer: string;
-  lineOfTheme: string;
   labelOfSheet: string;
-  labelOfColor: string;
   labelOfPalette: string;
-  buttonToUndoStroke: string;
-  buttonToEraseTurn: string;
+  titleToFinish: string;
+  buttonToFinish: string;
+  buttonToKeepDrawing: string;
 }

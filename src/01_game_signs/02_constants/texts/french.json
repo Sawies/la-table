@@ -1,32 +1,47 @@
 {
   "name": "Le Kem's des Gestes",
-  "description": "Des duos ont le même geste secret. Retrouvez votre Complice sans vous faire griller !",
-  "goal": "Deux personnes ont le même geste secret : elles sont Complices, mais ne savent pas avec qui. Les Complices doivent se retrouver, et les autres doivent les démasquer avant. Il peut y avoir plusieurs duos.",
+  "description": "Deux personnes ont le même geste secret. Retrouve ton Complice avant que les autres vous voient !",
+  "goal": "Il y a un ou plusieurs duos. Un duo, c'est deux Complices : ils ont le même geste secret. Les deux Complices doivent se retrouver. Les autres essaient de les trouver avant.",
   "steps": [
-    "Chacun regarde son geste en cachette sur le téléphone.",
-    "Posez le téléphone au milieu. Parlez tous ensemble du sujet affiché, comme d'habitude.",
-    "Pendant la discussion, faites votre geste de temps en temps, l'air de rien, et regardez celui des autres.",
-    "Vous pensez avoir repéré deux personnes qui font le même geste ? Dites « Stop ! ». Tout le monde s'arrête de parler.",
-    "Touchez le bouton, votre prénom, puis les deux personnes. Si c'est votre duo, vous êtes l'une des deux.",
-    "Le téléphone dit si c'est un vrai duo, puis la discussion reprend avec ceux qui restent."
-  ],
-  "allowed": [
-    "Faire votre geste quand vous voulez, autant de fois que vous voulez.",
-    "Faire le geste d'un autre pour semer le doute.",
-    "Dire « Stop ! » que vous soyez Complice ou non.",
-    "Mentir sur ce que vous avez vu."
-  ],
-  "forbidden": [
-    "Dire ou décrire votre geste, ou montrer votre carte.",
-    "Cacher votre geste, par exemple sous la table : on doit pouvoir le voir.",
-    "Ne jamais faire votre geste, si vous en avez un.",
-    "Dire « Stop ! » encore une fois après vous être trompé."
+    {
+      "title": "Regarde ta carte",
+      "text": "Regarde ta carte sans la montrer. Elle dit quel geste tu dois faire, et si quelqu'un a le même geste que toi.",
+      "example": "« Se gratter le nez »."
+    },
+    {
+      "title": "Parlez ensemble",
+      "text": "Posez le téléphone au milieu. Un sujet est écrit dessus. Parlez tous ensemble de ce sujet."
+    },
+    {
+      "title": "Fais ton geste",
+      "text": "Pendant que tu parles, fais ton geste de temps en temps. Les autres doivent pouvoir le voir. Ne dis pas que c'est ton geste."
+    },
+    {
+      "title": "Regarde les autres",
+      "text": "Cherche deux personnes qui font le même geste. Quelqu'un fait le même geste que toi ? C'est peut-être ton Complice."
+    },
+    {
+      "title": "Dis « Stop ! »",
+      "text": "Tu as trouvé un duo ? Dis « Stop ! ». Touche « Stop ! Un duo ! », puis ton prénom, puis les deux Complices. Si tu fais partie du duo, touche aussi ton prénom."
+    },
+    {
+      "title": "Le téléphone répond",
+      "text": "C'est juste : ces deux Complices sont trouvés. C'est faux : tu continues à parler, mais tu ne peux plus dire « Stop ! »."
+    }
   ],
   "endings": [
-    "Vous trouvez votre Complice : vous gagnez tous les deux.",
-    "Vous démasquez le duo des autres : vous gagnez, et ce duo a perdu.",
-    "Vous vous trompez : vous restez dans la discussion, mais vous ne pouvez plus dire « Stop ! ».",
-    "La manche s'arrête quand tous les duos sont trouvés, quand plus personne ne peut dire « Stop ! », ou quand il ne reste que deux personnes."
+    {
+      "when": "Tu trouves ton Complice.",
+      "result": "Vous gagnez tous les deux."
+    },
+    {
+      "when": "Tu trouves deux autres Complices.",
+      "result": "Tu gagnes. Ces deux Complices perdent."
+    },
+    {
+      "when": "Tous les Complices sont trouvés, il ne reste que deux personnes, ou plus personne ne peut dire « Stop ! ».",
+      "result": "La manche est finie."
+    }
   ],
   "options": {
     "countOfDuos": {
@@ -41,26 +56,26 @@
   "roles": {
     "partner": {
       "name": "Complice",
-      "knows": "A le même geste qu'une autre personne, mais ne sait pas qui.",
-      "goal": "trouver son Complice avant que les autres les démasquent."
+      "knows": "Il a le même geste qu'une autre personne. Il ne sait pas qui.",
+      "goal": "Il fait son geste et cherche qui fait le même."
     },
     "decoy": {
       "name": "Joueur",
-      "knows": "A un geste que personne d'autre n'a, et le sait.",
-      "goal": "faire son geste pour tromper tout le monde, et démasquer les vrais duos."
+      "knows": "Il a un geste que personne d'autre n'a.",
+      "goal": "Il fait son geste pour tromper les autres. Il cherche les Complices."
     },
     "withoutGesture": {
       "name": "Joueur",
-      "knows": "N'a pas de geste, et le sait.",
-      "goal": "observer, et démasquer les duos."
+      "knows": "Il n'a pas de geste.",
+      "goal": "Il regarde les autres et cherche les Complices."
     }
   },
   "labelOfGesture": "Ton geste",
   "withoutGesture": "Aucun",
-  "missionOfPartner": "Quelqu'un a le même geste que toi. Fais-le de temps en temps en parlant, et cherche qui le fait aussi. Tu as trouvé ? Dis « Stop ! ». Tu gagnes si tu trouves ton Complice, ou si tu démasques un autre duo.",
-  "missionOfDecoy": "Personne d'autre n'a ce geste. Fais-le quand même de temps en temps, pour tromper les autres. Cherche les deux personnes qui font le même geste, puis dis « Stop ! ». Tu gagnes si tu démasques un duo.",
-  "missionWithoutGesture": "Tu n'as pas de geste. Regarde bien les autres et cherche les deux personnes qui font le même. Tu as trouvé ? Dis « Stop ! ». Tu gagnes si tu démasques un duo.",
-  "taskOfTurn": "Parlez tous ensemble et faites votre geste de temps en temps. Vous voyez deux personnes faire le même ? Dites « Stop ! » et touchez le bouton.",
+  "missionOfPartner": "Quelqu'un a le même geste que toi.\nFais ton geste de temps en temps. Cherche qui fait le même.\nTu as trouvé ? Dis « Stop ! ».\nTu gagnes si tu trouves ton Complice, ou deux autres Complices.",
+  "missionOfDecoy": "Personne d'autre n'a ton geste.\nFais-le de temps en temps pour tromper les autres.\nCherche deux personnes qui font le même geste. Tu as trouvé ? Dis « Stop ! ».\nTu gagnes si tu trouves deux Complices.",
+  "missionWithoutGesture": "Tu n'as pas de geste.\nCherche deux personnes qui font le même geste.\nTu as trouvé ? Dis « Stop ! ».\nTu gagnes si tu trouves deux Complices.",
+  "taskOfTurn": "Parlez tous ensemble du sujet.\nFais ton geste de temps en temps.\nTu vois deux personnes faire le même geste ? Dis « Stop ! » et touche le bouton.",
   "taskOfVote": "Montrez les deux personnes qui ont le même geste.",
   "titleOfTalk": "Parlez et observez",
   "labelOfDuosLeft": "Duos à trouver : {count}",

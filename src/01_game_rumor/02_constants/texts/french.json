@@ -1,29 +1,43 @@
 {
   "name": "La Folle Rumeur",
-  "description": "Chacun ajoute en secret un morceau de ragot absurde sur quelqu'un. À cette personne de trouver qui a dit quoi !",
-  "goal": "Vous inventez ensemble une rumeur ridicule sur une personne : la star. Chacun en choisit un morceau en secret. La star doit deviner qui a choisi quoi.",
+  "description": "Inventez une histoire drôle et fausse sur quelqu'un. Cette personne doit trouver qui a écrit quoi !",
+  "goal": "Vous inventez une histoire drôle et fausse sur une personne : la star. Chacun choisit un morceau de l'histoire en secret. La star doit trouver qui a choisi chaque morceau.",
   "steps": [
-    "Le téléphone annonce la star du tour. Elle ne touche pas au téléphone pour l'instant.",
-    "Les autres se passent le téléphone. Chacun choisit en secret un morceau de l'histoire, puis cache l'écran. Personne ne voit les morceaux des autres.",
-    "La star prend le téléphone et lit toute la rumeur à voix haute, comme à la télévision.",
-    "Les morceaux reviennent un par un. Pour chacun, la star touche le prénom de la personne qui, d'après elle, l'a choisi.",
-    "Le téléphone dit la vérité et compte les points. Puis quelqu'un d'autre devient la star."
-  ],
-  "allowed": [
-    "Pour la star : poser des questions, et prendre son temps avant de répondre.",
-    "Pour les autres : mentir, accuser un innocent, ou faire semblant de rire.",
-    "Choisir un morceau qui ressemble au style de quelqu'un d'autre."
-  ],
-  "forbidden": [
-    "Dire ou montrer le morceau que vous avez choisi avant la vérité.",
-    "Pour la star : regarder l'écran pendant que les autres choisissent.",
-    "Se moquer pour blesser : la rumeur est fausse, et doit faire rire la star aussi."
+    {
+      "title": "Le téléphone choisit la star",
+      "text": "Son prénom est écrit en haut de l'écran. L'histoire parle d'elle. La star ne regarde pas l'écran."
+    },
+    {
+      "title": "Choisis un morceau de l'histoire",
+      "text": "Les autres se passent le téléphone. À ton tour, touche un morceau, puis cache l'écran. Ne dis pas ce que tu as choisi."
+    },
+    {
+      "title": "La star lit l'histoire",
+      "text": "Elle prend le téléphone. Elle lit toute l'histoire à voix haute."
+    },
+    {
+      "title": "La star cherche",
+      "text": "Les morceaux s'affichent un par un. À chaque fois, la star touche le prénom de la personne qui a choisi ce morceau, à son avis. Les autres ont le droit de mentir.",
+      "example": "« Un canard dans la baignoire ? Ça, c'est toi, Léo ! » « Non, pas du tout ! »"
+    },
+    {
+      "title": "Regardez la vérité",
+      "text": "Le téléphone montre qui a choisi quoi. Ensuite, une autre personne devient la star."
+    }
   ],
   "endings": [
-    "La star trouve qui a choisi un morceau : elle gagne 1 point.",
-    "La star se trompe sur votre morceau : vous gagnez 1 point.",
-    "Quand tout le monde a été la star, la personne qui a le plus de points gagne.",
-    "À plus de 9 joueurs, quelques personnes n'écrivent pas à chaque tour : le téléphone les choisit au hasard."
+    {
+      "when": "La star trouve qui a choisi un morceau.",
+      "result": "La star gagne 1 point."
+    },
+    {
+      "when": "La star se trompe.",
+      "result": "La personne qui a choisi ce morceau gagne 1 point."
+    },
+    {
+      "when": "Tout le monde a été la star.",
+      "result": "La personne qui a le plus de points gagne."
+    }
   ],
   "options": {
     "countOfLaps": {
@@ -58,7 +72,7 @@
   "titleOfRumor": "📰 Flash info !",
   "subtitleOfRumor": "{name}, lis à voix haute",
   "labelOfNext": "Et après ?",
-  "lineOfNext": "Regarde bien les autres : qui rigole trop ? Tu vas devoir dire qui a choisi chaque morceau.",
+  "lineOfNext": "Regarde bien les autres : qui rigole le plus ?\nMaintenant, tu dois dire qui a choisi chaque morceau.",
   "buttonToAccuse": "Trouver les coupables",
   "titleOfAccusation": "Qui a choisi ça ?",
   "subtitleOfAccusation": "Morceau {position} / {count}",
