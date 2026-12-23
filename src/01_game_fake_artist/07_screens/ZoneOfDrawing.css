@@ -25,7 +25,12 @@
 }
 
 .zone-of-drawing__place .sheet-of-drawing {
-  width: min(100%, (100dvh - 340px) * 0.75);
   width: min(100cqw, 75cqh);
   touch-action: none;
+}
+
+@supports not (width: 1cqw) {
+  .zone-of-drawing__place .sheet-of-drawing {
+    width: min(100%, (100dvh - 340px) * 0.75);
+  }
 }
