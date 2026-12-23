@@ -1,27 +1,11 @@
 [
   {
-    "word": "Cat",
-    "otherWord": "Dog"
-  },
-  {
     "word": "Coffee",
     "otherWord": "Tea"
   },
   {
-    "word": "Beach",
-    "otherWord": "Swimming pool"
-  },
-  {
-    "word": "Pizza",
-    "otherWord": "Pie"
-  },
-  {
     "word": "Pancake",
     "otherWord": "Waffle"
-  },
-  {
-    "word": "Plane",
-    "otherWord": "Helicopter"
   },
   {
     "word": "Motorbike",
@@ -30,10 +14,6 @@
   {
     "word": "Train",
     "otherWord": "Subway"
-  },
-  {
-    "word": "King",
-    "otherWord": "President"
   },
   {
     "word": "Pirate",
@@ -72,10 +52,6 @@
     "otherWord": "Sled"
   },
   {
-    "word": "Mountain",
-    "otherWord": "Hill"
-  },
-  {
     "word": "Lake",
     "otherWord": "River"
   },
@@ -110,10 +86,6 @@
   {
     "word": "Wedding",
     "otherWord": "Engagement"
-  },
-  {
-    "word": "Gift",
-    "otherWord": "Surprise"
   },
   {
     "word": "Bed",
@@ -204,10 +176,6 @@
     "otherWord": "Library"
   },
   {
-    "word": "School",
-    "otherWord": "Office"
-  },
-  {
     "word": "Doctor",
     "otherWord": "Dentist"
   },
@@ -278,5 +246,1921 @@
   {
     "word": "Chicken",
     "otherWord": "Duck"
+  },
+  {
+    "word": "Burger",
+    "otherWord": "Sandwich"
+  },
+  {
+    "word": "Bagel",
+    "otherWord": "Donut"
+  },
+  {
+    "word": "Cupcake",
+    "otherWord": "Muffin"
+  },
+  {
+    "word": "Brownie",
+    "otherWord": "Fudge"
+  },
+  {
+    "word": "Cookie",
+    "otherWord": "Cracker"
+  },
+  {
+    "word": "Peanut butter",
+    "otherWord": "Hummus"
+  },
+  {
+    "word": "Ketchup",
+    "otherWord": "Hot sauce"
+  },
+  {
+    "word": "Mayonnaise",
+    "otherWord": "Mustard"
+  },
+  {
+    "word": "Taco",
+    "otherWord": "Burrito"
+  },
+  {
+    "word": "Sushi",
+    "otherWord": "Oysters"
+  },
+  {
+    "word": "Lasagna",
+    "otherWord": "Mac and cheese"
+  },
+  {
+    "word": "Noodles",
+    "otherWord": "Spaghetti"
+  },
+  {
+    "word": "Soup",
+    "otherWord": "Stew"
+  },
+  {
+    "word": "Mashed potatoes",
+    "otherWord": "Porridge"
+  },
+  {
+    "word": "Bacon",
+    "otherWord": "Sausage"
+  },
+  {
+    "word": "Turkey",
+    "otherWord": "Chicken"
+  },
+  {
+    "word": "Omelette",
+    "otherWord": "Scrambled eggs"
+  },
+  {
+    "word": "Popcorn",
+    "otherWord": "Cotton candy"
+  },
+  {
+    "word": "Marshmallow",
+    "otherWord": "Meringue"
+  },
+  {
+    "word": "Milkshake",
+    "otherWord": "Smoothie"
+  },
+  {
+    "word": "Lemonade",
+    "otherWord": "Iced tea"
+  },
+  {
+    "word": "Champagne",
+    "otherWord": "Cider"
+  },
+  {
+    "word": "Whisky",
+    "otherWord": "Rum"
+  },
+  {
+    "word": "Hot chocolate",
+    "otherWord": "Latte"
+  },
+  {
+    "word": "Energy drink",
+    "otherWord": "Cough syrup"
+  },
+  {
+    "word": "Chewing gum",
+    "otherWord": "Mints"
+  },
+  {
+    "word": "Onion",
+    "otherWord": "Garlic"
+  },
+  {
+    "word": "Cucumber",
+    "otherWord": "Zucchini"
+  },
+  {
+    "word": "Broccoli",
+    "otherWord": "Cauliflower"
+  },
+  {
+    "word": "Avocado",
+    "otherWord": "Mango"
+  },
+  {
+    "word": "Melon",
+    "otherWord": "Pumpkin"
+  },
+  {
+    "word": "Cherry",
+    "otherWord": "Grape"
+  },
+  {
+    "word": "Peach",
+    "otherWord": "Apricot"
+  },
+  {
+    "word": "Pineapple",
+    "otherWord": "Coconut"
+  },
+  {
+    "word": "Almond",
+    "otherWord": "Peanut"
+  },
+  {
+    "word": "Pickle",
+    "otherWord": "Olive"
+  },
+  {
+    "word": "Shrimp",
+    "otherWord": "Lobster"
+  },
+  {
+    "word": "Snail",
+    "otherWord": "Slug"
+  },
+  {
+    "word": "Salt",
+    "otherWord": "Sugar"
+  },
+  {
+    "word": "Pepper",
+    "otherWord": "Chili"
+  },
+  {
+    "word": "Vinegar",
+    "otherWord": "Lemon juice"
+  },
+  {
+    "word": "Cereal",
+    "otherWord": "Granola"
+  },
+  {
+    "word": "Baguette",
+    "otherWord": "Pretzel"
+  },
+  {
+    "word": "Curry",
+    "otherWord": "Chili con carne"
+  },
+  {
+    "word": "Cheesecake",
+    "otherWord": "Custard"
+  },
+  {
+    "word": "Gingerbread",
+    "otherWord": "Fruitcake"
+  },
+  {
+    "word": "Brunch",
+    "otherWord": "Afternoon tea"
+  },
+  {
+    "word": "Buffet",
+    "otherWord": "Potluck"
+  },
+  {
+    "word": "Picnic",
+    "otherWord": "Barbecue"
+  },
+  {
+    "word": "Food truck",
+    "otherWord": "Ice cream van"
+  },
+  {
+    "word": "Diet",
+    "otherWord": "Fasting"
+  },
+  {
+    "word": "Vegetarian",
+    "otherWord": "Vegan"
+  },
+  {
+    "word": "Hangover",
+    "otherWord": "Food poisoning"
+  },
+  {
+    "word": "Tip",
+    "otherWord": "Bribe"
+  },
+  {
+    "word": "Recipe",
+    "otherWord": "Prescription"
+  },
+  {
+    "word": "Leftovers",
+    "otherWord": "Second-hand clothes"
+  },
+  {
+    "word": "Candle",
+    "otherWord": "Flashlight"
+  },
+  {
+    "word": "Cooking show",
+    "otherWord": "Science class"
+  },
+  {
+    "word": "Jealousy",
+    "otherWord": "Envy"
+  },
+  {
+    "word": "Stress",
+    "otherWord": "Stage fright"
+  },
+  {
+    "word": "Nostalgia",
+    "otherWord": "Homesickness"
+  },
+  {
+    "word": "Love at first sight",
+    "otherWord": "Crush"
+  },
+  {
+    "word": "Breakup",
+    "otherWord": "Divorce"
+  },
+  {
+    "word": "Best friend",
+    "otherWord": "Sibling"
+  },
+  {
+    "word": "Secret",
+    "otherWord": "Lie"
+  },
+  {
+    "word": "Gossip",
+    "otherWord": "Rumor"
+  },
+  {
+    "word": "Compliment",
+    "otherWord": "Flirting"
+  },
+  {
+    "word": "Excuse",
+    "otherWord": "Alibi"
+  },
+  {
+    "word": "Promise",
+    "otherWord": "Oath"
+  },
+  {
+    "word": "Dream",
+    "otherWord": "Memory"
+  },
+  {
+    "word": "Nightmare",
+    "otherWord": "Insomnia"
+  },
+  {
+    "word": "Giggles",
+    "otherWord": "Tears"
+  },
+  {
+    "word": "Shame",
+    "otherWord": "Regret"
+  },
+  {
+    "word": "Courage",
+    "otherWord": "Recklessness"
+  },
+  {
+    "word": "Luck",
+    "otherWord": "Fate"
+  },
+  {
+    "word": "Karma",
+    "otherWord": "Revenge"
+  },
+  {
+    "word": "Genius",
+    "otherWord": "Lunatic"
+  },
+  {
+    "word": "Talent",
+    "otherWord": "Gift"
+  },
+  {
+    "word": "Hero",
+    "otherWord": "Legend"
+  },
+  {
+    "word": "Shyness",
+    "otherWord": "Politeness"
+  },
+  {
+    "word": "Laziness",
+    "otherWord": "Exhaustion"
+  },
+  {
+    "word": "Boredom",
+    "otherWord": "Loneliness"
+  },
+  {
+    "word": "Anger",
+    "otherWord": "Disappointment"
+  },
+  {
+    "word": "Pride",
+    "otherWord": "Self-confidence"
+  },
+  {
+    "word": "Wisdom",
+    "otherWord": "Caution"
+  },
+  {
+    "word": "Greed",
+    "otherWord": "Ambition"
+  },
+  {
+    "word": "Tantrum",
+    "otherWord": "Panic attack"
+  },
+  {
+    "word": "Joke",
+    "otherWord": "Insult"
+  },
+  {
+    "word": "Sarcasm",
+    "otherWord": "Irony"
+  },
+  {
+    "word": "Argument",
+    "otherWord": "Debate"
+  },
+  {
+    "word": "Bet",
+    "otherWord": "Dare"
+  },
+  {
+    "word": "Negotiation",
+    "otherWord": "Blackmail"
+  },
+  {
+    "word": "Betrayal",
+    "otherWord": "Cheating"
+  },
+  {
+    "word": "Forgiveness",
+    "otherWord": "Apology"
+  },
+  {
+    "word": "Déjà vu",
+    "otherWord": "Coincidence"
+  },
+  {
+    "word": "Gut feeling",
+    "otherWord": "Instinct"
+  },
+  {
+    "word": "Superstition",
+    "otherWord": "Tradition"
+  },
+  {
+    "word": "Habit",
+    "otherWord": "Addiction"
+  },
+  {
+    "word": "Phobia",
+    "otherWord": "Allergy"
+  },
+  {
+    "word": "Hug",
+    "otherWord": "Massage"
+  },
+  {
+    "word": "Kiss",
+    "otherWord": "Handshake"
+  },
+  {
+    "word": "Wink",
+    "otherWord": "Smirk"
+  },
+  {
+    "word": "Yawn",
+    "otherWord": "Sigh"
+  },
+  {
+    "word": "Snoring",
+    "otherWord": "Hiccups"
+  },
+  {
+    "word": "Sneeze",
+    "otherWord": "Cough"
+  },
+  {
+    "word": "Goosebumps",
+    "otherWord": "Shivers"
+  },
+  {
+    "word": "Vertigo",
+    "otherWord": "Seasickness"
+  },
+  {
+    "word": "Tickle",
+    "otherWord": "Itch"
+  },
+  {
+    "word": "Selfie",
+    "otherWord": "Passport photo"
+  },
+  {
+    "word": "Podcast",
+    "otherWord": "Radio show"
+  },
+  {
+    "word": "Emoji",
+    "otherWord": "Punctuation"
+  },
+  {
+    "word": "Voicemail",
+    "otherWord": "Voice message"
+  },
+  {
+    "word": "Password",
+    "otherWord": "PIN code"
+  },
+  {
+    "word": "Advertisement",
+    "otherWord": "Propaganda"
+  },
+  {
+    "word": "Influencer",
+    "otherWord": "TV host"
+  },
+  {
+    "word": "GPS",
+    "otherWord": "Road map"
+  },
+  {
+    "word": "Robot",
+    "otherWord": "Artificial intelligence"
+  },
+  {
+    "word": "Drone",
+    "otherWord": "Kite"
+  },
+  {
+    "word": "Wi-Fi",
+    "otherWord": "Electricity"
+  },
+  {
+    "word": "TV series",
+    "otherWord": "Movie"
+  },
+  {
+    "word": "Trailer",
+    "otherWord": "Closing credits"
+  },
+  {
+    "word": "Video game",
+    "otherWord": "Board game"
+  },
+  {
+    "word": "Laptop",
+    "otherWord": "Television"
+  },
+  {
+    "word": "Video call",
+    "otherWord": "Meeting"
+  },
+  {
+    "word": "Dead battery",
+    "otherWord": "Empty gas tank"
+  },
+  {
+    "word": "Keyboard",
+    "otherWord": "Remote control"
+  },
+  {
+    "word": "Printer",
+    "otherWord": "Photocopier"
+  },
+  {
+    "word": "Headphones",
+    "otherWord": "Earplugs"
+  },
+  {
+    "word": "Tattoo",
+    "otherWord": "Piercing"
+  },
+  {
+    "word": "Wig",
+    "otherWord": "Toupee"
+  },
+  {
+    "word": "Lipstick",
+    "otherWord": "Nail polish"
+  },
+  {
+    "word": "Perfume",
+    "otherWord": "Deodorant"
+  },
+  {
+    "word": "Razor",
+    "otherWord": "Wax strips"
+  },
+  {
+    "word": "Hairdresser",
+    "otherWord": "Barber"
+  },
+  {
+    "word": "Curlers",
+    "otherWord": "Hair straightener"
+  },
+  {
+    "word": "Makeup",
+    "otherWord": "Disguise"
+  },
+  {
+    "word": "High heels",
+    "otherWord": "Cowboy boots"
+  },
+  {
+    "word": "Flip-flops",
+    "otherWord": "Sandals"
+  },
+  {
+    "word": "Pajamas",
+    "otherWord": "Tracksuit"
+  },
+  {
+    "word": "Underwear",
+    "otherWord": "Swimsuit"
+  },
+  {
+    "word": "Tights",
+    "otherWord": "Leggings"
+  },
+  {
+    "word": "Bow tie",
+    "otherWord": "Bandana"
+  },
+  {
+    "word": "Suit",
+    "otherWord": "Uniform"
+  },
+  {
+    "word": "Kilt",
+    "otherWord": "Skirt"
+  },
+  {
+    "word": "Pocket",
+    "otherWord": "Handbag"
+  },
+  {
+    "word": "Suitcase",
+    "otherWord": "Backpack"
+  },
+  {
+    "word": "Belt",
+    "otherWord": "Suspenders"
+  },
+  {
+    "word": "Engagement ring",
+    "otherWord": "Earring"
+  },
+  {
+    "word": "Necklace",
+    "otherWord": "Medal"
+  },
+  {
+    "word": "Gloves",
+    "otherWord": "Mittens"
+  },
+  {
+    "word": "Coat",
+    "otherWord": "Raincoat"
+  },
+  {
+    "word": "Zipper",
+    "otherWord": "Button"
+  },
+  {
+    "word": "Bathrobe",
+    "otherWord": "Kimono"
+  },
+  {
+    "word": "Sombrero",
+    "otherWord": "Beret"
+  },
+  {
+    "word": "Blind date",
+    "otherWord": "Job interview"
+  },
+  {
+    "word": "Autocorrect",
+    "otherWord": "Bad translator"
+  },
+  {
+    "word": "Elevator",
+    "otherWord": "Escalator"
+  },
+  {
+    "word": "Stairs",
+    "otherWord": "Ladder"
+  },
+  {
+    "word": "Balcony",
+    "otherWord": "Terrace"
+  },
+  {
+    "word": "Basement",
+    "otherWord": "Attic"
+  },
+  {
+    "word": "Hallway",
+    "otherWord": "Tunnel"
+  },
+  {
+    "word": "Keyhole",
+    "otherWord": "Light switch"
+  },
+  {
+    "word": "Doorbell",
+    "otherWord": "Fire alarm"
+  },
+  {
+    "word": "Doormat",
+    "otherWord": "Rug"
+  },
+  {
+    "word": "Pillow",
+    "otherWord": "Teddy bear"
+  },
+  {
+    "word": "Blanket",
+    "otherWord": "Sleeping bag"
+  },
+  {
+    "word": "Mattress",
+    "otherWord": "Trampoline"
+  },
+  {
+    "word": "Crib",
+    "otherWord": "Stroller"
+  },
+  {
+    "word": "Dresser",
+    "otherWord": "Wardrobe"
+  },
+  {
+    "word": "Shelf",
+    "otherWord": "Drawer"
+  },
+  {
+    "word": "Lamp",
+    "otherWord": "Chandelier"
+  },
+  {
+    "word": "Curtain",
+    "otherWord": "Shutter"
+  },
+  {
+    "word": "Fireplace",
+    "otherWord": "Radiator"
+  },
+  {
+    "word": "Air conditioner",
+    "otherWord": "Fan"
+  },
+  {
+    "word": "Refrigerator",
+    "otherWord": "Freezer"
+  },
+  {
+    "word": "Dishwasher",
+    "otherWord": "Washing machine"
+  },
+  {
+    "word": "Vacuum cleaner",
+    "otherWord": "Broom"
+  },
+  {
+    "word": "Sponge",
+    "otherWord": "Mop"
+  },
+  {
+    "word": "Trash can",
+    "otherWord": "Compost bin"
+  },
+  {
+    "word": "Iron",
+    "otherWord": "Hair dryer"
+  },
+  {
+    "word": "Toaster",
+    "otherWord": "Waffle iron"
+  },
+  {
+    "word": "Saucepan",
+    "otherWord": "Frying pan"
+  },
+  {
+    "word": "Ladle",
+    "otherWord": "Colander"
+  },
+  {
+    "word": "Corkscrew",
+    "otherWord": "Can opener"
+  },
+  {
+    "word": "Knife",
+    "otherWord": "Scissors"
+  },
+  {
+    "word": "Hammer",
+    "otherWord": "Axe"
+  },
+  {
+    "word": "Screwdriver",
+    "otherWord": "Drill"
+  },
+  {
+    "word": "Nail",
+    "otherWord": "Screw"
+  },
+  {
+    "word": "Glue",
+    "otherWord": "Duct tape"
+  },
+  {
+    "word": "Rope",
+    "otherWord": "Chain"
+  },
+  {
+    "word": "Needle",
+    "otherWord": "Safety pin"
+  },
+  {
+    "word": "Eraser",
+    "otherWord": "Correction fluid"
+  },
+  {
+    "word": "Paper clip",
+    "otherWord": "Staple"
+  },
+  {
+    "word": "Notebook",
+    "otherWord": "Diary"
+  },
+  {
+    "word": "Envelope",
+    "otherWord": "Parcel"
+  },
+  {
+    "word": "Stamp",
+    "otherWord": "Sticker"
+  },
+  {
+    "word": "Toilet paper",
+    "otherWord": "Tissue"
+  },
+  {
+    "word": "Wheelbarrow",
+    "otherWord": "Shopping cart"
+  },
+  {
+    "word": "Lawn mower",
+    "otherWord": "Chainsaw"
+  },
+  {
+    "word": "Garden gnome",
+    "otherWord": "Scarecrow"
+  },
+  {
+    "word": "Mailbox",
+    "otherWord": "Piggy bank"
+  },
+  {
+    "word": "Safe",
+    "otherWord": "Treasure chest"
+  },
+  {
+    "word": "Umbrella",
+    "otherWord": "Parasol"
+  },
+  {
+    "word": "Hammock",
+    "otherWord": "Swing"
+  },
+  {
+    "word": "Hourglass",
+    "otherWord": "Kitchen timer"
+  },
+  {
+    "word": "Calendar",
+    "otherWord": "Horoscope"
+  },
+  {
+    "word": "Boxing",
+    "otherWord": "Wrestling"
+  },
+  {
+    "word": "Fencing",
+    "otherWord": "Sword fight"
+  },
+  {
+    "word": "Surfing",
+    "otherWord": "Snowboarding"
+  },
+  {
+    "word": "Scuba diving",
+    "otherWord": "Snorkeling"
+  },
+  {
+    "word": "Rock climbing",
+    "otherWord": "Hiking"
+  },
+  {
+    "word": "Yoga",
+    "otherWord": "Meditation"
+  },
+  {
+    "word": "Ballet",
+    "otherWord": "Gymnastics"
+  },
+  {
+    "word": "Tango",
+    "otherWord": "Waltz"
+  },
+  {
+    "word": "Golf",
+    "otherWord": "Mini golf"
+  },
+  {
+    "word": "Baseball",
+    "otherWord": "Cricket"
+  },
+  {
+    "word": "Bowling",
+    "otherWord": "Curling"
+  },
+  {
+    "word": "Pool",
+    "otherWord": "Darts"
+  },
+  {
+    "word": "Chess",
+    "otherWord": "Checkers"
+  },
+  {
+    "word": "Poker",
+    "otherWord": "Lottery"
+  },
+  {
+    "word": "Marathon",
+    "otherWord": "Obstacle course"
+  },
+  {
+    "word": "Skydiving",
+    "otherWord": "Paragliding"
+  },
+  {
+    "word": "Bungee jumping",
+    "otherWord": "Roller coaster"
+  },
+  {
+    "word": "Skateboard",
+    "otherWord": "Scooter"
+  },
+  {
+    "word": "Ice skates",
+    "otherWord": "Roller skates"
+  },
+  {
+    "word": "Horse riding",
+    "otherWord": "Rodeo"
+  },
+  {
+    "word": "Fishing",
+    "otherWord": "Hunting"
+  },
+  {
+    "word": "Referee",
+    "otherWord": "Coach"
+  },
+  {
+    "word": "Goalkeeper",
+    "otherWord": "Bouncer"
+  },
+  {
+    "word": "Gold medal",
+    "otherWord": "Trophy"
+  },
+  {
+    "word": "Locker room",
+    "otherWord": "Fitting room"
+  },
+  {
+    "word": "Gym",
+    "otherWord": "Torture chamber"
+  },
+  {
+    "word": "Karaoke",
+    "otherWord": "Concert"
+  },
+  {
+    "word": "Drums",
+    "otherWord": "Maracas"
+  },
+  {
+    "word": "Trumpet",
+    "otherWord": "Saxophone"
+  },
+  {
+    "word": "Flute",
+    "otherWord": "Harmonica"
+  },
+  {
+    "word": "Harp",
+    "otherWord": "Banjo"
+  },
+  {
+    "word": "Orchestra conductor",
+    "otherWord": "Traffic officer"
+  },
+  {
+    "word": "Choir",
+    "otherWord": "Marching band"
+  },
+  {
+    "word": "Lullaby",
+    "otherWord": "National anthem"
+  },
+  {
+    "word": "Opera",
+    "otherWord": "Musical"
+  },
+  {
+    "word": "Magician",
+    "otherWord": "Hypnotist"
+  },
+  {
+    "word": "Clown",
+    "otherWord": "Mime"
+  },
+  {
+    "word": "Acrobat",
+    "otherWord": "Stunt performer"
+  },
+  {
+    "word": "Puppet",
+    "otherWord": "Mannequin"
+  },
+  {
+    "word": "Circus",
+    "otherWord": "Zoo"
+  },
+  {
+    "word": "Museum",
+    "otherWord": "Art gallery"
+  },
+  {
+    "word": "Sculpture",
+    "otherWord": "Pottery"
+  },
+  {
+    "word": "Drawing",
+    "otherWord": "Graffiti"
+  },
+  {
+    "word": "Poem",
+    "otherWord": "Song"
+  },
+  {
+    "word": "Novel",
+    "otherWord": "Biography"
+  },
+  {
+    "word": "Fairy tale",
+    "otherWord": "Urban legend"
+  },
+  {
+    "word": "Dictionary",
+    "otherWord": "Encyclopedia"
+  },
+  {
+    "word": "Comic book",
+    "otherWord": "Cartoon"
+  },
+  {
+    "word": "Jigsaw puzzle",
+    "otherWord": "Crossword"
+  },
+  {
+    "word": "Riddle",
+    "otherWord": "Trick question"
+  },
+  {
+    "word": "Hide and seek",
+    "otherWord": "Escape room"
+  },
+  {
+    "word": "Charades",
+    "otherWord": "Theater class"
+  },
+  {
+    "word": "Tug of war",
+    "otherWord": "Arm wrestling"
+  },
+  {
+    "word": "Teacher",
+    "otherWord": "Lecturer"
+  },
+  {
+    "word": "Lawyer",
+    "otherWord": "Judge"
+  },
+  {
+    "word": "Accountant",
+    "otherWord": "Banker"
+  },
+  {
+    "word": "Politician",
+    "otherWord": "Salesperson"
+  },
+  {
+    "word": "Spy",
+    "otherWord": "Detective"
+  },
+  {
+    "word": "Burglar",
+    "otherWord": "Pickpocket"
+  },
+  {
+    "word": "Prison",
+    "otherWord": "Boarding school"
+  },
+  {
+    "word": "Hostage",
+    "otherWord": "Babysitter"
+  },
+  {
+    "word": "Surgeon",
+    "otherWord": "Butcher"
+  },
+  {
+    "word": "Therapist",
+    "otherWord": "Fortune teller"
+  },
+  {
+    "word": "Nurse",
+    "otherWord": "Pharmacist"
+  },
+  {
+    "word": "Vet",
+    "otherWord": "Animal trainer"
+  },
+  {
+    "word": "Astronaut",
+    "otherWord": "Deep-sea diver"
+  },
+  {
+    "word": "Pilot",
+    "otherWord": "Taxi driver"
+  },
+  {
+    "word": "Flight attendant",
+    "otherWord": "Waiter"
+  },
+  {
+    "word": "Mail carrier",
+    "otherWord": "Pizza delivery"
+  },
+  {
+    "word": "Janitor",
+    "otherWord": "Museum guard"
+  },
+  {
+    "word": "Plumber",
+    "otherWord": "Electrician"
+  },
+  {
+    "word": "Builder",
+    "otherWord": "Architect"
+  },
+  {
+    "word": "Gardener",
+    "otherWord": "Florist"
+  },
+  {
+    "word": "Farmer",
+    "otherWord": "Winemaker"
+  },
+  {
+    "word": "Journalist",
+    "otherWord": "Historian"
+  },
+  {
+    "word": "Paparazzi",
+    "otherWord": "Wedding photographer"
+  },
+  {
+    "word": "Actor",
+    "otherWord": "Liar"
+  },
+  {
+    "word": "Fashion model",
+    "otherWord": "Dancer"
+  },
+  {
+    "word": "Tailor",
+    "otherWord": "Shoemaker"
+  },
+  {
+    "word": "Translator",
+    "otherWord": "Lip reader"
+  },
+  {
+    "word": "Intern",
+    "otherWord": "Apprentice"
+  },
+  {
+    "word": "Boss",
+    "otherWord": "Landlord"
+  },
+  {
+    "word": "Coworker",
+    "otherWord": "Neighbor"
+  },
+  {
+    "word": "Strike",
+    "otherWord": "Protest"
+  },
+  {
+    "word": "First date",
+    "otherWord": "Interview"
+  },
+  {
+    "word": "Quitting a job",
+    "otherWord": "Moving house"
+  },
+  {
+    "word": "Retirement",
+    "otherWord": "Vacation"
+  },
+  {
+    "word": "Monday morning",
+    "otherWord": "First day of school"
+  },
+  {
+    "word": "Salary",
+    "otherWord": "Pocket money"
+  },
+  {
+    "word": "Taxes",
+    "otherWord": "Rent"
+  },
+  {
+    "word": "Contract",
+    "otherWord": "Will"
+  },
+  {
+    "word": "Exam",
+    "otherWord": "Audition"
+  },
+  {
+    "word": "Diploma",
+    "otherWord": "Driver's license"
+  },
+  {
+    "word": "Cheater",
+    "otherWord": "Copycat"
+  },
+  {
+    "word": "Recess",
+    "otherWord": "Coffee break"
+  },
+  {
+    "word": "Summer camp",
+    "otherWord": "Military service"
+  },
+  {
+    "word": "General",
+    "otherWord": "Captain"
+  },
+  {
+    "word": "Knight",
+    "otherWord": "Samurai"
+  },
+  {
+    "word": "Musketeer",
+    "otherWord": "Gladiator"
+  },
+  {
+    "word": "Emperor",
+    "otherWord": "Dictator"
+  },
+  {
+    "word": "Princess",
+    "otherWord": "Pop star"
+  },
+  {
+    "word": "Monk",
+    "otherWord": "Hermit"
+  },
+  {
+    "word": "Pope",
+    "otherWord": "King"
+  },
+  {
+    "word": "Sheriff",
+    "otherWord": "Security guard"
+  },
+  {
+    "word": "Town hall",
+    "otherWord": "Church"
+  },
+  {
+    "word": "Cemetery",
+    "otherWord": "Battlefield"
+  },
+  {
+    "word": "Hospital",
+    "otherWord": "Hotel"
+  },
+  {
+    "word": "Pharmacy",
+    "otherWord": "Perfume store"
+  },
+  {
+    "word": "Supermarket",
+    "otherWord": "Farmers market"
+  },
+  {
+    "word": "Flea market",
+    "otherWord": "Garage sale"
+  },
+  {
+    "word": "Airport",
+    "otherWord": "Train station"
+  },
+  {
+    "word": "Harbor",
+    "otherWord": "Beach"
+  },
+  {
+    "word": "Lighthouse",
+    "otherWord": "Control tower"
+  },
+  {
+    "word": "Bridge",
+    "otherWord": "Dam"
+  },
+  {
+    "word": "Highway",
+    "otherWord": "Runway"
+  },
+  {
+    "word": "Roundabout",
+    "otherWord": "Crossroads"
+  },
+  {
+    "word": "Traffic light",
+    "otherWord": "Railroad crossing"
+  },
+  {
+    "word": "Traffic jam",
+    "otherWord": "Waiting line"
+  },
+  {
+    "word": "Gas station",
+    "otherWord": "Rest area"
+  },
+  {
+    "word": "Parking lot",
+    "otherWord": "Garage"
+  },
+  {
+    "word": "Campsite",
+    "otherWord": "Music festival"
+  },
+  {
+    "word": "Palace",
+    "otherWord": "Luxury hotel"
+  },
+  {
+    "word": "Log cabin",
+    "otherWord": "Treehouse"
+  },
+  {
+    "word": "Igloo",
+    "otherWord": "Tent"
+  },
+  {
+    "word": "Apartment",
+    "otherWord": "Skyscraper"
+  },
+  {
+    "word": "Cathedral",
+    "otherWord": "Mosque"
+  },
+  {
+    "word": "Pyramid",
+    "otherWord": "Temple"
+  },
+  {
+    "word": "Maze",
+    "otherWord": "Forest"
+  },
+  {
+    "word": "Cave",
+    "otherWord": "Mine"
+  },
+  {
+    "word": "Cliff",
+    "otherWord": "Waterfall"
+  },
+  {
+    "word": "Volcano",
+    "otherWord": "Geyser"
+  },
+  {
+    "word": "Island",
+    "otherWord": "Oasis"
+  },
+  {
+    "word": "Iceberg",
+    "otherWord": "Glacier"
+  },
+  {
+    "word": "Swamp",
+    "otherWord": "Pond"
+  },
+  {
+    "word": "Quicksand",
+    "otherWord": "Mud"
+  },
+  {
+    "word": "Avalanche",
+    "otherWord": "Landslide"
+  },
+  {
+    "word": "Earthquake",
+    "otherWord": "Explosion"
+  },
+  {
+    "word": "Flood",
+    "otherWord": "Water leak"
+  },
+  {
+    "word": "Lightning",
+    "otherWord": "Fireworks"
+  },
+  {
+    "word": "Rainbow",
+    "otherWord": "Northern lights"
+  },
+  {
+    "word": "Fog",
+    "otherWord": "Smoke"
+  },
+  {
+    "word": "Shooting star",
+    "otherWord": "Comet"
+  },
+  {
+    "word": "Planet",
+    "otherWord": "Asteroid"
+  },
+  {
+    "word": "Eclipse",
+    "otherWord": "Sunset"
+  },
+  {
+    "word": "Autumn",
+    "otherWord": "Winter"
+  },
+  {
+    "word": "Heatwave",
+    "otherWord": "Sauna"
+  },
+  {
+    "word": "Canoe",
+    "otherWord": "Pedal boat"
+  },
+  {
+    "word": "Sailboat",
+    "otherWord": "Pirate ship"
+  },
+  {
+    "word": "Submarine",
+    "otherWord": "Aquarium"
+  },
+  {
+    "word": "Cruise",
+    "otherWord": "Safari"
+  },
+  {
+    "word": "Hot-air balloon",
+    "otherWord": "Blimp"
+  },
+  {
+    "word": "Limousine",
+    "otherWord": "Hearse"
+  },
+  {
+    "word": "Ambulance",
+    "otherWord": "Fire truck"
+  },
+  {
+    "word": "Tractor",
+    "otherWord": "Bulldozer"
+  },
+  {
+    "word": "Caravan",
+    "otherWord": "Tiny house"
+  },
+  {
+    "word": "Golf cart",
+    "otherWord": "Riding mower"
+  },
+  {
+    "word": "Plane ticket",
+    "otherWord": "Passport"
+  },
+  {
+    "word": "Customs",
+    "otherWord": "Police check"
+  },
+  {
+    "word": "Wolf",
+    "otherWord": "Fox"
+  },
+  {
+    "word": "Bear",
+    "otherWord": "Panda"
+  },
+  {
+    "word": "Monkey",
+    "otherWord": "Sloth"
+  },
+  {
+    "word": "Elephant",
+    "otherWord": "Mammoth"
+  },
+  {
+    "word": "Giraffe",
+    "otherWord": "Ostrich"
+  },
+  {
+    "word": "Zebra",
+    "otherWord": "Okapi"
+  },
+  {
+    "word": "Camel",
+    "otherWord": "Llama"
+  },
+  {
+    "word": "Kangaroo",
+    "otherWord": "Rabbit"
+  },
+  {
+    "word": "Hedgehog",
+    "otherWord": "Porcupine"
+  },
+  {
+    "word": "Squirrel",
+    "otherWord": "Hamster"
+  },
+  {
+    "word": "Rat",
+    "otherWord": "Pigeon"
+  },
+  {
+    "word": "Mole",
+    "otherWord": "Groundhog"
+  },
+  {
+    "word": "Beaver",
+    "otherWord": "Otter"
+  },
+  {
+    "word": "Penguin",
+    "otherWord": "Pelican"
+  },
+  {
+    "word": "Seagull",
+    "otherWord": "Crow"
+  },
+  {
+    "word": "Eagle",
+    "otherWord": "Vulture"
+  },
+  {
+    "word": "Owl",
+    "otherWord": "Bat"
+  },
+  {
+    "word": "Parrot",
+    "otherWord": "Peacock"
+  },
+  {
+    "word": "Swan",
+    "otherWord": "Flamingo"
+  },
+  {
+    "word": "Crocodile",
+    "otherWord": "Lizard"
+  },
+  {
+    "word": "Snake",
+    "otherWord": "Earthworm"
+  },
+  {
+    "word": "Turtle",
+    "otherWord": "Armadillo"
+  },
+  {
+    "word": "Dinosaur",
+    "otherWord": "Dragon"
+  },
+  {
+    "word": "Spider",
+    "otherWord": "Scorpion"
+  },
+  {
+    "word": "Mosquito",
+    "otherWord": "Tick"
+  },
+  {
+    "word": "Fly",
+    "otherWord": "Gnat"
+  },
+  {
+    "word": "Butterfly",
+    "otherWord": "Dragonfly"
+  },
+  {
+    "word": "Ant",
+    "otherWord": "Termite"
+  },
+  {
+    "word": "Cockroach",
+    "otherWord": "Bedbug"
+  },
+  {
+    "word": "Ladybug",
+    "otherWord": "Beetle"
+  },
+  {
+    "word": "Octopus",
+    "otherWord": "Jellyfish"
+  },
+  {
+    "word": "Whale",
+    "otherWord": "Orca"
+  },
+  {
+    "word": "Seal",
+    "otherWord": "Walrus"
+  },
+  {
+    "word": "Salmon",
+    "otherWord": "Tuna"
+  },
+  {
+    "word": "Seahorse",
+    "otherWord": "Starfish"
+  },
+  {
+    "word": "Unicorn",
+    "otherWord": "Centaur"
+  },
+  {
+    "word": "Elf",
+    "otherWord": "Dwarf"
+  },
+  {
+    "word": "Ogre",
+    "otherWord": "Giant"
+  },
+  {
+    "word": "Angel",
+    "otherWord": "Tooth fairy"
+  },
+  {
+    "word": "Devil",
+    "otherWord": "Monster"
+  },
+  {
+    "word": "Mummy",
+    "otherWord": "Skeleton"
+  },
+  {
+    "word": "Poltergeist",
+    "otherWord": "Imaginary friend"
+  },
+  {
+    "word": "Cactus",
+    "otherWord": "Rose"
+  },
+  {
+    "word": "Mushroom",
+    "otherWord": "Truffle"
+  },
+  {
+    "word": "Nettle",
+    "otherWord": "Thistle"
+  },
+  {
+    "word": "Pine tree",
+    "otherWord": "Palm tree"
+  },
+  {
+    "word": "Bouquet",
+    "otherWord": "Funeral wreath"
+  },
+  {
+    "word": "Skunk",
+    "otherWord": "Raccoon"
+  },
+  {
+    "word": "Guard dog",
+    "otherWord": "Bodyguard"
+  },
+  {
+    "word": "New Year's Eve",
+    "otherWord": "Birthday party"
+  },
+  {
+    "word": "Valentine's Day",
+    "otherWord": "Mother's Day"
+  },
+  {
+    "word": "Halloween",
+    "otherWord": "Costume party"
+  },
+  {
+    "word": "Funeral",
+    "otherWord": "Wedding reception"
+  },
+  {
+    "word": "Bachelor party",
+    "otherWord": "Farewell party"
+  },
+  {
+    "word": "Nightclub",
+    "otherWord": "Pub"
+  },
+  {
+    "word": "Amusement park",
+    "otherWord": "County fair"
+  },
+  {
+    "word": "Honeymoon",
+    "otherWord": "Business trip"
+  },
+  {
+    "word": "Mother-in-law",
+    "otherWord": "Manager"
+  },
+  {
+    "word": "Twin",
+    "otherWord": "Clone"
+  },
+  {
+    "word": "Grandmother",
+    "otherWord": "Nanny"
+  },
+  {
+    "word": "Teenager",
+    "otherWord": "Tourist"
+  },
+  {
+    "word": "Baby",
+    "otherWord": "Puppy"
+  },
+  {
+    "word": "Bachelor",
+    "otherWord": "Widower"
+  },
+  {
+    "word": "Ex",
+    "otherWord": "Former coworker"
+  },
+  {
+    "word": "Marriage proposal",
+    "otherWord": "Asking for a raise"
+  },
+  {
+    "word": "Foosball",
+    "otherWord": "Pinball"
+  },
+  {
+    "word": "Boomerang",
+    "otherWord": "Frisbee"
+  },
+  {
+    "word": "Toothpaste",
+    "otherWord": "Sunscreen"
+  },
+  {
+    "word": "Dental floss",
+    "otherWord": "Toothpick"
+  },
+  {
+    "word": "Vaccine",
+    "otherWord": "Blood test"
+  },
+  {
+    "word": "Plaster cast",
+    "otherWord": "Bandage"
+  },
+  {
+    "word": "Crutch",
+    "otherWord": "Walking stick"
+  },
+  {
+    "word": "Wheelchair",
+    "otherWord": "Throne"
+  },
+  {
+    "word": "Contact lenses",
+    "otherWord": "Sunglasses"
+  },
+  {
+    "word": "Scar",
+    "otherWord": "Wrinkle"
+  },
+  {
+    "word": "Beard",
+    "otherWord": "Mustache"
+  },
+  {
+    "word": "Baldness",
+    "otherWord": "Gray hair"
+  },
+  {
+    "word": "Fingernail",
+    "otherWord": "Tooth"
+  },
+  {
+    "word": "Knee",
+    "otherWord": "Elbow"
+  },
+  {
+    "word": "Belly button",
+    "otherWord": "Ear"
+  },
+  {
+    "word": "Heart",
+    "otherWord": "Brain"
+  },
+  {
+    "word": "Sweat",
+    "otherWord": "Teardrops"
+  },
+  {
+    "word": "Flu",
+    "otherWord": "Cold"
+  },
+  {
+    "word": "Sunburn",
+    "otherWord": "Rash"
+  },
+  {
+    "word": "Nap",
+    "otherWord": "Coma"
+  },
+  {
+    "word": "Sleeping in",
+    "otherWord": "Public holiday"
+  },
+  {
+    "word": "Cold shower",
+    "otherWord": "Ocean swim"
+  },
+  {
+    "word": "Hot tub",
+    "otherWord": "Cauldron"
+  },
+  {
+    "word": "Toilet",
+    "otherWord": "Confession booth"
+  },
+  {
+    "word": "Wrapping paper",
+    "otherWord": "Packaging"
+  },
+  {
+    "word": "Goodie bag",
+    "otherWord": "Mystery box"
+  },
+  {
+    "word": "Wrong note",
+    "otherWord": "Typo"
+  },
+  {
+    "word": "Awkward silence",
+    "otherWord": "Moment of silence"
+  },
+  {
+    "word": "Creaking door",
+    "otherWord": "Squeaky floor"
+  },
+  {
+    "word": "First kiss",
+    "otherWord": "First cigarette"
+  },
+  {
+    "word": "Lifebuoy",
+    "otherWord": "Seat belt"
+  },
+  {
+    "word": "Fire extinguisher",
+    "otherWord": "Garden hose"
+  },
+  {
+    "word": "Mirror maze",
+    "otherWord": "Shop window"
+  },
+  {
+    "word": "Shadow",
+    "otherWord": "Reflection"
+  },
+  {
+    "word": "Void",
+    "otherWord": "Black hole"
+  },
+  {
+    "word": "Infinity",
+    "otherWord": "Eternity"
+  },
+  {
+    "word": "Future",
+    "otherWord": "Tomorrow"
+  },
+  {
+    "word": "Time machine",
+    "otherWord": "Photo album"
+  },
+  {
+    "word": "Teleportation",
+    "otherWord": "Telepathy"
+  },
+  {
+    "word": "Invisibility",
+    "otherWord": "Camouflage"
+  },
+  {
+    "word": "Magic potion",
+    "otherWord": "Medicine"
+  },
+  {
+    "word": "Magic wand",
+    "otherWord": "Universal remote"
+  },
+  {
+    "word": "Spoiler",
+    "otherWord": "Prediction"
+  },
+  {
+    "word": "Small talk",
+    "otherWord": "Speech"
+  },
+  {
+    "word": "Lost sock",
+    "otherWord": "Forgotten key"
+  },
+  {
+    "word": "Alien",
+    "otherWord": "Robot"
+  },
+  {
+    "word": "Souvenir",
+    "otherWord": "Postcard"
+  },
+  {
+    "word": "Rooster",
+    "otherWord": "Turkey"
+  },
+  {
+    "word": "Alarm clock",
+    "otherWord": "Church bell"
+  },
+  {
+    "word": "Emu",
+    "otherWord": "Ostrich"
   }
 ]

@@ -16,11 +16,3 @@
 .pad-of-word__label {
   font-size: var(--font-size-l);
 }
-
-.pad-of-word__word {
-  max-width: 100%;
-  font-size: var(--font-size-xxl);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}

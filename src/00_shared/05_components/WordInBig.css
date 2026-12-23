@@ -1,0 +1,11 @@
+.word-in-big {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.word-in-big__word {
+  font-size: min(var(--font-size-xxl), calc(145cqi / var(--count-of-letters)));
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}

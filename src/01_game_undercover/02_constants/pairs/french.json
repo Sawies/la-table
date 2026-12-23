@@ -1,27 +1,11 @@
 [
   {
-    "word": "Chat",
-    "otherWord": "Chien"
-  },
-  {
     "word": "Café",
     "otherWord": "Thé"
   },
   {
-    "word": "Plage",
-    "otherWord": "Piscine"
-  },
-  {
-    "word": "Pizza",
-    "otherWord": "Quiche"
-  },
-  {
     "word": "Croissant",
     "otherWord": "Brioche"
-  },
-  {
-    "word": "Avion",
-    "otherWord": "Hélicoptère"
   },
   {
     "word": "Moto",
@@ -30,10 +14,6 @@
   {
     "word": "Train",
     "otherWord": "Métro"
-  },
-  {
-    "word": "Roi",
-    "otherWord": "Président"
   },
   {
     "word": "Pirate",
@@ -72,10 +52,6 @@
     "otherWord": "Luge"
   },
   {
-    "word": "Montagne",
-    "otherWord": "Colline"
-  },
-  {
     "word": "Lac",
     "otherWord": "Rivière"
   },
@@ -110,10 +86,6 @@
   {
     "word": "Mariage",
     "otherWord": "Baptême"
-  },
-  {
-    "word": "Cadeau",
-    "otherWord": "Surprise"
   },
   {
     "word": "Lit",
@@ -204,10 +176,6 @@
     "otherWord": "Bibliothèque"
   },
   {
-    "word": "École",
-    "otherWord": "Bureau"
-  },
-  {
     "word": "Médecin",
     "otherWord": "Dentiste"
   },
@@ -278,5 +246,1885 @@
   {
     "word": "Poule",
     "otherWord": "Canard"
+  },
+  {
+    "word": "Raclette",
+    "otherWord": "Fondue"
+  },
+  {
+    "word": "Crêpe",
+    "otherWord": "Galette"
+  },
+  {
+    "word": "Mayonnaise",
+    "otherWord": "Aïoli"
+  },
+  {
+    "word": "Ketchup",
+    "otherWord": "Sauce barbecue"
+  },
+  {
+    "word": "Kebab",
+    "otherWord": "Tacos"
+  },
+  {
+    "word": "Sushi",
+    "otherWord": "Maki"
+  },
+  {
+    "word": "Ratatouille",
+    "otherWord": "Pot-au-feu"
+  },
+  {
+    "word": "Lasagnes",
+    "otherWord": "Gratin"
+  },
+  {
+    "word": "Purée",
+    "otherWord": "Compote"
+  },
+  {
+    "word": "Pâte à tartiner",
+    "otherWord": "Caramel"
+  },
+  {
+    "word": "Champagne",
+    "otherWord": "Cidre"
+  },
+  {
+    "word": "Whisky",
+    "otherWord": "Rhum"
+  },
+  {
+    "word": "Sirop",
+    "otherWord": "Limonade"
+  },
+  {
+    "word": "Chocolat chaud",
+    "otherWord": "Cappuccino"
+  },
+  {
+    "word": "Macaron",
+    "otherWord": "Meringue"
+  },
+  {
+    "word": "Éclair",
+    "otherWord": "Chou à la crème"
+  },
+  {
+    "word": "Tiramisu",
+    "otherWord": "Mousse au chocolat"
+  },
+  {
+    "word": "Crème brûlée",
+    "otherWord": "Flan"
+  },
+  {
+    "word": "Gaufre",
+    "otherWord": "Churros"
+  },
+  {
+    "word": "Barbe à papa",
+    "otherWord": "Pop-corn"
+  },
+  {
+    "word": "Chewing-gum",
+    "otherWord": "Bonbon"
+  },
+  {
+    "word": "Oignon",
+    "otherWord": "Ail"
+  },
+  {
+    "word": "Concombre",
+    "otherWord": "Courgette"
+  },
+  {
+    "word": "Avocat",
+    "otherWord": "Artichaut"
+  },
+  {
+    "word": "Brocoli",
+    "otherWord": "Chou-fleur"
+  },
+  {
+    "word": "Melon",
+    "otherWord": "Pastèque"
+  },
+  {
+    "word": "Cerise",
+    "otherWord": "Raisin"
+  },
+  {
+    "word": "Abricot",
+    "otherWord": "Pêche"
+  },
+  {
+    "word": "Mangue",
+    "otherWord": "Ananas"
+  },
+  {
+    "word": "Noisette",
+    "otherWord": "Amande"
+  },
+  {
+    "word": "Moutarde",
+    "otherWord": "Wasabi"
+  },
+  {
+    "word": "Saucisson",
+    "otherWord": "Jambon"
+  },
+  {
+    "word": "Foie gras",
+    "otherWord": "Rillettes"
+  },
+  {
+    "word": "Huître",
+    "otherWord": "Moule"
+  },
+  {
+    "word": "Crevette",
+    "otherWord": "Homard"
+  },
+  {
+    "word": "Escargot",
+    "otherWord": "Limace"
+  },
+  {
+    "word": "Brunch",
+    "otherWord": "Goûter"
+  },
+  {
+    "word": "Apéritif",
+    "otherWord": "Dégustation"
+  },
+  {
+    "word": "Pique-nique",
+    "otherWord": "Barbecue"
+  },
+  {
+    "word": "Cantine",
+    "otherWord": "Cafétéria"
+  },
+  {
+    "word": "Régime",
+    "otherWord": "Jeûne"
+  },
+  {
+    "word": "Végétarien",
+    "otherWord": "Végane"
+  },
+  {
+    "word": "Gueule de bois",
+    "otherWord": "Indigestion"
+  },
+  {
+    "word": "Sandwich",
+    "otherWord": "Hamburger"
+  },
+  {
+    "word": "Paella",
+    "otherWord": "Risotto"
+  },
+  {
+    "word": "Couscous",
+    "otherWord": "Taboulé"
+  },
+  {
+    "word": "Cornichon",
+    "otherWord": "Olive"
+  },
+  {
+    "word": "Camembert",
+    "otherWord": "Roquefort"
+  },
+  {
+    "word": "Baguette",
+    "otherWord": "Pain de mie"
+  },
+  {
+    "word": "Céréales",
+    "otherWord": "Biscottes"
+  },
+  {
+    "word": "Sel",
+    "otherWord": "Sucre"
+  },
+  {
+    "word": "Poivre",
+    "otherWord": "Piment"
+  },
+  {
+    "word": "Vinaigre",
+    "otherWord": "Citron"
+  },
+  {
+    "word": "Œuf dur",
+    "otherWord": "Œuf à la coque"
+  },
+  {
+    "word": "Recette",
+    "otherWord": "Ordonnance"
+  },
+  {
+    "word": "Pourboire",
+    "otherWord": "Pièce de monnaie"
+  },
+  {
+    "word": "Addition",
+    "otherWord": "Amende"
+  },
+  {
+    "word": "Buffet à volonté",
+    "otherWord": "Dîner gastronomique"
+  },
+  {
+    "word": "Bougie",
+    "otherWord": "Lampe de poche"
+  },
+  {
+    "word": "Jalousie",
+    "otherWord": "Envie"
+  },
+  {
+    "word": "Stress",
+    "otherWord": "Trac"
+  },
+  {
+    "word": "Nostalgie",
+    "otherWord": "Mélancolie"
+  },
+  {
+    "word": "Coup de foudre",
+    "otherWord": "Béguin"
+  },
+  {
+    "word": "Rupture",
+    "otherWord": "Divorce"
+  },
+  {
+    "word": "Meilleur ami",
+    "otherWord": "Frère"
+  },
+  {
+    "word": "Secret",
+    "otherWord": "Mensonge"
+  },
+  {
+    "word": "Ragot",
+    "otherWord": "Rumeur"
+  },
+  {
+    "word": "Compliment",
+    "otherWord": "Drague"
+  },
+  {
+    "word": "Excuse",
+    "otherWord": "Alibi"
+  },
+  {
+    "word": "Promesse",
+    "otherWord": "Serment"
+  },
+  {
+    "word": "Rêve",
+    "otherWord": "Souvenir"
+  },
+  {
+    "word": "Cauchemar",
+    "otherWord": "Insomnie"
+  },
+  {
+    "word": "Fou rire",
+    "otherWord": "Crise de larmes"
+  },
+  {
+    "word": "Honte",
+    "otherWord": "Regret"
+  },
+  {
+    "word": "Courage",
+    "otherWord": "Inconscience"
+  },
+  {
+    "word": "Chance",
+    "otherWord": "Destin"
+  },
+  {
+    "word": "Karma",
+    "otherWord": "Vengeance"
+  },
+  {
+    "word": "Génie",
+    "otherWord": "Fou"
+  },
+  {
+    "word": "Talent",
+    "otherWord": "Don"
+  },
+  {
+    "word": "Héros",
+    "otherWord": "Légende"
+  },
+  {
+    "word": "Timidité",
+    "otherWord": "Politesse"
+  },
+  {
+    "word": "Paresse",
+    "otherWord": "Fatigue"
+  },
+  {
+    "word": "Ennui",
+    "otherWord": "Solitude"
+  },
+  {
+    "word": "Colère",
+    "otherWord": "Déception"
+  },
+  {
+    "word": "Orgueil",
+    "otherWord": "Confiance en soi"
+  },
+  {
+    "word": "Sagesse",
+    "otherWord": "Prudence"
+  },
+  {
+    "word": "Avarice",
+    "otherWord": "Économie"
+  },
+  {
+    "word": "Caprice",
+    "otherWord": "Crise de nerfs"
+  },
+  {
+    "word": "Blague",
+    "otherWord": "Moquerie"
+  },
+  {
+    "word": "Ironie",
+    "otherWord": "Mauvaise foi"
+  },
+  {
+    "word": "Dispute",
+    "otherWord": "Débat"
+  },
+  {
+    "word": "Pari",
+    "otherWord": "Défi"
+  },
+  {
+    "word": "Négociation",
+    "otherWord": "Chantage"
+  },
+  {
+    "word": "Trahison",
+    "otherWord": "Infidélité"
+  },
+  {
+    "word": "Pardon",
+    "otherWord": "Excuses"
+  },
+  {
+    "word": "Déjà-vu",
+    "otherWord": "Coïncidence"
+  },
+  {
+    "word": "Intuition",
+    "otherWord": "Instinct"
+  },
+  {
+    "word": "Superstition",
+    "otherWord": "Tradition"
+  },
+  {
+    "word": "Manie",
+    "otherWord": "Tic"
+  },
+  {
+    "word": "Phobie",
+    "otherWord": "Allergie"
+  },
+  {
+    "word": "Câlin",
+    "otherWord": "Massage"
+  },
+  {
+    "word": "Bisou",
+    "otherWord": "Bise"
+  },
+  {
+    "word": "Clin d'œil",
+    "otherWord": "Grimace"
+  },
+  {
+    "word": "Bâillement",
+    "otherWord": "Soupir"
+  },
+  {
+    "word": "Ronflement",
+    "otherWord": "Hoquet"
+  },
+  {
+    "word": "Éternuement",
+    "otherWord": "Toux"
+  },
+  {
+    "word": "Frisson",
+    "otherWord": "Chair de poule"
+  },
+  {
+    "word": "Vertige",
+    "otherWord": "Mal de mer"
+  },
+  {
+    "word": "Chatouille",
+    "otherWord": "Démangeaison"
+  },
+  {
+    "word": "Selfie",
+    "otherWord": "Photo d'identité"
+  },
+  {
+    "word": "Podcast",
+    "otherWord": "Radio"
+  },
+  {
+    "word": "Émoji",
+    "otherWord": "Ponctuation"
+  },
+  {
+    "word": "Message vocal",
+    "otherWord": "Répondeur"
+  },
+  {
+    "word": "Mot de passe",
+    "otherWord": "Code secret"
+  },
+  {
+    "word": "Publicité",
+    "otherWord": "Propagande"
+  },
+  {
+    "word": "Influenceur",
+    "otherWord": "Animateur télé"
+  },
+  {
+    "word": "Site de rencontre",
+    "otherWord": "Agence matrimoniale"
+  },
+  {
+    "word": "GPS",
+    "otherWord": "Carte routière"
+  },
+  {
+    "word": "Robot",
+    "otherWord": "Intelligence artificielle"
+  },
+  {
+    "word": "Drone",
+    "otherWord": "Cerf-volant"
+  },
+  {
+    "word": "Wi-Fi",
+    "otherWord": "Électricité"
+  },
+  {
+    "word": "Série",
+    "otherWord": "Film"
+  },
+  {
+    "word": "Bande-annonce",
+    "otherWord": "Générique"
+  },
+  {
+    "word": "Jeu vidéo",
+    "otherWord": "Jeu de société"
+  },
+  {
+    "word": "Télévision",
+    "otherWord": "Ordinateur"
+  },
+  {
+    "word": "Visioconférence",
+    "otherWord": "Réunion"
+  },
+  {
+    "word": "Batterie faible",
+    "otherWord": "Panne d'essence"
+  },
+  {
+    "word": "Clavier",
+    "otherWord": "Télécommande"
+  },
+  {
+    "word": "Imprimante",
+    "otherWord": "Photocopieuse"
+  },
+  {
+    "word": "Casque audio",
+    "otherWord": "Bouchons d'oreilles"
+  },
+  {
+    "word": "Tatouage",
+    "otherWord": "Piercing"
+  },
+  {
+    "word": "Rouge à lèvres",
+    "otherWord": "Vernis à ongles"
+  },
+  {
+    "word": "Parfum",
+    "otherWord": "Déodorant"
+  },
+  {
+    "word": "Rasoir",
+    "otherWord": "Épilateur"
+  },
+  {
+    "word": "Coiffeur",
+    "otherWord": "Barbier"
+  },
+  {
+    "word": "Bigoudi",
+    "otherWord": "Fer à lisser"
+  },
+  {
+    "word": "Maquillage",
+    "otherWord": "Déguisement"
+  },
+  {
+    "word": "Talons aiguilles",
+    "otherWord": "Bottes"
+  },
+  {
+    "word": "Tongs",
+    "otherWord": "Claquettes"
+  },
+  {
+    "word": "Pyjama",
+    "otherWord": "Survêtement"
+  },
+  {
+    "word": "Slip",
+    "otherWord": "Maillot de bain"
+  },
+  {
+    "word": "Collants",
+    "otherWord": "Leggings"
+  },
+  {
+    "word": "Nœud papillon",
+    "otherWord": "Foulard"
+  },
+  {
+    "word": "Costume",
+    "otherWord": "Uniforme"
+  },
+  {
+    "word": "Kilt",
+    "otherWord": "Jupe"
+  },
+  {
+    "word": "Poche",
+    "otherWord": "Sac à main"
+  },
+  {
+    "word": "Valise",
+    "otherWord": "Sac à dos"
+  },
+  {
+    "word": "Ceinture",
+    "otherWord": "Bretelles"
+  },
+  {
+    "word": "Bague",
+    "otherWord": "Alliance"
+  },
+  {
+    "word": "Collier",
+    "otherWord": "Médaille"
+  },
+  {
+    "word": "Gants",
+    "otherWord": "Moufles"
+  },
+  {
+    "word": "Manteau",
+    "otherWord": "Imperméable"
+  },
+  {
+    "word": "Fermeture éclair",
+    "otherWord": "Bouton"
+  },
+  {
+    "word": "Robe de chambre",
+    "otherWord": "Kimono"
+  },
+  {
+    "word": "Chapeau de paille",
+    "otherWord": "Béret"
+  },
+  {
+    "word": "Ascenseur",
+    "otherWord": "Escalator"
+  },
+  {
+    "word": "Escalier",
+    "otherWord": "Échelle"
+  },
+  {
+    "word": "Balcon",
+    "otherWord": "Terrasse"
+  },
+  {
+    "word": "Cave",
+    "otherWord": "Grenier"
+  },
+  {
+    "word": "Couloir",
+    "otherWord": "Tunnel"
+  },
+  {
+    "word": "Serrure",
+    "otherWord": "Interrupteur"
+  },
+  {
+    "word": "Sonnette",
+    "otherWord": "Alarme"
+  },
+  {
+    "word": "Paillasson",
+    "otherWord": "Tapis"
+  },
+  {
+    "word": "Oreiller",
+    "otherWord": "Peluche"
+  },
+  {
+    "word": "Couette",
+    "otherWord": "Sac de couchage"
+  },
+  {
+    "word": "Matelas",
+    "otherWord": "Trampoline"
+  },
+  {
+    "word": "Berceau",
+    "otherWord": "Poussette"
+  },
+  {
+    "word": "Commode",
+    "otherWord": "Armoire"
+  },
+  {
+    "word": "Étagère",
+    "otherWord": "Bibliothèque"
+  },
+  {
+    "word": "Lampe",
+    "otherWord": "Lustre"
+  },
+  {
+    "word": "Rideau",
+    "otherWord": "Volet"
+  },
+  {
+    "word": "Cheminée",
+    "otherWord": "Radiateur"
+  },
+  {
+    "word": "Climatisation",
+    "otherWord": "Ventilateur"
+  },
+  {
+    "word": "Réfrigérateur",
+    "otherWord": "Congélateur"
+  },
+  {
+    "word": "Lave-vaisselle",
+    "otherWord": "Machine à laver"
+  },
+  {
+    "word": "Aspirateur",
+    "otherWord": "Balai"
+  },
+  {
+    "word": "Éponge",
+    "otherWord": "Serpillière"
+  },
+  {
+    "word": "Poubelle",
+    "otherWord": "Compost"
+  },
+  {
+    "word": "Fer à repasser",
+    "otherWord": "Sèche-cheveux"
+  },
+  {
+    "word": "Grille-pain",
+    "otherWord": "Gaufrier"
+  },
+  {
+    "word": "Casserole",
+    "otherWord": "Poêle"
+  },
+  {
+    "word": "Louche",
+    "otherWord": "Passoire"
+  },
+  {
+    "word": "Tire-bouchon",
+    "otherWord": "Ouvre-boîte"
+  },
+  {
+    "word": "Couteau",
+    "otherWord": "Ciseaux"
+  },
+  {
+    "word": "Marteau",
+    "otherWord": "Hache"
+  },
+  {
+    "word": "Tournevis",
+    "otherWord": "Perceuse"
+  },
+  {
+    "word": "Clou",
+    "otherWord": "Vis"
+  },
+  {
+    "word": "Colle",
+    "otherWord": "Ruban adhésif"
+  },
+  {
+    "word": "Corde",
+    "otherWord": "Chaîne"
+  },
+  {
+    "word": "Aiguille",
+    "otherWord": "Épingle"
+  },
+  {
+    "word": "Gomme",
+    "otherWord": "Correcteur"
+  },
+  {
+    "word": "Trombone",
+    "otherWord": "Agrafe"
+  },
+  {
+    "word": "Cahier",
+    "otherWord": "Agenda"
+  },
+  {
+    "word": "Enveloppe",
+    "otherWord": "Colis"
+  },
+  {
+    "word": "Timbre",
+    "otherWord": "Tampon"
+  },
+  {
+    "word": "Papier toilette",
+    "otherWord": "Mouchoir"
+  },
+  {
+    "word": "Brouette",
+    "otherWord": "Caddie"
+  },
+  {
+    "word": "Tondeuse",
+    "otherWord": "Débroussailleuse"
+  },
+  {
+    "word": "Nain de jardin",
+    "otherWord": "Épouvantail"
+  },
+  {
+    "word": "Boîte aux lettres",
+    "otherWord": "Tirelire"
+  },
+  {
+    "word": "Coffre-fort",
+    "otherWord": "Coffre au trésor"
+  },
+  {
+    "word": "Parapluie",
+    "otherWord": "Parasol"
+  },
+  {
+    "word": "Hamac",
+    "otherWord": "Balançoire"
+  },
+  {
+    "word": "Sablier",
+    "otherWord": "Minuteur"
+  },
+  {
+    "word": "Calendrier",
+    "otherWord": "Horoscope"
+  },
+  {
+    "word": "Boxe",
+    "otherWord": "Judo"
+  },
+  {
+    "word": "Escrime",
+    "otherWord": "Kendo"
+  },
+  {
+    "word": "Surf",
+    "otherWord": "Planche à voile"
+  },
+  {
+    "word": "Plongée",
+    "otherWord": "Apnée"
+  },
+  {
+    "word": "Escalade",
+    "otherWord": "Randonnée"
+  },
+  {
+    "word": "Yoga",
+    "otherWord": "Méditation"
+  },
+  {
+    "word": "Danse classique",
+    "otherWord": "Gymnastique"
+  },
+  {
+    "word": "Tango",
+    "otherWord": "Valse"
+  },
+  {
+    "word": "Golf",
+    "otherWord": "Croquet"
+  },
+  {
+    "word": "Pétanque",
+    "otherWord": "Bowling"
+  },
+  {
+    "word": "Billard",
+    "otherWord": "Fléchettes"
+  },
+  {
+    "word": "Échecs",
+    "otherWord": "Dames"
+  },
+  {
+    "word": "Poker",
+    "otherWord": "Loterie"
+  },
+  {
+    "word": "Marathon",
+    "otherWord": "Course d'obstacles"
+  },
+  {
+    "word": "Parachute",
+    "otherWord": "Parapente"
+  },
+  {
+    "word": "Saut à l'élastique",
+    "otherWord": "Montagnes russes"
+  },
+  {
+    "word": "Skateboard",
+    "otherWord": "Trottinette"
+  },
+  {
+    "word": "Patins à glace",
+    "otherWord": "Rollers"
+  },
+  {
+    "word": "Équitation",
+    "otherWord": "Corrida"
+  },
+  {
+    "word": "Pêche",
+    "otherWord": "Chasse"
+  },
+  {
+    "word": "Arbitre",
+    "otherWord": "Entraîneur"
+  },
+  {
+    "word": "Gardien de but",
+    "otherWord": "Videur de boîte de nuit"
+  },
+  {
+    "word": "Médaille d'or",
+    "otherWord": "Trophée"
+  },
+  {
+    "word": "Vestiaire",
+    "otherWord": "Cabine d'essayage"
+  },
+  {
+    "word": "Karaoké",
+    "otherWord": "Concert"
+  },
+  {
+    "word": "Batterie",
+    "otherWord": "Tambour"
+  },
+  {
+    "word": "Trompette",
+    "otherWord": "Saxophone"
+  },
+  {
+    "word": "Flûte",
+    "otherWord": "Harmonica"
+  },
+  {
+    "word": "Harpe",
+    "otherWord": "Guitare"
+  },
+  {
+    "word": "Chef d'orchestre",
+    "otherWord": "Agent de circulation"
+  },
+  {
+    "word": "Chorale",
+    "otherWord": "Fanfare"
+  },
+  {
+    "word": "Berceuse",
+    "otherWord": "Hymne national"
+  },
+  {
+    "word": "Opéra",
+    "otherWord": "Comédie musicale"
+  },
+  {
+    "word": "Magicien",
+    "otherWord": "Hypnotiseur"
+  },
+  {
+    "word": "Clown",
+    "otherWord": "Mime"
+  },
+  {
+    "word": "Acrobate",
+    "otherWord": "Cascadeur"
+  },
+  {
+    "word": "Marionnette",
+    "otherWord": "Mannequin"
+  },
+  {
+    "word": "Cirque",
+    "otherWord": "Zoo"
+  },
+  {
+    "word": "Musée",
+    "otherWord": "Galerie d'art"
+  },
+  {
+    "word": "Sculpture",
+    "otherWord": "Poterie"
+  },
+  {
+    "word": "Dessin",
+    "otherWord": "Graffiti"
+  },
+  {
+    "word": "Poème",
+    "otherWord": "Chanson"
+  },
+  {
+    "word": "Roman",
+    "otherWord": "Biographie"
+  },
+  {
+    "word": "Conte de fées",
+    "otherWord": "Légende urbaine"
+  },
+  {
+    "word": "Dictionnaire",
+    "otherWord": "Encyclopédie"
+  },
+  {
+    "word": "Bande dessinée",
+    "otherWord": "Dessin animé"
+  },
+  {
+    "word": "Puzzle",
+    "otherWord": "Mots croisés"
+  },
+  {
+    "word": "Devinette",
+    "otherWord": "Énigme"
+  },
+  {
+    "word": "Cache-cache",
+    "otherWord": "Escape game"
+  },
+  {
+    "word": "Avocat",
+    "otherWord": "Juge"
+  },
+  {
+    "word": "Notaire",
+    "otherWord": "Banquier"
+  },
+  {
+    "word": "Politicien",
+    "otherWord": "Vendeur"
+  },
+  {
+    "word": "Espion",
+    "otherWord": "Détective"
+  },
+  {
+    "word": "Voleur",
+    "otherWord": "Pickpocket"
+  },
+  {
+    "word": "Prison",
+    "otherWord": "Internat"
+  },
+  {
+    "word": "Otage",
+    "otherWord": "Baby-sitter"
+  },
+  {
+    "word": "Chirurgien",
+    "otherWord": "Boucher"
+  },
+  {
+    "word": "Psychologue",
+    "otherWord": "Voyante"
+  },
+  {
+    "word": "Infirmier",
+    "otherWord": "Pharmacien"
+  },
+  {
+    "word": "Vétérinaire",
+    "otherWord": "Dresseur"
+  },
+  {
+    "word": "Astronaute",
+    "otherWord": "Sous-marinier"
+  },
+  {
+    "word": "Pilote",
+    "otherWord": "Chauffeur de taxi"
+  },
+  {
+    "word": "Hôtesse de l'air",
+    "otherWord": "Serveuse"
+  },
+  {
+    "word": "Facteur",
+    "otherWord": "Livreur"
+  },
+  {
+    "word": "Concierge",
+    "otherWord": "Gardien de musée"
+  },
+  {
+    "word": "Plombier",
+    "otherWord": "Électricien"
+  },
+  {
+    "word": "Maçon",
+    "otherWord": "Architecte"
+  },
+  {
+    "word": "Jardinier",
+    "otherWord": "Fleuriste"
+  },
+  {
+    "word": "Agriculteur",
+    "otherWord": "Vigneron"
+  },
+  {
+    "word": "Journaliste",
+    "otherWord": "Historien"
+  },
+  {
+    "word": "Paparazzi",
+    "otherWord": "Photographe de mariage"
+  },
+  {
+    "word": "Acteur",
+    "otherWord": "Menteur"
+  },
+  {
+    "word": "Tailleur",
+    "otherWord": "Cordonnier"
+  },
+  {
+    "word": "Traducteur",
+    "otherWord": "Interprète"
+  },
+  {
+    "word": "Stagiaire",
+    "otherWord": "Apprenti"
+  },
+  {
+    "word": "Patron",
+    "otherWord": "Chef de famille"
+  },
+  {
+    "word": "Collègue",
+    "otherWord": "Voisin"
+  },
+  {
+    "word": "Grève",
+    "otherWord": "Manifestation"
+  },
+  {
+    "word": "Entretien d'embauche",
+    "otherWord": "Premier rendez-vous"
+  },
+  {
+    "word": "Démission",
+    "otherWord": "Déménagement"
+  },
+  {
+    "word": "Retraite",
+    "otherWord": "Vacances"
+  },
+  {
+    "word": "Lundi matin",
+    "otherWord": "Rentrée des classes"
+  },
+  {
+    "word": "Salaire",
+    "otherWord": "Argent de poche"
+  },
+  {
+    "word": "Impôts",
+    "otherWord": "Loyer"
+  },
+  {
+    "word": "Contrat",
+    "otherWord": "Testament"
+  },
+  {
+    "word": "Examen",
+    "otherWord": "Audition"
+  },
+  {
+    "word": "Diplôme",
+    "otherWord": "Permis de conduire"
+  },
+  {
+    "word": "Tricheur",
+    "otherWord": "Copieur"
+  },
+  {
+    "word": "Récréation",
+    "otherWord": "Pause café"
+  },
+  {
+    "word": "Colonie de vacances",
+    "otherWord": "Service militaire"
+  },
+  {
+    "word": "Général",
+    "otherWord": "Capitaine"
+  },
+  {
+    "word": "Chevalier",
+    "otherWord": "Samouraï"
+  },
+  {
+    "word": "Mousquetaire",
+    "otherWord": "Gladiateur"
+  },
+  {
+    "word": "Empereur",
+    "otherWord": "Dictateur"
+  },
+  {
+    "word": "Moine",
+    "otherWord": "Ermite"
+  },
+  {
+    "word": "Pape",
+    "otherWord": "Roi"
+  },
+  {
+    "word": "Mairie",
+    "otherWord": "Église"
+  },
+  {
+    "word": "Cimetière",
+    "otherWord": "Champ de bataille"
+  },
+  {
+    "word": "Hôpital",
+    "otherWord": "Hôtel"
+  },
+  {
+    "word": "Pharmacie",
+    "otherWord": "Parfumerie"
+  },
+  {
+    "word": "Supermarché",
+    "otherWord": "Marché"
+  },
+  {
+    "word": "Brocante",
+    "otherWord": "Vide-grenier"
+  },
+  {
+    "word": "Aéroport",
+    "otherWord": "Gare"
+  },
+  {
+    "word": "Port",
+    "otherWord": "Plage"
+  },
+  {
+    "word": "Phare",
+    "otherWord": "Tour de contrôle"
+  },
+  {
+    "word": "Pont",
+    "otherWord": "Barrage"
+  },
+  {
+    "word": "Autoroute",
+    "otherWord": "Piste d'atterrissage"
+  },
+  {
+    "word": "Rond-point",
+    "otherWord": "Carrefour"
+  },
+  {
+    "word": "Feu rouge",
+    "otherWord": "Passage à niveau"
+  },
+  {
+    "word": "Embouteillage",
+    "otherWord": "File d'attente"
+  },
+  {
+    "word": "Station-service",
+    "otherWord": "Aire d'autoroute"
+  },
+  {
+    "word": "Parking",
+    "otherWord": "Garage"
+  },
+  {
+    "word": "Camping",
+    "otherWord": "Festival"
+  },
+  {
+    "word": "Hôtel de luxe",
+    "otherWord": "Château"
+  },
+  {
+    "word": "Chalet",
+    "otherWord": "Cabane"
+  },
+  {
+    "word": "Igloo",
+    "otherWord": "Tente"
+  },
+  {
+    "word": "Immeuble",
+    "otherWord": "Gratte-ciel"
+  },
+  {
+    "word": "Cathédrale",
+    "otherWord": "Mosquée"
+  },
+  {
+    "word": "Pyramide",
+    "otherWord": "Temple"
+  },
+  {
+    "word": "Labyrinthe",
+    "otherWord": "Forêt"
+  },
+  {
+    "word": "Grotte",
+    "otherWord": "Mine"
+  },
+  {
+    "word": "Falaise",
+    "otherWord": "Cascade"
+  },
+  {
+    "word": "Volcan",
+    "otherWord": "Geyser"
+  },
+  {
+    "word": "Île",
+    "otherWord": "Oasis"
+  },
+  {
+    "word": "Banquise",
+    "otherWord": "Désert"
+  },
+  {
+    "word": "Marécage",
+    "otherWord": "Étang"
+  },
+  {
+    "word": "Sable mouvant",
+    "otherWord": "Boue"
+  },
+  {
+    "word": "Avalanche",
+    "otherWord": "Glissement de terrain"
+  },
+  {
+    "word": "Tremblement de terre",
+    "otherWord": "Explosion"
+  },
+  {
+    "word": "Inondation",
+    "otherWord": "Fuite d'eau"
+  },
+  {
+    "word": "Éclair",
+    "otherWord": "Feu d'artifice"
+  },
+  {
+    "word": "Arc-en-ciel",
+    "otherWord": "Aurore boréale"
+  },
+  {
+    "word": "Brouillard",
+    "otherWord": "Fumée"
+  },
+  {
+    "word": "Étoile filante",
+    "otherWord": "Comète"
+  },
+  {
+    "word": "Planète",
+    "otherWord": "Astéroïde"
+  },
+  {
+    "word": "Éclipse",
+    "otherWord": "Coucher de soleil"
+  },
+  {
+    "word": "Printemps",
+    "otherWord": "Automne"
+  },
+  {
+    "word": "Canicule",
+    "otherWord": "Sauna"
+  },
+  {
+    "word": "Canoë",
+    "otherWord": "Pédalo"
+  },
+  {
+    "word": "Voilier",
+    "otherWord": "Bateau pirate"
+  },
+  {
+    "word": "Sous-marin",
+    "otherWord": "Aquarium"
+  },
+  {
+    "word": "Croisière",
+    "otherWord": "Safari"
+  },
+  {
+    "word": "Montgolfière",
+    "otherWord": "Dirigeable"
+  },
+  {
+    "word": "Limousine",
+    "otherWord": "Corbillard"
+  },
+  {
+    "word": "Ambulance",
+    "otherWord": "Camion de pompiers"
+  },
+  {
+    "word": "Tracteur",
+    "otherWord": "Bulldozer"
+  },
+  {
+    "word": "Caravane",
+    "otherWord": "Food truck"
+  },
+  {
+    "word": "Scooter",
+    "otherWord": "Tondeuse autoportée"
+  },
+  {
+    "word": "Billet d'avion",
+    "otherWord": "Passeport"
+  },
+  {
+    "word": "Douane",
+    "otherWord": "Contrôle de police"
+  },
+  {
+    "word": "Souvenir de vacances",
+    "otherWord": "Carte postale"
+  },
+  {
+    "word": "Loup",
+    "otherWord": "Renard"
+  },
+  {
+    "word": "Ours",
+    "otherWord": "Panda"
+  },
+  {
+    "word": "Singe",
+    "otherWord": "Paresseux"
+  },
+  {
+    "word": "Éléphant",
+    "otherWord": "Mammouth"
+  },
+  {
+    "word": "Girafe",
+    "otherWord": "Autruche"
+  },
+  {
+    "word": "Zèbre",
+    "otherWord": "Cheval"
+  },
+  {
+    "word": "Chameau",
+    "otherWord": "Lama"
+  },
+  {
+    "word": "Kangourou",
+    "otherWord": "Lapin"
+  },
+  {
+    "word": "Hérisson",
+    "otherWord": "Porc-épic"
+  },
+  {
+    "word": "Écureuil",
+    "otherWord": "Hamster"
+  },
+  {
+    "word": "Rat",
+    "otherWord": "Pigeon"
+  },
+  {
+    "word": "Taupe",
+    "otherWord": "Marmotte"
+  },
+  {
+    "word": "Castor",
+    "otherWord": "Loutre"
+  },
+  {
+    "word": "Pingouin",
+    "otherWord": "Pélican"
+  },
+  {
+    "word": "Mouette",
+    "otherWord": "Corbeau"
+  },
+  {
+    "word": "Aigle",
+    "otherWord": "Vautour"
+  },
+  {
+    "word": "Hibou",
+    "otherWord": "Chauve-souris"
+  },
+  {
+    "word": "Perroquet",
+    "otherWord": "Paon"
+  },
+  {
+    "word": "Cygne",
+    "otherWord": "Flamant rose"
+  },
+  {
+    "word": "Coq",
+    "otherWord": "Dinde"
+  },
+  {
+    "word": "Crocodile",
+    "otherWord": "Lézard"
+  },
+  {
+    "word": "Serpent",
+    "otherWord": "Ver de terre"
+  },
+  {
+    "word": "Dinosaure",
+    "otherWord": "Dragon"
+  },
+  {
+    "word": "Araignée",
+    "otherWord": "Scorpion"
+  },
+  {
+    "word": "Moustique",
+    "otherWord": "Tique"
+  },
+  {
+    "word": "Mouche",
+    "otherWord": "Moucheron"
+  },
+  {
+    "word": "Papillon",
+    "otherWord": "Libellule"
+  },
+  {
+    "word": "Fourmi",
+    "otherWord": "Termite"
+  },
+  {
+    "word": "Cafard",
+    "otherWord": "Punaise de lit"
+  },
+  {
+    "word": "Coccinelle",
+    "otherWord": "Scarabée"
+  },
+  {
+    "word": "Pieuvre",
+    "otherWord": "Méduse"
+  },
+  {
+    "word": "Baleine",
+    "otherWord": "Orque"
+  },
+  {
+    "word": "Phoque",
+    "otherWord": "Morse"
+  },
+  {
+    "word": "Saumon",
+    "otherWord": "Truite"
+  },
+  {
+    "word": "Hippocampe",
+    "otherWord": "Étoile de mer"
+  },
+  {
+    "word": "Licorne",
+    "otherWord": "Centaure"
+  },
+  {
+    "word": "Lutin",
+    "otherWord": "Nain"
+  },
+  {
+    "word": "Ogre",
+    "otherWord": "Géant"
+  },
+  {
+    "word": "Ange",
+    "otherWord": "Fée"
+  },
+  {
+    "word": "Diable",
+    "otherWord": "Monstre"
+  },
+  {
+    "word": "Momie",
+    "otherWord": "Squelette"
+  },
+  {
+    "word": "Fantôme",
+    "otherWord": "Ami imaginaire"
+  },
+  {
+    "word": "Cactus",
+    "otherWord": "Rose"
+  },
+  {
+    "word": "Champignon",
+    "otherWord": "Truffe"
+  },
+  {
+    "word": "Ortie",
+    "otherWord": "Chardon"
+  },
+  {
+    "word": "Sapin",
+    "otherWord": "Palmier"
+  },
+  {
+    "word": "Bouquet",
+    "otherWord": "Couronne mortuaire"
+  },
+  {
+    "word": "Anniversaire",
+    "otherWord": "Jour de l'an"
+  },
+  {
+    "word": "Saint-Valentin",
+    "otherWord": "Fête des mères"
+  },
+  {
+    "word": "Halloween",
+    "otherWord": "Carnaval"
+  },
+  {
+    "word": "Enterrement",
+    "otherWord": "Mariage"
+  },
+  {
+    "word": "Enterrement de vie de garçon",
+    "otherWord": "Pot de départ"
+  },
+  {
+    "word": "Boîte de nuit",
+    "otherWord": "Bar"
+  },
+  {
+    "word": "Fête foraine",
+    "otherWord": "Parc d'attractions"
+  },
+  {
+    "word": "Lune de miel",
+    "otherWord": "Voyage d'affaires"
+  },
+  {
+    "word": "Belle-mère",
+    "otherWord": "Patronne"
+  },
+  {
+    "word": "Jumeau",
+    "otherWord": "Clone"
+  },
+  {
+    "word": "Grand-mère",
+    "otherWord": "Nounou"
+  },
+  {
+    "word": "Adolescent",
+    "otherWord": "Touriste"
+  },
+  {
+    "word": "Bébé",
+    "otherWord": "Chiot"
+  },
+  {
+    "word": "Célibataire",
+    "otherWord": "Veuf"
+  },
+  {
+    "word": "Ex",
+    "otherWord": "Ancien collègue"
+  },
+  {
+    "word": "Demande en mariage",
+    "otherWord": "Demande d'augmentation"
+  },
+  {
+    "word": "Baby-foot",
+    "otherWord": "Flipper"
+  },
+  {
+    "word": "Boomerang",
+    "otherWord": "Frisbee"
+  },
+  {
+    "word": "Dentifrice",
+    "otherWord": "Crème solaire"
+  },
+  {
+    "word": "Fil dentaire",
+    "otherWord": "Cure-dent"
+  },
+  {
+    "word": "Vaccin",
+    "otherWord": "Prise de sang"
+  },
+  {
+    "word": "Plâtre",
+    "otherWord": "Pansement"
+  },
+  {
+    "word": "Béquille",
+    "otherWord": "Canne"
+  },
+  {
+    "word": "Fauteuil roulant",
+    "otherWord": "Trône"
+  },
+  {
+    "word": "Lentilles",
+    "otherWord": "Lunettes de soleil"
+  },
+  {
+    "word": "Cicatrice",
+    "otherWord": "Ride"
+  },
+  {
+    "word": "Barbe",
+    "otherWord": "Moustache"
+  },
+  {
+    "word": "Calvitie",
+    "otherWord": "Cheveux blancs"
+  },
+  {
+    "word": "Ongle",
+    "otherWord": "Dent"
+  },
+  {
+    "word": "Genou",
+    "otherWord": "Coude"
+  },
+  {
+    "word": "Nombril",
+    "otherWord": "Oreille"
+  },
+  {
+    "word": "Cœur",
+    "otherWord": "Cerveau"
+  },
+  {
+    "word": "Transpiration",
+    "otherWord": "Larmes"
+  },
+  {
+    "word": "Grippe",
+    "otherWord": "Rhume"
+  },
+  {
+    "word": "Coup de soleil",
+    "otherWord": "Brûlure"
+  },
+  {
+    "word": "Somnambule",
+    "otherWord": "Zombie"
+  },
+  {
+    "word": "Sieste",
+    "otherWord": "Coma"
+  },
+  {
+    "word": "Réveil",
+    "otherWord": "Chant du coq"
+  },
+  {
+    "word": "Grasse matinée",
+    "otherWord": "Jour férié"
+  },
+  {
+    "word": "Douche froide",
+    "otherWord": "Bain de mer"
+  },
+  {
+    "word": "Jacuzzi",
+    "otherWord": "Marmite"
+  },
+  {
+    "word": "Toilettes",
+    "otherWord": "Confessionnal"
+  },
+  {
+    "word": "Papier cadeau",
+    "otherWord": "Emballage"
+  },
+  {
+    "word": "Pochette-surprise",
+    "otherWord": "Boîte mystère"
+  },
+  {
+    "word": "Bague de fiançailles",
+    "otherWord": "Boucle d'oreille"
+  },
+  {
+    "word": "Chewing-gum sous la table",
+    "otherWord": "Tache de café"
+  },
+  {
+    "word": "Chaussette seule",
+    "otherWord": "Clé oubliée"
+  },
+  {
+    "word": "Fausse note",
+    "otherWord": "Faute d'orthographe"
+  },
+  {
+    "word": "Silence gênant",
+    "otherWord": "Minute de silence"
+  },
+  {
+    "word": "Porte qui grince",
+    "otherWord": "Parquet qui craque"
+  },
+  {
+    "word": "Premier baiser",
+    "otherWord": "Première cigarette"
+  },
+  {
+    "word": "Chien guide",
+    "otherWord": "Garde du corps"
+  },
+  {
+    "word": "Bouée",
+    "otherWord": "Ceinture de sécurité"
+  },
+  {
+    "word": "Extincteur",
+    "otherWord": "Lance à incendie"
+  },
+  {
+    "word": "Miroir",
+    "otherWord": "Vitrine"
+  },
+  {
+    "word": "Ombre",
+    "otherWord": "Reflet"
+  },
+  {
+    "word": "Vide",
+    "otherWord": "Trou noir"
+  },
+  {
+    "word": "Infini",
+    "otherWord": "Éternité"
+  },
+  {
+    "word": "Futur",
+    "otherWord": "Lendemain"
+  },
+  {
+    "word": "Téléportation",
+    "otherWord": "Télépathie"
+  },
+  {
+    "word": "Invisibilité",
+    "otherWord": "Camouflage"
+  },
+  {
+    "word": "Potion magique",
+    "otherWord": "Médicament"
+  },
+  {
+    "word": "Extraterrestre",
+    "otherWord": "Robot"
+  },
+  {
+    "word": "Sirène",
+    "otherWord": "Nymphe"
+  },
+  {
+    "word": "Autruche",
+    "otherWord": "Émeu"
+  },
+  {
+    "word": "Bulle de savon",
+    "otherWord": "Ballon"
+  },
+  {
+    "word": "Chewing-gum",
+    "otherWord": "Tabac à chiquer"
   }
 ]

@@ -1,82 +1,1202 @@
 [
-  { "left": "Froid", "right": "Chaud" },
-  { "left": "Ça ne fait pas mal", "right": "Ça fait très mal" },
-  { "left": "Ça sent bon", "right": "Ça sent très mauvais" },
-  { "left": "Cadeau nul", "right": "Cadeau de rêve" },
-  { "left": "Facile à cacher", "right": "Impossible à cacher" },
-  { "left": "Plat de tous les jours", "right": "Plat de fête" },
-  { "left": "Animal inoffensif", "right": "Animal terrifiant" },
-  { "left": "Excuse nulle", "right": "Excuse en béton" },
-  { "left": "À faire en public", "right": "À faire en cachette" },
-  { "left": "Métier tranquille", "right": "Métier de fou" },
-  { "left": "Ça se dit à sa grand-mère", "right": "Ça ne se dit pas à sa grand-mère" },
-  { "left": "Film pour s'endormir", "right": "Film pour ne plus dormir" },
-  { "left": "Pas du tout romantique", "right": "Très romantique" },
-  { "left": "Inutile sur une île déserte", "right": "Vital sur une île déserte" },
-  { "left": "Pas cher", "right": "Hors de prix" },
-  { "left": "Sain", "right": "Mauvais pour la santé" },
-  { "left": "Silencieux", "right": "Bruyant" },
-  { "left": "Petit mensonge", "right": "Énorme mensonge" },
-  { "left": "Démodé", "right": "À la mode" },
-  { "left": "Tient dans une poche", "right": "Ne passe pas la porte" },
-  { "left": "Se mange avec les doigts", "right": "Se mange avec des couverts" },
-  { "left": "Pour les enfants", "right": "Pour les adultes" },
-  { "left": "Bonne idée à jeun", "right": "Bonne idée à 3 heures du matin" },
-  { "left": "Personne n'en parle", "right": "Tout le monde en parle" },
-  { "left": "Corvée", "right": "Vrai plaisir" },
-  { "left": "Lent", "right": "Rapide" },
-  { "left": "Doux au toucher", "right": "Horrible au toucher" },
-  { "left": "Mauvais premier rendez-vous", "right": "Premier rendez-vous parfait" },
-  { "left": "On peut s'en passer", "right": "On ne peut pas s'en passer" },
-  { "left": "Chanson de mariage", "right": "Chanson d'enterrement" },
-  { "left": "Dure une seconde", "right": "Dure toute la vie" },
-  { "left": "Méchant raté", "right": "Méchant qui fait peur" },
-  { "left": "Se fait tout seul", "right": "Se fait à plusieurs" },
-  { "left": "Facile à épeler", "right": "Impossible à épeler" },
-  { "left": "Super-pouvoir inutile", "right": "Super-pouvoir génial" },
-  { "left": "Sujet de dispute", "right": "Sujet qui met tout le monde d'accord" },
-  { "left": "Sport de canapé", "right": "Sport extrême" },
-  { "left": "Ça se pardonne", "right": "Ça ne se pardonne pas" },
-  { "left": "Mou", "right": "Dur" },
-  { "left": "Vieux comme le monde", "right": "Inventé hier" },
-  { "left": "Aucune chance d'arriver", "right": "Va forcément arriver" },
-  { "left": "Discret", "right": "Voyant" },
-  { "left": "Mauvais colocataire", "right": "Colocataire idéal" },
-  { "left": "Ça se prête", "right": "Ça ne se prête jamais" },
-  { "left": "Triste", "right": "Hilarant" },
-  { "left": "Léger", "right": "Lourd" },
-  { "left": "Pas besoin d'étudier", "right": "Dix ans d'études" },
-  { "left": "Bon goût", "right": "Mauvais goût" },
-  { "left": "Odeur de matin", "right": "Odeur de soir" },
-  { "left": "Insecte mignon", "right": "Insecte dégoûtant" },
-  { "left": "Rare", "right": "Partout" },
-  { "left": "Utile au bureau", "right": "Utile en prison" },
-  { "left": "Vêtement confortable", "right": "Vêtement de torture" },
-  { "left": "Ennuyeux à regarder", "right": "Passionnant à regarder" },
-  { "left": "Prénom de bébé", "right": "Prénom de papi" },
-  { "left": "Propre", "right": "Sale" },
-  { "left": "Au petit-déjeuner", "right": "Au milieu de la nuit" },
-  { "left": "Sous-coté", "right": "Surcoté" },
-  { "left": "Règle qu'on respecte", "right": "Règle que personne ne respecte" },
-  { "left": "Pas dangereux", "right": "Mortel" },
-  { "left": "Ça se casse facilement", "right": "Ça ne casse jamais" },
-  { "left": "Ça rend timide", "right": "Ça rend courageux" },
-  { "left": "Peu de calories", "right": "Une bombe de calories" },
-  { "left": "Mauvais déguisement", "right": "Déguisement parfait" },
-  { "left": "Mission pour stagiaire", "right": "Mission pour agent secret" },
-  { "left": "Pas d'émotion", "right": "Larmes garanties" },
-  { "left": "Bon pour un pique-nique", "right": "Catastrophe en pique-nique" },
-  { "left": "À dire au patron", "right": "À ne jamais dire au patron" },
-  { "left": "On s'en souvient une heure", "right": "On s'en souvient toute la vie" },
-  { "left": "Vaisselle facile", "right": "Vaisselle de l'enfer" },
-  { "left": "Pas fier de le faire", "right": "Très fier de le faire" },
-  { "left": "Animal qui perd un combat contre moi", "right": "Animal qui me met K.-O." },
-  { "left": "Mot tout doux", "right": "Gros mot" },
-  { "left": "Dessert léger", "right": "Dessert qui oblige à faire la sieste" },
-  { "left": "Bricolage de débutant", "right": "Bricolage d'expert" },
-  { "left": "Bien élevé", "right": "Très mal élevé" },
-  { "left": "Pluie d'été", "right": "Tempête du siècle" },
-  { "left": "Ça passe inaperçu", "right": "Ça lance une dispute" },
-  { "left": "Bonne raison de pleurer", "right": "Mauvaise raison de pleurer" },
-  { "left": "Peut attendre demain", "right": "À faire tout de suite" }
+  {
+    "left": "Froid",
+    "right": "Chaud"
+  },
+  {
+    "left": "Ça ne fait pas mal",
+    "right": "Ça fait très mal"
+  },
+  {
+    "left": "Ça sent bon",
+    "right": "Ça sent très mauvais"
+  },
+  {
+    "left": "Cadeau nul",
+    "right": "Cadeau de rêve"
+  },
+  {
+    "left": "Facile à cacher",
+    "right": "Impossible à cacher"
+  },
+  {
+    "left": "Plat de tous les jours",
+    "right": "Plat de fête"
+  },
+  {
+    "left": "Animal inoffensif",
+    "right": "Animal terrifiant"
+  },
+  {
+    "left": "Excuse nulle",
+    "right": "Excuse en béton"
+  },
+  {
+    "left": "À faire en public",
+    "right": "À faire en cachette"
+  },
+  {
+    "left": "Métier tranquille",
+    "right": "Métier de fou"
+  },
+  {
+    "left": "Ça se dit à sa grand-mère",
+    "right": "Ça ne se dit pas à sa grand-mère"
+  },
+  {
+    "left": "Film pour s'endormir",
+    "right": "Film pour ne plus dormir"
+  },
+  {
+    "left": "Pas du tout romantique",
+    "right": "Très romantique"
+  },
+  {
+    "left": "Inutile sur une île déserte",
+    "right": "Vital sur une île déserte"
+  },
+  {
+    "left": "Pas cher",
+    "right": "Hors de prix"
+  },
+  {
+    "left": "Sain",
+    "right": "Mauvais pour la santé"
+  },
+  {
+    "left": "Silencieux",
+    "right": "Bruyant"
+  },
+  {
+    "left": "Petit mensonge",
+    "right": "Énorme mensonge"
+  },
+  {
+    "left": "Démodé",
+    "right": "À la mode"
+  },
+  {
+    "left": "Tient dans une poche",
+    "right": "Ne passe pas la porte"
+  },
+  {
+    "left": "Se mange avec les doigts",
+    "right": "Se mange avec des couverts"
+  },
+  {
+    "left": "Pour les enfants",
+    "right": "Pour les adultes"
+  },
+  {
+    "left": "Bonne idée à jeun",
+    "right": "Bonne idée à 3 heures du matin"
+  },
+  {
+    "left": "Personne n'en parle",
+    "right": "Tout le monde en parle"
+  },
+  {
+    "left": "Corvée",
+    "right": "Vrai plaisir"
+  },
+  {
+    "left": "Lent",
+    "right": "Rapide"
+  },
+  {
+    "left": "Doux au toucher",
+    "right": "Horrible au toucher"
+  },
+  {
+    "left": "Mauvais premier rendez-vous",
+    "right": "Premier rendez-vous parfait"
+  },
+  {
+    "left": "On peut s'en passer",
+    "right": "On ne peut pas s'en passer"
+  },
+  {
+    "left": "Chanson de mariage",
+    "right": "Chanson d'enterrement"
+  },
+  {
+    "left": "Dure une seconde",
+    "right": "Dure toute la vie"
+  },
+  {
+    "left": "Méchant raté",
+    "right": "Méchant qui fait peur"
+  },
+  {
+    "left": "Se fait tout seul",
+    "right": "Se fait à plusieurs"
+  },
+  {
+    "left": "Facile à épeler",
+    "right": "Impossible à épeler"
+  },
+  {
+    "left": "Super-pouvoir inutile",
+    "right": "Super-pouvoir génial"
+  },
+  {
+    "left": "Sujet de dispute",
+    "right": "Sujet qui met tout le monde d'accord"
+  },
+  {
+    "left": "Sport de canapé",
+    "right": "Sport extrême"
+  },
+  {
+    "left": "Ça se pardonne",
+    "right": "Ça ne se pardonne pas"
+  },
+  {
+    "left": "Mou",
+    "right": "Dur"
+  },
+  {
+    "left": "Vieux comme le monde",
+    "right": "Inventé hier"
+  },
+  {
+    "left": "Aucune chance d'arriver",
+    "right": "Va forcément arriver"
+  },
+  {
+    "left": "Discret",
+    "right": "Voyant"
+  },
+  {
+    "left": "Mauvais colocataire",
+    "right": "Colocataire idéal"
+  },
+  {
+    "left": "Ça se prête",
+    "right": "Ça ne se prête jamais"
+  },
+  {
+    "left": "Triste",
+    "right": "Hilarant"
+  },
+  {
+    "left": "Léger",
+    "right": "Lourd"
+  },
+  {
+    "left": "Pas besoin d'étudier",
+    "right": "Dix ans d'études"
+  },
+  {
+    "left": "Bon goût",
+    "right": "Mauvais goût"
+  },
+  {
+    "left": "Odeur de matin",
+    "right": "Odeur de soir"
+  },
+  {
+    "left": "Insecte mignon",
+    "right": "Insecte dégoûtant"
+  },
+  {
+    "left": "Rare",
+    "right": "Partout"
+  },
+  {
+    "left": "Utile au bureau",
+    "right": "Utile en prison"
+  },
+  {
+    "left": "Vêtement confortable",
+    "right": "Vêtement de torture"
+  },
+  {
+    "left": "Ennuyeux à regarder",
+    "right": "Passionnant à regarder"
+  },
+  {
+    "left": "Prénom de bébé",
+    "right": "Prénom de papi"
+  },
+  {
+    "left": "Propre",
+    "right": "Sale"
+  },
+  {
+    "left": "Au petit-déjeuner",
+    "right": "Au milieu de la nuit"
+  },
+  {
+    "left": "Sous-coté",
+    "right": "Surcoté"
+  },
+  {
+    "left": "Règle qu'on respecte",
+    "right": "Règle que personne ne respecte"
+  },
+  {
+    "left": "Pas dangereux",
+    "right": "Mortel"
+  },
+  {
+    "left": "Ça se casse facilement",
+    "right": "Ça ne casse jamais"
+  },
+  {
+    "left": "Ça rend timide",
+    "right": "Ça rend courageux"
+  },
+  {
+    "left": "Peu de calories",
+    "right": "Une bombe de calories"
+  },
+  {
+    "left": "Mauvais déguisement",
+    "right": "Déguisement parfait"
+  },
+  {
+    "left": "Mission pour stagiaire",
+    "right": "Mission pour agent secret"
+  },
+  {
+    "left": "Pas d'émotion",
+    "right": "Larmes garanties"
+  },
+  {
+    "left": "Bon pour un pique-nique",
+    "right": "Catastrophe en pique-nique"
+  },
+  {
+    "left": "À dire au patron",
+    "right": "À ne jamais dire au patron"
+  },
+  {
+    "left": "On s'en souvient une heure",
+    "right": "On s'en souvient toute la vie"
+  },
+  {
+    "left": "Vaisselle facile",
+    "right": "Vaisselle de l'enfer"
+  },
+  {
+    "left": "Pas fier de le faire",
+    "right": "Très fier de le faire"
+  },
+  {
+    "left": "Animal qui perd un combat contre moi",
+    "right": "Animal qui me met K.-O."
+  },
+  {
+    "left": "Mot tout doux",
+    "right": "Gros mot"
+  },
+  {
+    "left": "Dessert léger",
+    "right": "Dessert qui oblige à faire la sieste"
+  },
+  {
+    "left": "Bricolage de débutant",
+    "right": "Bricolage d'expert"
+  },
+  {
+    "left": "Bien élevé",
+    "right": "Très mal élevé"
+  },
+  {
+    "left": "Pluie d'été",
+    "right": "Tempête du siècle"
+  },
+  {
+    "left": "Ça passe inaperçu",
+    "right": "Ça lance une dispute"
+  },
+  {
+    "left": "Bonne raison de pleurer",
+    "right": "Mauvaise raison de pleurer"
+  },
+  {
+    "left": "Peut attendre demain",
+    "right": "À faire tout de suite"
+  },
+  {
+    "left": "Petit bruit agaçant",
+    "right": "Bruit insupportable"
+  },
+  {
+    "left": "Animal qui sent bon",
+    "right": "Animal qui empeste"
+  },
+  {
+    "left": "Métier de rêve à cinq ans",
+    "right": "Métier de rêve à cinquante ans"
+  },
+  {
+    "left": "Bon conseil",
+    "right": "Conseil catastrophique"
+  },
+  {
+    "left": "Souvenir flou",
+    "right": "Souvenir gravé"
+  },
+  {
+    "left": "Facile à avouer",
+    "right": "Impossible à avouer"
+  },
+  {
+    "left": "Mauvaise surprise",
+    "right": "Bonne surprise"
+  },
+  {
+    "left": "Objet banal",
+    "right": "Objet de collection"
+  },
+  {
+    "left": "Mérite une amende",
+    "right": "Mérite la prison"
+  },
+  {
+    "left": "Bon pour le moral",
+    "right": "Mauvais pour le moral"
+  },
+  {
+    "left": "Se répare tout seul",
+    "right": "Impossible à réparer"
+  },
+  {
+    "left": "Rassurant",
+    "right": "Inquiétant"
+  },
+  {
+    "left": "Peur d'enfant",
+    "right": "Peur d'adulte"
+  },
+  {
+    "left": "Cadeau pour un ennemi",
+    "right": "Cadeau pour l'amour de sa vie"
+  },
+  {
+    "left": "Goût qu'on a petit",
+    "right": "Goût qui vient avec l'âge"
+  },
+  {
+    "left": "Conversation d'ascenseur",
+    "right": "Conversation de trois heures du matin"
+  },
+  {
+    "left": "Pas de quoi se vanter",
+    "right": "De quoi se vanter à vie"
+  },
+  {
+    "left": "Ça s'apprend en une heure",
+    "right": "Ça s'apprend en une vie"
+  },
+  {
+    "left": "Mensonge d'enfant",
+    "right": "Mensonge de politicien"
+  },
+  {
+    "left": "Voisin idéal",
+    "right": "Voisin à fuir"
+  },
+  {
+    "left": "Mauvais nom de chien",
+    "right": "Nom de chien parfait"
+  },
+  {
+    "left": "Mauvais nom de bateau",
+    "right": "Nom de bateau parfait"
+  },
+  {
+    "left": "Ça fait pauvre",
+    "right": "Ça fait riche"
+  },
+  {
+    "left": "Ça fait jeune",
+    "right": "Ça fait vieux"
+  },
+  {
+    "left": "Ça fait prof",
+    "right": "Ça fait cancre"
+  },
+  {
+    "left": "Ça fait amateur",
+    "right": "Ça fait professionnel"
+  },
+  {
+    "left": "Banal à Paris",
+    "right": "Bizarre à Paris"
+  },
+  {
+    "left": "Normal en pyjama",
+    "right": "Interdit en pyjama"
+  },
+  {
+    "left": "Normal tout nu",
+    "right": "Interdit tout nu"
+  },
+  {
+    "left": "Bon à deux",
+    "right": "Meilleur à dix"
+  },
+  {
+    "left": "Bon froid",
+    "right": "Bon chaud"
+  },
+  {
+    "left": "Meilleur en vrai",
+    "right": "Meilleur en photo"
+  },
+  {
+    "left": "Meilleur en rêve",
+    "right": "Meilleur en vrai"
+  },
+  {
+    "left": "Meilleur le premier jour",
+    "right": "Meilleur avec le temps"
+  },
+  {
+    "left": "Meilleur en hiver",
+    "right": "Meilleur en été"
+  },
+  {
+    "left": "À vivre une fois",
+    "right": "À vivre tous les jours"
+  },
+  {
+    "left": "À regarder seul",
+    "right": "À regarder en famille"
+  },
+  {
+    "left": "À faire avant trente ans",
+    "right": "À faire après soixante ans"
+  },
+  {
+    "left": "À dire au premier rendez-vous",
+    "right": "À cacher dix ans"
+  },
+  {
+    "left": "À dire à un policier",
+    "right": "À ne pas dire à un policier"
+  },
+  {
+    "left": "Remplaçable par un robot",
+    "right": "Irremplaçable"
+  },
+  {
+    "left": "Peu de talent, beaucoup de chance",
+    "right": "Peu de chance, beaucoup de talent"
+  },
+  {
+    "left": "Travail d'équipe",
+    "right": "Travail de solitaire"
+  },
+  {
+    "left": "Travail des mains",
+    "right": "Travail de la tête"
+  },
+  {
+    "left": "Métier respecté",
+    "right": "Métier mal aimé"
+  },
+  {
+    "left": "Métier utile",
+    "right": "Métier inutile"
+  },
+  {
+    "left": "Métier du passé",
+    "right": "Métier du futur"
+  },
+  {
+    "left": "Mal payé",
+    "right": "Trop payé"
+  },
+  {
+    "left": "Bon chef",
+    "right": "Mauvais chef"
+  },
+  {
+    "left": "Réunion utile",
+    "right": "Réunion inutile"
+  },
+  {
+    "left": "Bonne raison d'être en retard",
+    "right": "Mauvaise raison d'être en retard"
+  },
+  {
+    "left": "Bonne raison de rompre",
+    "right": "Mauvaise raison de rompre"
+  },
+  {
+    "left": "Bonne raison de déménager",
+    "right": "Mauvaise raison de déménager"
+  },
+  {
+    "left": "Bonne raison de crier",
+    "right": "Mauvaise raison de crier"
+  },
+  {
+    "left": "Bon endroit pour dormir",
+    "right": "Mauvais endroit pour dormir"
+  },
+  {
+    "left": "Bon endroit pour pleurer",
+    "right": "Mauvais endroit pour pleurer"
+  },
+  {
+    "left": "Bon endroit pour se cacher",
+    "right": "Mauvais endroit pour se cacher"
+  },
+  {
+    "left": "Bon endroit pour un mariage",
+    "right": "Mauvais endroit pour un mariage"
+  },
+  {
+    "left": "Bon endroit pour téléphoner",
+    "right": "Mauvais endroit pour téléphoner"
+  },
+  {
+    "left": "Bon moment pour rire",
+    "right": "Mauvais moment pour rire"
+  },
+  {
+    "left": "Fragile",
+    "right": "Indestructible"
+  },
+  {
+    "left": "Transparent",
+    "right": "Opaque"
+  },
+  {
+    "left": "Lisse",
+    "right": "Rugueux"
+  },
+  {
+    "left": "Sec",
+    "right": "Trempé"
+  },
+  {
+    "left": "Rond",
+    "right": "Pointu"
+  },
+  {
+    "left": "Droit",
+    "right": "Tordu"
+  },
+  {
+    "left": "Plat",
+    "right": "Très haut"
+  },
+  {
+    "left": "Vide",
+    "right": "Plein à craquer"
+  },
+  {
+    "left": "Naturel",
+    "right": "Artificiel"
+  },
+  {
+    "left": "Simple",
+    "right": "Compliqué"
+  },
+  {
+    "left": "Sérieux",
+    "right": "Ridicule"
+  },
+  {
+    "left": "Calme",
+    "right": "Chaotique"
+  },
+  {
+    "left": "Froid humain",
+    "right": "Chaleur humaine"
+  },
+  {
+    "left": "Prévisible",
+    "right": "Imprévisible"
+  },
+  {
+    "left": "Moderne",
+    "right": "Préhistorique"
+  },
+  {
+    "left": "Local",
+    "right": "Exotique"
+  },
+  {
+    "left": "Humble",
+    "right": "Prétentieux"
+  },
+  {
+    "left": "Mignon",
+    "right": "Monstrueux"
+  },
+  {
+    "left": "Élégant",
+    "right": "Vulgaire"
+  },
+  {
+    "left": "Logique",
+    "right": "Absurde"
+  },
+  {
+    "left": "Gratuit",
+    "right": "Payant"
+  },
+  {
+    "left": "Courant",
+    "right": "Légendaire"
+  },
+  {
+    "left": "Ordinaire",
+    "right": "Magique"
+  },
+  {
+    "left": "Flexible",
+    "right": "Rigide"
+  },
+  {
+    "left": "Honnête",
+    "right": "Sournois"
+  },
+  {
+    "left": "Généreux",
+    "right": "Radin"
+  },
+  {
+    "left": "Prudent",
+    "right": "Tête brûlée"
+  },
+  {
+    "left": "Bavard",
+    "right": "Muet"
+  },
+  {
+    "left": "Patient",
+    "right": "Impatient"
+  },
+  {
+    "left": "Romantique",
+    "right": "Glauque"
+  },
+  {
+    "left": "Colle un peu",
+    "right": "Colle pour toujours"
+  },
+  {
+    "left": "Flotte",
+    "right": "Coule"
+  },
+  {
+    "left": "Fond vite",
+    "right": "Ne fond jamais"
+  },
+  {
+    "left": "Brûle bien",
+    "right": "Ne brûle pas"
+  },
+  {
+    "left": "Rebondit",
+    "right": "S'écrase"
+  },
+  {
+    "left": "Se lave facilement",
+    "right": "Tache pour la vie"
+  },
+  {
+    "left": "Se transporte à vélo",
+    "right": "Demande un camion"
+  },
+  {
+    "left": "Passe à l'aéroport",
+    "right": "Bloqué à l'aéroport"
+  },
+  {
+    "left": "Tient chaud",
+    "right": "Donne froid"
+  },
+  {
+    "left": "Donne faim",
+    "right": "Coupe l'appétit"
+  },
+  {
+    "left": "Donne soif",
+    "right": "Désaltère"
+  },
+  {
+    "left": "Donne sommeil",
+    "right": "Réveille"
+  },
+  {
+    "left": "Donne envie de danser",
+    "right": "Donne envie de partir"
+  },
+  {
+    "left": "Donne confiance",
+    "right": "Rend méfiant"
+  },
+  {
+    "left": "Fait grandir",
+    "right": "Fait régresser"
+  },
+  {
+    "left": "Fait gagner du temps",
+    "right": "Fait perdre du temps"
+  },
+  {
+    "left": "Fait rire les enfants",
+    "right": "Fait rire les adultes"
+  },
+  {
+    "left": "Fait peur aux chats",
+    "right": "Attire les chats"
+  },
+  {
+    "left": "Rapproche les gens",
+    "right": "Éloigne les gens"
+  },
+  {
+    "left": "Rend intelligent",
+    "right": "Rend bête"
+  },
+  {
+    "left": "Petit pouvoir",
+    "right": "Pouvoir immense"
+  },
+  {
+    "left": "Petite bêtise",
+    "right": "Énorme bêtise"
+  },
+  {
+    "left": "Petite dispute",
+    "right": "Guerre froide"
+  },
+  {
+    "left": "Petit luxe",
+    "right": "Luxe indécent"
+  },
+  {
+    "left": "Petite manie",
+    "right": "Obsession"
+  },
+  {
+    "left": "Petit héros",
+    "right": "Héros national"
+  },
+  {
+    "left": "Petit risque",
+    "right": "Folie pure"
+  },
+  {
+    "left": "Petite faim",
+    "right": "Faim de loup"
+  },
+  {
+    "left": "Petite fatigue",
+    "right": "Coma"
+  },
+  {
+    "left": "Petit secret",
+    "right": "Secret d'État"
+  },
+  {
+    "left": "Petite victoire",
+    "right": "Triomphe"
+  },
+  {
+    "left": "Petite honte",
+    "right": "Honte de sa vie"
+  },
+  {
+    "left": "Petite blessure",
+    "right": "Direction l'hôpital"
+  },
+  {
+    "left": "Petite blague",
+    "right": "Canular géant"
+  },
+  {
+    "left": "Petit progrès",
+    "right": "Révolution"
+  },
+  {
+    "left": "Petite soirée",
+    "right": "Soirée légendaire"
+  },
+  {
+    "left": "Petit problème",
+    "right": "Fin du monde"
+  },
+  {
+    "left": "Petite pause",
+    "right": "Longues vacances"
+  },
+  {
+    "left": "Petit effort",
+    "right": "Effort surhumain"
+  },
+  {
+    "left": "Petit détail",
+    "right": "Détail qui change tout"
+  },
+  {
+    "left": "Bon plat de cantine",
+    "right": "Mauvais plat de cantine"
+  },
+  {
+    "left": "Mange-le cru",
+    "right": "Mange-le bien cuit"
+  },
+  {
+    "left": "Légume aimé",
+    "right": "Légume détesté"
+  },
+  {
+    "left": "Fromage doux",
+    "right": "Fromage qui réveille"
+  },
+  {
+    "left": "Bon sur une pizza",
+    "right": "Crime sur une pizza"
+  },
+  {
+    "left": "Bon dans un sandwich",
+    "right": "Mauvais dans un sandwich"
+  },
+  {
+    "left": "Bon avec du chocolat",
+    "right": "Horrible avec du chocolat"
+  },
+  {
+    "left": "Apéritif chic",
+    "right": "Apéritif de camping"
+  },
+  {
+    "left": "Boisson de bébé",
+    "right": "Boisson de pirate"
+  },
+  {
+    "left": "Se grignote",
+    "right": "Se déguste"
+  },
+  {
+    "left": "Repas de célibataire",
+    "right": "Repas de famille"
+  },
+  {
+    "left": "Recette de grand-mère",
+    "right": "Recette de laboratoire"
+  },
+  {
+    "left": "Repas léger",
+    "right": "Repas de Noël"
+  },
+  {
+    "left": "Peu épicé",
+    "right": "Volcanique"
+  },
+  {
+    "left": "Facile à partager",
+    "right": "Impossible à partager"
+  },
+  {
+    "left": "Bon goûter",
+    "right": "Mauvais goûter"
+  },
+  {
+    "left": "Se mange proprement",
+    "right": "On en met partout"
+  },
+  {
+    "left": "Restes appétissants",
+    "right": "Restes suspects"
+  },
+  {
+    "left": "Plat triste",
+    "right": "Plat joyeux"
+  },
+  {
+    "left": "Odeur de cuisine",
+    "right": "Odeur de poubelle"
+  },
+  {
+    "left": "Bon animal de compagnie",
+    "right": "Mauvais animal de compagnie"
+  },
+  {
+    "left": "Animal bête",
+    "right": "Animal génial"
+  },
+  {
+    "left": "Animal paresseux",
+    "right": "Animal hyperactif"
+  },
+  {
+    "left": "Animal élégant",
+    "right": "Animal ridicule"
+  },
+  {
+    "left": "Animal solitaire",
+    "right": "Animal sociable"
+  },
+  {
+    "left": "Animal qui vit peu",
+    "right": "Animal qui vit longtemps"
+  },
+  {
+    "left": "Animal de dessin animé",
+    "right": "Animal de film d'horreur"
+  },
+  {
+    "left": "Plante facile",
+    "right": "Plante capricieuse"
+  },
+  {
+    "left": "Fleur discrète",
+    "right": "Fleur théâtrale"
+  },
+  {
+    "left": "Temps à rester au lit",
+    "right": "Temps à sortir"
+  },
+  {
+    "left": "Paysage de carte postale",
+    "right": "Paysage déprimant"
+  },
+  {
+    "left": "Destination de rêve",
+    "right": "Destination de cauchemar"
+  },
+  {
+    "left": "Ville calme",
+    "right": "Ville infernale"
+  },
+  {
+    "left": "Voyage reposant",
+    "right": "Voyage épuisant"
+  },
+  {
+    "left": "Hôtel une étoile",
+    "right": "Hôtel cinq étoiles"
+  },
+  {
+    "left": "Souvenir de voyage utile",
+    "right": "Souvenir de voyage affreux"
+  },
+  {
+    "left": "Se visite en une heure",
+    "right": "Se visite en une semaine"
+  },
+  {
+    "left": "Moyen de transport lent",
+    "right": "Moyen de transport rapide"
+  },
+  {
+    "left": "Moyen de transport sûr",
+    "right": "Moyen de transport risqué"
+  },
+  {
+    "left": "Île paradisiaque",
+    "right": "Île maudite"
+  },
+  {
+    "left": "Sport facile à regarder",
+    "right": "Sport incompréhensible"
+  },
+  {
+    "left": "Sport de souplesse",
+    "right": "Sport de force"
+  },
+  {
+    "left": "Sport ringard",
+    "right": "Sport cool"
+  },
+  {
+    "left": "Jeu de hasard",
+    "right": "Jeu de réflexion"
+  },
+  {
+    "left": "Jeu calme",
+    "right": "Jeu qui finit mal"
+  },
+  {
+    "left": "Loisir de retraité",
+    "right": "Loisir d'adolescent"
+  },
+  {
+    "left": "Loisir gratuit",
+    "right": "Loisir ruineux"
+  },
+  {
+    "left": "Instrument facile",
+    "right": "Instrument impossible"
+  },
+  {
+    "left": "Instrument doux",
+    "right": "Instrument agressif"
+  },
+  {
+    "left": "Musique de fond",
+    "right": "Musique à fond"
+  },
+  {
+    "left": "Danse sage",
+    "right": "Danse torride"
+  },
+  {
+    "left": "Film sans surprise",
+    "right": "Film à retournements"
+  },
+  {
+    "left": "Film pour pleurer",
+    "right": "Film pour rire"
+  },
+  {
+    "left": "Livre de plage",
+    "right": "Livre de bibliothèque"
+  },
+  {
+    "left": "Art que je comprends",
+    "right": "Art que je ne comprends pas"
+  },
+  {
+    "left": "Vieille mode qui revient",
+    "right": "Vieille mode à oublier"
+  },
+  {
+    "left": "Coiffure sobre",
+    "right": "Coiffure audacieuse"
+  },
+  {
+    "left": "Tatouage discret",
+    "right": "Tatouage regretté"
+  },
+  {
+    "left": "Accessoire utile",
+    "right": "Accessoire absurde"
+  },
+  {
+    "left": "Tenue de bureau",
+    "right": "Tenue de festival"
+  },
+  {
+    "left": "Défaut charmant",
+    "right": "Défaut insupportable"
+  },
+  {
+    "left": "Qualité rare",
+    "right": "Qualité courante"
+  },
+  {
+    "left": "Qualité d'un ami",
+    "right": "Qualité d'un patron"
+  },
+  {
+    "left": "Critère de couple secondaire",
+    "right": "Critère de couple essentiel"
+  },
+  {
+    "left": "Geste tendre",
+    "right": "Geste brutal"
+  },
+  {
+    "left": "Signe d'amour",
+    "right": "Signe de rupture"
+  },
+  {
+    "left": "Signe de chance",
+    "right": "Signe de malheur"
+  },
+  {
+    "left": "Superstition crédible",
+    "right": "Superstition absurde"
+  },
+  {
+    "left": "Croyance d'enfant",
+    "right": "Croyance d'adulte"
+  },
+  {
+    "left": "Preuve d'intelligence",
+    "right": "Preuve de bêtise"
+  },
+  {
+    "left": "Preuve de courage",
+    "right": "Preuve de lâcheté"
+  },
+  {
+    "left": "Politesse normale",
+    "right": "Politesse excessive"
+  },
+  {
+    "left": "Compliment sincère",
+    "right": "Compliment louche"
+  },
+  {
+    "left": "Insulte gentille",
+    "right": "Insulte cruelle"
+  },
+  {
+    "left": "Question innocente",
+    "right": "Question gênante"
+  },
+  {
+    "left": "Réponse courte",
+    "right": "Réponse interminable"
+  },
+  {
+    "left": "Rumeur crédible",
+    "right": "Rumeur ridicule"
+  },
+  {
+    "left": "Promesse facile",
+    "right": "Promesse intenable"
+  },
+  {
+    "left": "Règle de maison utile",
+    "right": "Règle de maison absurde"
+  },
+  {
+    "left": "Tradition à garder",
+    "right": "Tradition à oublier"
+  },
+  {
+    "left": "Invention utile",
+    "right": "Invention inutile"
+  },
+  {
+    "left": "Invention géniale",
+    "right": "Invention dangereuse"
+  },
+  {
+    "left": "Problème d'ado",
+    "right": "Problème d'adulte"
+  },
+  {
+    "left": "Problème de riche",
+    "right": "Problème de pauvre"
+  },
+  {
+    "left": "Achat raisonnable",
+    "right": "Achat impulsif"
+  },
+  {
+    "left": "Bon pour la planète",
+    "right": "Mauvais pour la planète"
+  },
+  {
+    "left": "À jeter",
+    "right": "À garder toute la vie"
+  },
+  {
+    "left": "À faire soi-même",
+    "right": "À confier à un expert"
+  },
+  {
+    "left": "Presque légal",
+    "right": "Totalement illégal"
+  },
+  {
+    "left": "Punition douce",
+    "right": "Punition cruelle"
+  }
 ]

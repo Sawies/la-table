@@ -210,6 +210,11 @@ function problemOfPromise(path: string[]): string | null {
   return null;
 }
 
+function isListOfLanguage(path: string[]): boolean {
+  const folder = path[path.length - 2] ?? '';
+  return path[path.length - 3] === '02_constants' && folder !== 'texts' && nameOf(path).endsWith('.json');
+}
+
 function listProblemsOfEntry(entry: Entry): string[] {
   const problems: string[] = [];
   const place = problemOfPlace(entry);
@@ -218,7 +223,7 @@ function listProblemsOfEntry(entry: Entry): string[] {
   if (name !== null) problems.push(name);
   const isAsset = EXTENSIONS_OF_ASSETS.includes(extensionOf(nameOf(entry.path)));
   if (entry.isFolder || isAsset) return problems;
-  if (textOf(entry.path).split('\n').length > MAXIMUM_LINES_OF_FILE) {
+  if (!isListOfLanguage(entry.path) && textOf(entry.path).split('\n').length > MAXIMUM_LINES_OF_FILE) {
     problems.push(`more than ${MAXIMUM_LINES_OF_FILE} lines`);
   }
   if (!isScript(entry)) return problems;

@@ -31,15 +31,10 @@
   background: var(--color-layer-0);
 }
 
-.box-of-role__name-of-word {
-  font-size: var(--font-size-xxl);
+.box-of-role__no-word {
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
-.box-of-role__word--missing .box-of-role__name-of-word {
-  font-size: var(--font-size-xl);
 }
 
 .box-of-role__theme {

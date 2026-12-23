@@ -58,7 +58,7 @@ test('another line brings a scale that is not in the game', () => {
 });
 
 test('a table with more turns than scales plays every scale once', () => {
-  const state = newGame(40, 3);
+  const state = newGame(SCALES_OF_SAME_WAVE.french.length + 1, 1);
   expect(state.turns.length).toBe(SCALES_OF_SAME_WAVE.french.length);
   const looking = seeTarget(state);
   expect(changeScale(looking, SCALES_OF_SAME_WAVE.french, MIDDLE)).toBe(looking);

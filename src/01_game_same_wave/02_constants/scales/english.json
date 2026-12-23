@@ -1,82 +1,1202 @@
 [
-  { "left": "Freezing", "right": "Boiling" },
-  { "left": "Does not hurt", "right": "Hurts like crazy" },
-  { "left": "Smells great", "right": "Smells awful" },
-  { "left": "Terrible gift", "right": "Dream gift" },
-  { "left": "Easy to hide", "right": "Impossible to hide" },
-  { "left": "Everyday meal", "right": "Feast" },
-  { "left": "Harmless animal", "right": "Terrifying animal" },
-  { "left": "Lame excuse", "right": "Perfect excuse" },
-  { "left": "Do it in public", "right": "Do it in secret" },
-  { "left": "Quiet job", "right": "Insane job" },
-  { "left": "Fine to tell grandma", "right": "Never tell grandma" },
-  { "left": "Movie to fall asleep to", "right": "Movie to never sleep again" },
-  { "left": "Not romantic at all", "right": "Very romantic" },
-  { "left": "Useless on a desert island", "right": "Vital on a desert island" },
-  { "left": "Dirt cheap", "right": "Crazy expensive" },
-  { "left": "Healthy", "right": "Terrible for you" },
-  { "left": "Silent", "right": "Deafening" },
-  { "left": "White lie", "right": "Huge lie" },
-  { "left": "Out of style", "right": "Trendy" },
-  { "left": "Fits in a pocket", "right": "Does not fit through the door" },
-  { "left": "Finger food", "right": "Knife and fork food" },
-  { "left": "For kids", "right": "For adults" },
-  { "left": "Good idea when sober", "right": "Good idea at 3 a.m." },
-  { "left": "Nobody talks about it", "right": "Everybody talks about it" },
-  { "left": "Chore", "right": "Pure joy" },
-  { "left": "Slow", "right": "Fast" },
-  { "left": "Nice to touch", "right": "Horrible to touch" },
-  { "left": "Terrible first date", "right": "Perfect first date" },
-  { "left": "Can live without it", "right": "Cannot live without it" },
-  { "left": "Wedding song", "right": "Funeral song" },
-  { "left": "Lasts a second", "right": "Lasts a lifetime" },
-  { "left": "Pathetic villain", "right": "Scary villain" },
-  { "left": "Better alone", "right": "Better in a group" },
-  { "left": "Easy to spell", "right": "Impossible to spell" },
-  { "left": "Useless superpower", "right": "Amazing superpower" },
-  { "left": "Couch sport", "right": "Extreme sport" },
-  { "left": "Easy to forgive", "right": "Unforgivable" },
-  { "left": "Soft", "right": "Hard" },
-  { "left": "Old as time", "right": "Invented yesterday" },
-  { "left": "Will never happen", "right": "Bound to happen" },
-  { "left": "Subtle", "right": "Flashy" },
-  { "left": "Nightmare roommate", "right": "Dream roommate" },
-  { "left": "Happy to lend it", "right": "Would never lend it" },
-  { "left": "Sad", "right": "Hilarious" },
-  { "left": "Light", "right": "Heavy" },
-  { "left": "No training needed", "right": "Ten years of training" },
-  { "left": "Classy", "right": "Tacky" },
-  { "left": "Morning smell", "right": "Evening smell" },
-  { "left": "Cute bug", "right": "Disgusting bug" },
-  { "left": "Rare", "right": "Everywhere" },
-  { "left": "Useful at the office", "right": "Useful in prison" },
-  { "left": "Comfy clothes", "right": "Torture clothes" },
-  { "left": "Boring to watch", "right": "Thrilling to watch" },
-  { "left": "Baby name", "right": "Grandpa name" },
-  { "left": "Clean", "right": "Filthy" },
-  { "left": "At breakfast", "right": "In the middle of the night" },
-  { "left": "Underrated", "right": "Overrated" },
-  { "left": "Rule everyone follows", "right": "Rule nobody follows" },
-  { "left": "Perfectly safe", "right": "Deadly" },
-  { "left": "Breaks easily", "right": "Never breaks" },
-  { "left": "Makes you shy", "right": "Makes you brave" },
-  { "left": "Tiny snack", "right": "Calorie bomb" },
-  { "left": "Terrible costume", "right": "Perfect costume" },
-  { "left": "Job for the intern", "right": "Job for a secret agent" },
-  { "left": "No feelings", "right": "Guaranteed tears" },
-  { "left": "Great picnic food", "right": "Picnic disaster" },
-  { "left": "Say it to your boss", "right": "Never say it to your boss" },
-  { "left": "Forgotten in an hour", "right": "Remembered forever" },
-  { "left": "Easy to wash up", "right": "Dishes from hell" },
-  { "left": "Not proud of it", "right": "Very proud of it" },
-  { "left": "Animal I could beat", "right": "Animal that knocks me out" },
-  { "left": "Sweet word", "right": "Swear word" },
-  { "left": "Light dessert", "right": "Dessert that needs a nap" },
-  { "left": "Beginner project", "right": "Expert project" },
-  { "left": "Polite", "right": "Very rude" },
-  { "left": "Summer rain", "right": "Storm of the century" },
-  { "left": "Nobody notices", "right": "Starts an argument" },
-  { "left": "Good reason to cry", "right": "Silly reason to cry" },
-  { "left": "Can wait", "right": "Do it right now" },
-  { "left": "Bad road trip snack", "right": "Perfect road trip snack" }
+  {
+    "left": "Freezing",
+    "right": "Boiling"
+  },
+  {
+    "left": "Does not hurt",
+    "right": "Hurts like crazy"
+  },
+  {
+    "left": "Smells great",
+    "right": "Smells awful"
+  },
+  {
+    "left": "Terrible gift",
+    "right": "Dream gift"
+  },
+  {
+    "left": "Easy to hide",
+    "right": "Impossible to hide"
+  },
+  {
+    "left": "Everyday meal",
+    "right": "Feast"
+  },
+  {
+    "left": "Harmless animal",
+    "right": "Terrifying animal"
+  },
+  {
+    "left": "Lame excuse",
+    "right": "Perfect excuse"
+  },
+  {
+    "left": "Do it in public",
+    "right": "Do it in secret"
+  },
+  {
+    "left": "Quiet job",
+    "right": "Insane job"
+  },
+  {
+    "left": "Fine to tell grandma",
+    "right": "Never tell grandma"
+  },
+  {
+    "left": "Movie to fall asleep to",
+    "right": "Movie to never sleep again"
+  },
+  {
+    "left": "Not romantic at all",
+    "right": "Very romantic"
+  },
+  {
+    "left": "Useless on a desert island",
+    "right": "Vital on a desert island"
+  },
+  {
+    "left": "Dirt cheap",
+    "right": "Crazy expensive"
+  },
+  {
+    "left": "Healthy",
+    "right": "Terrible for you"
+  },
+  {
+    "left": "Silent",
+    "right": "Deafening"
+  },
+  {
+    "left": "White lie",
+    "right": "Huge lie"
+  },
+  {
+    "left": "Out of style",
+    "right": "Trendy"
+  },
+  {
+    "left": "Fits in a pocket",
+    "right": "Does not fit through the door"
+  },
+  {
+    "left": "Finger food",
+    "right": "Knife and fork food"
+  },
+  {
+    "left": "For kids",
+    "right": "For adults"
+  },
+  {
+    "left": "Good idea when sober",
+    "right": "Good idea at 3 a.m."
+  },
+  {
+    "left": "Nobody talks about it",
+    "right": "Everybody talks about it"
+  },
+  {
+    "left": "Chore",
+    "right": "Pure joy"
+  },
+  {
+    "left": "Slow",
+    "right": "Fast"
+  },
+  {
+    "left": "Nice to touch",
+    "right": "Horrible to touch"
+  },
+  {
+    "left": "Terrible first date",
+    "right": "Perfect first date"
+  },
+  {
+    "left": "Can live without it",
+    "right": "Cannot live without it"
+  },
+  {
+    "left": "Wedding song",
+    "right": "Funeral song"
+  },
+  {
+    "left": "Lasts a second",
+    "right": "Lasts a lifetime"
+  },
+  {
+    "left": "Pathetic villain",
+    "right": "Scary villain"
+  },
+  {
+    "left": "Better alone",
+    "right": "Better in a group"
+  },
+  {
+    "left": "Easy to spell",
+    "right": "Impossible to spell"
+  },
+  {
+    "left": "Useless superpower",
+    "right": "Amazing superpower"
+  },
+  {
+    "left": "Couch sport",
+    "right": "Extreme sport"
+  },
+  {
+    "left": "Easy to forgive",
+    "right": "Unforgivable"
+  },
+  {
+    "left": "Soft",
+    "right": "Hard"
+  },
+  {
+    "left": "Old as time",
+    "right": "Invented yesterday"
+  },
+  {
+    "left": "Will never happen",
+    "right": "Bound to happen"
+  },
+  {
+    "left": "Subtle",
+    "right": "Flashy"
+  },
+  {
+    "left": "Nightmare roommate",
+    "right": "Dream roommate"
+  },
+  {
+    "left": "Happy to lend it",
+    "right": "Would never lend it"
+  },
+  {
+    "left": "Sad",
+    "right": "Hilarious"
+  },
+  {
+    "left": "Light",
+    "right": "Heavy"
+  },
+  {
+    "left": "No training needed",
+    "right": "Ten years of training"
+  },
+  {
+    "left": "Classy",
+    "right": "Tacky"
+  },
+  {
+    "left": "Morning smell",
+    "right": "Evening smell"
+  },
+  {
+    "left": "Cute bug",
+    "right": "Disgusting bug"
+  },
+  {
+    "left": "Rare",
+    "right": "Everywhere"
+  },
+  {
+    "left": "Useful at the office",
+    "right": "Useful in prison"
+  },
+  {
+    "left": "Comfy clothes",
+    "right": "Torture clothes"
+  },
+  {
+    "left": "Boring to watch",
+    "right": "Thrilling to watch"
+  },
+  {
+    "left": "Baby name",
+    "right": "Grandpa name"
+  },
+  {
+    "left": "Clean",
+    "right": "Filthy"
+  },
+  {
+    "left": "At breakfast",
+    "right": "In the middle of the night"
+  },
+  {
+    "left": "Underrated",
+    "right": "Overrated"
+  },
+  {
+    "left": "Rule everyone follows",
+    "right": "Rule nobody follows"
+  },
+  {
+    "left": "Perfectly safe",
+    "right": "Deadly"
+  },
+  {
+    "left": "Breaks easily",
+    "right": "Never breaks"
+  },
+  {
+    "left": "Makes you shy",
+    "right": "Makes you brave"
+  },
+  {
+    "left": "Tiny snack",
+    "right": "Calorie bomb"
+  },
+  {
+    "left": "Terrible costume",
+    "right": "Perfect costume"
+  },
+  {
+    "left": "Job for the intern",
+    "right": "Job for a secret agent"
+  },
+  {
+    "left": "No feelings",
+    "right": "Guaranteed tears"
+  },
+  {
+    "left": "Great picnic food",
+    "right": "Picnic disaster"
+  },
+  {
+    "left": "Say it to your boss",
+    "right": "Never say it to your boss"
+  },
+  {
+    "left": "Forgotten in an hour",
+    "right": "Remembered forever"
+  },
+  {
+    "left": "Easy to wash up",
+    "right": "Dishes from hell"
+  },
+  {
+    "left": "Not proud of it",
+    "right": "Very proud of it"
+  },
+  {
+    "left": "Animal I could beat",
+    "right": "Animal that knocks me out"
+  },
+  {
+    "left": "Sweet word",
+    "right": "Swear word"
+  },
+  {
+    "left": "Light dessert",
+    "right": "Dessert that needs a nap"
+  },
+  {
+    "left": "Beginner project",
+    "right": "Expert project"
+  },
+  {
+    "left": "Polite",
+    "right": "Very rude"
+  },
+  {
+    "left": "Summer rain",
+    "right": "Storm of the century"
+  },
+  {
+    "left": "Nobody notices",
+    "right": "Starts an argument"
+  },
+  {
+    "left": "Good reason to cry",
+    "right": "Silly reason to cry"
+  },
+  {
+    "left": "Can wait",
+    "right": "Do it right now"
+  },
+  {
+    "left": "Bad road trip snack",
+    "right": "Perfect road trip snack"
+  },
+  {
+    "left": "Mildly annoying noise",
+    "right": "Unbearable noise"
+  },
+  {
+    "left": "Animal that smells nice",
+    "right": "Animal that stinks"
+  },
+  {
+    "left": "Dream job at five",
+    "right": "Dream job at fifty"
+  },
+  {
+    "left": "Good advice",
+    "right": "Disastrous advice"
+  },
+  {
+    "left": "Blurry memory",
+    "right": "Memory for life"
+  },
+  {
+    "left": "Easy to confess",
+    "right": "Impossible to confess"
+  },
+  {
+    "left": "Bad surprise",
+    "right": "Good surprise"
+  },
+  {
+    "left": "Ordinary object",
+    "right": "Collector's item"
+  },
+  {
+    "left": "Deserves a fine",
+    "right": "Deserves prison"
+  },
+  {
+    "left": "Good for morale",
+    "right": "Bad for morale"
+  },
+  {
+    "left": "Fixes itself",
+    "right": "Beyond repair"
+  },
+  {
+    "left": "Reassuring",
+    "right": "Worrying"
+  },
+  {
+    "left": "Childhood fear",
+    "right": "Grown-up fear"
+  },
+  {
+    "left": "Gift for an enemy",
+    "right": "Gift for a soulmate"
+  },
+  {
+    "left": "Taste of childhood",
+    "right": "Acquired taste"
+  },
+  {
+    "left": "Elevator small talk",
+    "right": "3 a.m. deep talk"
+  },
+  {
+    "left": "Nothing to brag about",
+    "right": "Brag about it forever"
+  },
+  {
+    "left": "Learned in an hour",
+    "right": "Learned in a lifetime"
+  },
+  {
+    "left": "Child's fib",
+    "right": "Politician's lie"
+  },
+  {
+    "left": "Dream neighbor",
+    "right": "Neighbor from hell"
+  },
+  {
+    "left": "Bad dog name",
+    "right": "Perfect dog name"
+  },
+  {
+    "left": "Bad boat name",
+    "right": "Perfect boat name"
+  },
+  {
+    "left": "Looks cheap",
+    "right": "Looks expensive"
+  },
+  {
+    "left": "Makes you look young",
+    "right": "Makes you look old"
+  },
+  {
+    "left": "Teacher's pet",
+    "right": "Class clown"
+  },
+  {
+    "left": "Amateur",
+    "right": "Professional"
+  },
+  {
+    "left": "Normal in New York",
+    "right": "Weird in New York"
+  },
+  {
+    "left": "Fine in pajamas",
+    "right": "Not in pajamas"
+  },
+  {
+    "left": "Fine while naked",
+    "right": "Never while naked"
+  },
+  {
+    "left": "Best for two",
+    "right": "Best for ten"
+  },
+  {
+    "left": "Best served cold",
+    "right": "Best served hot"
+  },
+  {
+    "left": "Better in person",
+    "right": "Better in a photo"
+  },
+  {
+    "left": "Better as a dream",
+    "right": "Better in real life"
+  },
+  {
+    "left": "Best on day one",
+    "right": "Better with age"
+  },
+  {
+    "left": "Better in winter",
+    "right": "Better in summer"
+  },
+  {
+    "left": "Once in a lifetime",
+    "right": "Every single day"
+  },
+  {
+    "left": "Watch it alone",
+    "right": "Watch it with family"
+  },
+  {
+    "left": "Do it before thirty",
+    "right": "Do it after sixty"
+  },
+  {
+    "left": "Say it on a first date",
+    "right": "Hide it for ten years"
+  },
+  {
+    "left": "Tell a police officer",
+    "right": "Never tell a police officer"
+  },
+  {
+    "left": "Robots could do it",
+    "right": "Only humans can do it"
+  },
+  {
+    "left": "Pure luck",
+    "right": "Pure talent"
+  },
+  {
+    "left": "Team job",
+    "right": "Solo job"
+  },
+  {
+    "left": "Work with your hands",
+    "right": "Work with your head"
+  },
+  {
+    "left": "Respected job",
+    "right": "Unloved job"
+  },
+  {
+    "left": "Useful job",
+    "right": "Pointless job"
+  },
+  {
+    "left": "Job of the past",
+    "right": "Job of the future"
+  },
+  {
+    "left": "Underpaid",
+    "right": "Overpaid"
+  },
+  {
+    "left": "Good boss",
+    "right": "Bad boss"
+  },
+  {
+    "left": "Useful meeting",
+    "right": "Useless meeting"
+  },
+  {
+    "left": "Good reason to be late",
+    "right": "Bad reason to be late"
+  },
+  {
+    "left": "Good reason to break up",
+    "right": "Bad reason to break up"
+  },
+  {
+    "left": "Good reason to move house",
+    "right": "Bad reason to move house"
+  },
+  {
+    "left": "Good reason to scream",
+    "right": "Bad reason to scream"
+  },
+  {
+    "left": "Good place to sleep",
+    "right": "Bad place to sleep"
+  },
+  {
+    "left": "Good place to cry",
+    "right": "Bad place to cry"
+  },
+  {
+    "left": "Good place to hide",
+    "right": "Bad place to hide"
+  },
+  {
+    "left": "Good wedding venue",
+    "right": "Bad wedding venue"
+  },
+  {
+    "left": "Good place for a phone call",
+    "right": "Bad place for a phone call"
+  },
+  {
+    "left": "Good time to laugh",
+    "right": "Bad time to laugh"
+  },
+  {
+    "left": "Fragile",
+    "right": "Indestructible"
+  },
+  {
+    "left": "Transparent",
+    "right": "Opaque"
+  },
+  {
+    "left": "Smooth",
+    "right": "Rough"
+  },
+  {
+    "left": "Dry",
+    "right": "Soaked"
+  },
+  {
+    "left": "Round",
+    "right": "Pointy"
+  },
+  {
+    "left": "Straight",
+    "right": "Crooked"
+  },
+  {
+    "left": "Flat",
+    "right": "Towering"
+  },
+  {
+    "left": "Empty",
+    "right": "Bursting"
+  },
+  {
+    "left": "Natural",
+    "right": "Artificial"
+  },
+  {
+    "left": "Simple",
+    "right": "Complicated"
+  },
+  {
+    "left": "Serious",
+    "right": "Ridiculous"
+  },
+  {
+    "left": "Calm",
+    "right": "Chaotic"
+  },
+  {
+    "left": "Cold-hearted",
+    "right": "Warm-hearted"
+  },
+  {
+    "left": "Predictable",
+    "right": "Unpredictable"
+  },
+  {
+    "left": "Modern",
+    "right": "Prehistoric"
+  },
+  {
+    "left": "Local",
+    "right": "Exotic"
+  },
+  {
+    "left": "Humble",
+    "right": "Pretentious"
+  },
+  {
+    "left": "Cute",
+    "right": "Monstrous"
+  },
+  {
+    "left": "Elegant",
+    "right": "Vulgar"
+  },
+  {
+    "left": "Logical",
+    "right": "Absurd"
+  },
+  {
+    "left": "Free",
+    "right": "Costs a fortune"
+  },
+  {
+    "left": "Everyday",
+    "right": "Legendary"
+  },
+  {
+    "left": "Ordinary",
+    "right": "Magical"
+  },
+  {
+    "left": "Flexible",
+    "right": "Rigid"
+  },
+  {
+    "left": "Honest",
+    "right": "Sneaky"
+  },
+  {
+    "left": "Generous",
+    "right": "Stingy"
+  },
+  {
+    "left": "Careful",
+    "right": "Reckless"
+  },
+  {
+    "left": "Talkative",
+    "right": "Speechless"
+  },
+  {
+    "left": "Patient",
+    "right": "Impatient"
+  },
+  {
+    "left": "Romantic",
+    "right": "Creepy"
+  },
+  {
+    "left": "Slightly sticky",
+    "right": "Stuck forever"
+  },
+  {
+    "left": "Floats",
+    "right": "Sinks"
+  },
+  {
+    "left": "Melts fast",
+    "right": "Never melts"
+  },
+  {
+    "left": "Burns easily",
+    "right": "Fireproof"
+  },
+  {
+    "left": "Bounces",
+    "right": "Splats"
+  },
+  {
+    "left": "Washes off",
+    "right": "Stains for life"
+  },
+  {
+    "left": "Fits on a bike",
+    "right": "Needs a truck"
+  },
+  {
+    "left": "Allowed on a plane",
+    "right": "Banned on a plane"
+  },
+  {
+    "left": "Keeps you warm",
+    "right": "Keeps you cool"
+  },
+  {
+    "left": "Makes you hungry",
+    "right": "Kills your appetite"
+  },
+  {
+    "left": "Makes you thirsty",
+    "right": "Quenches your thirst"
+  },
+  {
+    "left": "Makes you sleepy",
+    "right": "Wakes you up"
+  },
+  {
+    "left": "Makes you want to dance",
+    "right": "Makes you want to leave"
+  },
+  {
+    "left": "Builds trust",
+    "right": "Raises suspicion"
+  },
+  {
+    "left": "Helps you grow up",
+    "right": "Makes you childish"
+  },
+  {
+    "left": "Saves time",
+    "right": "Wastes time"
+  },
+  {
+    "left": "Makes kids laugh",
+    "right": "Makes adults laugh"
+  },
+  {
+    "left": "Scares cats",
+    "right": "Attracts cats"
+  },
+  {
+    "left": "Brings people together",
+    "right": "Drives people apart"
+  },
+  {
+    "left": "Makes you smarter",
+    "right": "Makes you dumber"
+  },
+  {
+    "left": "Tiny power",
+    "right": "Enormous power"
+  },
+  {
+    "left": "Small mistake",
+    "right": "Huge mistake"
+  },
+  {
+    "left": "Small tiff",
+    "right": "Cold war"
+  },
+  {
+    "left": "Little luxury",
+    "right": "Obscene luxury"
+  },
+  {
+    "left": "Little quirk",
+    "right": "Obsession"
+  },
+  {
+    "left": "Local hero",
+    "right": "National hero"
+  },
+  {
+    "left": "Small risk",
+    "right": "Pure madness"
+  },
+  {
+    "left": "A bit peckish",
+    "right": "Starving"
+  },
+  {
+    "left": "A bit tired",
+    "right": "Coma"
+  },
+  {
+    "left": "Little secret",
+    "right": "State secret"
+  },
+  {
+    "left": "Small win",
+    "right": "Total triumph"
+  },
+  {
+    "left": "Slightly embarrassing",
+    "right": "Shame of a lifetime"
+  },
+  {
+    "left": "Just a scratch",
+    "right": "Straight to the hospital"
+  },
+  {
+    "left": "Little joke",
+    "right": "Giant hoax"
+  },
+  {
+    "left": "Small step",
+    "right": "Revolution"
+  },
+  {
+    "left": "Quiet evening",
+    "right": "Legendary party"
+  },
+  {
+    "left": "Small problem",
+    "right": "End of the world"
+  },
+  {
+    "left": "Short break",
+    "right": "Endless vacation"
+  },
+  {
+    "left": "Little effort",
+    "right": "Superhuman effort"
+  },
+  {
+    "left": "Minor detail",
+    "right": "Detail that changes everything"
+  },
+  {
+    "left": "Good school lunch",
+    "right": "Bad school lunch"
+  },
+  {
+    "left": "Eat it raw",
+    "right": "Cook it thoroughly"
+  },
+  {
+    "left": "Loved vegetable",
+    "right": "Hated vegetable"
+  },
+  {
+    "left": "Mild cheese",
+    "right": "Cheese that bites back"
+  },
+  {
+    "left": "Great on pizza",
+    "right": "Crime on pizza"
+  },
+  {
+    "left": "Great in a sandwich",
+    "right": "Awful in a sandwich"
+  },
+  {
+    "left": "Great with chocolate",
+    "right": "Awful with chocolate"
+  },
+  {
+    "left": "Fancy appetizer",
+    "right": "Campsite snack"
+  },
+  {
+    "left": "Drink for babies",
+    "right": "Drink for pirates"
+  },
+  {
+    "left": "Nibble it",
+    "right": "Savor it"
+  },
+  {
+    "left": "Dinner for one",
+    "right": "Dinner for the clan"
+  },
+  {
+    "left": "Grandma's recipe",
+    "right": "Laboratory recipe"
+  },
+  {
+    "left": "Light lunch",
+    "right": "Holiday feast"
+  },
+  {
+    "left": "Barely spicy",
+    "right": "Volcanic"
+  },
+  {
+    "left": "Easy to share",
+    "right": "Impossible to share"
+  },
+  {
+    "left": "Good midnight snack",
+    "right": "Bad midnight snack"
+  },
+  {
+    "left": "Clean to eat",
+    "right": "Messy to eat"
+  },
+  {
+    "left": "Tasty leftovers",
+    "right": "Suspicious leftovers"
+  },
+  {
+    "left": "Sad meal",
+    "right": "Happy meal time"
+  },
+  {
+    "left": "Kitchen smell",
+    "right": "Garbage smell"
+  },
+  {
+    "left": "Good pet",
+    "right": "Terrible pet"
+  },
+  {
+    "left": "Dumb animal",
+    "right": "Genius animal"
+  },
+  {
+    "left": "Lazy animal",
+    "right": "Hyperactive animal"
+  },
+  {
+    "left": "Graceful animal",
+    "right": "Ridiculous animal"
+  },
+  {
+    "left": "Lonely animal",
+    "right": "Social animal"
+  },
+  {
+    "left": "Short-lived animal",
+    "right": "Long-lived animal"
+  },
+  {
+    "left": "Cartoon animal",
+    "right": "Horror movie animal"
+  },
+  {
+    "left": "Easy plant",
+    "right": "High-maintenance plant"
+  },
+  {
+    "left": "Shy flower",
+    "right": "Dramatic flower"
+  },
+  {
+    "left": "Stay in bed weather",
+    "right": "Go outside weather"
+  },
+  {
+    "left": "Postcard view",
+    "right": "Depressing view"
+  },
+  {
+    "left": "Dream destination",
+    "right": "Nightmare destination"
+  },
+  {
+    "left": "Peaceful city",
+    "right": "Hectic city"
+  },
+  {
+    "left": "Restful trip",
+    "right": "Exhausting trip"
+  },
+  {
+    "left": "One-star hotel",
+    "right": "Five-star hotel"
+  },
+  {
+    "left": "Useful souvenir",
+    "right": "Hideous souvenir"
+  },
+  {
+    "left": "Visit it in an hour",
+    "right": "Visit it in a week"
+  },
+  {
+    "left": "Slow way to travel",
+    "right": "Fast way to travel"
+  },
+  {
+    "left": "Safe way to travel",
+    "right": "Risky way to travel"
+  },
+  {
+    "left": "Paradise island",
+    "right": "Cursed island"
+  },
+  {
+    "left": "Easy sport to follow",
+    "right": "Baffling sport"
+  },
+  {
+    "left": "Sport of flexibility",
+    "right": "Sport of strength"
+  },
+  {
+    "left": "Uncool sport",
+    "right": "Cool sport"
+  },
+  {
+    "left": "Game of luck",
+    "right": "Game of skill"
+  },
+  {
+    "left": "Peaceful game",
+    "right": "Game that ends friendships"
+  },
+  {
+    "left": "Hobby for retirees",
+    "right": "Hobby for teenagers"
+  },
+  {
+    "left": "Free hobby",
+    "right": "Ruinous hobby"
+  },
+  {
+    "left": "Easy instrument",
+    "right": "Impossible instrument"
+  },
+  {
+    "left": "Gentle instrument",
+    "right": "Aggressive instrument"
+  },
+  {
+    "left": "Background music",
+    "right": "Full-blast music"
+  },
+  {
+    "left": "Innocent dance",
+    "right": "Steamy dance"
+  },
+  {
+    "left": "Movie without surprises",
+    "right": "Movie full of twists"
+  },
+  {
+    "left": "Movie to cry at",
+    "right": "Movie to laugh at"
+  },
+  {
+    "left": "Beach read",
+    "right": "Library read"
+  },
+  {
+    "left": "Art I understand",
+    "right": "Art I do not understand"
+  },
+  {
+    "left": "Old trend worth reviving",
+    "right": "Old trend best forgotten"
+  },
+  {
+    "left": "Sensible haircut",
+    "right": "Bold haircut"
+  },
+  {
+    "left": "Subtle tattoo",
+    "right": "Regretted tattoo"
+  },
+  {
+    "left": "Useful accessory",
+    "right": "Absurd accessory"
+  },
+  {
+    "left": "Office outfit",
+    "right": "Festival outfit"
+  },
+  {
+    "left": "Charming flaw",
+    "right": "Unbearable flaw"
+  },
+  {
+    "left": "Rare quality",
+    "right": "Common quality"
+  },
+  {
+    "left": "What makes a good friend",
+    "right": "What makes a good boss"
+  },
+  {
+    "left": "Minor in a couple",
+    "right": "Essential in a couple"
+  },
+  {
+    "left": "Tender gesture",
+    "right": "Brutal gesture"
+  },
+  {
+    "left": "Sign of love",
+    "right": "Sign of a breakup"
+  },
+  {
+    "left": "Sign of good luck",
+    "right": "Sign of bad luck"
+  },
+  {
+    "left": "Believable superstition",
+    "right": "Absurd superstition"
+  },
+  {
+    "left": "Kids believe it",
+    "right": "Adults believe it"
+  },
+  {
+    "left": "Proof of intelligence",
+    "right": "Proof of stupidity"
+  },
+  {
+    "left": "Proof of courage",
+    "right": "Proof of cowardice"
+  },
+  {
+    "left": "Normal politeness",
+    "right": "Too much politeness"
+  },
+  {
+    "left": "Sincere compliment",
+    "right": "Suspicious compliment"
+  },
+  {
+    "left": "Affectionate insult",
+    "right": "Cruel insult"
+  },
+  {
+    "left": "Innocent question",
+    "right": "Awkward question"
+  },
+  {
+    "left": "Short answer",
+    "right": "Endless answer"
+  },
+  {
+    "left": "Believable rumor",
+    "right": "Ridiculous rumor"
+  },
+  {
+    "left": "Easy promise",
+    "right": "Impossible promise"
+  },
+  {
+    "left": "Sensible house rule",
+    "right": "Absurd house rule"
+  },
+  {
+    "left": "Tradition to keep",
+    "right": "Tradition to drop"
+  },
+  {
+    "left": "Useful invention",
+    "right": "Useless invention"
+  },
+  {
+    "left": "Brilliant invention",
+    "right": "Dangerous invention"
+  },
+  {
+    "left": "Teenage problem",
+    "right": "Adult problem"
+  },
+  {
+    "left": "Rich people problem",
+    "right": "Poor people problem"
+  },
+  {
+    "left": "Sensible purchase",
+    "right": "Impulse buy"
+  },
+  {
+    "left": "Good for the planet",
+    "right": "Bad for the planet"
+  },
+  {
+    "left": "Throw it away",
+    "right": "Keep it forever"
+  },
+  {
+    "left": "Do it yourself",
+    "right": "Leave it to an expert"
+  },
+  {
+    "left": "Barely legal",
+    "right": "Totally illegal"
+  },
+  {
+    "left": "Mild punishment",
+    "right": "Cruel punishment"
+  }
 ]

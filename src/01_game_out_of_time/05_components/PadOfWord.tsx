@@ -1,3 +1,4 @@
+import { WordInBig } from '@/00_shared/05_components/WordInBig.tsx';
 import './PadOfWord.css';
 
 interface PropertiesOfPadOfWord {
@@ -9,7 +10,7 @@ export function PadOfWord({ label, word }: PropertiesOfPadOfWord) {
   return (
     <section className="pad-of-word">
       <p className="pad-of-word__label">{label}</p>
-      <p className="pad-of-word__word">{word}</p>
+      <WordInBig word={word} />
     </section>
   );
 }
