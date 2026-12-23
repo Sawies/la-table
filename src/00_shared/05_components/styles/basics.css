@@ -6,6 +6,7 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x pan-y;
 }
 
 img,
@@ -28,10 +29,6 @@ textarea {
   user-select: text;
   -webkit-user-select: text;
   -webkit-touch-callout: default;
-}
-
-button {
-  touch-action: manipulation;
 }
 
 html,
