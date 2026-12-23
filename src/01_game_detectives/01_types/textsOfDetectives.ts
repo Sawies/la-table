@@ -12,6 +12,9 @@ export interface TextsOfDetectives extends TextsOfGameOfRoles {
   labelOfPicturesPlayed: string;
   buttonToPlayPicture: string;
   labelToChoosePicture: string;
+  titleOfOwnCard: string;
+  lineOfOwnCard: string;
+  buttonAfterOwnCard: string;
   titleOfPicturePlayed: string;
   hintOfPicturePlayed: string;
   titleOfExplanation: string;

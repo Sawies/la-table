@@ -10,6 +10,7 @@ import {
   isImpostorCaught,
   makeStateOfDetectives,
   picturesOfPlayer,
+  playOwnCard,
   playPicture,
   secretWordOfCards,
 } from '@/01_game_detectives/03_functions_pure/stateOfDetectives.ts';
@@ -50,6 +51,16 @@ test('Detectives: everyone plays, everyone explains, then the table votes', () =
   expect(state.phase).toBe('voting');
   expect(state.picturesPlayed.length).toBe(8);
   expect(picturesOfPlayer(state, 0).length).toBe(2);
+});
+
+test('Detectives: with real cards, everyone plays then the explanations start', () => {
+  let state = makeStateOfDetectives(turnsOfPlayers(ORDER, 2), []);
+  for (let turn = 0; turn < 8; turn += 1) {
+    expect(state.phase).toBe('choosing');
+    state = playOwnCard(state);
+  }
+  expect(state.phase).toBe('explaining');
+  expect(state.picturesPlayed).toEqual([]);
 });
 
 test('Detectives: the players win only when an impostor is accused', () => {

@@ -8,13 +8,18 @@
     "Pas de mot ? Regarde les images des autres et choisis-en une qui leur ressemble.",
     "Quand toutes les images sont posées, le téléphone montre le mot à tout le monde.",
     "Chacun son tour, explique pourquoi tes images vont avec le mot. L'Intrus doit inventer !",
-    "Votez : à 3, montrez du doigt la personne qui a l'air d'avoir menti, puis touchez son prénom."
+    "Votez : à 3, montrez du doigt la personne qui a l'air d'avoir menti, puis touchez son prénom.",
+    "Vous avez un jeu avec de belles cartes illustrées ? Choisissez « Nos vraies cartes », donnez 6 cartes à chacun, et posez-les sur la table au lieu d'utiliser le téléphone."
   ],
   "endings": [
     "La personne accusée est un Intrus : les Joueurs gagnent.",
     "La personne accusée est un Joueur, ou il y a égalité : l'Intrus gagne."
   ],
   "options": {
+    "kindOfPictures": {
+      "label": "Images",
+      "values": ["Tableaux du téléphone", "Nos vraies cartes"]
+    },
     "countOfImpostors": {
       "label": "Intrus (sans mot)",
       "values": ["1", "2", "🎲 1 à 2"]
@@ -50,6 +55,9 @@
   "labelOfPicturesPlayed": "Déjà posées",
   "buttonToPlayPicture": "Poser cette image",
   "labelToChoosePicture": "Touche une image",
+  "titleOfOwnCard": "Pose une de tes cartes",
+  "lineOfOwnCard": "Choisis dans ta main une carte qui va avec le mot, et pose-la devant toi, face visible. Pas de mot ? Imite les cartes des autres.",
+  "buttonAfterOwnCard": "Carte posée",
   "titleOfPicturePlayed": "L'image de {name}",
   "hintOfPicturePlayed": "Montre-la à tout le monde",
   "titleOfExplanation": "{name}, explique !",

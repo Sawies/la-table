@@ -1,9 +1,8 @@
-import type { PictureOfDream } from '@/01_game_detectives/01_types/pictureOfDream.ts';
-import { DrawingOfDream } from '@/01_game_detectives/05_components/DrawingOfDream.tsx';
+import { Painting } from '@/01_game_detectives/05_components/Painting.tsx';
 import './GridOfPictures.css';
 
 interface PictureOfGrid {
-  picture: PictureOfDream;
+  picture: string;
   label: string;
   caption?: string;
 }
@@ -18,7 +17,7 @@ export function GridOfPictures({ pictures, countOfColumns }: PropertiesOfGridOfP
     <div className={'grid-of-pictures grid-of-pictures--' + countOfColumns}>
       {pictures.map(({ picture, label, caption }, position) => (
         <figure key={position} className="grid-of-pictures__picture">
-          <DrawingOfDream picture={picture} label={label} />
+          <Painting name={picture} label={label} />
           {caption === undefined ? null : <figcaption className="grid-of-pictures__caption">{caption}</figcaption>}
         </figure>
       ))}

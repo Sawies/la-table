@@ -8,13 +8,18 @@
     "No word? Look at the pictures of the others and choose one that looks like them.",
     "Once all the pictures are played, the phone shows the word to everyone.",
     "In turn, explain why your pictures go with the word. The Impostor must make it up!",
-    "Vote: on 3, point at the person who seems to have lied, then tap their name."
+    "Vote: on 3, point at the person who seems to have lied, then tap their name.",
+    "Do you own a game with beautiful picture cards? Choose \"Our own cards\", deal 6 cards to each player, and play them on the table instead of using the phone."
   ],
   "endings": [
     "The accused person is an Impostor: the Players win.",
     "The accused person is a Player, or there is a tie: the Impostor wins."
   ],
   "options": {
+    "kindOfPictures": {
+      "label": "Pictures",
+      "values": ["Paintings on the phone", "Our own cards"]
+    },
     "countOfImpostors": {
       "label": "Impostors (no word)",
       "values": ["1", "2", "🎲 1 to 2"]
@@ -50,6 +55,9 @@
   "labelOfPicturesPlayed": "Already played",
   "buttonToPlayPicture": "Play this picture",
   "labelToChoosePicture": "Tap a picture",
+  "titleOfOwnCard": "Play one of your cards",
+  "lineOfOwnCard": "Choose a card from your hand that goes with the word, and put it in front of you, face up. No word? Imitate the cards of the others.",
+  "buttonAfterOwnCard": "Card played",
   "titleOfPicturePlayed": "The picture of {name}",
   "hintOfPicturePlayed": "Show it to everyone",
   "titleOfExplanation": "{name}, explain!",

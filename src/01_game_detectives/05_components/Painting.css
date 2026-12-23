@@ -1,6 +1,8 @@
-.drawing-of-dream {
+.painting {
   display: block;
   width: 100%;
   aspect-ratio: 1;
   border-radius: var(--radius-element);
+  background: var(--material-raised);
+  object-fit: cover;
 }

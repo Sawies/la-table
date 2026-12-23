@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { NAMES_OF_PAINTINGS } from '@/01_game_detectives/02_constants/namesOfPaintings.ts';
 import { handsOfPictures } from '@/01_game_detectives/03_functions_pure/handsOfPictures.ts';
 
 test('Detectives: each turn gets its own hand of pictures', () => {
@@ -9,16 +10,14 @@ test('Detectives: each turn gets its own hand of pictures', () => {
   }
 });
 
-test('Detectives: a hand never shows the same emoji twice', () => {
-  for (const number of [0, 0.3, 0.6, 0.99]) {
-    for (const hand of handsOfPictures(36, 6, () => number)) {
-      const emojis: string[] = [];
-      for (const picture of hand) {
-        for (const { emoji } of picture.emojis) {
-          emojis.push(emoji);
-        }
-      }
-      expect(new Set(emojis).size).toBe(18);
-    }
+test('Detectives: no picture comes back before the whole list is dealt', () => {
+  const countOfHands = Math.floor(NAMES_OF_PAINTINGS.length / 6);
+  const pictures = handsOfPictures(countOfHands, 6, () => 0.3).flat();
+  expect(new Set(pictures).size).toBe(countOfHands * 6);
+});
+
+test('Detectives: a hand never shows the same picture twice, even in a long game', () => {
+  for (const hand of handsOfPictures(36, 6, () => 0.6)) {
+    expect(new Set(hand).size).toBe(6);
   }
 });

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
@@ -15,10 +15,10 @@ import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
-import type { PictureOfDream } from '@/01_game_detectives/01_types/pictureOfDream.ts';
 import type { StateOfDetectives } from '@/01_game_detectives/01_types/stateOfDetectives.ts';
 import type { TextsOfDetectives } from '@/01_game_detectives/01_types/textsOfDetectives.ts';
 import { TEXTS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/textsOfDetectives.ts';
+import { CARDS_OF_TABLE } from '@/01_game_detectives/02_constants/rulesOfDetectives.ts';
 import { handsOfPictures } from '@/01_game_detectives/03_functions_pure/handsOfPictures.ts';
 import {
   accuse,
@@ -27,9 +27,12 @@ import {
   isImpostorCaught,
   makeStateOfDetectives,
   picturesOfPlayer,
+  playOwnCard,
   playPicture,
   secretWordOfCards,
 } from '@/01_game_detectives/03_functions_pure/stateOfDetectives.ts';
+import { keepPicturesReady } from '@/01_game_detectives/04_functions_external/keepPicturesReady.ts';
+import { ADDRESSES_OF_PAINTINGS } from '@/01_game_detectives/05_components/addressesOfPaintings.ts';
 import { GridOfPictures } from '@/01_game_detectives/05_components/GridOfPictures.tsx';
 import { HandOfPictures } from '@/01_game_detectives/05_components/HandOfPictures.tsx';
 
@@ -41,7 +44,7 @@ interface PropertiesOfPlayOfDetectives extends PropertiesOfScreenOfDetectives {
   round: Round;
 }
 
-function picturesWithLabels(pictures: PictureOfDream[], texts: TextsOfDetectives) {
+function picturesWithLabels(pictures: string[], texts: TextsOfDetectives) {
   const labelled = [];
   for (const [index, picture] of pictures.entries()) {
     labelled.push({ picture, label: fillTemplate(texts.labelOfPicture, { position: index + 1 }) });
@@ -58,24 +61,46 @@ function picturesOnTheTable(state: StateOfDetectives, names: string[], texts: Te
   return pictures;
 }
 
+function dealHands(round: Round, options: ValuesOfOptions): string[][] {
+  if (options.kindOfPictures === CARDS_OF_TABLE) return [];
+  return handsOfPictures(round.turns.length, options.countOfPicturesInHand, randomNumber);
+}
+
 function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
   const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const textsOfTable = TEXTS_OF_TABLE[language];
   const texts = TEXTS_OF_DETECTIVES[language];
-  const [state, setState] = useState(() =>
-    makeStateOfDetectives(round.turns, handsOfPictures(round.turns.length, options.countOfPicturesInHand, randomNumber))
-  );
+  const [state, setState] = useState(() => makeStateOfDetectives(round.turns, dealHands(round, options)));
   const [choice, setChoice] = useState<number | null>(null);
   const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
   const keyOfStep = state.phase + '-' + state.indexOfTurn + '-' + state.indexOfExplanation;
   const turn = state.turns[state.indexOfTurn];
   const table = picturesOnTheTable(state, names, texts);
 
+  const { hands } = state;
+  useEffect(() => keepPicturesReady(hands.flat().map((picture) => ADDRESSES_OF_PAINTINGS[picture])), [hands]);
+
   function moveTo(nextState: StateOfDetectives) {
     setState(nextState);
     setChoice(null);
+  }
+
+  if (state.phase === 'choosing' && hands.length === 0) {
+    return (
+      <>
+        <Panel
+          key={keyOfStep}
+          title={fillTemplate(textsOfTable.titleOfTurn, { name: names[turn.indexOfPlayer] })}
+          subtitle={fillTemplate(texts.labelOfProgress, { lap: turn.lap, countOfLaps: turn.countOfLaps })}>
+          <CardOfText title={texts.titleOfOwnCard} text={texts.lineOfOwnCard} />
+        </Panel>
+        <BarOfPlay key={keyOfStep + '-bar'}>
+          <Button label={texts.buttonAfterOwnCard} onPress={() => moveTo(playOwnCard(state))} />
+        </BarOfPlay>
+      </>
+    );
   }
 
   if (state.phase === 'choosing') {
@@ -158,9 +183,11 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
         <Panel key={keyOfStep} title={textsOfTable.titleOfVote} subtitle={labelOfWord}>
           <CardOfText title={textsOfTable.labelOfTaskOfVote} text={round.taskOfVote} />
           <ButtonsOfPlayers buttons={buttons} onChoose={setChoice} />
-          <Card title={texts.labelOfPicturesPlayed}>
-            <GridOfPictures pictures={table} countOfColumns={3} />
-          </Card>
+          {table.length === 0 ? null : (
+            <Card title={texts.labelOfPicturesPlayed}>
+              <GridOfPictures pictures={table} countOfColumns={3} />
+            </Card>
+          )}
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           {choice === null ? (

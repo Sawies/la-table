@@ -1,9 +1,8 @@
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { TurnOfPlayer } from '@/00_shared/01_types/turnOfPlayer.ts';
-import type { PictureOfDream } from '@/01_game_detectives/01_types/pictureOfDream.ts';
 import type { StateOfDetectives } from '@/01_game_detectives/01_types/stateOfDetectives.ts';
 
-export function makeStateOfDetectives(turns: TurnOfPlayer[], hands: PictureOfDream[][]): StateOfDetectives {
+export function makeStateOfDetectives(turns: TurnOfPlayer[], hands: string[][]): StateOfDetectives {
   return {
     phase: 'choosing',
     turns,
@@ -22,11 +21,20 @@ export function playPicture(state: StateOfDetectives, positionInHand: number): S
   return { ...state, phase: 'showing', picturesPlayed: [...state.picturesPlayed, { indexOfPlayer, picture }] };
 }
 
-export function goToNextPicture(state: StateOfDetectives): StateOfDetectives {
-  if (state.phase !== 'showing') return state;
+function goToNextTurn(state: StateOfDetectives): StateOfDetectives {
   const indexOfNextTurn = state.indexOfTurn + 1;
   if (indexOfNextTurn >= state.turns.length) return { ...state, phase: 'explaining' };
   return { ...state, phase: 'choosing', indexOfTurn: indexOfNextTurn };
+}
+
+export function goToNextPicture(state: StateOfDetectives): StateOfDetectives {
+  if (state.phase !== 'showing') return state;
+  return goToNextTurn(state);
+}
+
+export function playOwnCard(state: StateOfDetectives): StateOfDetectives {
+  if (state.phase !== 'choosing') return state;
+  return goToNextTurn(state);
 }
 
 export function goToNextExplanation(state: StateOfDetectives, countOfPlayers: number): StateOfDetectives {
@@ -41,8 +49,8 @@ export function accuse(state: StateOfDetectives, indexOfAccused: number | null):
   return { ...state, phase: 'finished', indexOfAccused };
 }
 
-export function picturesOfPlayer(state: StateOfDetectives, indexOfPlayer: number): PictureOfDream[] {
-  const pictures: PictureOfDream[] = [];
+export function picturesOfPlayer(state: StateOfDetectives, indexOfPlayer: number): string[] {
+  const pictures: string[] = [];
   for (const picturePlayed of state.picturesPlayed) {
     if (picturePlayed.indexOfPlayer === indexOfPlayer) pictures.push(picturePlayed.picture);
   }

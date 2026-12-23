@@ -4,6 +4,10 @@
   gap: var(--space-8);
 }
 
+.hand-of-pictures--with-choice {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .hand-of-pictures__picture {
   min-width: 0;
   padding: var(--space-4);
@@ -24,5 +28,7 @@
 }
 
 .hand-of-pictures__picture.is-chosen {
+  grid-column: 1 / -1;
+  order: -1;
   border-color: var(--white);
 }
