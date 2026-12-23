@@ -1,4 +1,4 @@
-.screen-pass__player {
+.panel-of-pass__player {
   max-width: 100%;
   font-size: var(--font-size-xxl);
   font-weight: var(--font-weight-bold);
@@ -7,7 +7,7 @@
   color: var(--accent-color);
 }
 
-.screen-pass__hint {
+.panel-of-pass__hint {
   max-width: 28ch;
   font-size: var(--font-size-reading);
   line-height: 1.5;

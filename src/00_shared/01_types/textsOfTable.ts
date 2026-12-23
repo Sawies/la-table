@@ -64,4 +64,9 @@ export interface TextsOfTable {
   labelOfFinishedTimer: string;
   buttonToRestartTimer: string;
   buttonToStartNewRound: string;
+  labelOfPoints: string;
+  titleOfResults: string;
+  labelOfWinner: string;
+  labelOfDraw: string;
+  buttonToLeaveResults: string;
 }

@@ -1,11 +1,11 @@
-.bar-of-next-letter {
+.bar-of-time {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-6);
 }
 
-.bar-of-next-letter__track {
+.bar-of-time__track {
   width: 100%;
   height: var(--space-8);
   overflow: hidden;
@@ -13,7 +13,7 @@
   background: var(--material-raised);
 }
 
-.bar-of-next-letter__fill {
+.bar-of-time__fill {
   width: 100%;
   height: 100%;
   border-radius: var(--radius-rounded);
@@ -22,7 +22,7 @@
   animation: fillOfBar linear forwards;
 }
 
-.bar-of-next-letter__label {
+.bar-of-time__label {
   font-size: var(--font-size-s);
   color: var(--muted-text-color);
 }

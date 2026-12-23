@@ -4,8 +4,6 @@ import type { FlagToGuess } from '@/01_game_flags/01_types/stateOfFlags.ts';
 import {
   claimFlag,
   goToNextFlag,
-  indexesOfPlayersByRank,
-  indexesOfWinners,
   lettersOfName,
   makeStateOfFlags,
   pointsOfFind,
@@ -114,16 +112,6 @@ test('the next flag starts clean, then the game ends', () => {
   expect(next.indexOfSolver).toBeNull();
   expect(next.phase).toBe('guessing');
   expect(goToNextFlag(skipFlag(next)).phase).toBe('finished');
-});
-
-test('players are ranked by points', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false), points: [1, 3, 2] };
-  expect(indexesOfPlayersByRank(state)).toEqual([1, 2, 0]);
-});
-
-test('a tie at the top has several winners', () => {
-  const state = { ...makeStateOfFlags(3, FLAGS, SECONDS_BETWEEN_HINTS, 1, false), points: [2, 3, 3] };
-  expect(indexesOfWinners(state)).toEqual([1, 2]);
 });
 
 test('the time between letters follows the option', () => {

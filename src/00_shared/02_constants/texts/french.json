@@ -72,5 +72,10 @@
   "buttonToResumeTimer": "Reprendre",
   "labelOfFinishedTimer": "Terminé",
   "buttonToRestartTimer": "Réinitialiser",
-  "buttonToStartNewRound": "Nouvelle manche"
+  "buttonToStartNewRound": "Nouvelle manche",
+  "labelOfPoints": "{count} pts",
+  "titleOfResults": "🏆 Résultats",
+  "labelOfWinner": "Gagnant : {name}",
+  "labelOfDraw": "Égalité : {name}",
+  "buttonToLeaveResults": "Retour à la table"
 }

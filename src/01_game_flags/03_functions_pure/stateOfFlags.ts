@@ -153,20 +153,3 @@ export function goToNextFlag(state: StateOfFlags): StateOfFlags {
     phase: 'guessing',
   };
 }
-
-export function indexesOfPlayersByRank(state: StateOfFlags): number[] {
-  const indexes: number[] = [];
-  for (let index = 0; index < state.points.length; index++) {
-    indexes.push(index);
-  }
-  return indexes.sort((first, second) => state.points[second] - state.points[first]);
-}
-
-export function indexesOfWinners(state: StateOfFlags): number[] {
-  const winners: number[] = [];
-  const bestPoints = Math.max(...state.points);
-  for (let index = 0; index < state.points.length; index++) {
-    if (state.points[index] === bestPoints) winners.push(index);
-  }
-  return winners;
-}

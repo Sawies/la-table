@@ -36,16 +36,11 @@
   "labelOfNextLetter": "Next letter in {count} s",
   "labelOfWho": "Who found it?",
   "labelOfCorrection": "Mistake? Tap the right name.",
-  "labelOfPoints": "{count} pts",
   "labelOfAnswer": "It was {country}",
   "labelOfSolver": "Found by {name} · +{count}",
   "labelOfNobody": "Nobody found it",
-  "titleOfResults": "🏆 Results",
-  "labelOfWinner": "Winner: {name}",
-  "labelOfDraw": "Draw: {name}",
   "buttonToShowLetter": "+ 1 letter",
   "buttonToShowAnswer": "Answer",
   "buttonToNextFlag": "Next flag",
-  "buttonToSeeResults": "See results",
-  "buttonToLeave": "Back to the table"
+  "buttonToSeeResults": "See results"
 }

@@ -3,10 +3,9 @@ import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { DotsOfProgress } from '@/00_shared/05_components/DotsOfProgress.tsx';
-import { Panel } from '@/00_shared/05_components/Panel.tsx';
+import { PanelOfPass } from '@/00_shared/05_components/PanelOfPass.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
-import './ScreenPass.css';
 
 export function ScreenPass() {
   const language = useStoreOfTable((store) => store.language);
@@ -19,11 +18,13 @@ export function ScreenPass() {
 
   return (
     <>
-      <Panel title={texts.titleOfPass} subtitle={labelOfTurn} isContentCentered>
+      <PanelOfPass
+        title={texts.titleOfPass}
+        subtitle={labelOfTurn}
+        name={filledNames[indexOfPlayer]}
+        hint={texts.hintOfPass}>
         <DotsOfProgress count={filledNames.length} indexOfCurrent={indexOfPlayer} label={labelOfTurn} />
-        <p className="screen-pass__player">{filledNames[indexOfPlayer]}</p>
-        <p className="screen-pass__hint">{texts.hintOfPass}</p>
-      </Panel>
+      </PanelOfPass>
       <BarOfPlay>
         <Button label={texts.buttonToSeeRole} onPress={revealCard} />
       </BarOfPlay>

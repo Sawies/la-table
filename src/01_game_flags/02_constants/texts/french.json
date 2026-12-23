@@ -36,16 +36,11 @@
   "labelOfNextLetter": "Prochaine lettre dans {count} s",
   "labelOfWho": "Qui l’a trouvé ?",
   "labelOfCorrection": "Erreur ? Touchez le bon prénom.",
-  "labelOfPoints": "{count} pts",
   "labelOfAnswer": "Réponse : {country}",
   "labelOfSolver": "Trouvé par {name} · +{count}",
   "labelOfNobody": "Personne ne l’a trouvé",
-  "titleOfResults": "🏆 Résultats",
-  "labelOfWinner": "Gagnant : {name}",
-  "labelOfDraw": "Égalité : {name}",
   "buttonToShowLetter": "+ 1 lettre",
   "buttonToShowAnswer": "Réponse",
   "buttonToNextFlag": "Drapeau suivant",
-  "buttonToSeeResults": "Voir les résultats",
-  "buttonToLeave": "Retour à la table"
+  "buttonToSeeResults": "Voir les résultats"
 }
