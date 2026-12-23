@@ -3,12 +3,13 @@ import './CardOfGame.css';
 interface PropertiesOfCardOfGame {
   emoji: string;
   name: string;
+  badge?: string;
   description: string;
   isChosen: boolean;
   onChoose: () => void;
 }
 
-export function CardOfGame({ emoji, name, description, isChosen, onChoose }: PropertiesOfCardOfGame) {
+export function CardOfGame({ emoji, name, badge, description, isChosen, onChoose }: PropertiesOfCardOfGame) {
   return (
     <button
       type="button"
@@ -19,7 +20,10 @@ export function CardOfGame({ emoji, name, description, isChosen, onChoose }: Pro
         {emoji}
       </span>
       <span className="card-of-game__texts">
-        <span className="card-of-game__name">{name}</span>
+        <span className="card-of-game__name">
+          {name}
+          {badge === undefined ? null : <span className="card-of-game__badge">{badge}</span>}
+        </span>
         <span className="card-of-game__description">{description}</span>
       </span>
     </button>

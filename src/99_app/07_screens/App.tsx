@@ -13,6 +13,7 @@ import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
 import { ZoneOfDrawing } from '@/01_game_fake_artist/07_screens/ZoneOfDrawing.tsx';
+import { ScreenOfDetectives } from '@/01_game_detectives/07_screens/ScreenOfDetectives.tsx';
 import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
 import { ScreenOfUndercover } from '@/01_game_undercover/07_screens/ScreenOfUndercover.tsx';
 import { EVENTS_OF_TAPS, MAKERS_OF_BACKGROUNDS } from '@/99_app/02_constants/makersOfBackgrounds.ts';
@@ -20,18 +21,20 @@ import { BackgroundOfCanvas } from '@/99_app/07_screens/BackgroundOfCanvas.tsx';
 
 const SCREENS_OF_PLAY: Record<string, () => ReactElement | null> = { flags: ScreenOfFlags };
 
-const ENDS_OF_GAMES: Record<string, () => ReactElement | null> = { undercover: ScreenOfUndercover };
+type PartOfGame = (properties: { options: ValuesOfOptions }) => ReactElement | null;
 
-const ZONES_OF_GAMES: Record<string, (zone: { options: ValuesOfOptions }) => ReactElement | null> = {
-  fake_artist: ZoneOfDrawing,
-};
+const ENDS_OF_GAMES: Record<string, PartOfGame> = { detectives: ScreenOfDetectives, undercover: ScreenOfUndercover };
 
-function ZoneOfChosenGame({ indexOfGame }: { indexOfGame: number }) {
+const ZONES_OF_GAMES: Record<string, PartOfGame> = { fake_artist: ZoneOfDrawing };
+
+function EndOfChosenGame({ indexOfGame }: { indexOfGame: number }) {
   const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
   const game = GAMES_OF_TABLE[indexOfGame];
+  const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
+  const End = ENDS_OF_GAMES[game.id];
+  if (End !== undefined) return <End options={options} />;
   const Zone = ZONES_OF_GAMES[game.id];
-  if (Zone === undefined) return null;
-  return <Zone options={valuesOfOptionsCompleted(game.options, optionsOfGames[game.id])} />;
+  return <ScreenEnd zoneOfGame={Zone === undefined ? null : <Zone options={options} />} />;
 }
 
 function screenOfPlay(keyOfScreen: string, indexOfGame: number) {
@@ -39,17 +42,11 @@ function screenOfPlay(keyOfScreen: string, indexOfGame: number) {
   return <ScreenOfPlay key={keyOfScreen} />;
 }
 
-function screenOfEnd(keyOfScreen: string, indexOfGame: number) {
-  const EndOfGame = ENDS_OF_GAMES[GAMES_OF_TABLE[indexOfGame].id];
-  if (EndOfGame !== undefined) return <EndOfGame key={keyOfScreen} />;
-  return <ScreenEnd key={keyOfScreen} zoneOfGame={<ZoneOfChosenGame indexOfGame={indexOfGame} />} />;
-}
-
 function screenOf(screen: NameOfScreen, keyOfScreen: string, indexOfGame: number) {
   if (screen === 'play') return screenOfPlay(keyOfScreen, indexOfGame);
   if (screen === 'pass') return <ScreenPass key={keyOfScreen} />;
   if (screen === 'reveal') return <ScreenReveal key={keyOfScreen} />;
-  if (screen === 'end') return screenOfEnd(keyOfScreen, indexOfGame);
+  if (screen === 'end') return <EndOfChosenGame key={keyOfScreen} indexOfGame={indexOfGame} />;
   return <ScreenSetup key={keyOfScreen} games={GAMES_OF_TABLE} />;
 }
 

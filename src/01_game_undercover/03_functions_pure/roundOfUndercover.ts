@@ -5,7 +5,7 @@ import type { Round } from '@/00_shared/01_types/round.ts';
 import { WITHOUT_TIME } from '@/00_shared/02_constants/options.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
+import { orderFromPlayerWithWord, orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import type { PairOfWords } from '@/01_game_undercover/01_types/pairOfWords.ts';
 import { PAIRS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/pairsOfUndercover.ts';
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
@@ -14,11 +14,6 @@ import { rolesInPlayOfUndercover } from '@/01_game_undercover/03_functions_pure/
 
 function nameOfPair(pair: PairOfWords): string {
   return pair.word + '/' + pair.otherWord;
-}
-
-function orderFromPlayerWithWord(orderOfPlayers: number[], cards: RoleCard[]): number[] {
-  const positionOfFirst = orderOfPlayers.findIndex((indexOfPlayer) => cards[indexOfPlayer].secretWord !== null);
-  return [...orderOfPlayers.slice(positionOfFirst), ...orderOfPlayers.slice(0, positionOfFirst)];
 }
 
 export function roundOfUndercover(

@@ -1,3 +1,4 @@
+import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { TurnOfPlayer } from '@/00_shared/01_types/turnOfPlayer.ts';
 
 export function orderFromRandomPlayer(countOfPlayers: number, random: () => number): number[] {
@@ -7,6 +8,11 @@ export function orderFromRandomPlayer(countOfPlayers: number, random: () => numb
     order.push((indexOfFirst + position) % countOfPlayers);
   }
   return order;
+}
+
+export function orderFromPlayerWithWord(orderOfPlayers: number[], cards: RoleCard[]): number[] {
+  const positionOfFirst = orderOfPlayers.findIndex((indexOfPlayer) => cards[indexOfPlayer].secretWord !== null);
+  return [...orderOfPlayers.slice(positionOfFirst), ...orderOfPlayers.slice(0, positionOfFirst)];
 }
 
 export function turnsWithOneMoreLap(turns: TurnOfPlayer[]): TurnOfPlayer[] {

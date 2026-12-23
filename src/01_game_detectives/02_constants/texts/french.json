@@ -1,0 +1,64 @@
+{
+  "name": "Club des détectives",
+  "description": "Posez des images qui font penser au mot secret. Mais un Intrus ne connaît pas le mot !",
+  "goal": "Tout le monde connaît le mot secret, sauf l'Intrus. Trouvez l'Intrus grâce aux images que chacun pose.",
+  "steps": [
+    "Chacun regarde le mot secret en cachette. L'Intrus, lui, n'a pas de mot.",
+    "À ton tour, prends le téléphone et choisis l'image qui te fait penser au mot. Pose ensuite le téléphone au milieu : tout le monde la voit.",
+    "Pas de mot ? Regarde les images des autres et choisis-en une qui leur ressemble.",
+    "Quand toutes les images sont posées, le téléphone montre le mot à tout le monde.",
+    "Chacun son tour, explique pourquoi tes images vont avec le mot. L'Intrus doit inventer !",
+    "Votez : à 3, montrez du doigt la personne qui a l'air d'avoir menti, puis touchez son prénom."
+  ],
+  "endings": [
+    "La personne accusée est un Intrus : les Joueurs gagnent.",
+    "La personne accusée est un Joueur, ou il y a égalité : l'Intrus gagne."
+  ],
+  "options": {
+    "countOfImpostors": {
+      "label": "Intrus (sans mot)",
+      "values": ["1", "2", "🎲 1 à 2"]
+    },
+    "countOfLaps": {
+      "label": "Images à poser par joueur",
+      "values": ["1", "2", "3"]
+    },
+    "countOfPicturesInHand": {
+      "label": "Choix d'images à chaque tour",
+      "values": ["4", "6"]
+    }
+  },
+  "roles": {
+    "player": {
+      "name": "Joueur",
+      "knows": "Connaît le mot secret.",
+      "goal": "poser des images qui vont avec le mot, puis trouver l'Intrus."
+    },
+    "impostor": {
+      "name": "Intrus",
+      "knows": "N'a pas de mot, et le sait.",
+      "goal": "poser des images qui ressemblent à celles des autres, puis inventer une explication."
+    }
+  },
+  "taskOfTurn": "Choisis l'image qui te fait le plus penser au mot. Pas de mot ? Imite les images des autres.",
+  "taskOfVote": "Qui a inventé son explication ? À 3, montrez quelqu'un du doigt, puis touchez le prénom le plus montré.",
+  "missionOfPlayer": "Choisis des images qui font penser à ton mot. À la fin, explique tes choix et cherche qui invente. Tu gagnes si un Intrus est accusé.",
+  "missionOfImpostor": "Imite les images des autres. À la fin, on te dira le mot : invente une explication. Tu gagnes si on accuse quelqu'un d'autre.",
+  "labelOfProgress": "Image {lap} / {countOfLaps}",
+  "labelOfPicture": "Image {position}",
+  "labelOfHand": "Choisis une image",
+  "labelOfPicturesPlayed": "Déjà posées",
+  "buttonToPlayPicture": "Poser cette image",
+  "labelToChoosePicture": "Touche une image",
+  "titleOfPicturePlayed": "L'image de {name}",
+  "hintOfPicturePlayed": "Montre-la à tout le monde",
+  "titleOfExplanation": "{name}, explique !",
+  "labelOfWordRevealed": "Le mot était : {word}",
+  "lineOfExplanation": "Pourquoi ces images vont-elles avec le mot ?",
+  "buttonToAccuse": "Accuser {name}",
+  "buttonForTie": "Égalité : personne n'est accusé",
+  "titleWhenPlayersWin": "🏆 Intrus démasqué !",
+  "titleWhenImpostorWins": "🏆 L'Intrus gagne !",
+  "labelOfAccused": "Accusé : {name}",
+  "labelOfNobodyAccused": "Personne n'est accusé"
+}

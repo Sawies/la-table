@@ -1,0 +1,28 @@
+.grid-of-pictures {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.grid-of-pictures--1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-of-pictures--2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-of-pictures--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-of-pictures__picture {
+  min-width: 0;
+  margin: 0;
+}
+
+.grid-of-pictures__caption {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-m);
+  text-align: center;
+  overflow-wrap: anywhere;
+}

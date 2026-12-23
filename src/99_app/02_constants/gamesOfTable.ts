@@ -1,5 +1,9 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
 import { MINIMUM_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS_OF_ROLES } from '@/00_shared/02_constants/players.ts';
+import { OPTIONS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/optionsOfDetectives.ts';
+import { TEXTS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/textsOfDetectives.ts';
+import { rolesInPlayOfDetectives } from '@/01_game_detectives/03_functions_pure/rolesInPlayOfDetectives.ts';
+import { roundOfDetectives } from '@/01_game_detectives/03_functions_pure/roundOfDetectives.ts';
 import { OPTIONS_OF_FLAGS } from '@/01_game_flags/02_constants/optionsOfFlags.ts';
 import { TEXTS_OF_FLAGS } from '@/01_game_flags/02_constants/textsOfFlags.ts';
 import { startFlags } from '@/01_game_flags/06_stores/storeOfFlags.ts';
@@ -64,6 +68,18 @@ export const GAMES_OF_TABLE: Game[] = [
     texts: TEXTS_OF_LINQ,
     rolesInPlay: rolesInPlayOfLinq,
     dealRound: roundOfLinq,
+  },
+  {
+    id: 'detectives',
+    kind: 'roles',
+    stage: 'beta',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
+    emoji: '🔎',
+    accentHue: 300,
+    options: OPTIONS_OF_DETECTIVES,
+    texts: TEXTS_OF_DETECTIVES,
+    rolesInPlay: rolesInPlayOfDetectives,
+    dealRound: roundOfDetectives,
   },
   {
     id: 'flags',

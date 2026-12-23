@@ -1,0 +1,64 @@
+{
+  "name": "Detectives Club",
+  "description": "Play pictures that evoke the secret word. But one Impostor does not know the word!",
+  "goal": "Everyone knows the secret word, except the Impostor. Find the Impostor with the pictures each one plays.",
+  "steps": [
+    "Everyone looks at the secret word in secret. The Impostor has no word.",
+    "On your turn, take the phone and choose the picture that reminds you of the word. Then put the phone in the middle: everyone sees it.",
+    "No word? Look at the pictures of the others and choose one that looks like them.",
+    "Once all the pictures are played, the phone shows the word to everyone.",
+    "In turn, explain why your pictures go with the word. The Impostor must make it up!",
+    "Vote: on 3, point at the person who seems to have lied, then tap their name."
+  ],
+  "endings": [
+    "The accused person is an Impostor: the Players win.",
+    "The accused person is a Player, or there is a tie: the Impostor wins."
+  ],
+  "options": {
+    "countOfImpostors": {
+      "label": "Impostors (no word)",
+      "values": ["1", "2", "🎲 1 to 2"]
+    },
+    "countOfLaps": {
+      "label": "Pictures to play per player",
+      "values": ["1", "2", "3"]
+    },
+    "countOfPicturesInHand": {
+      "label": "Pictures to choose from each turn",
+      "values": ["4", "6"]
+    }
+  },
+  "roles": {
+    "player": {
+      "name": "Player",
+      "knows": "Knows the secret word.",
+      "goal": "play pictures that go with the word, then find the Impostor."
+    },
+    "impostor": {
+      "name": "Impostor",
+      "knows": "Has no word, and knows it.",
+      "goal": "play pictures that look like those of the others, then make up an explanation."
+    }
+  },
+  "taskOfTurn": "Choose the picture that reminds you the most of the word. No word? Imitate the pictures of the others.",
+  "taskOfVote": "Who made up their explanation? On 3, point at someone, then tap the name with the most fingers.",
+  "missionOfPlayer": "Choose pictures that evoke your word. At the end, explain your choices and look for who makes it up. You win if an Impostor is accused.",
+  "missionOfImpostor": "Imitate the pictures of the others. At the end, you will be told the word: make up an explanation. You win if someone else is accused.",
+  "labelOfProgress": "Picture {lap} / {countOfLaps}",
+  "labelOfPicture": "Picture {position}",
+  "labelOfHand": "Choose a picture",
+  "labelOfPicturesPlayed": "Already played",
+  "buttonToPlayPicture": "Play this picture",
+  "labelToChoosePicture": "Tap a picture",
+  "titleOfPicturePlayed": "The picture of {name}",
+  "hintOfPicturePlayed": "Show it to everyone",
+  "titleOfExplanation": "{name}, explain!",
+  "labelOfWordRevealed": "The word was: {word}",
+  "lineOfExplanation": "Why do these pictures go with the word?",
+  "buttonToAccuse": "Accuse {name}",
+  "buttonForTie": "Tie: nobody is accused",
+  "titleWhenPlayersWin": "🏆 Impostor caught!",
+  "titleWhenImpostorWins": "🏆 The Impostor wins!",
+  "labelOfAccused": "Accused: {name}",
+  "labelOfNobodyAccused": "Nobody is accused"
+}

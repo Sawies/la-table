@@ -1,4 +1,5 @@
 import type { NameOfBackground } from '@/00_shared/01_types/nameOfBackground.ts';
+import type { StageOfGame } from '@/00_shared/01_types/stageOfGame.ts';
 
 export interface TextsOfTable {
   nameOfLanguage: string;
@@ -7,6 +8,7 @@ export interface TextsOfTable {
   nameOfPanelGames: string;
   nameOfPanelRound: string;
   nameOfPanelPlayers: string;
+  labelsOfStages: Record<StageOfGame, string>;
   titleOfSettings: string;
   labelToOpenSettings: string;
   labelToCloseSettings: string;
