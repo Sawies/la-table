@@ -1,0 +1,20 @@
+{
+  "name": "Le Kem's",
+  "description": "Le classique aux cartes : un signe secret à deux.",
+  "goal": "Avec un vrai jeu de 52 cartes, par équipes de deux. Réunissez quatre cartes identiques, puis prévenez votre partenaire par un signe secret.",
+  "steps": [
+    "Formez des équipes de deux, à 4, 6 ou 8 joueurs. Les partenaires s'assoient face à face.",
+    "Chaque équipe invente un signe secret, à l'écart des autres.",
+    "Distribuez quatre cartes à chacun, puis posez quatre cartes visibles au milieu.",
+    "Tout le monde joue en même temps : prenez une carte du milieu et posez-en une des vôtres. Gardez toujours quatre cartes en main.",
+    "Plus personne ne veut des cartes du milieu ? Écartez-les et posez-en quatre nouvelles.",
+    "Vous avez quatre cartes de même valeur, comme quatre rois ? Faites votre signe à votre partenaire, l'air de rien.",
+    "Votre partenaire voit le signe et crie « Kem's ! ». Vous pensez qu'une autre équipe a réussi ? Criez « Contre-Kem's ! »."
+  ],
+  "endings": [
+    "« Kem's ! » et les quatre cartes sont là : votre équipe marque un point. Sinon, elle en perd un.",
+    "« Contre-Kem's ! » et l'équipe visée avait ses quatre cartes : votre équipe marque un point. Sinon, elle en perd un.",
+    "Après chaque annonce, on mélange et on redistribue. La première équipe à 5 points gagne."
+  ],
+  "options": {}
+}

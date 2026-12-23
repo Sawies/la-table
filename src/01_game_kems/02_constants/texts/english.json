@@ -1,0 +1,20 @@
+{
+  "name": "Kemps",
+  "description": "The card classic: a secret signal for two.",
+  "goal": "With a real deck of 52 cards, in teams of two. Collect four matching cards, then tell your partner with a secret signal.",
+  "steps": [
+    "Make teams of two, with 4, 6 or 8 players. Partners sit across from each other.",
+    "Each team makes up a secret signal, away from the others.",
+    "Deal four cards to everyone, then lay four cards face up in the middle.",
+    "Everybody plays at once: take a card from the middle and put down one of yours. Always keep four cards in hand.",
+    "Nobody wants the middle cards any more? Set them aside and lay down four new ones.",
+    "Got four cards of the same rank, like four kings? Give your partner the signal, as if nothing was going on.",
+    "Your partner sees it and shouts “Kemps!”. You think another team has made it? Shout “Counter Kemps!”."
+  ],
+  "endings": [
+    "“Kemps!” and the four cards are there: your team scores a point. If not, it loses one.",
+    "“Counter Kemps!” and the team you named had its four cards: your team scores a point. If not, it loses one.",
+    "After each call, shuffle and deal again. The first team to reach 5 points wins."
+  ],
+  "options": {}
+}

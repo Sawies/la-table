@@ -38,4 +38,8 @@ export interface GameOfPlay extends GameOfAnyKind {
   ) => string[];
 }
 
-export type Game = GameOfRoles | GameOfPlay;
+export interface GameWithoutPhone extends GameOfAnyKind {
+  kind: 'without_phone';
+}
+
+export type Game = GameOfRoles | GameOfPlay | GameWithoutPhone;

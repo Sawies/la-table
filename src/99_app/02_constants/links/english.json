@@ -1,0 +1,10 @@
+{
+  "worldGuessr": {
+    "name": "WorldGuessr",
+    "description": "Guess where you are in the world."
+  },
+  "ethnoGuessr": {
+    "name": "EthnoGuessr",
+    "description": "Guess where a face comes from."
+  }
+}

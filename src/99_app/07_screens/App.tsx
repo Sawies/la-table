@@ -12,6 +12,7 @@ import { ScreenPass } from '@/00_shared/07_screens/ScreenPass.tsx';
 import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
+import { LINKS_OF_TABLE } from '@/99_app/02_constants/linksOfTable.ts';
 import { ZoneOfDrawing } from '@/01_game_fake_artist/07_screens/ZoneOfDrawing.tsx';
 import { ScreenOfDetectives } from '@/01_game_detectives/07_screens/ScreenOfDetectives.tsx';
 import { ScreenOfFlags } from '@/01_game_flags/07_screens/ScreenOfFlags.tsx';
@@ -62,7 +63,7 @@ function screenOf(screen: NameOfScreen, keyOfScreen: string, indexOfGame: number
   if (screen === 'pass') return <ScreenPass key={keyOfScreen} />;
   if (screen === 'reveal') return <ScreenReveal key={keyOfScreen} />;
   if (screen === 'end') return <EndOfChosenGame key={keyOfScreen} indexOfGame={indexOfGame} />;
-  return <ScreenSetup key={keyOfScreen} games={GAMES_OF_TABLE} />;
+  return <ScreenSetup key={keyOfScreen} games={GAMES_OF_TABLE} links={LINKS_OF_TABLE} />;
 }
 
 export function App() {

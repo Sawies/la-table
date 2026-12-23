@@ -41,6 +41,7 @@ Skills live in `.agents/skills/` (`.claude/skills` points there). Even for a sma
 - ✅ **Topics**: the games where the table chats show a topic (`CardOfTopic`, `topics/`), never the same twice before the whole list is used.
 - ✅ **Regulars**: every name that played once is kept for good in the browser (`regulars` in `storeOfTable`), offered under the table: a tap seats it, the cross frees the seat, "Forget some names" erases it. The browser is asked not to clean it (`keepSavedData`).
 - ✅ **Transition**: going into a game and coming back zoom and fade (`changeScreenSmoothly`, the view transitions of the browser); an old browser, or a phone set to reduce motion, changes at once.
+- ✅ **Bonus** (under the games, two columns): the games that need no phone (`kind: 'without_phone'`, only their rules, like Kemps with real cards) and links to free games on other sites (`LINKS_OF_TABLE`, one address per language in `src/99_app/00_meta/addressesOfLinks.ts`).
 - ✅ **Test label**: a new game carries `isInTest` in `gamesOfTable`, shown as a small "Test" label on its card, until the author approves the game. Never remove it without their word.
 - ✅ **Safe taps**: after each change of screen or turn, the bottom bar sleeps half a second (`BarAfterWait`), so a double tap never shows the role of the next player; leaving a round asks twice (`BarOfPlay`). The phone never sleeps during a game (`keepScreenAwake`).
 - ✅ **Mobile first**: a rail of three swipeable panels (Games, Round with the options, the rules and the roles, Players) with the start button on the last two, and a glass bottom bar whose pill follows the scroll; on a wide screen several panels show side by side, the pill widens, then disappears once every panel is visible. The gear at the top right opens the settings popup. One accent color per game. Sizes mirror the SA2 project. Backgrounds chosen in the settings: particles, worms, rain, water, space, leaves, swell, none. Words, themes and flags rotate: what was dealt is remembered in the browser, so nothing comes back before the whole list is used.
@@ -61,11 +62,11 @@ src/
 ├── translations.test.ts       checks every language has its files, with the same keys
 ├── 00_shared/                 the toolbox: the 8 slots, always
 │   ├── 00_meta/               keysOfStorage
-│   ├── 01_types/              Game, OptionOfGame, Round, RoleCard, RoleInPlay, TurnOfPlayer, Particle, Point, DirectionOfTransition, PhaseOfTimer, StateOfTimer, StateOfIndicator, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
+│   ├── 01_types/              Game, LinkOfTable, OptionOfGame, Round, RoleCard, RoleInPlay, TurnOfPlayer, Particle, Point, DirectionOfTransition, PhaseOfTimer, StateOfTimer, StateOfIndicator, NameOfScreen, NameOfBackground, Language, TextsOfTable, TextsOfGame
 │   ├── 02_constants/          players, ticking, canvas, particles, worms, rain, water, space, leaves, swell, rail, backgrounds, options, languages, texts/ (english.json, french.json), textsOfTable, topics/, topicsOfTable
 │   ├── 03_functions_pure/     shuffle, pickOne, pickUnseen, indexOfGameWithId, nameOfWord, countOfLettersOfLongestPart, countOfRole, turnsOfPlayers, optionsOfGame, fillTemplate, namesOfPlayers, regulars, buttonsOfPlayers, linesOfPlayers, ranksOfPoints, rowsOfScores, clockOfSeconds, timerOfPhases, particles, groupOfPanels, geometryOfNavigation
 │   ├── 04_functions_external/ randomNumber, startTickingEverySecond, startWait, keepScreenAwake, keepPageStill, startLoopOfCanvas, readerOfColorEverySecond, makeDrawingOf (Particles, Worms, Rain, Water, Space, Leaves, Swell), railOfPanels, indicatorOfNavigation, followerOfRail, measureOfNavigation, bounceOfItem, prefersReducedMotion, storageOfTexts, storageOfPlayers, keepSavedData, dealTopic, changeScreenSmoothly, storageOfLanguage, storageOfBackground, storageOfNamesSeen, storageOfGame, storageOfOptions, languageOfPage, accentOfPage, colorsOfPage
-│   ├── 05_components/         Panel, NavBar, Modal, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, ChipsOfChoices, GroupOfChoices, ButtonsOfPlayers, ChipsOfNames, BlockFoldable, CardOfText, ListOfRoles, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, BarOfTime, ListOfScores, PanelOfPass, ListNumbered, WordInBig
+│   ├── 05_components/         Panel, NavBar, Modal, BarOfActions, Button, ButtonOfIcon, Card, CardOfGame, CardOfBonus, ChipsOfChoices, GroupOfChoices, ButtonsOfPlayers, ChipsOfNames, BlockFoldable, CardOfText, ListOfRoles, TextField, Icon, BoxOfRole, DotsOfProgress, ClockOfPhases, BarOfTime, ListOfScores, PanelOfPass, ListNumbered, WordInBig
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics, transitions
 │   ├── 06_stores/             storeOfTable (language, background, players, regulars, game, options, panel, round, turn, screen), storeOfTimer
@@ -74,6 +75,7 @@ src/
 ├── 01_game_detectives/        the same slots; paintings, namesOfPaintings, handsOfPictures, stateOfDetectives, keepPicturesReady, addressesOfPaintings, assets/paintings/, Painting, GridOfPictures, HandOfPictures, ScreenOfDetectives
 ├── 01_game_fake_artist/       the same slots; themes/ and ThemeOfFakeArtist instead of words; StrokeOfDrawing, colorsOfArtists, sheetOfDrawing, drawing, inkOfSheet, penOfSheet, SheetOfDrawing, ToolsOfDrawing, PaletteOfColors, NamesOfArtists, storeOfDrawing, ZoneOfDrawing
 ├── 01_game_flags/             a game played on screen: countries/, flags (drawn from short lines), stateOfFlags, viewOfFlag, Flag, SlotsOfName, storeOfFlags, ScreenOfFlags
+├── 01_game_kems/              played without the phone: only its texts and rulesOfKems
 ├── 01_game_linq/              the same slots
 ├── 01_game_out_of_time/       a game played on screen: words/, teamsOfPlayers, stateOfOutOfTime, PadOfWord, ButtonsOfWords, storeOfOutOfTime, ScreenOfOutOfTime
 ├── 01_game_rumor/             a game played on screen: pieces/ (one list per KindOfPiece) instead of words, rumorsToWrite, stateOfRumor, ButtonsOfPieces, StoryOfRumor, storeOfRumor, ScreenOfRumor
@@ -81,7 +83,7 @@ src/
 ├── 01_game_signs/             the same slots; gestures/ instead of words; maximumOfDuos, stateOfSigns, ScreenOfSigns
 ├── 01_game_undercover/        the same slots; pairs/ and PairOfWords instead of words; countsOfUndercover, stateOfUndercover, ScreenOfUndercover
 ├── 01_game_wink/              the same slots, without words; maximumOfSandmen, stateOfWink, ScreenOfWink
-└── 99_app/                    main.tsx mounts React ; 02_constants/gamesOfTable ; 07_screens (App picks the screen; BackgroundOfCanvas), 02_constants/makersOfBackgrounds
+└── 99_app/                    main.tsx mounts React ; 00_meta/addressesOfLinks ; 02_constants/gamesOfTable, linksOfTable, links/ ; 07_screens (App picks the screen; BackgroundOfCanvas), 02_constants/makersOfBackgrounds
 ```
 
 | Slot | What it holds (what can be checked) | Side |

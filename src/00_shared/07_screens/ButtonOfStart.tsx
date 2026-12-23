@@ -1,4 +1,4 @@
-import type { Game } from '@/00_shared/01_types/game.ts';
+import type { Game, GameOfPlay, GameOfRoles } from '@/00_shared/01_types/game.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
@@ -21,7 +21,11 @@ export function ButtonOfStart({ game }: PropertiesOfButtonOfStart) {
   const texts = TEXTS_OF_TABLE[language];
   const hasEnoughPlayers = countOfPlayers >= game.minimumCountOfPlayers;
 
-  function startGame() {
+  if (game.kind === 'without_phone') {
+    return <p className="button-of-start__missing">{texts.labelOfGameWithoutPhone}</p>;
+  }
+
+  function startGame(game: GameOfRoles | GameOfPlay) {
     const namesSeen = readSavedNamesSeen(game.id, language);
     const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
     if (game.kind === 'roles') {
@@ -38,7 +42,10 @@ export function ButtonOfStart({ game }: PropertiesOfButtonOfStart) {
   return (
     <div className="button-of-start">
       {hasEnoughPlayers ? (
-        <Button label={fillTemplate(texts.buttonToStartRound, { count: countOfPlayers })} onPress={startGame} />
+        <Button
+          label={fillTemplate(texts.buttonToStartRound, { count: countOfPlayers })}
+          onPress={() => startGame(game)}
+        />
       ) : (
         <p className="button-of-start__missing">
           {fillTemplate(texts.labelOfMissingPlayers, { count: game.minimumCountOfPlayers })}

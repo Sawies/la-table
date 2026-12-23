@@ -1,0 +1,10 @@
+{
+  "worldGuessr": {
+    "name": "WorldGuessr",
+    "description": "Devinez où vous êtes dans le monde. Site en français."
+  },
+  "ethnoGuessr": {
+    "name": "EthnoGuessr",
+    "description": "Devinez l'origine d'un visage. Site en anglais."
+  }
+}

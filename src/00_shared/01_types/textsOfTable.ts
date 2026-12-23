@@ -8,6 +8,7 @@ export interface TextsOfTable {
   nameOfPanelRound: string;
   nameOfPanelPlayers: string;
   labelOfTest: string;
+  titleOfBonus: string;
   titleOfSettings: string;
   labelToOpenSettings: string;
   labelToCloseSettings: string;
@@ -34,6 +35,7 @@ export interface TextsOfTable {
   buttonToStopForgetting: string;
   buttonToStartRound: string;
   labelOfMissingPlayers: string;
+  labelOfGameWithoutPhone: string;
   titleOfPass: string;
   labelOfTurn: string;
   hintOfPass: string;

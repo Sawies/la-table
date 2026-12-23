@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Game } from '@/00_shared/01_types/game.ts';
+import type { LinkOfTable } from '@/00_shared/01_types/linkOfTable.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { indexOfGameWithId } from '@/00_shared/03_functions_pure/indexOfGameWithId.ts';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
@@ -18,9 +19,10 @@ const INDEX_OF_PANEL_OF_ROUND = 1;
 
 interface PropertiesOfScreenSetup {
   games: Game[];
+  links: LinkOfTable[];
 }
 
-export function ScreenSetup({ games }: PropertiesOfScreenSetup) {
+export function ScreenSetup({ games, links }: PropertiesOfScreenSetup) {
   const language = useStoreOfTable((store) => store.language);
   const indexOfPanel = useStoreOfTable((store) => store.indexOfPanel);
   const choosePanel = useStoreOfTable((store) => store.choosePanel);
@@ -33,7 +35,7 @@ export function ScreenSetup({ games }: PropertiesOfScreenSetup) {
     {
       name: texts.nameOfPanelGames,
       picture: pictureOfDice,
-      content: <ContentOfGames games={games} indexOfPanelAfterChoice={INDEX_OF_PANEL_OF_ROUND} />,
+      content: <ContentOfGames games={games} links={links} indexOfPanelAfterChoice={INDEX_OF_PANEL_OF_ROUND} />,
     },
     {
       name: texts.nameOfPanelRound,

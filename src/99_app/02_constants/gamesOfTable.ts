@@ -15,6 +15,8 @@ import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsi
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesInPlayOfInsider.ts';
 import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
+import { MINIMUM_COUNT_OF_PLAYERS_OF_KEMS } from '@/01_game_kems/02_constants/rulesOfKems.ts';
+import { TEXTS_OF_KEMS } from '@/01_game_kems/02_constants/textsOfKems.ts';
 import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
@@ -166,5 +168,14 @@ export const GAMES_OF_TABLE: Game[] = [
     texts: TEXTS_OF_WINK,
     rolesInPlay: rolesInPlayOfWink,
     dealRound: roundOfWink,
+  },
+  {
+    id: 'kems',
+    kind: 'without_phone',
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_KEMS,
+    emoji: '🃏',
+    accentHue: 145,
+    options: [],
+    texts: TEXTS_OF_KEMS,
   },
 ];

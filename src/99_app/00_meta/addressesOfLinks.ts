@@ -1,0 +1,11 @@
+import type { Language } from '@/00_shared/01_types/language.ts';
+
+export const ADDRESSES_OF_WORLD_GUESSR: Record<Language, string> = {
+  english: 'https://www.worldguessr.com/en',
+  french: 'https://www.worldguessr.com/fr',
+};
+
+export const ADDRESSES_OF_ETHNO_GUESSR: Record<Language, string> = {
+  english: 'https://www.ethnoguessr.org/',
+  french: 'https://www.ethnoguessr.org/',
+};
