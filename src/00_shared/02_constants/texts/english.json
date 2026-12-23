@@ -5,10 +5,7 @@
   "nameOfPanelGames": "Games",
   "nameOfPanelRound": "Round",
   "nameOfPanelPlayers": "Players",
-  "labelsOfStages": {
-    "beta": "Beta",
-    "test": "Test"
-  },
+  "labelOfTest": "Test",
   "titleOfSettings": "Settings",
   "labelToOpenSettings": "Open settings",
   "labelToCloseSettings": "Close",

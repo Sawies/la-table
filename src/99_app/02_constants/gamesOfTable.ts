@@ -83,7 +83,7 @@ export const GAMES_OF_TABLE: Game[] = [
   {
     id: 'detectives',
     kind: 'roles',
-    stage: 'beta',
+    isInTest: true,
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_ROLES,
     emoji: '🔎',
     accentHue: 300,
@@ -105,7 +105,7 @@ export const GAMES_OF_TABLE: Game[] = [
   {
     id: 'same_wave',
     kind: 'play',
-    stage: 'test',
+    isInTest: true,
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS,
     emoji: '🎯',
     accentHue: 188,
@@ -116,7 +116,7 @@ export const GAMES_OF_TABLE: Game[] = [
   {
     id: 'out_of_time',
     kind: 'play',
-    stage: 'test',
+    isInTest: true,
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_OUT_OF_TIME,
     emoji: '⏳',
     accentHue: 330,
@@ -127,7 +127,7 @@ export const GAMES_OF_TABLE: Game[] = [
   {
     id: 'rumor',
     kind: 'play',
-    stage: 'test',
+    isInTest: true,
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_RUMOR,
     emoji: '📰',
     accentHue: 120,

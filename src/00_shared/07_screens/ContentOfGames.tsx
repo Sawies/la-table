@@ -29,7 +29,7 @@ export function ContentOfGames({ games, indexOfPanelAfterChoice }: PropertiesOfC
           key={game.id}
           emoji={game.emoji}
           name={game.texts[language].name}
-          badge={game.stage === undefined ? undefined : texts.labelsOfStages[game.stage]}
+          badge={game.isInTest ? texts.labelOfTest : undefined}
           description={game.texts[language].description}
           isChosen={game.id === idOfChosenGame}
           onChoose={() => chooseGameAndMoveOn(game.id)}
