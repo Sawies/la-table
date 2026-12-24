@@ -88,7 +88,6 @@
   "lineWhenRight": "{suspect} était bien Marchand de sable, et quitte la partie.",
   "lineWhenWrong": "{suspect} n'est pas Marchand de sable. Bonne nuit, {names} !",
   "buttonToGoOn": "Continuer",
-  "titleWhenPlayersWin": "🏆 Les Joueurs gagnent !",
   "titleWhenSandmenWin": "💤 Tout le monde dort !",
   "labelOfWinners": "Gagné : {names}"
 }

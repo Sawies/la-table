@@ -13,7 +13,6 @@ export interface TextsOfUndercover extends TextsOfGameOfRoles {
   labelOfLap: string;
   buttonToEliminate: string;
   buttonToKeepEveryone: string;
-  titleOfRoleShown: string;
   labelOfPlayerOut: string;
   labelOfNext: string;
   lineWhenRoundGoesOn: string;
@@ -22,7 +21,6 @@ export interface TextsOfUndercover extends TextsOfGameOfRoles {
   lineOfLastChance: string;
   buttonWhenGuessIsWrong: string;
   buttonWhenGuessIsRight: string;
-  titleWhenPlayersWin: string;
   titleWhenIntrudersWin: string;
   titleWhenGuessIsRight: string;
   labelOfWinners: string;

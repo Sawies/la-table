@@ -20,10 +20,10 @@ export function ScreenOfPlayerOut({ state, names, onChange }: PropertiesOfScreen
 
   return (
     <>
-      <Panel title={titleOfPlayerOut(state, names, texts)} subtitle={texts.labelOfPlayerOut}>
+      <Panel title={titleOfPlayerOut(state, names, language)} subtitle={texts.labelOfPlayerOut}>
         <CardOfText
           title={texts.labelOfNext}
-          text={state.winners === null ? texts.lineWhenRoundGoesOn : titleOfEnd(state, texts)}
+          text={state.winners === null ? texts.lineWhenRoundGoesOn : titleOfEnd(state, language)}
         />
       </Panel>
       <BarOfPlay>

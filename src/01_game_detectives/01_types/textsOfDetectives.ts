@@ -29,7 +29,6 @@ export interface TextsOfDetectives extends TextsOfGameOfRoles {
   labelOfWordRevealed: string;
   buttonToAccuse: string;
   buttonForTie: string;
-  titleWhenPlayersWin: string;
   titleWhenPlayersLose: string;
   labelOfAccused: string;
   labelOfNobodyAccused: string;

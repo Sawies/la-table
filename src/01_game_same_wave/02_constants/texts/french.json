@@ -73,8 +73,6 @@
   "labelOfTotal": "Total de la table : {points} / {maximum}",
   "labelOfClueGiven": "L'indice de {name}",
   "lineOfDefense": "Alors, bon indice ou pas ? {name} a le droit de se défendre !",
-  "buttonToNextTurn": "Au suivant",
-  "buttonToSeeResults": "Voir les résultats",
   "verdicts": [
     "📵 Aucun réseau. Vous vous connaissez, au moins ?",
     "📻 Ça grésille un peu, mais on capte quelque chose.",

@@ -13,5 +13,4 @@ export interface TextsOfFlags extends TextsOfGame {
   buttonToShowLetter: string;
   buttonToShowAnswer: string;
   buttonToNextFlag: string;
-  buttonToSeeResults: string;
 }

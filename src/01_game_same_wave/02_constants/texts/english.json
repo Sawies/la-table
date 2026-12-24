@@ -73,8 +73,6 @@
   "labelOfTotal": "Total of the table: {points} / {maximum}",
   "labelOfClueGiven": "The clue of {name}",
   "lineOfDefense": "So, good clue or not? {name} may plead their case!",
-  "buttonToNextTurn": "Next player",
-  "buttonToSeeResults": "See results",
   "verdicts": [
     "📵 No signal. Have you people even met?",
     "📻 A lot of static, but something gets through.",

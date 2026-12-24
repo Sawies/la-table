@@ -22,7 +22,7 @@ export function ScreenToGuessWord({ state, names, onChange }: PropertiesOfScreen
 
   return (
     <>
-      <Panel title={titleOfPlayerOut(state, names, texts)} subtitle={texts.labelOfPlayerOut}>
+      <Panel title={titleOfPlayerOut(state, names, language)} subtitle={texts.labelOfPlayerOut}>
         <CardOfText title={texts.labelOfLastChance} text={fillTemplate(texts.lineOfLastChance, { name })} />
       </Panel>
       <BarOfPlay>

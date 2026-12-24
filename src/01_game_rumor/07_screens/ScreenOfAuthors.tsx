@@ -1,3 +1,4 @@
+import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
@@ -45,7 +46,7 @@ export function ScreenOfAuthors({ state, names }: PropertiesOfScreenOfAuthors) {
       </Panel>
       <BarOfPlay>
         <Button
-          label={isOnLastRumor(state) ? texts.buttonToSeeResults : texts.buttonToNextRumor}
+          label={isOnLastRumor(state) ? TEXTS_OF_TABLE[language].buttonToSeeResults : texts.buttonToNextRumor}
           onPress={() => change(goToNextRumor)}
         />
       </BarOfPlay>

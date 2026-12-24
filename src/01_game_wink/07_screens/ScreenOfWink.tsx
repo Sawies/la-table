@@ -49,7 +49,8 @@ function PlayOfWink({ round, countOfAccusers }: PropertiesOfPlayOfWink) {
   }
 
   if (state.phase === 'finished') {
-    const title = state.winners === 'players' ? texts.titleWhenPlayersWin : texts.titleWhenSandmenWin;
+    const title =
+      state.winners === 'players' ? TEXTS_OF_TABLE[language].titleWhenPlayersWin : texts.titleWhenSandmenWin;
     const labelOfWinners = fillTemplate(texts.labelOfWinners, { names: namesJoined(indexesOfWinners(state), names) });
     return <ScreenOfWinners round={round} names={names} title={title} labelOfWinners={labelOfWinners} />;
   }

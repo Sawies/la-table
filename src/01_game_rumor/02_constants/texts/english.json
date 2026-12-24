@@ -80,6 +80,5 @@
   "labelOfAuthors": "Who picked what",
   "labelOfAuthorFound": "{name} · found",
   "labelOfAuthorMissed": "{name} · +1",
-  "buttonToNextRumor": "Next story",
-  "buttonToSeeResults": "See results"
+  "buttonToNextRumor": "Next story"
 }

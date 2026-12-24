@@ -102,7 +102,10 @@ export function ScreenOfFlags() {
       </Panel>
       <BarOfPlay key={state.indexOfFlag + '-' + state.phase}>
         {isRevealed ? (
-          <Button label={isOnLastFlag(state) ? texts.buttonToSeeResults : texts.buttonToNextFlag} onPress={goToNext} />
+          <Button
+            label={isOnLastFlag(state) ? textsOfTable.buttonToSeeResults : texts.buttonToNextFlag}
+            onPress={goToNext}
+          />
         ) : (
           <>
             <Button label={texts.buttonToShowLetter} onPress={showLetter} />

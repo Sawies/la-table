@@ -32,7 +32,6 @@ export interface TextsOfWink extends TextsOfGameOfRoles {
   lineWhenRight: string;
   lineWhenWrong: string;
   buttonToGoOn: string;
-  titleWhenPlayersWin: string;
   titleWhenSandmenWin: string;
   labelOfWinners: string;
 }

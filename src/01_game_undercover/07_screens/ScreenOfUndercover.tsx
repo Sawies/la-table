@@ -42,7 +42,7 @@ function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
   }
   const labelOfWinners = fillTemplate(texts.labelOfWinners, { names: namesJoined(indexesOfWinners(state), names) });
   return (
-    <ScreenOfWinners round={round} names={names} title={titleOfEnd(state, texts)} labelOfWinners={labelOfWinners} />
+    <ScreenOfWinners round={round} names={names} title={titleOfEnd(state, language)} labelOfWinners={labelOfWinners} />
   );
 }
 

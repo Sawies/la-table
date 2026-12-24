@@ -104,7 +104,6 @@
   "labelOfWordRevealed": "The word was: {word}",
   "buttonToAccuse": "Accuse {name}",
   "buttonForTie": "Tie: nobody is accused",
-  "titleWhenPlayersWin": "🏆 The Players win!",
   "titleWhenPlayersLose": "🏆 The Players have lost!",
   "labelOfAccused": "Accused: {name}",
   "labelOfNobodyAccused": "Nobody is accused",

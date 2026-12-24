@@ -58,6 +58,7 @@ export interface TextsOfTable {
   titleOfTurn: string;
   titleOfVote: string;
   buttonToNextTurn: string;
+  buttonToSeeResults: string;
   labelOfTopic: string;
   buttonToChangeTopic: string;
   labelOfRolesRevealed: string;
@@ -66,6 +67,7 @@ export interface TextsOfTable {
   buttonToConfirmReveal: string;
   labelOfPlayerRevealed: string;
   labelOfPlayerRevealedWithWord: string;
+  titleWhenPlayersWin: string;
   buttonToStartTimer: string;
   buttonToPauseTimer: string;
   buttonToRestartTimer: string;

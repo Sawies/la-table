@@ -29,7 +29,7 @@ export function ScreenOfVerdict({ state, round, names }: PropertiesOfScreenOfVer
 
   return (
     <>
-      <Panel title={isWon ? texts.titleWhenPlayersWin : texts.titleWhenPlayersLose} subtitle={labelOfAccused}>
+      <Panel title={isWon ? textsOfTable.titleWhenPlayersWin : texts.titleWhenPlayersLose} subtitle={labelOfAccused}>
         <Card title={textsOfTable.labelOfRolesRevealed}>
           <ListNumbered lines={linesOfPlayers(round, names, textsOfTable)} />
         </Card>

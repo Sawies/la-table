@@ -80,6 +80,5 @@
   "labelOfAuthors": "Qui a choisi quoi",
   "labelOfAuthorFound": "{name} · trouvé",
   "labelOfAuthorMissed": "{name} · +1",
-  "buttonToNextRumor": "Histoire suivante",
-  "buttonToSeeResults": "Voir les résultats"
+  "buttonToNextRumor": "Histoire suivante"
 }

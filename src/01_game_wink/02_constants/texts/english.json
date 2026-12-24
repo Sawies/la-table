@@ -88,7 +88,6 @@
   "lineWhenRight": "{suspect} was a Sandman, and leaves the game.",
   "lineWhenWrong": "{suspect} is not a Sandman. Good night, {names}!",
   "buttonToGoOn": "Continue",
-  "titleWhenPlayersWin": "🏆 The Players win!",
   "titleWhenSandmenWin": "💤 Everyone is asleep!",
   "labelOfWinners": "Won: {names}"
 }

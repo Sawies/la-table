@@ -28,5 +28,4 @@ export interface TextsOfRumor extends TextsOfGame {
   labelOfAuthorFound: string;
   labelOfAuthorMissed: string;
   buttonToNextRumor: string;
-  buttonToSeeResults: string;
 }

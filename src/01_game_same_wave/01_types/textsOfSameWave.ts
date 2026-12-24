@@ -18,8 +18,6 @@ export interface TextsOfSameWave extends TextsOfGame {
   labelOfTotal: string;
   labelOfClueGiven: string;
   lineOfDefense: string;
-  buttonToNextTurn: string;
-  buttonToSeeResults: string;
   verdicts: string[];
   labelOfBestClues: string;
 }
