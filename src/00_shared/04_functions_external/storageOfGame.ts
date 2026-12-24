@@ -1,17 +1,10 @@
 import { KEY_OF_SAVED_GAME } from '@/00_shared/00_meta/keysOfStorage.ts';
+import { readSavedText, writeSavedText } from '@/00_shared/04_functions_external/storageOfTexts.ts';
 
 export function readSavedIdOfGame(): string | null {
-  try {
-    return localStorage.getItem(KEY_OF_SAVED_GAME);
-  } catch {
-    return null;
-  }
+  return readSavedText(KEY_OF_SAVED_GAME);
 }
 
 export function writeSavedIdOfGame(idOfGame: string): void {
-  try {
-    localStorage.setItem(KEY_OF_SAVED_GAME, idOfGame);
-  } catch {
-    return;
-  }
+  writeSavedText(KEY_OF_SAVED_GAME, idOfGame);
 }

@@ -1,3 +1,33 @@
+export function readSavedText(key: string): string | null {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeSavedText(key: string, text: string): void {
+  try {
+    localStorage.setItem(key, text);
+  } catch {
+    return;
+  }
+}
+
+export function readSavedValue(key: string): unknown {
+  const savedText = readSavedText(key);
+  if (savedText === null) return null;
+  try {
+    return JSON.parse(savedText);
+  } catch {
+    return null;
+  }
+}
+
+export function writeSavedValue(key: string, value: unknown): void {
+  writeSavedText(key, JSON.stringify(value));
+}
+
 function isListOfTexts(value: unknown): value is string[] {
   if (!Array.isArray(value)) return false;
   for (const item of value) {
@@ -7,20 +37,6 @@ function isListOfTexts(value: unknown): value is string[] {
 }
 
 export function readSavedTexts(key: string): string[] | null {
-  try {
-    const savedText = localStorage.getItem(key);
-    if (savedText === null) return null;
-    const savedValue: unknown = JSON.parse(savedText);
-    return isListOfTexts(savedValue) ? savedValue : null;
-  } catch {
-    return null;
-  }
-}
-
-export function writeSavedTexts(key: string, texts: string[]): void {
-  try {
-    localStorage.setItem(key, JSON.stringify(texts));
-  } catch {
-    return;
-  }
+  const savedValue = readSavedValue(key);
+  return isListOfTexts(savedValue) ? savedValue : null;
 }

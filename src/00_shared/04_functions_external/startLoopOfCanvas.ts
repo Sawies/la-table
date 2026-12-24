@@ -59,10 +59,10 @@ export function startLoopOfCanvas(
   };
 
   startDrawingAtWindowSize();
-  if (prefersReducedMotion()) return doNothing;
+  window.addEventListener('resize', restartIfSizeChanged);
+  if (prefersReducedMotion()) return () => window.removeEventListener('resize', restartIfSizeChanged);
 
   identifierOfFrame = requestAnimationFrame(loop);
-  window.addEventListener('resize', restartIfSizeChanged);
   window.addEventListener(eventOfTap, onTap);
 
   return () => {
