@@ -18,6 +18,6 @@ function namesAndCounts(options: ValuesOfOptions, countOfPlayers: number): strin
 }
 
 test('Linq: only the roles that can be dealt are explained, with their number', () => {
-  expect(namesAndCounts({ countOfSpies: COUNT_AT_RANDOM }, 6)).toEqual(['Partner: 🎲 2 to 4', 'No word: others']);
+  expect(namesAndCounts({ countOfSpies: COUNT_AT_RANDOM }, 6)).toEqual(['Partner: 🎲 At random', 'No word: others']);
   expect(namesAndCounts({ countOfSpies: 4 }, 4)).toEqual(['Partner: 3', 'No word: others']);
 });

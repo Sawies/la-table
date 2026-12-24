@@ -59,7 +59,7 @@
   "options": {
     "countOfSpies": {
       "label": "Complices (même mot)",
-      "values": ["2", "3", "4", "🎲 2 à 4"]
+      "values": ["2", "3", "4", "🎲 Au hasard"]
     }
   },
   "missionOfPartner": "Dis un seul mot qui fait penser à ton mot secret. Ne dis pas ton mot secret.\nQuelqu'un d'autre a le même mot que toi. Écoute bien pour trouver qui.\nTu gagnes si tu montres un autre Complice au vote.",

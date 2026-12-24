@@ -30,3 +30,11 @@ export function namesWithFreeSeat(namesOfPlayers: string[], position: number, mi
   if (namesOfPlayers.length > minimumOfSeats) return namesOfPlayers.toSpliced(position, 1);
   return namesOfPlayers.with(position, '');
 }
+
+export function namesWithSeatsUpTo(namesOfPlayers: string[], countOfSeats: number): string[] {
+  const names = [...namesOfPlayers];
+  while (names.length < countOfSeats) {
+    names.push('');
+  }
+  return names;
+}

@@ -63,11 +63,11 @@
     },
     "countOfWrongWords": {
       "label": "Imposteurs (un autre mot)",
-      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
+      "values": ["0", "1", "2", "3", "🎲 Au hasard"]
     },
     "countOfPlayersWithoutWord": {
       "label": "Sans mot (aucun mot)",
-      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
+      "values": ["0", "1", "2", "3", "🎲 Au hasard"]
     },
     "countOfLaps": {
       "label": "Images à poser par joueur",

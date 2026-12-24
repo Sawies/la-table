@@ -45,7 +45,7 @@
   "buttonToRound": "🚀 Préparer la partie",
   "buttonToRules": "📖 Lire les règles",
   "buttonToStartRound": "Lancer la manche · {count} joueurs",
-  "labelOfMissingPlayers": "Ce jeu demande au moins {count} joueurs",
+  "buttonToAddMissingPlayers": "👥 Ajouter des joueurs · {count} minimum",
   "labelOfGameWithoutPhone": "Ce jeu se joue sans le téléphone : lisez les règles et amusez-vous !",
   "titleOfPass": "Donne le téléphone à",
   "labelOfTurn": "Joueur {position} sur {count}",

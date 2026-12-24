@@ -19,7 +19,7 @@ function namesAndCounts(options: ValuesOfOptions, countOfPlayers: number): strin
 
 test('Fake Artist: only the roles that can be dealt are explained, with their number', () => {
   expect(namesAndCounts({ countOfWrongWords: 0, countOfPlayersWithoutWord: COUNT_AT_RANDOM }, 6)).toEqual([
-    'No word: 🎲 0 to 3',
+    'No word: 🎲 At random',
     'Player: others',
   ]);
   expect(namesAndCounts({ countOfWrongWords: 2, countOfPlayersWithoutWord: 3 }, 6)).toEqual([

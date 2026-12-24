@@ -10,7 +10,7 @@ import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlay
 import { MINIMUM_COUNT_OF_PARTNERS } from '@/01_game_linq/02_constants/rulesOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
-import { maximumOfPartners } from '@/01_game_linq/03_functions_pure/maximumOfPartners.ts';
+import { maximumsOfOptionsOfLinq } from '@/01_game_linq/03_functions_pure/maximumsOfOptionsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 
 export function roundOfLinq(
@@ -22,7 +22,7 @@ export function roundOfLinq(
 ): Round {
   const texts = TEXTS_OF_LINQ[language];
   const { steps } = texts;
-  const maximum = maximumOfPartners(countOfPlayers);
+  const maximum = maximumsOfOptionsOfLinq(countOfPlayers).countOfSpies;
   const countOfPartners = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_PARTNERS, maximum, random);
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_LINQ[language], nameOfWord, namesSeen, 1, random);
   const cardOfPartner: RoleCard = {

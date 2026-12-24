@@ -18,5 +18,5 @@ test('Undercover: only the roles that can be dealt are explained, with their num
   expect(namesAndCounts(withoutAny, 6)).toEqual(['Impostor: 1', 'Player: others']);
   expect(namesAndCounts(withThree, 8)).toEqual(['Impostor: 2', 'No word: 3', 'Player: others']);
   expect(namesAndCounts(withThree, 5)).toEqual(['Impostor: 2', 'No word: 1', 'Player: others']);
-  expect(namesAndCounts(atRandom, 6)).toEqual(['Impostor: 1', 'No word: 🎲 0 to 3', 'Player: others']);
+  expect(namesAndCounts(atRandom, 6)).toEqual(['Impostor: 1', 'No word: 🎲 At random', 'Player: others']);
 });

@@ -9,7 +9,12 @@ import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
 import { INDEX_OF_PANEL_OF_GAMES } from '@/00_shared/02_constants/rail.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
-import { namesWithFreeSeat, namesWithRegular, regularsWithPlayers } from '@/00_shared/03_functions_pure/regulars.ts';
+import {
+  namesWithFreeSeat,
+  namesWithRegular,
+  namesWithSeatsUpTo,
+  regularsWithPlayers,
+} from '@/00_shared/03_functions_pure/regulars.ts';
 import { dealGame } from '@/00_shared/04_functions_external/dealGame.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
@@ -42,6 +47,7 @@ interface StoreOfTable {
   chooseBackground: (background: NameOfBackground) => void;
   renamePlayer: (position: number, name: string) => void;
   addPlayer: () => void;
+  seatPlayersUpTo: (countOfSeats: number) => void;
   freeSeat: (position: number) => void;
   seatRegular: (name: string) => void;
   forgetRegular: (name: string) => void;
@@ -93,6 +99,8 @@ export const useStoreOfTable = create<StoreOfTable>((set, get) => ({
   renamePlayer: (position, name) => set((store) => saveNames(store.namesOfPlayers.with(position, name))),
 
   addPlayer: () => set((store) => saveNames([...store.namesOfPlayers, ''])),
+
+  seatPlayersUpTo: (countOfSeats) => set((store) => saveNames(namesWithSeatsUpTo(store.namesOfPlayers, countOfSeats))),
 
   freeSeat: (position) =>
     set((store) => saveNames(namesWithFreeSeat(store.namesOfPlayers, position, MINIMUM_COUNT_OF_PLAYERS))),

@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import {
   namesWithFreeSeat,
   namesWithRegular,
+  namesWithSeatsUpTo,
   regularsAway,
   regularsWithPlayers,
 } from '@/00_shared/03_functions_pure/regulars.ts';
@@ -22,4 +23,9 @@ test('a regular takes the first free seat, or a new one', () => {
 test('someone who leaves takes the seat away, unless the game needs it', () => {
   expect(namesWithFreeSeat(['Dan', 'Bob', 'Zoé'], 1, 2)).toEqual(['Dan', 'Zoé']);
   expect(namesWithFreeSeat(['Dan', 'Bob', 'Zoé'], 1, 3)).toEqual(['Dan', '', 'Zoé']);
+});
+
+test('free seats are added until the table is big enough', () => {
+  expect(namesWithSeatsUpTo(['Dan', 'Zoé'], 4)).toEqual(['Dan', 'Zoé', '', '']);
+  expect(namesWithSeatsUpTo(['Dan', 'Zoé', 'Bob'], 2)).toEqual(['Dan', 'Zoé', 'Bob']);
 });

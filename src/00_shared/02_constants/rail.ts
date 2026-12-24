@@ -1,3 +1,4 @@
+export const INDEX_OF_PANEL_OF_PLAYERS = 0;
 export const INDEX_OF_PANEL_OF_GAMES = 1;
 export const INDEX_OF_PANEL_OF_ROUND = 2;
 export const MILLISECONDS_OF_QUIET_BEFORE_SETTLED = 80;

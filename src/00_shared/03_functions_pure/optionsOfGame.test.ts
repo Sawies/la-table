@@ -1,9 +1,12 @@
 import { expect, test } from 'bun:test';
 import type { OptionOfGame } from '@/00_shared/01_types/optionOfGame.ts';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import {
   labelsOfOptionsChosen,
+  optionsThatFit,
   optionsThatMatter,
   valuesOfOptionsCompleted,
+  valuesThatFit,
 } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 
 const OPTIONS: OptionOfGame[] = [
@@ -39,4 +42,18 @@ test('an option that depends on another one shows only when it matters', () => {
   const options = [...OPTIONS, hints];
   expect(optionsThatMatter(options, { minutes: 5, isHard: 0, hints: 0 })).toEqual(OPTIONS);
   expect(optionsThatMatter(options, { minutes: 5, isHard: 1, hints: 0 })).toEqual(options);
+});
+
+test('a count too high for the table is not offered, nor a draw with nothing to draw', () => {
+  const counts = [1, 2, 3, COUNT_AT_RANDOM];
+  expect(valuesThatFit(counts, 3)).toEqual(counts);
+  expect(valuesThatFit(counts, 2)).toEqual([1, 2, COUNT_AT_RANDOM]);
+  expect(valuesThatFit(counts, 1)).toEqual([1]);
+});
+
+test('a choice too high for the table becomes the highest one that fits', () => {
+  const spies: OptionOfGame = { id: 'spies', values: [2, 3, 4, COUNT_AT_RANDOM], defaultValue: 2 };
+  expect(optionsThatFit([spies], { spies: 4 }, { spies: 3 })).toEqual({ spies: 3 });
+  expect(optionsThatFit([spies], { spies: COUNT_AT_RANDOM }, { spies: 3 })).toEqual({ spies: COUNT_AT_RANDOM });
+  expect(optionsThatFit([spies], { spies: COUNT_AT_RANDOM }, { spies: 2 })).toEqual({ spies: 2 });
 });

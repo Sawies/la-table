@@ -38,7 +38,7 @@ export interface TextsOfTable {
   buttonToRound: string;
   buttonToRules: string;
   buttonToStartRound: string;
-  labelOfMissingPlayers: string;
+  buttonToAddMissingPlayers: string;
   labelOfGameWithoutPhone: string;
   titleOfPass: string;
   labelOfTurn: string;

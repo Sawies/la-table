@@ -85,11 +85,11 @@
   "options": {
     "countOfWrongWords": {
       "label": "Impostors (another word)",
-      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
+      "values": ["0", "1", "2", "3", "🎲 At random"]
     },
     "countOfPlayersWithoutWord": {
       "label": "No word (no word at all)",
-      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
+      "values": ["0", "1", "2", "3", "🎲 At random"]
     },
     "themeOnScreen": {
       "label": "Show the theme",

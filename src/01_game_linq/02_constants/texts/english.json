@@ -59,7 +59,7 @@
   "options": {
     "countOfSpies": {
       "label": "Partners (same word)",
-      "values": ["2", "3", "4", "🎲 2 to 4"]
+      "values": ["2", "3", "4", "🎲 At random"]
     }
   },
   "missionOfPartner": "Say one single word that makes people think of your secret word. Don't say your secret word.\nSomeone else has the same word as you. Listen well to find who.\nYou win if you point at another Partner in the vote.",

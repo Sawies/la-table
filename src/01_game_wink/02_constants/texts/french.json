@@ -45,7 +45,7 @@
   "options": {
     "countOfSandmen": {
       "label": "Marchands de sable",
-      "values": ["1", "2 (dès 7 joueurs)", "3 (dès 10 joueurs)", "🎲 1 à 3"]
+      "values": ["1", "2", "3", "🎲 Au hasard"]
     },
     "countOfAccusers": {
       "label": "Pour accuser",

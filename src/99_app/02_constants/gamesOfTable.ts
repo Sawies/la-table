@@ -1,5 +1,6 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
 import { MINIMUM_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS_OF_ROLES } from '@/00_shared/02_constants/players.ts';
+import { maximumsOfHiddenRoles } from '@/00_shared/03_functions_pure/countsOfHiddenRoles.ts';
 import { MINIMUM_COUNT_OF_PLAYERS_OF_CACTUS } from '@/01_game_cactus/02_constants/rulesOfCactus.ts';
 import { TEXTS_OF_CACTUS } from '@/01_game_cactus/02_constants/textsOfCactus.ts';
 import { OPTIONS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/optionsOfDetectives.ts';
@@ -22,6 +23,7 @@ import { TEXTS_OF_KEMS } from '@/01_game_kems/02_constants/textsOfKems.ts';
 import { OPTIONS_OF_LINQ } from '@/01_game_linq/02_constants/optionsOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
+import { maximumsOfOptionsOfLinq } from '@/01_game_linq/03_functions_pure/maximumsOfOptionsOfLinq.ts';
 import { roundOfLinq } from '@/01_game_linq/03_functions_pure/roundOfLinq.ts';
 import { OPTIONS_OF_RUMOR } from '@/01_game_rumor/02_constants/optionsOfRumor.ts';
 import { MINIMUM_COUNT_OF_PLAYERS_OF_RUMOR } from '@/01_game_rumor/02_constants/rulesOfRumor.ts';
@@ -41,6 +43,7 @@ import { roundOfUndercover } from '@/01_game_undercover/03_functions_pure/roundO
 import { OPTIONS_OF_WINK } from '@/01_game_wink/02_constants/optionsOfWink.ts';
 import { TEXTS_OF_WINK } from '@/01_game_wink/02_constants/textsOfWink.ts';
 import { rolesInPlayOfWink } from '@/01_game_wink/03_functions_pure/rolesInPlayOfWink.ts';
+import { maximumsOfOptionsOfWink } from '@/01_game_wink/03_functions_pure/maximumsOfOptionsOfWink.ts';
 import { roundOfWink } from '@/01_game_wink/03_functions_pure/roundOfWink.ts';
 
 export const GAMES_OF_TABLE: Game[] = [
@@ -64,6 +67,7 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_FAKE_ARTIST,
     texts: TEXTS_OF_FAKE_ARTIST,
     rolesInPlay: rolesInPlayOfFakeArtist,
+    maximumsOfOptions: maximumsOfHiddenRoles,
     dealRound: roundOfFakeArtist,
   },
   {
@@ -75,6 +79,7 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_UNDERCOVER,
     texts: TEXTS_OF_UNDERCOVER,
     rolesInPlay: rolesInPlayOfUndercover,
+    maximumsOfOptions: maximumsOfHiddenRoles,
     dealRound: roundOfUndercover,
   },
   {
@@ -86,6 +91,7 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_LINQ,
     texts: TEXTS_OF_LINQ,
     rolesInPlay: rolesInPlayOfLinq,
+    maximumsOfOptions: maximumsOfOptionsOfLinq,
     dealRound: roundOfLinq,
   },
   {
@@ -98,6 +104,7 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_DETECTIVES,
     texts: TEXTS_OF_DETECTIVES,
     rolesInPlay: rolesInPlayOfDetectives,
+    maximumsOfOptions: maximumsOfHiddenRoles,
     dealRound: roundOfDetectives,
   },
   {
@@ -154,6 +161,7 @@ export const GAMES_OF_TABLE: Game[] = [
     options: OPTIONS_OF_WINK,
     texts: TEXTS_OF_WINK,
     rolesInPlay: rolesInPlayOfWink,
+    maximumsOfOptions: maximumsOfOptionsOfWink,
     dealRound: roundOfWink,
   },
   {

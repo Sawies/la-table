@@ -1,5 +1,6 @@
 import type { OptionOfGame, ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { TextsOfOption } from '@/00_shared/01_types/textsOfGame.ts';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 
 export function valuesOfOptionsCompleted(
   definitions: OptionOfGame[],
@@ -34,4 +35,31 @@ export function optionsThatMatter(definitions: OptionOfGame[], values: ValuesOfO
     if (onlyWhen === undefined || values[onlyWhen.id] === onlyWhen.value) options.push(definition);
   }
   return options;
+}
+
+export function valuesThatFit(values: number[], maximum: number): number[] {
+  const valuesFitting: number[] = [];
+  for (const value of values) {
+    if (value !== COUNT_AT_RANDOM && value <= maximum) valuesFitting.push(value);
+  }
+  if (values.includes(COUNT_AT_RANDOM) && valuesFitting.length > 1) valuesFitting.push(COUNT_AT_RANDOM);
+  return valuesFitting;
+}
+
+export function valueThatFits(values: number[], value: number, maximum: number): number {
+  const valuesFitting = valuesThatFit(values, maximum);
+  if (valuesFitting.includes(value)) return value;
+  return Math.max(...valuesFitting);
+}
+
+export function optionsThatFit(
+  definitions: OptionOfGame[],
+  values: ValuesOfOptions,
+  maximums: ValuesOfOptions
+): ValuesOfOptions {
+  const valuesFitting = { ...values };
+  for (const { id, values: allowed } of definitions) {
+    if (id in maximums) valuesFitting[id] = valueThatFits(allowed, values[id], maximums[id]);
+  }
+  return valuesFitting;
 }

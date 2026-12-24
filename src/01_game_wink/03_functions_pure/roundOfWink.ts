@@ -7,7 +7,7 @@ import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { MINIMUM_COUNT_OF_SANDMEN } from '@/01_game_wink/02_constants/rulesOfWink.ts';
 import { TEXTS_OF_WINK } from '@/01_game_wink/02_constants/textsOfWink.ts';
-import { maximumOfSandmen } from '@/01_game_wink/03_functions_pure/maximumOfSandmen.ts';
+import { maximumsOfOptionsOfWink } from '@/01_game_wink/03_functions_pure/maximumsOfOptionsOfWink.ts';
 import { rolesInPlayOfWink } from '@/01_game_wink/03_functions_pure/rolesInPlayOfWink.ts';
 
 export function roundOfWink(
@@ -22,7 +22,7 @@ export function roundOfWink(
   const countOfSandmen = countOfRole(
     options.countOfSandmen,
     MINIMUM_COUNT_OF_SANDMEN,
-    maximumOfSandmen(countOfPlayers),
+    maximumsOfOptionsOfWink(countOfPlayers).countOfSandmen,
     random
   );
   const cardOfSandman: RoleCard = {

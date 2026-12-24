@@ -1,7 +1,11 @@
 import { expect, test } from 'bun:test';
 import { COUNTS_OF_HIDDEN_ROLE } from '@/00_shared/02_constants/hiddenRoles.ts';
 import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
-import { countsOfHiddenRoles, hiddenRolesThatFitTheTable } from '@/00_shared/03_functions_pure/countsOfHiddenRoles.ts';
+import {
+  countsOfHiddenRoles,
+  hiddenRolesThatFitTheTable,
+  maximumsOfHiddenRoles,
+} from '@/00_shared/03_functions_pure/countsOfHiddenRoles.ts';
 
 test('the chosen counts are dealt when the table is big enough', () => {
   const options = { countOfWrongWords: 2, countOfPlayersWithoutWord: 3 };
@@ -43,4 +47,17 @@ test('whatever is chosen, two players share the word and what is announced is de
       }
     }
   }
+});
+
+test('players without a word only get the places the impostors leave', () => {
+  expect(maximumsOfHiddenRoles(5, { countOfWrongWords: 2, countOfPlayersWithoutWord: 0 })).toEqual({
+    countOfWrongWords: 3,
+    countOfPlayersWithoutWord: 1,
+  });
+});
+
+test('a draw of impostors is not offered when no place is left', () => {
+  const options = { countOfWrongWords: COUNT_AT_RANDOM, countOfPlayersWithoutWord: 2 };
+  expect(maximumsOfHiddenRoles(4, options).countOfWrongWords).toBe(0);
+  expect(hiddenRolesThatFitTheTable(options, 4)).toEqual({ countOfWrongWords: 0, countOfPlayersWithoutWord: 2 });
 });
