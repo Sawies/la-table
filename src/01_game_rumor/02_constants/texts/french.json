@@ -61,7 +61,7 @@
   },
   "labelOfRumor": "Histoire {position} / {count} · la star : {name}",
   "buttonToChoose": "Voir les choix",
-  "titleOfChoice": "L'histoire de {star}",
+  "titleOfChoice": "Une histoire sur {star}",
   "subtitleOfChoice": "{name}, choisis en secret",
   "labelOfStart": "{start} …",
   "buttonToChooseFirst": "Touche un morceau",

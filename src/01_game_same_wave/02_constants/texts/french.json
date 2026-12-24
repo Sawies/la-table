@@ -71,7 +71,7 @@
     "4": "🎯 En plein dans le mille : +4"
   },
   "labelOfTotal": "Total de la table : {points} / {maximum}",
-  "labelOfClueGiven": "L'indice de {name}",
+  "labelOfClueGiven": "{name} a donné son indice",
   "lineOfDefense": "Alors, bon indice ou pas ? {name} a le droit de se défendre !",
   "verdicts": [
     "📵 Aucun réseau. Vous vous connaissez, au moins ?",

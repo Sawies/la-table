@@ -47,13 +47,11 @@
 .modal__title {
   max-width: calc(100% - 96px);
   margin: 0;
-  overflow: hidden;
   font-size: var(--font-size-m);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.08em;
-  text-overflow: ellipsis;
+  text-align: center;
   text-transform: uppercase;
-  white-space: nowrap;
   color: var(--accent-color);
 }
 

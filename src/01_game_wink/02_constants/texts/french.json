@@ -79,7 +79,7 @@
   "lineOfAccuser": "Touche ton prénom. Attention : si tu te trompes, tu t'endors.",
   "lineOfAccusers": "Il faut être deux pour accuser. Attention : si vous vous trompez, vous vous endormez tous les deux.",
   "titleOfSuspect": "Qui fait les clins d'œil ?",
-  "lineOfSuspect": "Accusation de {names}. Touche la personne accusée.",
+  "lineOfSuspect": "Accusation : {names}. Touche la personne accusée.",
   "buttonToChooseSuspect": "Choisir l'accusé",
   "buttonToCheck": "Vérifier",
   "titleWhenRight": "🎉 Bien vu !",

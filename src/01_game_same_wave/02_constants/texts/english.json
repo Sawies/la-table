@@ -71,7 +71,7 @@
     "4": "🎯 Bull's-eye: +4"
   },
   "labelOfTotal": "Total of the table: {points} / {maximum}",
-  "labelOfClueGiven": "The clue of {name}",
+  "labelOfClueGiven": "{name} gave a clue",
   "lineOfDefense": "So, good clue or not? {name} may plead their case!",
   "verdicts": [
     "📵 No signal. Have you people even met?",

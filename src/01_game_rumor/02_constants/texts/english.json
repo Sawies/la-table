@@ -61,7 +61,7 @@
   },
   "labelOfRumor": "Story {position} / {count} · the star: {name}",
   "buttonToChoose": "See the choices",
-  "titleOfChoice": "The story of {star}",
+  "titleOfChoice": "A story about {star}",
   "subtitleOfChoice": "{name}, pick in secret",
   "labelOfStart": "{start} …",
   "buttonToChooseFirst": "Tap a piece",
