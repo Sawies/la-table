@@ -4,6 +4,7 @@ import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsO
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ButtonOfStart } from '@/00_shared/07_screens/ButtonOfStart.tsx';
 import { CardOfOptions } from '@/00_shared/07_screens/CardOfOptions.tsx';
+import { CardOfPoints } from '@/00_shared/07_screens/CardOfPoints.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
 import { CardOfRules } from '@/00_shared/07_screens/CardOfRules.tsx';
 
@@ -16,11 +17,13 @@ export function ContentOfRound({ game }: PropertiesOfContentOfRound) {
   const countOfPlayers = useStoreOfTable((store) => store.namesOfPlayers.length);
   const optionsOfGames = useStoreOfTable((store) => store.optionsOfGames);
   const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
+  const { pointsOfCards } = game.texts[language];
 
   return (
     <Fragment key={game.id}>
       <CardOfOptions game={game} />
       <CardOfRules game={game} />
+      {pointsOfCards === undefined ? null : <CardOfPoints pointsOfCards={pointsOfCards} />}
       {game.kind === 'roles' ? <CardOfRoles rolesInPlay={game.rolesInPlay(language, options, countOfPlayers)} /> : null}
       <ButtonOfStart game={game} />
     </Fragment>

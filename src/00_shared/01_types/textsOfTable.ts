@@ -17,6 +17,7 @@ export interface TextsOfTable {
   labelOfSteps: string;
   labelOfEndings: string;
   labelOfRolesInPlay: string;
+  labelOfPointsOfCards: string;
   labelOfCountOfRole: string;
   labelOfAllTheOthers: string;
   labelOfExample: string;

@@ -20,12 +20,18 @@ export interface EndingOfGame {
   result: string;
 }
 
+export interface PointsOfCard {
+  card: string;
+  points: string;
+}
+
 export interface TextsOfGame {
   name: string;
   description: string;
   goal: string;
   steps: Record<string, StepOfGame>;
   endings: EndingOfGame[];
+  pointsOfCards?: PointsOfCard[];
   options: Record<string, TextsOfOption>;
 }
 

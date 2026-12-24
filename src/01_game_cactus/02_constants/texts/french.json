@@ -1,7 +1,7 @@
 {
   "name": "Le Cactus",
   "description": "Mémorisez vos cartes, faites peu de points !",
-  "goal": "Il faut un vrai jeu de 52 cartes, sans joker. Tu as des cartes posées devant toi, face cachée. Souviens-toi de tes cartes. À la fin, il faut avoir le moins de points.",
+  "goal": "Il faut un vrai jeu de 52 cartes, sans joker. Tu as des cartes posées devant toi, face cachée. Souviens-toi de tes cartes. À la fin, il faut avoir le moins de points. La fiche « Points des cartes » dit ce que vaut chaque carte.",
   "steps": {
     "dealCards": {
       "title": "Distribuez les cartes",
@@ -10,10 +10,6 @@
     "memorizeCards": {
       "title": "Regarde deux cartes",
       "text": "Au début, regarde 2 de tes 4 cartes, une seule fois. Souviens-toi d'elles et repose-les au même endroit."
-    },
-    "countPoints": {
-      "title": "Apprends les points",
-      "text": "L'as vaut 1 point. Les cartes de 2 à 10 valent leur chiffre. Le valet vaut 11 et la dame vaut 12. Le roi noir vaut 0 : garde-le ! Le roi rouge vaut 25 : jette-le vite !"
     },
     "drawCard": {
       "title": "Pioche une carte",
@@ -66,6 +62,32 @@
     {
       "when": "Une personne arrive à 100 points.",
       "result": "La partie est finie. La personne qui a le moins de points gagne."
+    }
+  ],
+  "pointsOfCards": [
+    {
+      "card": "As",
+      "points": "1 point"
+    },
+    {
+      "card": "De 2 à 10",
+      "points": "leur chiffre"
+    },
+    {
+      "card": "Valet",
+      "points": "11 points"
+    },
+    {
+      "card": "Dame",
+      "points": "12 points"
+    },
+    {
+      "card": "Roi noir ♠ ♣",
+      "points": "0 point : garde-le !"
+    },
+    {
+      "card": "Roi rouge ♥ ♦",
+      "points": "25 points : jette-le !"
     }
   ],
   "options": {}
