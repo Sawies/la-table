@@ -7,9 +7,10 @@ import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
-import { MAXIMUM_COUNT_OF_PARTNERS, MINIMUM_COUNT_OF_PARTNERS } from '@/01_game_linq/02_constants/rulesOfLinq.ts';
+import { MINIMUM_COUNT_OF_PARTNERS } from '@/01_game_linq/02_constants/rulesOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
+import { maximumOfPartners } from '@/01_game_linq/03_functions_pure/maximumOfPartners.ts';
 import { rolesInPlayOfLinq } from '@/01_game_linq/03_functions_pure/rolesInPlayOfLinq.ts';
 
 export function roundOfLinq(
@@ -20,8 +21,8 @@ export function roundOfLinq(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_LINQ[language];
-  const maximumOfPartners = Math.min(MAXIMUM_COUNT_OF_PARTNERS, countOfPlayers - 1);
-  const countOfPartners = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_PARTNERS, maximumOfPartners, random);
+  const maximum = maximumOfPartners(countOfPlayers);
+  const countOfPartners = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_PARTNERS, maximum, random);
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_LINQ[language], nameOfWord, namesSeen, 1, random);
   const cardOfPartner: RoleCard = {
     theme: null,
@@ -51,7 +52,7 @@ export function roundOfLinq(
     cards: shuffle(cards, random),
     taskOfTurn: texts.taskOfTurn,
     taskOfVote: texts.taskOfVote,
-    rolesInPlay: rolesInPlayOfLinq(language, options),
+    rolesInPlay: rolesInPlayOfLinq(language, options, countOfPlayers),
     orderOfPlayers,
     turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     namesSeenAfter,

@@ -1,15 +1,20 @@
 {
   "name": "Le Pinceau Menteur",
-  "description": "Faites un dessin tous ensemble, un petit bout chacun. Attention : quelqu'un ne connaît pas le mot !",
-  "goal": "Vous dessinez tous le même mot secret, sur le même dessin. Mais l'Intrus n'a pas de mot : il fait semblant. Trouvez l'Intrus.",
+  "description": "Faites un dessin tous ensemble, un petit bout chacun. Attention : quelqu'un n'a pas le bon mot !",
+  "goal": "Presque tout le monde a le même mot secret. Vous le dessinez tous ensemble, sur le même dessin. L'Imposteur a un autre mot. Le Sans mot n'a pas de mot. Trouvez-les.",
   "steps": [
     {
       "title": "Regarde ta carte",
-      "text": "Regarde ta carte sans la montrer. Tu vois un mot ? C'est le mot à dessiner. Ta carte dit que tu n'as pas de mot ? Tu es l'Intrus : ne le dis à personne."
+      "text": "Regarde ta carte sans la montrer. Tu vois un mot ? C'est le mot à dessiner. Ta carte dit que tu n'as pas de mot ? Tu es Sans mot : ne le dis à personne."
+    },
+    {
+      "title": "Tu es peut-être l'Imposteur",
+      "text": "L'Imposteur a un mot un peu différent. Sa carte ne le dit pas ! Le dessin des autres ne va pas avec ton mot ? L'Imposteur, c'est toi. Ne le dis pas. Dessine comme les autres.",
+      "example": "Les autres ont le mot « Caméléon ». L'Imposteur a le mot « Lézard »."
     },
     {
       "title": "Lis le thème",
-      "text": "Le thème aide à deviner le mot. Tout le monde le voit, même l'Intrus.",
+      "text": "Le thème aide à deviner le mot. Tout le monde voit le même thème. Vous voulez un jeu plus dur ? Cachez le thème dans les options.",
       "example": "Thème : Animal. Mot secret : Caméléon."
     },
     {
@@ -22,12 +27,12 @@
       "example": "Le mot est « Caméléon » ? Dessine seulement un œil, ou seulement la queue."
     },
     {
-      "title": "Tu es l'Intrus ?",
+      "title": "Tu n'as pas de mot ?",
       "text": "Regarde ce que les autres ont dessiné. Ajoute un petit bout qui va avec."
     },
     {
       "title": "Ne dessine pas trop bien",
-      "text": "Si ton dessin est trop facile, l'Intrus devine le mot. Si ton dessin est trop bizarre, les autres croient que tu es l'Intrus."
+      "text": "Si ton dessin est trop facile, le Sans mot devine le mot. Si ton dessin est trop bizarre, les autres croient que tu n'as pas le bon mot."
     },
     {
       "title": "Finissez le dessin",
@@ -44,12 +49,12 @@
   ],
   "endings": [
     {
-      "when": "La personne la plus montrée est un Intrus, ou elle avait le Faux mot.",
+      "when": "La personne la plus montrée est un Imposteur ou un Sans mot.",
       "result": "Tous les Joueurs gagnent."
     },
     {
       "when": "La personne la plus montrée est un Joueur, ou deux personnes sont à égalité.",
-      "result": "L'Intrus et le Faux mot gagnent."
+      "result": "Les Imposteurs et les Sans mot gagnent."
     },
     {
       "when": "Tout le monde avait le bon mot, et vous n'avez montré personne.",
@@ -62,34 +67,39 @@
       "knows": "Il voit le bon mot.",
       "goal": "Il dessine un petit bout du mot. Ensuite, il cherche qui n'a pas le bon mot."
     },
-    "impostor": {
-      "name": "Intrus",
-      "knows": "Il ne voit pas de mot. Il voit seulement le thème.",
-      "goal": "Il fait semblant de connaître le mot."
-    },
     "wrongWord": {
-      "name": "Faux mot",
+      "name": "Imposteur",
       "knows": "Il voit un mot un peu différent, comme « Lézard » au lieu de « Caméléon ». Sa carte ne le dit pas !",
-      "goal": "Il dessine son mot. Il croit qu'il est un Joueur."
+      "goal": "Il regarde le dessin des autres pour comprendre qu'il a un autre mot. Ensuite, il se cache."
+    },
+    "withoutWord": {
+      "name": "Sans mot",
+      "knows": "Il n'a pas de mot. Sa carte le dit.",
+      "goal": "Il fait semblant de connaître le mot."
     }
   },
   "options": {
-    "countOfImpostors": {
-      "label": "Intrus (sans mot)",
-      "values": ["0", "1", "2", "🎲 0 à 2"]
+    "countOfWrongWords": {
+      "label": "Imposteurs (un autre mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
     },
-    "hasUndercover": {
-      "label": "Un joueur a un faux mot",
-      "values": ["Non", "Oui"]
+    "countOfPlayersWithoutWord": {
+      "label": "Sans mot (aucun mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
+    },
+    "themeOnScreen": {
+      "label": "Montrer le thème",
+      "values": ["Oui", "Non"]
     }
   },
   "labelOfSheet": "Dessin commun",
   "labelOfPalette": "Couleur",
-  "missionOfImpostor": "Ne dis à personne que tu n'as pas de mot.\nRegarde le dessin des autres. Ajoute un petit bout qui va avec.\nTu gagnes si tu n'es pas la personne la plus montrée au vote.",
-  "missionOfPlayer": "Dessine un petit bout de ton mot. Ne dis jamais ton mot.\nRegarde bien : qui dessine quelque chose de bizarre ?\nTu gagnes si vous trouvez qui n'a pas le même mot que les autres.",
+  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nRegarde le dessin des autres. Ajoute un petit bout qui va avec.\nTu gagnes si tu n'es pas la personne la plus montrée au vote.",
+  "missionOfPlayer": "Dessine un petit bout de ton mot. Ne dis jamais ton mot.\nLe dessin des autres va avec ton mot ? Cherche qui dessine quelque chose de bizarre.\nIl ne va pas avec ton mot ? L'Imposteur, c'est toi : cache-toi !",
   "taskOfTurn": "Thème : {theme}.\nChacun son tour, dessinez un petit bout du mot.",
   "taskOfVote": "Qui n'avait pas le bon mot ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche ensuite « Révéler les rôles à tous ».",
   "titleToFinish": "Le dessin est fini ?",
   "buttonToFinish": "Oui, on vote",
-  "buttonToKeepDrawing": "Non, on continue"
+  "buttonToKeepDrawing": "Non, on continue",
+  "taskOfTurnWithoutTheme": "Chacun son tour, dessinez un petit bout du mot."
 }

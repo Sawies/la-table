@@ -35,6 +35,9 @@ export function ScreenOfDrawing() {
 
   if (round === null) return null;
 
+  const { theme } = round.cards[0];
+  const lineOfTheme = theme === null ? null : fillTemplate(textsOfTable.labelOfTheme, { theme });
+
   if (isFinished) {
     return (
       <ScreenVote title={textsOfTable.titleOfVote}>
@@ -47,11 +50,7 @@ export function ScreenOfDrawing() {
     <>
       <div className="screen-of-drawing">
         <SheetOfDrawing strokes={strokes} color={color} label={texts.labelOfSheet} onStroke={addStroke} />
-        <p className="screen-of-drawing__help">
-          {strokes.length === 0
-            ? round.taskOfTurn
-            : fillTemplate(textsOfTable.labelOfTheme, { theme: round.cards[0].theme ?? '' })}
-        </p>
+        <p className="screen-of-drawing__help">{strokes.length === 0 ? round.taskOfTurn : lineOfTheme}</p>
         <div className="screen-of-drawing__finish">
           <ButtonOfIcon
             picture={pictureOfCheck}

@@ -14,3 +14,8 @@ export const ADDRESSES_OF_MAKE_IT_MEME: Record<Language, string> = {
   english: 'https://makeitmeme.com/',
   french: 'https://makeitmeme.com/fr/',
 };
+
+export const ADDRESSES_OF_CITRON_RAPIDE: Record<Language, string> = {
+  english: 'https://citronrapide.fr/',
+  french: 'https://citronrapide.fr/',
+};

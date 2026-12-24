@@ -1,7 +1,7 @@
 {
   "name": "Secret Partners",
   "description": "Some Partners have the same secret word. Find a Partner with the clues!",
-  "goal": "Two or three people have the same secret word: they are the Partners. The others have no word. At the end, point at a Partner.",
+  "goal": "A few people have the same secret word: they are the Partners. The others have no word. At the end, point at a Partner.",
   "steps": [
     {
       "title": "Look at your card",
@@ -59,7 +59,7 @@
   "options": {
     "countOfSpies": {
       "label": "Partners (same word)",
-      "values": ["2", "3", "🎲 2 to 3"]
+      "values": ["2", "3", "4", "🎲 2 to 4"]
     },
     "countOfLaps": {
       "label": "Clues per player",

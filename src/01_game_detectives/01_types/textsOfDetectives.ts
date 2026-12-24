@@ -1,11 +1,11 @@
 import type { TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
 
-export type IdOfRoleOfDetectives = 'player' | 'impostor';
+export type IdOfRoleOfDetectives = 'player' | 'wrongWord' | 'withoutWord';
 
 export interface TextsOfDetectives extends TextsOfGameOfRoles {
   roles: Record<IdOfRoleOfDetectives, TextsOfRole>;
   missionOfPlayer: string;
-  missionOfImpostor: string;
+  missionWithoutWord: string;
   labelOfProgress: string;
   labelOfPicture: string;
   labelOfPicturesPlayed: string;
@@ -22,7 +22,7 @@ export interface TextsOfDetectives extends TextsOfGameOfRoles {
   buttonToAccuse: string;
   buttonForTie: string;
   titleWhenPlayersWin: string;
-  titleWhenImpostorWins: string;
+  titleWhenPlayersLose: string;
   labelOfAccused: string;
   labelOfNobodyAccused: string;
 }

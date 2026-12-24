@@ -1,15 +1,20 @@
 {
   "name": "The Lying Brush",
-  "description": "Make one drawing together, a small piece each. Careful: someone does not know the word!",
-  "goal": "You all draw the same secret word, on the same drawing. But the Impostor has no word: they pretend. Find the Impostor.",
+  "description": "Make one drawing together, a small piece each. Careful: someone does not have the right word!",
+  "goal": "Almost everyone has the same secret word. You all draw it together, on the same drawing. The Impostor has another word. The player with No word has none. Find them.",
   "steps": [
     {
       "title": "Look at your card",
-      "text": "Look at your card and do not show it. You see a word? It is the word to draw. Your card says that you have no word? You are the Impostor: tell nobody."
+      "text": "Look at your card and do not show it. You see a word? It is the word to draw. Your card says that you have no word? Then you are No word: tell nobody."
+    },
+    {
+      "title": "Maybe you are the Impostor",
+      "text": "The Impostor has a slightly different word. Their card does not say so! The drawing of the others does not go with your word? You are the Impostor. Do not say so. Draw like the others.",
+      "example": "The others have the word “Chameleon”. The Impostor has the word “Lizard”."
     },
     {
       "title": "Read the theme",
-      "text": "The theme helps to guess the word. Everyone sees it, even the Impostor.",
+      "text": "The theme helps to guess the word. Everyone sees the same theme. You want a harder game? Hide the theme in the options.",
       "example": "Theme: Animal. Secret word: Chameleon."
     },
     {
@@ -22,12 +27,12 @@
       "example": "The word is “Chameleon”? Only draw an eye, or only the tail."
     },
     {
-      "title": "Are you the Impostor?",
+      "title": "Do you have no word?",
       "text": "Look at what the others drew. Add a small piece that goes with it."
     },
     {
       "title": "Do not draw too well",
-      "text": "If your drawing is too easy, the Impostor guesses the word. If your drawing is too odd, the others think that you are the Impostor."
+      "text": "If your drawing is too easy, the player with No word guesses the word. If your drawing is too odd, the others think that you do not have the right word."
     },
     {
       "title": "Finish the drawing",
@@ -44,12 +49,12 @@
   ],
   "endings": [
     {
-      "when": "The person with the most fingers is an Impostor, or had the Wrong word.",
+      "when": "The person with the most fingers is an Impostor, or has No word.",
       "result": "All the Players win."
     },
     {
       "when": "The person with the most fingers is a Player, or two people are tied.",
-      "result": "The Impostor and the Wrong word win."
+      "result": "The Impostors and those with No word win."
     },
     {
       "when": "Everyone had the right word, and you pointed at nobody.",
@@ -62,34 +67,39 @@
       "knows": "Sees the right word.",
       "goal": "Draws a small piece of the word. Then looks for who does not have the right word."
     },
-    "impostor": {
-      "name": "Impostor",
-      "knows": "Does not see a word. Only sees the theme.",
-      "goal": "Pretends to know the word."
-    },
     "wrongWord": {
-      "name": "Wrong word",
+      "name": "Impostor",
       "knows": "Sees a slightly different word, like “Lizard” instead of “Chameleon”. Their card does not say so!",
-      "goal": "Draws their word. They think they are a Player."
+      "goal": "Looks at the drawing of the others to understand that their word is different. Then hides it."
+    },
+    "withoutWord": {
+      "name": "No word",
+      "knows": "Has no word. Their card says so.",
+      "goal": "Pretends to know the word."
     }
   },
   "options": {
-    "countOfImpostors": {
-      "label": "Impostors (no word)",
-      "values": ["0", "1", "2", "🎲 0 to 2"]
+    "countOfWrongWords": {
+      "label": "Impostors (another word)",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
     },
-    "hasUndercover": {
-      "label": "One player has a wrong word",
-      "values": ["No", "Yes"]
+    "countOfPlayersWithoutWord": {
+      "label": "No word (no word at all)",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
+    },
+    "themeOnScreen": {
+      "label": "Show the theme",
+      "values": ["Yes", "No"]
     }
   },
   "labelOfSheet": "Shared drawing",
   "labelOfPalette": "Color",
-  "missionOfImpostor": "Tell nobody that you have no word.\nLook at the drawing of the others. Add a small piece that goes with it.\nYou win if you do not get the most fingers in the vote.",
-  "missionOfPlayer": "Draw a small piece of your word. Never say your word.\nLook well: who draws something odd?\nYou win if you all find who does not have the same word as the others.",
+  "missionWithoutWord": "Tell nobody that you have no word.\nLook at the drawing of the others. Add a small piece that goes with it.\nYou win if you do not get the most fingers in the vote.",
+  "missionOfPlayer": "Draw a small piece of your word. Never say your word.\nThe drawing of the others goes with your word? Look for who draws something odd.\nIt does not go with your word? You are the Impostor: hide it!",
   "taskOfTurn": "Theme: {theme}.\nIn turn, draw a small piece of the word.",
   "taskOfVote": "Who did not have the right word?\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
   "titleToFinish": "Is the drawing finished?",
   "buttonToFinish": "Yes, let us vote",
-  "buttonToKeepDrawing": "No, keep drawing"
+  "buttonToKeepDrawing": "No, keep drawing",
+  "taskOfTurnWithoutTheme": "In turn, draw a small piece of the word."
 }

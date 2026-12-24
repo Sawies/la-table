@@ -43,12 +43,12 @@ test('Insider: the secret word comes from the list of the chosen language', () =
   }
 });
 
-test('Insider: the number of insiders follows the option, from none to two at random', () => {
+test('Insider: the number of insiders follows the option, from none to three at random', () => {
   const cases = [
     { chosen: 0, number: 0.99, expected: 0 },
     { chosen: 2, number: 0, expected: 2 },
     { chosen: COUNT_AT_RANDOM, number: 0, expected: 0 },
-    { chosen: COUNT_AT_RANDOM, number: 0.99, expected: 2 },
+    { chosen: COUNT_AT_RANDOM, number: 0.99, expected: 3 },
   ];
   for (const { chosen, number, expected } of cases) {
     const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: chosen }, [], () => number);
@@ -63,9 +63,9 @@ test('Insider: the number of insiders follows the option, from none to two at ra
 
 test('Insider: without any insider chosen, nobody is asked to look for one', () => {
   const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: 0 }, [], () => 0.5);
-  expect(round.taskOfVote).not.toContain('Insider');
+  expect(round.taskOfVote).not.toContain('Impostor');
   for (const card of round.cards) {
-    expect(card.mission).not.toContain('Insider');
+    expect(card.mission).not.toContain('Impostor');
   }
 });
 

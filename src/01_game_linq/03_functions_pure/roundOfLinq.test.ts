@@ -59,6 +59,6 @@ test('Linq: a count at random always gives at least two partners and one player 
     }
     expect(words.length).toBeGreaterThanOrEqual(2);
     expect(words.length).toBeLessThanOrEqual(3);
-    expect(round.rolesInPlay[0].count).toBe('🎲 2 à 3');
+    expect(round.rolesInPlay[0].count).toBe('🎲 2 à 4');
   }
 });

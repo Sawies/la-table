@@ -57,14 +57,14 @@ export function picturesOfPlayer(state: StateOfDetectives, indexOfPlayer: number
   return pictures;
 }
 
-export function isImpostorCaught(state: StateOfDetectives, cards: RoleCard[]): boolean {
-  if (state.indexOfAccused === null) return false;
-  return cards[state.indexOfAccused].secretWord === null;
+export function arePlayersRight(state: StateOfDetectives, cards: RoleCard[], nameOfPlayer: string): boolean {
+  if (state.indexOfAccused === null) return cards.every((card) => card.trueRole === nameOfPlayer);
+  return cards[state.indexOfAccused].trueRole !== nameOfPlayer;
 }
 
-export function secretWordOfCards(cards: RoleCard[]): string {
+export function secretWordOfPlayers(cards: RoleCard[], nameOfPlayer: string): string {
   for (const card of cards) {
-    if (card.secretWord !== null) return card.secretWord;
+    if (card.trueRole === nameOfPlayer && card.secretWord !== null) return card.secretWord;
   }
   return '';
 }

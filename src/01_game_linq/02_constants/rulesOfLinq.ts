@@ -1,2 +1,2 @@
 export const MINIMUM_COUNT_OF_PARTNERS = 2;
-export const MAXIMUM_COUNT_OF_PARTNERS = 3;
+export const MAXIMUM_COUNT_OF_PARTNERS = 4;

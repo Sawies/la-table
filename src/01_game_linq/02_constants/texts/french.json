@@ -1,7 +1,7 @@
 {
   "name": "Complices Secrets",
   "description": "Des Complices ont le même mot secret. Trouve un Complice grâce aux indices !",
-  "goal": "Deux ou trois personnes ont le même mot secret : ce sont les Complices. Les autres n'ont pas de mot. À la fin, montre un Complice du doigt.",
+  "goal": "Quelques personnes ont le même mot secret : ce sont les Complices. Les autres n'ont pas de mot. À la fin, montre un Complice du doigt.",
   "steps": [
     {
       "title": "Regarde ta carte",
@@ -59,7 +59,7 @@
   "options": {
     "countOfSpies": {
       "label": "Complices (même mot)",
-      "values": ["2", "3", "🎲 2 à 3"]
+      "values": ["2", "3", "4", "🎲 2 à 4"]
     },
     "countOfLaps": {
       "label": "Indices par joueur",

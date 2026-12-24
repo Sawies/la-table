@@ -10,5 +10,9 @@
   "makeItMeme": {
     "name": "Make it Meme",
     "description": "Inventez des mèmes et votez. Un téléphone chacun."
+  },
+  "citronRapide": {
+    "name": "Citron Rapide",
+    "description": "Répondez aux questions, puis notez les réponses avec des citrons."
   }
 }

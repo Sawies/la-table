@@ -1,11 +1,11 @@
 {
   "name": "Suspicious Paintings",
-  "description": "Choose pictures that go with a secret word. Careful: someone does not know the word!",
-  "goal": "Everyone has the same secret word, except the Impostor. Each player chooses pictures that go with the word. The Impostor chooses without knowing the word. Find the Impostor.",
+  "description": "Choose pictures that go with a secret word. Careful: someone does not have the right word!",
+  "goal": "Almost everyone has the same secret word. Each player chooses pictures that go with their word. The player with No word has none. The Impostor has another word. Find them.",
   "steps": [
     {
       "title": "Look at your card",
-      "text": "Look at your card and do not show it. You see a word? You are a Player. Your card says that you have no word? You are the Impostor. Either way, tell nobody."
+      "text": "Look at your card and do not show it. You see a word? Keep it in mind. Your card says that you have no word? Then you are No word. Either way, tell nobody."
     },
     {
       "title": "Choose a picture",
@@ -13,7 +13,7 @@
       "example": "The word is “Cold”? Choose a picture with snow, or a picture that is all blue."
     },
     {
-      "title": "Are you the Impostor?",
+      "title": "Do you have no word?",
       "text": "Look at the pictures that the others chose already. Choose a picture that looks like them."
     },
     {
@@ -22,11 +22,11 @@
     },
     {
       "title": "The phone shows the word",
-      "text": "It waits until all the pictures are chosen. Now everyone knows the word, even the Impostor."
+      "text": "It waits until all the pictures are chosen. Now everyone knows the word. It is not the word of your card? You are the Impostor. Do not say so."
     },
     {
       "title": "Explain your pictures",
-      "text": "In turn, say why your pictures go with the word. The Impostor makes up a reason. Everyone may ask questions.",
+      "text": "In turn, say why your pictures go with the word. The Impostor and the player with No word make up a reason. Everyone may ask questions.",
       "example": "“This sea is grey and icy, it goes with Cold.”"
     },
     {
@@ -40,16 +40,16 @@
   ],
   "endings": [
     {
-      "when": "The person with the most fingers is an Impostor.",
+      "when": "The person with the most fingers is an Impostor, or has No word.",
       "result": "All the Players win."
     },
     {
-      "when": "The person with the most fingers is a Player.",
-      "result": "The Impostor wins."
+      "when": "The person with the most fingers is a Player, or two people are tied.",
+      "result": "The Impostors and those with No word win."
     },
     {
-      "when": "Two people are tied.",
-      "result": "The Impostor wins."
+      "when": "Everyone had the right word, and you accused nobody.",
+      "result": "Everyone wins."
     }
   ],
   "options": {
@@ -57,9 +57,13 @@
       "label": "Pictures",
       "values": ["Paintings on the phone", "Our own cards"]
     },
-    "countOfImpostors": {
-      "label": "Impostors (no word)",
-      "values": ["1", "2", "🎲 1 to 2"]
+    "countOfWrongWords": {
+      "label": "Impostors (another word)",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
+    },
+    "countOfPlayersWithoutWord": {
+      "label": "No word (no word at all)",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
     },
     "countOfLaps": {
       "label": "Pictures to play per player",
@@ -74,18 +78,23 @@
     "player": {
       "name": "Player",
       "knows": "Sees the secret word.",
-      "goal": "Chooses pictures that go with the word. Then looks for the Impostor."
+      "goal": "Chooses pictures that go with the word. Then looks for who did not have the right word."
     },
-    "impostor": {
+    "wrongWord": {
       "name": "Impostor",
+      "knows": "Sees another word. Their card does not say so! They find out when the phone shows the word.",
+      "goal": "Chooses pictures that go with their word. At the end, makes up a reason."
+    },
+    "withoutWord": {
+      "name": "No word",
       "knows": "Has no word. Their card says so.",
       "goal": "Chooses pictures that look like those of the others. At the end, makes up a reason."
     }
   },
   "taskOfTurn": "You have a word? Tap a picture that goes with it.\nYou have no word? Tap a picture that looks like those of the others.\nDo not talk.",
   "taskOfVote": "Who made up their reason?\nCount to 3. On 3, everyone points at someone.\nTap the name of the person with the most fingers.",
-  "missionOfPlayer": "Choose pictures that go with your word.\nDo not say the word. Do not explain your pictures yet.\nWhen the phone shows the word, explain your pictures.\nYou win if the Impostor gets the most fingers in the vote.",
-  "missionOfImpostor": "Tell nobody that you have no word.\nChoose pictures that look like those of the others.\nWhen the phone shows the word, make up a reason for your pictures.\nYou win if a Player gets the most fingers in the vote.",
+  "missionOfPlayer": "Choose pictures that go with your word. Do not say your word.\nAt the end, the phone shows the word to all.\nIt is your word? Explain your pictures and look for who makes it up.\nIt is not your word? You are the Impostor: make up a reason!",
+  "missionWithoutWord": "Tell nobody that you have no word.\nChoose pictures that look like those of the others.\nWhen the phone shows the word, make up a reason for your pictures.\nYou win if a Player gets the most fingers in the vote.",
   "labelOfProgress": "Picture {lap} / {countOfLaps}",
   "labelOfPicture": "Picture {position}",
   "labelOfPicturesPlayed": "Already played",
@@ -101,8 +110,8 @@
   "lineOfExplanation": "Say why your pictures go with the word.\nThe others may ask you questions.",
   "buttonToAccuse": "Accuse {name}",
   "buttonForTie": "Tie: nobody is accused",
-  "titleWhenPlayersWin": "🏆 Impostor caught!",
-  "titleWhenImpostorWins": "🏆 The Impostor wins!",
+  "titleWhenPlayersWin": "🏆 The Players win!",
+  "titleWhenPlayersLose": "🏆 The Players have lost!",
   "labelOfAccused": "Accused: {name}",
   "labelOfNobodyAccused": "Nobody is accused"
 }

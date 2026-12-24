@@ -1,12 +1,12 @@
 {
   "name": "The Odd Word",
   "description": "Almost everyone has the same word. Find the person who has another word!",
-  "goal": "Almost everyone has the same secret word. One person has a slightly different word. Find this person and send them out of the game.",
+  "goal": "Almost everyone has the same secret word. The Impostor has a slightly different word. Find the Impostor and send them out of the game.",
   "steps": [
     {
       "title": "Look at your card",
-      "text": "Look at your word and do not show it. Careful: maybe you are the one with the different word. Your card does not tell you!",
-      "example": "Three people have the word “Cat”. One person has the word “Dog”."
+      "text": "Look at your word and do not show it. Careful: maybe you are the Impostor. Your card does not tell you!",
+      "example": "Three people have the word “Cat”. The Impostor has the word “Dog”."
     },
     {
       "title": "Give a clue",
@@ -15,7 +15,7 @@
     },
     {
       "title": "Listen to the others",
-      "text": "Their clues do not fit your word? Then you are the one with the different word. Do not say so. Give clues that look like theirs."
+      "text": "Their clues do not fit your word? You are the Impostor. Do not say so. Give clues that look like theirs."
     },
     {
       "title": "Vote",
@@ -36,12 +36,12 @@
   ],
   "endings": [
     {
-      "when": "Everyone who had another word, or no word, has left.",
+      "when": "All the Impostors and all those with No word have left.",
       "result": "All the Players win, even those who left."
     },
     {
       "when": "Only one Player is left.",
-      "result": "The Wrong word and the No word win."
+      "result": "The Impostors and those with No word win."
     },
     {
       "when": "A person with No word leaves, then says the right word.",
@@ -49,16 +49,16 @@
     },
     {
       "when": "In the vote, two people are tied.",
-      "result": "Nobody leaves. Do a new lap."
+      "result": "Nobody leaves. Do a new lap. If everyone has the same word, the game is over: the Players win."
     }
   ],
   "options": {
     "countOfWrongWords": {
-      "label": "Wrong words (almost the same)",
-      "values": ["1", "2", "🎲 1 to 2"]
+      "label": "Impostors (another word)",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
     },
     "countOfPlayersWithoutWord": {
-      "label": "No word at all",
+      "label": "No word (no word at all)",
       "values": ["0", "1", "2", "3", "🎲 0 to 3"]
     }
   },
@@ -69,7 +69,7 @@
       "goal": "Looks for who has another word."
     },
     "wrongWord": {
-      "name": "Wrong word",
+      "name": "Impostor",
       "knows": "Sees a slightly different word. Their card does not say so!",
       "goal": "Listens to the clues to understand that their word is different. Then hides it."
     },
@@ -79,7 +79,7 @@
       "goal": "Makes up clues and tries to guess the word of the Players."
     }
   },
-  "missionOfPlayer": "Give a clue about your word. Never say your word.\nThe clues of the others fit your word? Look for who has another word.\nTheir clues do not fit your word? You are the one with another word: hide it!",
+  "missionOfPlayer": "Give a clue about your word. Never say your word.\nThe clues of the others fit your word? Look for who has another word.\nThey do not fit your word? You are the Impostor: hide it!",
   "missionWithoutWord": "Tell nobody that you have no word.\nListen to the others. Make up a clue that looks like theirs.\nYou win if only one Player is left.\nYou leave the game? Guess their word to win.",
   "taskOfTurn": "Say one word or a short sentence about your word.\nDo not say your word.\nYou have no word? Make up a clue.",
   "taskOfVote": "Who does not have the same word as the others?\nCount to 3. On 3, everyone points at someone.\nTap the name of the person with the most fingers.",

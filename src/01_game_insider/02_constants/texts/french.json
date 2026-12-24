@@ -1,15 +1,15 @@
 {
   "name": "Le Souffleur",
   "description": "Trouvez un mot secret en posant des questions. Attention : quelqu'un le connaît déjà !",
-  "goal": "Trouvez deux choses. D'abord, le mot secret. Ensuite, l'Intrus : la personne qui connaissait déjà le mot et qui l'a caché.",
+  "goal": "Trouvez deux choses. D'abord, le mot secret. Ensuite, l'Imposteur : la personne qui connaissait déjà le mot et qui l'a caché.",
   "steps": [
     {
       "title": "Regarde ta carte",
-      "text": "Le téléphone passe de main en main. Regarde ta carte sans la montrer. Elle dit si tu es le Maître du jeu, l'Intrus ou un Joueur."
+      "text": "Le téléphone passe de main en main. Regarde ta carte sans la montrer. Elle dit si tu es le Maître du jeu, l'Imposteur ou un Joueur."
     },
     {
       "title": "Le Maître du jeu se montre",
-      "text": "Il dit à tout le monde : « C'est moi. » Il connaît le mot secret. L'Intrus connaît aussi le mot, mais il ne le dit à personne."
+      "text": "Il dit à tout le monde : « C'est moi. » Il connaît le mot secret. L'Imposteur connaît aussi le mot, mais il ne le dit à personne."
     },
     {
       "title": "Posez des questions",
@@ -21,12 +21,12 @@
       "text": "Tu penses savoir ? Dis le mot à voix haute. C'est faux : posez d'autres questions. C'est juste : les questions sont finies."
     },
     {
-      "title": "Cherchez l'Intrus",
-      "text": "Parlez ensemble. L'Intrus connaissait le mot depuis le début. Il a peut-être posé des questions trop bonnes."
+      "title": "Cherchez l'Imposteur",
+      "text": "Parlez ensemble. L'Imposteur connaissait le mot depuis le début. Il a peut-être posé des questions trop bonnes."
     },
     {
       "title": "Votez",
-      "text": "Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre la personne qui est l'Intrus, à ton avis."
+      "text": "Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre la personne qui est l'Imposteur, à ton avis."
     },
     {
       "title": "Regardez la vérité",
@@ -39,15 +39,15 @@
       "result": "Tout le monde perd."
     },
     {
-      "when": "Le mot est trouvé. La personne la plus montrée est l'Intrus.",
-      "result": "L'Intrus perd. Tous les autres gagnent."
+      "when": "Le mot est trouvé. La personne la plus montrée est l'Imposteur.",
+      "result": "L'Imposteur perd. Tous les autres gagnent."
     },
     {
-      "when": "Le mot est trouvé. La personne la plus montrée n'est pas l'Intrus, ou deux personnes sont à égalité.",
-      "result": "L'Intrus gagne."
+      "when": "Le mot est trouvé. La personne la plus montrée n'est pas l'Imposteur, ou deux personnes sont à égalité.",
+      "result": "L'Imposteur gagne."
     },
     {
-      "when": "Le mot est trouvé. Il n'y avait pas d'Intrus, et vous n'avez montré personne.",
+      "when": "Le mot est trouvé. Il n'y avait pas d'Imposteur, et vous n'avez montré personne.",
       "result": "Tout le monde gagne."
     }
   ],
@@ -58,27 +58,27 @@
       "goal": "Il répond aux questions. Il ne ment jamais."
     },
     "insider": {
-      "name": "Intrus",
+      "name": "Imposteur",
       "knows": "Il voit le mot secret. Personne ne sait que c'est lui.",
       "goal": "Il aide les autres à trouver le mot, sans se faire repérer."
     },
     "player": {
       "name": "Joueur",
       "knows": "Il ne voit pas le mot.",
-      "goal": "Il pose des questions pour trouver le mot. Ensuite, il cherche l'Intrus."
+      "goal": "Il pose des questions pour trouver le mot. Ensuite, il cherche l'Imposteur."
     }
   },
   "options": {
     "countOfInsiders": {
-      "label": "Intrus (connaît le mot)",
-      "values": ["0", "1", "2", "🎲 0 à 2"]
+      "label": "Imposteurs (connaissent le mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
     }
   },
   "missionOfMaster": "Dis à tout le monde : « C'est moi le Maître du jeu. »\nRéponds seulement « oui », « non » ou « je ne sais pas ».\nNe mens pas. Ne dis pas le mot.",
   "missionOfInsider": "Ne dis à personne que tu connais le mot.\nPose des questions qui aident les autres à le trouver.\nTu gagnes si le mot est trouvé et si tu n'es pas la personne la plus montrée au vote.",
-  "missionOfPlayer": "Pose des questions au Maître du jeu pour trouver le mot.\nEnsuite, cherche l'Intrus : il connaissait déjà le mot.\nTu gagnes si vous trouvez le mot et l'Intrus.",
+  "missionOfPlayer": "Pose des questions au Maître du jeu pour trouver le mot.\nEnsuite, cherche l'Imposteur : il connaissait déjà le mot.\nTu gagnes si vous trouvez le mot et l'Imposteur.",
   "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot.\nTu gagnes si vous trouvez le mot.",
   "taskOfTurn": "Le Maître du jeu dit : « C'est moi. »\nLes autres lui posent des questions pour trouver le mot.\nIl répond seulement « oui », « non » ou « je ne sais pas ».",
-  "taskOfVote": "Le mot est trouvé ? Cherchez maintenant l'Intrus : la personne qui connaissait déjà le mot.\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche ensuite « Révéler les rôles à tous ».",
+  "taskOfVote": "Le mot est trouvé ? Cherchez maintenant l'Imposteur : la personne qui connaissait déjà le mot.\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche ensuite « Révéler les rôles à tous ».",
   "taskOfVoteWithoutInsider": "Le mot est trouvé ? Vous avez tous gagné.\nVous ne trouvez pas et vous arrêtez ? Vous avez tous perdu."
 }

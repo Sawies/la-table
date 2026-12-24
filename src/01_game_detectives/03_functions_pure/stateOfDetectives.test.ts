@@ -5,18 +5,21 @@ import type { StateOfDetectives } from '@/01_game_detectives/01_types/stateOfDet
 import { handsOfPictures } from '@/01_game_detectives/03_functions_pure/handsOfPictures.ts';
 import {
   accuse,
+  arePlayersRight,
   goToNextExplanation,
   goToNextPicture,
-  isImpostorCaught,
   makeStateOfDetectives,
   picturesOfPlayer,
   playOwnCard,
   playPicture,
-  secretWordOfCards,
+  secretWordOfPlayers,
 } from '@/01_game_detectives/03_functions_pure/stateOfDetectives.ts';
 
-const WITH_WORD: RoleCard = { theme: null, role: '', trueRole: '', secretWord: 'Dream', mission: '' };
-const CARDS: RoleCard[] = [{ ...WITH_WORD, secretWord: null }, WITH_WORD, WITH_WORD, WITH_WORD];
+const PLAYER = 'Player';
+const WITH_WORD: RoleCard = { theme: null, role: PLAYER, trueRole: PLAYER, secretWord: 'Dream', mission: '' };
+const WITHOUT_WORD: RoleCard = { ...WITH_WORD, trueRole: 'No word', secretWord: null };
+const WITH_WRONG_WORD: RoleCard = { ...WITH_WORD, trueRole: 'Impostor', secretWord: 'Cold' };
+const CARDS: RoleCard[] = [WITHOUT_WORD, WITH_WRONG_WORD, WITH_WORD, WITH_WORD];
 const ORDER = [1, 2, 3, 0];
 
 function start(): StateOfDetectives {
@@ -63,12 +66,19 @@ test('Detectives: with real cards, everyone plays then the explanations start', 
   expect(state.picturesPlayed).toEqual([]);
 });
 
-test('Detectives: the players win only when an impostor is accused', () => {
-  expect(isImpostorCaught(accuse(stateAtVote(), 0), CARDS)).toBe(true);
-  expect(isImpostorCaught(accuse(stateAtVote(), 2), CARDS)).toBe(false);
-  expect(isImpostorCaught(accuse(stateAtVote(), null), CARDS)).toBe(false);
+test('Detectives: the players win when they accuse someone who did not have the right word', () => {
+  expect(arePlayersRight(accuse(stateAtVote(), 0), CARDS, PLAYER)).toBe(true);
+  expect(arePlayersRight(accuse(stateAtVote(), 1), CARDS, PLAYER)).toBe(true);
+  expect(arePlayersRight(accuse(stateAtVote(), 2), CARDS, PLAYER)).toBe(false);
+  expect(arePlayersRight(accuse(stateAtVote(), null), CARDS, PLAYER)).toBe(false);
 });
 
-test('Detectives: the word is read from a player who has it', () => {
-  expect(secretWordOfCards(CARDS)).toBe('Dream');
+test('Detectives: when everyone had the word, the players win by accusing nobody', () => {
+  const cards = [WITH_WORD, WITH_WORD, WITH_WORD, WITH_WORD];
+  expect(arePlayersRight(accuse(stateAtVote(), null), cards, PLAYER)).toBe(true);
+  expect(arePlayersRight(accuse(stateAtVote(), 2), cards, PLAYER)).toBe(false);
+});
+
+test('Detectives: the word shown is the one of the players, never the one of an impostor', () => {
+  expect(secretWordOfPlayers(CARDS, PLAYER)).toBe('Dream');
 });

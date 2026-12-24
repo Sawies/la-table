@@ -1,11 +1,11 @@
 {
   "name": "Tableaux Suspects",
-  "description": "Choisissez des images qui vont avec un mot secret. Attention : quelqu'un ne connaît pas le mot !",
-  "goal": "Tout le monde a le même mot secret, sauf l'Intrus. Chacun choisit des images qui vont avec le mot. L'Intrus choisit sans connaître le mot. Trouvez l'Intrus.",
+  "description": "Choisissez des images qui vont avec un mot secret. Attention : quelqu'un n'a pas le bon mot !",
+  "goal": "Presque tout le monde a le même mot secret. Chacun choisit des images qui vont avec son mot. Le Sans mot n'a pas de mot. L'Imposteur a un autre mot. Trouvez-les.",
   "steps": [
     {
       "title": "Regarde ta carte",
-      "text": "Regarde ta carte sans la montrer. Tu vois un mot ? Tu es un Joueur. Ta carte dit que tu n'as pas de mot ? Tu es l'Intrus. Dans les deux cas, ne le dis à personne."
+      "text": "Regarde ta carte sans la montrer. Tu vois un mot ? Garde-le en tête. Ta carte dit que tu n'as pas de mot ? Tu es Sans mot. Dans les deux cas, ne le dis à personne."
     },
     {
       "title": "Choisis une image",
@@ -13,7 +13,7 @@
       "example": "Le mot est « Froid » ? Choisis une image avec de la neige, ou une image toute bleue."
     },
     {
-      "title": "Tu es l'Intrus ?",
+      "title": "Tu n'as pas de mot ?",
       "text": "Regarde les images que les autres ont déjà choisies. Choisis une image qui leur ressemble."
     },
     {
@@ -22,11 +22,11 @@
     },
     {
       "title": "Le téléphone montre le mot",
-      "text": "Il attend que toutes les images soient choisies. Maintenant, tout le monde connaît le mot, même l'Intrus."
+      "text": "Il attend que toutes les images soient choisies. Maintenant, tout le monde connaît le mot. Ce n'est pas le mot de ta carte ? L'Imposteur, c'est toi. Ne le dis pas."
     },
     {
       "title": "Explique tes images",
-      "text": "Chacun son tour, dis pourquoi tes images vont avec le mot. L'Intrus invente une raison. Tout le monde peut poser des questions.",
+      "text": "Chacun son tour, dis pourquoi tes images vont avec le mot. L'Imposteur et le Sans mot inventent une raison. Tout le monde peut poser des questions.",
       "example": "« Cette mer est grise et glacée, ça va avec Froid. »"
     },
     {
@@ -40,16 +40,16 @@
   ],
   "endings": [
     {
-      "when": "La personne la plus montrée est un Intrus.",
+      "when": "La personne la plus montrée est un Imposteur ou un Sans mot.",
       "result": "Tous les Joueurs gagnent."
     },
     {
-      "when": "La personne la plus montrée est un Joueur.",
-      "result": "L'Intrus gagne."
+      "when": "La personne la plus montrée est un Joueur, ou deux personnes sont à égalité.",
+      "result": "Les Imposteurs et les Sans mot gagnent."
     },
     {
-      "when": "Deux personnes sont à égalité.",
-      "result": "L'Intrus gagne."
+      "when": "Tout le monde avait le bon mot, et vous n'avez accusé personne.",
+      "result": "Tout le monde gagne."
     }
   ],
   "options": {
@@ -57,9 +57,13 @@
       "label": "Images",
       "values": ["Tableaux du téléphone", "Nos vraies cartes"]
     },
-    "countOfImpostors": {
-      "label": "Intrus (sans mot)",
-      "values": ["1", "2", "🎲 1 à 2"]
+    "countOfWrongWords": {
+      "label": "Imposteurs (un autre mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
+    },
+    "countOfPlayersWithoutWord": {
+      "label": "Sans mot (aucun mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
     },
     "countOfLaps": {
       "label": "Images à poser par joueur",
@@ -74,18 +78,23 @@
     "player": {
       "name": "Joueur",
       "knows": "Il voit le mot secret.",
-      "goal": "Il choisit des images qui vont avec le mot. Ensuite, il cherche l'Intrus."
+      "goal": "Il choisit des images qui vont avec le mot. Ensuite, il cherche qui n'avait pas le bon mot."
     },
-    "impostor": {
-      "name": "Intrus",
+    "wrongWord": {
+      "name": "Imposteur",
+      "knows": "Il voit un autre mot. Sa carte ne le dit pas ! Il le comprend quand le téléphone montre le mot.",
+      "goal": "Il choisit des images qui vont avec son mot. À la fin, il invente une raison."
+    },
+    "withoutWord": {
+      "name": "Sans mot",
       "knows": "Il n'a pas de mot. Sa carte le dit.",
       "goal": "Il choisit des images qui ressemblent à celles des autres. À la fin, il invente une raison."
     }
   },
   "taskOfTurn": "Tu as un mot ? Touche une image qui va avec.\nTu n'as pas de mot ? Touche une image qui ressemble à celles des autres.\nNe parle pas.",
   "taskOfVote": "Qui a inventé sa raison ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche le prénom de la personne la plus montrée.",
-  "missionOfPlayer": "Choisis des images qui vont avec ton mot.\nNe dis pas le mot. N'explique pas tes images tout de suite.\nQuand le téléphone montre le mot, explique tes images.\nTu gagnes si l'Intrus est la personne la plus montrée au vote.",
-  "missionOfImpostor": "Ne dis à personne que tu n'as pas de mot.\nChoisis des images qui ressemblent à celles des autres.\nQuand le téléphone montre le mot, invente une raison pour tes images.\nTu gagnes si un Joueur est la personne la plus montrée au vote.",
+  "missionOfPlayer": "Choisis des images qui vont avec ton mot. Ne dis pas ton mot.\nÀ la fin, le téléphone montre le mot à tous.\nC'est ton mot ? Explique tes images et cherche qui invente.\nCe n'est pas ton mot ? L'Imposteur, c'est toi : invente une raison !",
+  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nChoisis des images qui ressemblent à celles des autres.\nQuand le téléphone montre le mot, invente une raison pour tes images.\nTu gagnes si un Joueur est la personne la plus montrée au vote.",
   "labelOfProgress": "Image {lap} / {countOfLaps}",
   "labelOfPicture": "Image {position}",
   "labelOfPicturesPlayed": "Déjà posées",
@@ -101,8 +110,8 @@
   "lineOfExplanation": "Dis pourquoi tes images vont avec le mot.\nLes autres peuvent te poser des questions.",
   "buttonToAccuse": "Accuser {name}",
   "buttonForTie": "Égalité : personne n'est accusé",
-  "titleWhenPlayersWin": "🏆 Intrus démasqué !",
-  "titleWhenImpostorWins": "🏆 L'Intrus gagne !",
+  "titleWhenPlayersWin": "🏆 Les Joueurs gagnent !",
+  "titleWhenPlayersLose": "🏆 Les Joueurs ont perdu !",
   "labelOfAccused": "Accusé : {name}",
   "labelOfNobodyAccused": "Personne n'est accusé"
 }

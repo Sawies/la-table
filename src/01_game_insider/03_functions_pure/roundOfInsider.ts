@@ -7,9 +7,10 @@ import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
-import { MAXIMUM_COUNT_OF_INSIDERS, MINIMUM_COUNT_OF_INSIDERS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
+import { MINIMUM_COUNT_OF_INSIDERS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
+import { maximumOfInsiders } from '@/01_game_insider/03_functions_pure/maximumOfInsiders.ts';
 import { rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesInPlayOfInsider.ts';
 
 export function roundOfInsider(
@@ -45,8 +46,8 @@ export function roundOfInsider(
     mission: isWithoutInsider ? texts.missionOfPlayerWithoutInsider : texts.missionOfPlayer,
   };
 
-  const maximumOfInsiders = Math.min(MAXIMUM_COUNT_OF_INSIDERS, countOfPlayers - 2);
-  const countOfInsiders = countOfRole(options.countOfInsiders, MINIMUM_COUNT_OF_INSIDERS, maximumOfInsiders, random);
+  const maximum = maximumOfInsiders(countOfPlayers);
+  const countOfInsiders = countOfRole(options.countOfInsiders, MINIMUM_COUNT_OF_INSIDERS, maximum, random);
   const cards = [cardOfMaster];
   while (cards.length < 1 + countOfInsiders) {
     cards.push(cardOfInsider);
@@ -59,7 +60,7 @@ export function roundOfInsider(
     cards: shuffle(cards, random),
     taskOfTurn: texts.taskOfTurn,
     taskOfVote: isWithoutInsider ? texts.taskOfVoteWithoutInsider : texts.taskOfVote,
-    rolesInPlay: rolesInPlayOfInsider(language, options),
+    rolesInPlay: rolesInPlayOfInsider(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     turns: [],
     namesSeenAfter,

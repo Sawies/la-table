@@ -40,7 +40,7 @@ export function ButtonOfStart({ game }: PropertiesOfButtonOfStart) {
   }
 
   return (
-    <div className="button-of-start">
+    <div className={hasEnoughPlayers ? 'button-of-start button-of-start--ready' : 'button-of-start'}>
       {hasEnoughPlayers ? (
         <Button
           label={fillTemplate(texts.buttonToStartRound, { count: countOfPlayers })}

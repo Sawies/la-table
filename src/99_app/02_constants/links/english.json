@@ -10,5 +10,9 @@
   "makeItMeme": {
     "name": "Make it Meme",
     "description": "Make up memes and vote. One phone each."
+  },
+  "citronRapide": {
+    "name": "Citron Rapide",
+    "description": "Answer questions, then give lemons to the best answers. Site in French."
   }
 }

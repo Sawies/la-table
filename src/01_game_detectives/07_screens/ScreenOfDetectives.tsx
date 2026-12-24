@@ -22,14 +22,14 @@ import { CARDS_OF_TABLE } from '@/01_game_detectives/02_constants/rulesOfDetecti
 import { handsOfPictures } from '@/01_game_detectives/03_functions_pure/handsOfPictures.ts';
 import {
   accuse,
+  arePlayersRight,
   goToNextExplanation,
   goToNextPicture,
-  isImpostorCaught,
   makeStateOfDetectives,
   picturesOfPlayer,
   playOwnCard,
   playPicture,
-  secretWordOfCards,
+  secretWordOfPlayers,
 } from '@/01_game_detectives/03_functions_pure/stateOfDetectives.ts';
 import { keepPicturesReady } from '@/01_game_detectives/04_functions_external/keepPicturesReady.ts';
 import { ADDRESSES_OF_PAINTINGS } from '@/01_game_detectives/05_components/addressesOfPaintings.ts';
@@ -152,7 +152,8 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
     );
   }
 
-  const labelOfWord = fillTemplate(texts.labelOfWordRevealed, { word: secretWordOfCards(round.cards) });
+  const nameOfPlayer = texts.roles.player.name;
+  const labelOfWord = fillTemplate(texts.labelOfWordRevealed, { word: secretWordOfPlayers(round.cards, nameOfPlayer) });
 
   if (state.phase === 'explaining') {
     const indexOfPlayer = round.orderOfPlayers[state.indexOfExplanation];
@@ -212,7 +213,9 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
     <>
       <Panel
         key={keyOfStep}
-        title={isImpostorCaught(state, round.cards) ? texts.titleWhenPlayersWin : texts.titleWhenImpostorWins}
+        title={
+          arePlayersRight(state, round.cards, nameOfPlayer) ? texts.titleWhenPlayersWin : texts.titleWhenPlayersLose
+        }
         subtitle={labelOfAccused}>
         <Card title={textsOfTable.labelOfRolesRevealed}>
           <ListNumbered lines={linesOfPlayers(round, names, textsOfTable)} />

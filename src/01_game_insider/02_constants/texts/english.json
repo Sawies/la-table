@@ -1,15 +1,15 @@
 {
   "name": "The Whisperer",
   "description": "Find a secret word by asking questions. Careful: someone knows it already!",
-  "goal": "Find two things. First, the secret word. Then, the Insider: the person who already knew the word and hid it.",
+  "goal": "Find two things. First, the secret word. Then, the Impostor: the person who already knew the word and hid it.",
   "steps": [
     {
       "title": "Look at your card",
-      "text": "The phone goes from hand to hand. Look at your card and do not show it. It says if you are the Game master, the Insider or a Player."
+      "text": "The phone goes from hand to hand. Look at your card and do not show it. It says if you are the Game master, the Impostor or a Player."
     },
     {
       "title": "The Game master speaks up",
-      "text": "They tell everyone: “It is me.” They know the secret word. The Insider knows the word too, but tells nobody."
+      "text": "They tell everyone: “It is me.” They know the secret word. The Impostor knows the word too, but tells nobody."
     },
     {
       "title": "Ask questions",
@@ -21,12 +21,12 @@
       "text": "You think you know? Say the word out loud. It is wrong: ask more questions. It is right: the questions are over."
     },
     {
-      "title": "Look for the Insider",
-      "text": "Talk together. The Insider knew the word from the start. Maybe their questions were too good."
+      "title": "Look for the Impostor",
+      "text": "Talk together. The Impostor knew the word from the start. Maybe their questions were too good."
     },
     {
       "title": "Vote",
-      "text": "Count to 3. On 3, everyone points at someone. Point at the person you think is the Insider."
+      "text": "Count to 3. On 3, everyone points at someone. Point at the person you think is the Impostor."
     },
     {
       "title": "See the truth",
@@ -39,15 +39,15 @@
       "result": "Everyone loses."
     },
     {
-      "when": "The word is found. The person with the most fingers is the Insider.",
-      "result": "The Insider loses. All the others win."
+      "when": "The word is found. The person with the most fingers is the Impostor.",
+      "result": "The Impostor loses. All the others win."
     },
     {
-      "when": "The word is found. The person with the most fingers is not the Insider, or two people are tied.",
-      "result": "The Insider wins."
+      "when": "The word is found. The person with the most fingers is not the Impostor, or two people are tied.",
+      "result": "The Impostor wins."
     },
     {
-      "when": "The word is found. There was no Insider, and you pointed at nobody.",
+      "when": "The word is found. There was no Impostor, and you pointed at nobody.",
       "result": "Everyone wins."
     }
   ],
@@ -58,27 +58,27 @@
       "goal": "Answers the questions. Never lies."
     },
     "insider": {
-      "name": "Insider",
+      "name": "Impostor",
       "knows": "Sees the secret word. Nobody knows who it is.",
       "goal": "Helps the others find the word, without being noticed."
     },
     "player": {
       "name": "Player",
       "knows": "Does not see the word.",
-      "goal": "Asks questions to find the word. Then looks for the Insider."
+      "goal": "Asks questions to find the word. Then looks for the Impostor."
     }
   },
   "options": {
     "countOfInsiders": {
-      "label": "Insiders (know the word)",
-      "values": ["0", "1", "2", "🎲 0 to 2"]
+      "label": "Impostors (know the word)",
+      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
     }
   },
   "missionOfMaster": "Tell everyone: “I am the Game master.”\nOnly answer “yes”, “no” or “I do not know”.\nDo not lie. Do not say the word.",
   "missionOfInsider": "Tell nobody that you know the word.\nAsk questions that help the others find it.\nYou win if the word is found and you do not get the most fingers in the vote.",
-  "missionOfPlayer": "Ask the Game master questions to find the word.\nThen look for the Insider: they already knew the word.\nYou win if you all find the word and the Insider.",
+  "missionOfPlayer": "Ask the Game master questions to find the word.\nThen look for the Impostor: they already knew the word.\nYou win if you all find the word and the Impostor.",
   "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word.\nYou win if you all find the word.",
   "taskOfTurn": "The Game master says: “It is me.”\nThe others ask them questions to find the word.\nThey only answer “yes”, “no” or “I do not know”.",
-  "taskOfVote": "The word is found? Now look for the Insider: the person who already knew the word.\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
+  "taskOfVote": "The word is found? Now look for the Impostor: the person who already knew the word.\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
   "taskOfVoteWithoutInsider": "The word is found? You all win.\nYou cannot find it and you stop? You all lose."
 }

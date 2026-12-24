@@ -2,13 +2,13 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
+import { countsOfHiddenRoles } from '@/00_shared/03_functions_pure/countsOfHiddenRoles.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromPlayerWithWord, orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import type { PairOfWords } from '@/01_game_undercover/01_types/pairOfWords.ts';
 import { PAIRS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/pairsOfUndercover.ts';
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
-import { countsOfUndercover } from '@/01_game_undercover/03_functions_pure/countsOfUndercover.ts';
 import { rolesInPlayOfUndercover } from '@/01_game_undercover/03_functions_pure/rolesInPlayOfUndercover.ts';
 
 function nameOfPair(pair: PairOfWords): string {
@@ -51,7 +51,7 @@ export function roundOfUndercover(
     mission: texts.missionWithoutWord,
   };
 
-  const { countOfWrongWords, countOfPlayersWithoutWord } = countsOfUndercover(options, countOfPlayers, random);
+  const { countOfWrongWords, countOfPlayersWithoutWord } = countsOfHiddenRoles(options, countOfPlayers, random);
   const cards: RoleCard[] = [];
   while (cards.length < countOfWrongWords) {
     cards.push(cardOfWrongWord);

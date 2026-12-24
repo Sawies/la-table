@@ -1,1 +1,0 @@
-export const MINIMUM_COUNT_OF_PLAYERS_OF_LEMONS = 3;

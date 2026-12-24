@@ -1,12 +1,12 @@
 {
   "name": "Le Mot de Travers",
   "description": "Presque tout le monde a le même mot. Trouvez la personne qui a un autre mot !",
-  "goal": "Presque tout le monde a le même mot secret. Une personne a un mot un peu différent. Trouvez cette personne et faites-la sortir du jeu.",
+  "goal": "Presque tout le monde a le même mot secret. L'Imposteur a un mot un peu différent. Trouvez l'Imposteur et faites-le sortir du jeu.",
   "steps": [
     {
       "title": "Regarde ta carte",
-      "text": "Regarde ton mot sans le montrer. Attention : c'est peut-être toi qui as le mot différent. Ta carte ne te le dit pas !",
-      "example": "Trois personnes ont le mot « Chat ». Une personne a le mot « Chien »."
+      "text": "Regarde ton mot sans le montrer. Attention : tu es peut-être l'Imposteur. Ta carte ne te le dit pas !",
+      "example": "Trois personnes ont le mot « Chat ». L'Imposteur a le mot « Chien »."
     },
     {
       "title": "Donne un indice",
@@ -15,7 +15,7 @@
     },
     {
       "title": "Écoute les autres",
-      "text": "Leurs indices ne vont pas avec ton mot ? Alors c'est toi qui as le mot différent. Ne le dis pas. Donne des indices qui ressemblent aux leurs."
+      "text": "Leurs indices ne vont pas avec ton mot ? L'Imposteur, c'est toi. Ne le dis pas. Donne des indices qui ressemblent aux leurs."
     },
     {
       "title": "Votez",
@@ -36,12 +36,12 @@
   ],
   "endings": [
     {
-      "when": "Tous ceux qui avaient un autre mot, ou pas de mot, sont sortis.",
+      "when": "Tous les Imposteurs et tous les Sans mot sont sortis.",
       "result": "Tous les Joueurs gagnent, même ceux qui sont sortis."
     },
     {
       "when": "Il ne reste qu'un seul Joueur.",
-      "result": "Le Faux mot et le Sans mot gagnent."
+      "result": "Les Imposteurs et les Sans mot gagnent."
     },
     {
       "when": "Une personne Sans mot sort, puis dit le bon mot.",
@@ -49,13 +49,13 @@
     },
     {
       "when": "Au vote, deux personnes sont à égalité.",
-      "result": "Personne ne sort. Faites un nouveau tour."
+      "result": "Personne ne sort. Faites un nouveau tour. Si tout le monde a le même mot, la partie est finie : les Joueurs gagnent."
     }
   ],
   "options": {
     "countOfWrongWords": {
-      "label": "Faux mot (mot presque pareil)",
-      "values": ["1", "2", "🎲 1 à 2"]
+      "label": "Imposteurs (un autre mot)",
+      "values": ["0", "1", "2", "3", "🎲 0 à 3"]
     },
     "countOfPlayersWithoutWord": {
       "label": "Sans mot (aucun mot)",
@@ -69,7 +69,7 @@
       "goal": "Il cherche qui a un autre mot."
     },
     "wrongWord": {
-      "name": "Faux mot",
+      "name": "Imposteur",
       "knows": "Il voit un mot un peu différent. Sa carte ne le dit pas !",
       "goal": "Il écoute les indices pour comprendre qu'il a un autre mot. Ensuite, il se cache."
     },
@@ -79,7 +79,7 @@
       "goal": "Il invente des indices et essaie de deviner le mot des Joueurs."
     }
   },
-  "missionOfPlayer": "Donne un indice sur ton mot. Ne dis jamais ton mot.\nLes indices des autres vont avec ton mot ? Cherche qui a un autre mot.\nLeurs indices ne vont pas avec ton mot ? C'est toi qui as un autre mot : cache-le !",
+  "missionOfPlayer": "Donne un indice sur ton mot. Ne dis jamais ton mot.\nLes indices des autres vont avec ton mot ? Cherche qui a un autre mot.\nIls ne vont pas avec ton mot ? L'Imposteur, c'est toi : cache-toi !",
   "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nÉcoute les autres. Invente un indice qui ressemble aux leurs.\nTu gagnes s'il ne reste qu'un seul Joueur.\nTu sors du jeu ? Devine leur mot pour gagner.",
   "taskOfTurn": "Dis un mot ou une petite phrase qui parle de ton mot.\nNe dis pas ton mot.\nTu n'as pas de mot ? Invente un indice.",
   "taskOfVote": "Qui n'a pas le même mot que les autres ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche le prénom de la personne la plus montrée.",

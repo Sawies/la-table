@@ -47,6 +47,8 @@ export function goToNextClue(state: StateOfUndercover): StateOfUndercover {
 
 export function keepEveryone(state: StateOfUndercover): StateOfUndercover {
   if (state.phase !== 'vote') return state;
+  const winners = winnersAmong(state.playersLeft, state.roles);
+  if (winners !== null) return { ...state, phase: 'finished', winners };
   return startNextLap(state);
 }
 

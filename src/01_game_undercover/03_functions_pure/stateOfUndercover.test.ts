@@ -39,6 +39,12 @@ test('Undercover: a tie keeps everyone for one more lap', () => {
   expect(next.playersLeft.length).toBe(5);
 });
 
+test('Undercover: when everyone has the same word, a tie ends the game and the players win', () => {
+  const end = keepEveryone(stateAtVote(makeStateOfUndercover(['player', 'player', 'player', 'player'], [0, 1, 2, 3])));
+  expect(end.phase).toBe('finished');
+  expect(indexesOfWinners(end)).toEqual([0, 1, 2, 3]);
+});
+
 test('Undercover: the player out never plays again', () => {
   const next = goOn(eliminatePlayer(firstVote(), 2));
   expect(next.phase).toBe('clue');

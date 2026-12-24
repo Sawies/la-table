@@ -1,5 +1,6 @@
 import type { LinkOfTable } from '@/00_shared/01_types/linkOfTable.ts';
 import {
+  ADDRESSES_OF_CITRON_RAPIDE,
   ADDRESSES_OF_ETHNO_GUESSR,
   ADDRESSES_OF_MAKE_IT_MEME,
   ADDRESSES_OF_WORLD_GUESSR,
@@ -22,5 +23,10 @@ export const LINKS_OF_TABLE: LinkOfTable[] = [
     emoji: '😂',
     addresses: ADDRESSES_OF_MAKE_IT_MEME,
     texts: { english: english.makeItMeme, french: french.makeItMeme },
+  },
+  {
+    emoji: '🍋',
+    addresses: ADDRESSES_OF_CITRON_RAPIDE,
+    texts: { english: english.citronRapide, french: french.citronRapide },
   },
 ];
