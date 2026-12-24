@@ -17,6 +17,7 @@ import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { ScreenOfScores } from '@/00_shared/07_screens/ScreenOfScores.tsx';
 import type { WordOfTurn } from '@/01_game_out_of_time/01_types/stateOfOutOfTime.ts';
 import type { TextsOfOutOfTime } from '@/01_game_out_of_time/01_types/textsOfOutOfTime.ts';
+import { STEPS_OF_ROUNDS } from '@/01_game_out_of_time/02_constants/stepsOfRounds.ts';
 import { TEXTS_OF_OUT_OF_TIME } from '@/01_game_out_of_time/02_constants/textsOfOutOfTime.ts';
 import {
   canPassWord,
@@ -72,9 +73,8 @@ export function ScreenOfOutOfTime() {
 
   const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
   const nameOfTeam = texts.namesOfTeams[indexOfTeamInTurn(state.indexOfTurn)];
-  const round = texts.rounds[state.indexOfRound];
+  const stepOfRound = texts.steps[STEPS_OF_ROUNDS[state.indexOfRound]];
   const labelOfRound = fillTemplate(texts.labelOfRound, {
-    position: state.indexOfRound + 1,
     count: state.countOfRounds,
   });
   const keyOfStep = state.phase + '-' + state.indexOfTurn;
@@ -82,10 +82,11 @@ export function ScreenOfOutOfTime() {
   if (state.phase === 'teams') {
     return (
       <>
-        <Panel key={keyOfStep} title={texts.titleOfTeams} subtitle={texts.subtitleOfTeams}>
+        <Panel key={keyOfStep} title={texts.titleOfTeams}>
           {state.teams.map((team, indexOfTeam) => (
             <CardOfText key={indexOfTeam} title={texts.namesOfTeams[indexOfTeam]} text={namesOfTeam(team, names)} />
           ))}
+          <CardOfText title={texts.steps.makeTeams.title} text={texts.steps.makeTeams.text} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button
@@ -102,8 +103,8 @@ export function ScreenOfOutOfTime() {
   if (state.phase === 'announcing') {
     return (
       <>
-        <Panel key={keyOfStep} title={round.title} subtitle={labelOfRound}>
-          <CardOfText title={texts.labelOfRule} text={round.rule} />
+        <Panel key={keyOfStep} title={stepOfRound.title} subtitle={labelOfRound}>
+          <CardOfText title={textsOfTable.labelOfSteps} text={stepOfRound.text} />
           {state.indexOfRound === 0 ? null : (
             <Card title={texts.labelOfScores}>
               <ListOfScores rows={rowsOfScores(texts.namesOfTeams, state.points, textsOfTable.labelOfPoints)} />
@@ -125,7 +126,7 @@ export function ScreenOfOutOfTime() {
           title={textsOfTable.titleOfPass}
           subtitle={fillTemplate(texts.labelOfTeamInTurn, { team: nameOfTeam })}
           name={names[indexOfPlayerInTurn(state.teams, state.indexOfTurn)]}
-          hint={texts.hintOfPass}
+          hint={texts.steps.guessWord.text}
         />
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={texts.buttonToStartTurn} onPress={() => change(startTurn)} />
@@ -141,7 +142,7 @@ export function ScreenOfOutOfTime() {
         <Panel
           key={keyOfStep}
           title={fillTemplate(texts.titleOfTime, { count: state.secondsLeft })}
-          subtitle={round.reminder}>
+          subtitle={stepOfRound.title}>
           <BarOfTime
             secondsInTotal={state.secondsOfTurn}
             restartKey={keyOfStep}
@@ -169,13 +170,13 @@ export function ScreenOfOutOfTime() {
         key={keyOfStep}
         title={isRoundFinished(state) ? texts.titleWhenPileIsEmpty : texts.titleWhenTimeIsOver}
         subtitle={fillTemplate(texts.labelOfPointsOfTurn, { team: nameOfTeam, count: pointsOfTurn(state) })}>
-        <Card title={texts.labelOfCorrection}>
+        <Card title={texts.steps.checkWords.title}>
+          <p>{texts.steps.checkWords.text}</p>
           <ButtonsOfWords
             buttons={buttonsOfWords(state.wordsOfTurn, texts)}
             onCorrect={(position) => change((current) => correctWord(current, position))}
           />
         </Card>
-        {isRoundFinished(state) ? null : <p>{texts.lineOfSecret}</p>}
       </Panel>
       <BarOfPlay key={keyOfStep + '-bar'}>
         <Button

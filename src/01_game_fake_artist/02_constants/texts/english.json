@@ -2,51 +2,51 @@
   "name": "The Lying Brush",
   "description": "Make one drawing together, a small piece each. Careful: someone does not have the right word!",
   "goal": "Almost everyone has the same secret word. You all draw it together, on the same drawing. The Impostor has another word. The player with No word has none. Find them.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Look at your card",
       "text": "Look at your card and do not show it. You see a word? It is the word to draw. Your card says that you have no word? Then you are No word: tell nobody."
     },
-    {
+    "beTheImpostor": {
       "title": "Maybe you are the Impostor",
       "text": "The Impostor has a slightly different word. Their card does not say so! The drawing of the others does not go with your word? You are the Impostor. Do not say so. Draw like the others.",
       "example": "The others have the word “Chameleon”. The Impostor has the word “Lizard”."
     },
-    {
+    "readTheme": {
       "title": "Read the theme",
       "text": "The theme helps to guess the word. Everyone sees the same theme. You want a harder game? Hide the theme in the options.",
       "example": "Theme: Animal. Secret word: Chameleon."
     },
-    {
+    "putPhoneDown": {
       "title": "Put the phone in the middle",
       "text": "The whole screen becomes a black sheet. Choose together who starts."
     },
-    {
+    "drawPiece": {
       "title": "Draw a small piece",
       "text": "On your turn, choose a color at the bottom of the screen. Draw a small piece of the word with your finger. Then it is the turn of the next person.",
       "example": "The word is “Chameleon”? Only draw an eye, or only the tail."
     },
-    {
+    "drawWithoutWord": {
       "title": "Do you have no word?",
       "text": "Look at what the others drew. Add a small piece that goes with it."
     },
-    {
+    "drawNotTooWell": {
       "title": "Do not draw too well",
       "text": "If your drawing is too easy, the player with No word guesses the word. If your drawing is too odd, the others think that you do not have the right word."
     },
-    {
+    "finishDrawing": {
       "title": "Finish the drawing",
-      "text": "Do as many laps as you like. When the drawing is finished, tap ✓ at the top left."
+      "text": "Do as many laps as you like. When the drawing is finished, tap ✓ at the top right."
     },
-    {
+    "vote": {
       "title": "Vote",
       "text": "Count to 3. On 3, everyone points at someone. Point at the person who did not have the right word, in your opinion."
     },
-    {
+    "seeTruth": {
       "title": "See the truth",
       "text": "Tap “Reveal the roles to all”. The phone shows the card of each player."
     }
-  ],
+  },
   "endings": [
     {
       "when": "The person with the most fingers is an Impostor, or has No word.",
@@ -94,12 +94,9 @@
   },
   "labelOfSheet": "Shared drawing",
   "labelOfPalette": "Color",
-  "missionWithoutWord": "Tell nobody that you have no word.\nLook at the drawing of the others. Add a small piece that goes with it.\nYou win if you do not get the most fingers in the vote.",
-  "missionOfPlayer": "Draw a small piece of your word. Never say your word.\nThe drawing of the others goes with your word? Look for who draws something odd.\nIt does not go with your word? You are the Impostor: hide it!",
-  "taskOfTurn": "Theme: {theme}.\nIn turn, draw a small piece of the word.",
-  "taskOfVote": "Who did not have the right word?\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
+  "missionWithoutWord": "Tell nobody that you have no word.\nLook at what the others drew. Add a small piece that goes with it.\nYou win if you do not get the most fingers in the vote.",
+  "missionOfPlayer": "On your turn, draw a small piece of the word with your finger. Do not say your word.\nThe drawing of the others goes with your word? Look for who does not have the right word.\nIt does not go with your word? You are the Impostor. Do not say so. Draw like the others.",
   "titleToFinish": "Is the drawing finished?",
   "buttonToFinish": "Yes, let us vote",
-  "buttonToKeepDrawing": "No, keep drawing",
-  "taskOfTurnWithoutTheme": "In turn, draw a small piece of the word."
+  "buttonToKeepDrawing": "No, keep drawing"
 }

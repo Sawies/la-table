@@ -21,6 +21,7 @@ export function roundOfLinq(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_LINQ[language];
+  const { steps } = texts;
   const maximum = maximumOfPartners(countOfPlayers);
   const countOfPartners = countOfRole(options.countOfSpies, MINIMUM_COUNT_OF_PARTNERS, maximum, random);
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(WORDS_OF_LINQ[language], nameOfWord, namesSeen, 1, random);
@@ -49,8 +50,7 @@ export function roundOfLinq(
 
   return {
     cards: shuffle(cards, random),
-    taskOfTurn: texts.taskOfTurn,
-    taskOfVote: texts.taskOfVote,
+    steps: [steps.giveClue, steps.inventClue, steps.listenToOthers, steps.vote, steps.seeTruth],
     rolesInPlay: rolesInPlayOfLinq(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     namesSeenAfter,

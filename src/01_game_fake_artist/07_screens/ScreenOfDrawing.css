@@ -7,11 +7,13 @@
 
 .screen-of-drawing__help {
   position: absolute;
-  top: calc(var(--safe-top) + var(--space-64));
-  right: var(--space-16);
+  top: calc(var(--safe-top) + var(--space-20));
+  right: var(--space-64);
   left: var(--space-16);
-  text-align: center;
-  white-space: pre-line;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  line-height: 1.4;
   color: var(--muted-text-color);
   pointer-events: none;
 }
@@ -19,7 +21,7 @@
 .screen-of-drawing__finish {
   position: absolute;
   top: calc(var(--safe-top) + var(--space-8));
-  left: calc(var(--safe-left) + var(--space-8));
+  right: calc(var(--safe-right) + var(--space-8));
 }
 
 .screen-of-drawing__palette {

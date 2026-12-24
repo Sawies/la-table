@@ -2,46 +2,46 @@
   "name": "Kemps",
   "description": "A card game in teams of two, with a secret signal.",
   "goal": "You need a real deck of 52 cards. You play in teams of two. Collect four matching cards, then make a secret signal to your partner. They must shout “Kemps!”.",
-  "steps": [
-    {
+  "steps": {
+    "makeTeams": {
       "title": "Make teams of two",
       "text": "You need 4, 6 or 8 players. Sit across from your partner."
     },
-    {
+    "chooseSignal": {
       "title": "Choose a secret signal",
       "text": "Walk away a little with your partner. Choose a signal that the others do not know.",
       "example": "Touching your ear."
     },
-    {
+    "dealCards": {
       "title": "Deal the cards",
       "text": "Give 4 cards to each player. Then put 4 cards in the middle, face up."
     },
-    {
+    "swapCards": {
       "title": "Swap your cards",
       "text": "Take a card from the middle and put one of your cards in its place. Everyone plays at the same time. You must always have 4 cards."
     },
-    {
+    "changeMiddleCards": {
       "title": "Change the middle cards",
       "text": "Nobody wants these cards any more? Take them away and put down 4 new cards."
     },
-    {
+    "makeSignal": {
       "title": "Make your signal",
       "text": "You have four matching cards? Make your secret signal to your partner.",
       "example": "Four kings, or four 7s."
     },
-    {
+    "shoutKems": {
       "title": "Shout “Kemps!”",
       "text": "Your partner makes the signal? Shout “Kemps!”."
     },
-    {
+    "shoutCounterKems": {
       "title": "Shout “Counter Kemps!”",
       "text": "You think that another team has four matching cards? Point at this team and shout “Counter Kemps!”."
     },
-    {
+    "startAgain": {
       "title": "Start again",
       "text": "After each shout, look at the cards and count the points. Shuffle, then deal again."
     }
-  ],
+  },
   "endings": [
     {
       "when": "You shout “Kemps!” and your partner has four matching cards.",

@@ -2,29 +2,29 @@
   "name": "La Folle Rumeur",
   "description": "Inventez une histoire drôle et fausse sur quelqu'un. Cette personne doit trouver qui a écrit quoi !",
   "goal": "Vous inventez une histoire drôle et fausse sur une personne : la star. Chacun choisit un morceau de l'histoire en secret. La star doit trouver qui a choisi chaque morceau.",
-  "steps": [
-    {
+  "steps": {
+    "findStar": {
       "title": "Le téléphone choisit la star",
-      "text": "Son prénom est écrit en haut de l'écran. L'histoire parle d'elle. La star ne regarde pas l'écran."
+      "text": "Son prénom est écrit en haut de l'écran. L'histoire parle de cette personne. La star ne regarde pas l'écran."
     },
-    {
+    "choosePiece": {
       "title": "Choisis un morceau de l'histoire",
       "text": "Les autres se passent le téléphone. À ton tour, touche un morceau, puis cache l'écran. Ne dis pas ce que tu as choisi."
     },
-    {
+    "readStory": {
       "title": "La star lit l'histoire",
-      "text": "Elle prend le téléphone. Elle lit toute l'histoire à voix haute."
+      "text": "Star, prends le téléphone. Lis toute l'histoire à voix haute."
     },
-    {
-      "title": "La star cherche",
-      "text": "Les morceaux s'affichent un par un. À chaque fois, la star touche le prénom de la personne qui a choisi ce morceau, à son avis. Les autres ont le droit de mentir.",
+    "findAuthors": {
+      "title": "La star cherche qui a choisi quoi",
+      "text": "Les morceaux s'affichent un par un. Star, touche à chaque fois le prénom de la personne qui a choisi ce morceau, à ton avis. Les autres ont le droit de mentir.",
       "example": "« Un canard dans la baignoire ? Ça, c'est toi, Léo ! » « Non, pas du tout ! »"
     },
-    {
+    "seeTruth": {
       "title": "Regardez la vérité",
       "text": "Le téléphone montre qui a choisi quoi. Ensuite, une autre personne devient la star."
     }
-  ],
+  },
   "endings": [
     {
       "when": "La star trouve qui a choisi un morceau.",
@@ -59,31 +59,27 @@
     "result": "Résultat :",
     "excuse": "Son excuse :"
   },
-  "labelOfRumor": "Rumeur {position} / {count} · la star : {name}",
-  "hintOfAuthor": "Choisis en secret un morceau de la rumeur sur {star}.",
+  "labelOfRumor": "Histoire {position} / {count} · la star : {name}",
   "buttonToChoose": "Voir les choix",
-  "titleOfChoice": "La rumeur sur {star}",
+  "titleOfChoice": "L'histoire de {star}",
   "subtitleOfChoice": "{name}, choisis en secret",
   "labelOfStart": "{start} …",
   "buttonToChooseFirst": "Touche un morceau",
   "buttonToHideAndPass": "Cacher et passer",
-  "hintOfStar": "La rumeur sur toi est prête. Prends ta plus belle voix de journaliste !",
-  "buttonToReadRumor": "Lire la rumeur",
+  "buttonToReadRumor": "Lire l'histoire",
   "titleOfRumor": "📰 Flash info !",
   "subtitleOfRumor": "{name}, lis à voix haute",
-  "labelOfNext": "Et après ?",
-  "lineOfNext": "Regarde bien les autres : qui rigole le plus ?\nMaintenant, tu dois dire qui a choisi chaque morceau.",
-  "buttonToAccuse": "Trouver les coupables",
+  "buttonToAccuse": "Chercher qui a choisi quoi",
   "titleOfAccusation": "Qui a choisi ça ?",
   "subtitleOfAccusation": "Morceau {position} / {count}",
   "lineOfAccusation": "{name}, touche un prénom",
   "buttonToPointFirst": "Touche un prénom",
   "buttonToPoint": "C'est {name} !",
   "titleOfReveal": "La vérité !",
-  "labelOfFound": "Démasqués par {name} : {count} / {total}",
+  "labelOfFound": "Trouvés par {name} : {count} / {total}",
   "labelOfAuthors": "Qui a choisi quoi",
-  "labelOfAuthorFound": "{name} · démasqué",
+  "labelOfAuthorFound": "{name} · trouvé",
   "labelOfAuthorMissed": "{name} · +1",
-  "buttonToNextRumor": "Rumeur suivante",
+  "buttonToNextRumor": "Histoire suivante",
   "buttonToSeeResults": "Voir les résultats"
 }

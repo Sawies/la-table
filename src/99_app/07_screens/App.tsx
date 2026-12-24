@@ -49,7 +49,7 @@ function EndOfChosenGame({ indexOfGame }: { indexOfGame: number }) {
   const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
   const End = ENDS_OF_GAMES[game.id];
   if (End !== undefined) return <End options={options} />;
-  return <ScreenEnd />;
+  return <ScreenEnd game={game} />;
 }
 
 function screenOfPlay(keyOfScreen: string, indexOfGame: number) {

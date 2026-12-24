@@ -2,34 +2,34 @@
   "name": "Secret Partners",
   "description": "Some Partners have the same secret word. Find a Partner with the clues!",
   "goal": "A few people have the same secret word: they are the Partners. The others have no word. At the end, point at a Partner.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Look at your card",
       "text": "Look at your card and do not show it. You see a word? You are a Partner. Your card says that you have no word? You will pretend. Either way, tell nobody."
     },
-    {
+    "giveClue": {
       "title": "Say one single word",
       "text": "On your turn, say one single word that makes people think of your secret word. It is your clue. Do not say your secret word.",
       "example": "Your secret word is “Beach”? Say “Sand”."
     },
-    {
+    "inventClue": {
       "title": "No word? Make one up",
       "text": "Say any word you like, as if it was a real clue."
     },
-    {
+    "listenToOthers": {
       "title": "Listen to the clues",
       "text": "Two clues go well together? These two people may be Partners.",
       "example": "“Sand” and “Waves” go well together."
     },
-    {
+    "vote": {
       "title": "Vote",
       "text": "Wait until everyone has spoken. You are not sure? Do one more lap of clues. Then count to 3. On 3, everyone points at someone. Point at a person you think is a Partner. You cannot point at yourself."
     },
-    {
+    "seeTruth": {
       "title": "See the truth",
       "text": "Tap “Reveal the roles to all”. The phone shows the card of each player."
     }
-  ],
+  },
   "endings": [
     {
       "when": "You pointed at a Partner.",
@@ -63,7 +63,5 @@
     }
   },
   "missionOfPartner": "Say one single word that makes people think of your secret word. Do not say your secret word.\nSomeone else has the same word as you. Listen well to find who.\nYou win if you point at another Partner in the vote.",
-  "missionWithoutWord": "Tell nobody that you have no word.\nMake up a clue: one single word.\nListen for clues that go well together.\nYou win if you point at a Partner in the vote.",
-  "taskOfTurn": "In turn, say one single word: it is your clue.\nYou have a secret word? Say a word that makes people think of it.\nYou have no secret word? Make one up.",
-  "taskOfVote": "Who is a Partner?\nCount to 3. On 3, everyone points at someone. You cannot point at yourself.\nThen tap “Reveal the roles to all”."
+  "missionWithoutWord": "Tell nobody that you have no word.\nMake up a clue: one single word.\nListen for clues that go well together.\nYou win if you point at a Partner in the vote."
 }

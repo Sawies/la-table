@@ -3,7 +3,6 @@ import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { countsOfHiddenRoles } from '@/00_shared/03_functions_pure/countsOfHiddenRoles.ts';
-import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
@@ -25,6 +24,7 @@ export function roundOfFakeArtist(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_FAKE_ARTIST[language];
+  const { steps } = texts;
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(
     THEMES_OF_FAKE_ARTIST[language],
     nameOfTheme,
@@ -64,8 +64,7 @@ export function roundOfFakeArtist(
 
   return {
     cards: shuffle(cards, random),
-    taskOfTurn: theme === null ? texts.taskOfTurnWithoutTheme : fillTemplate(texts.taskOfTurn, { theme }),
-    taskOfVote: texts.taskOfVote,
+    steps: [steps.vote, steps.seeTruth],
     rolesInPlay: rolesInPlayOfFakeArtist(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     namesSeenAfter,

@@ -24,13 +24,11 @@ export interface TextsOfGame {
   name: string;
   description: string;
   goal: string;
-  steps: StepOfGame[];
+  steps: Record<string, StepOfGame>;
   endings: EndingOfGame[];
   options: Record<string, TextsOfOption>;
 }
 
 export interface TextsOfGameOfRoles extends TextsOfGame {
   roles: Record<string, TextsOfRole>;
-  taskOfTurn: string;
-  taskOfVote: string;
 }

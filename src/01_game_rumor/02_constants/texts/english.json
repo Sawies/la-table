@@ -2,29 +2,29 @@
   "name": "The Wild Rumor",
   "description": "Make up a funny, false story about someone. This person must find who wrote what!",
   "goal": "You make up a funny, false story about one person: the star. Everyone chooses a piece of the story in secret. The star must find who chose each piece.",
-  "steps": [
-    {
+  "steps": {
+    "findStar": {
       "title": "The phone chooses the star",
-      "text": "Their name is written at the top of the screen. The story is about them. The star does not look at the screen."
+      "text": "Their name is written at the top of the screen. The story is about this person. The star does not look at the screen."
     },
-    {
+    "choosePiece": {
       "title": "Choose a piece of the story",
       "text": "The others pass the phone around. On your turn, tap a piece, then hide the screen. Do not say what you chose."
     },
-    {
+    "readStory": {
       "title": "The star reads the story",
-      "text": "They take the phone. They read the whole story out loud."
+      "text": "Star, take the phone. Read the whole story out loud."
     },
-    {
-      "title": "The star searches",
-      "text": "The pieces show up one by one. Each time, the star taps the name of the person who chose this piece, in their opinion. The others are allowed to lie.",
+    "findAuthors": {
+      "title": "The star searches who chose what",
+      "text": "The pieces show up one by one. Star, each time, tap the name of the person who chose this piece, in your opinion. The others are allowed to lie.",
       "example": "“A duck in the bathtub? That is you, Leo!” “No, not at all!”"
     },
-    {
+    "seeTruth": {
       "title": "See the truth",
       "text": "The phone shows who chose what. Then another person becomes the star."
     }
-  ],
+  },
   "endings": [
     {
       "when": "The star finds who chose a piece.",
@@ -59,31 +59,27 @@
     "result": "As a result,",
     "excuse": "The excuse:"
   },
-  "labelOfRumor": "Rumor {position} / {count} · the star: {name}",
-  "hintOfAuthor": "Secretly pick a piece of the rumor about {star}.",
+  "labelOfRumor": "Story {position} / {count} · the star: {name}",
   "buttonToChoose": "See the choices",
-  "titleOfChoice": "The rumor about {star}",
+  "titleOfChoice": "The story of {star}",
   "subtitleOfChoice": "{name}, pick in secret",
   "labelOfStart": "{start} …",
   "buttonToChooseFirst": "Tap a piece",
   "buttonToHideAndPass": "Hide and pass on",
-  "hintOfStar": "The rumor about you is ready. Use your best newsreader voice!",
-  "buttonToReadRumor": "Read the rumor",
+  "buttonToReadRumor": "Read the story",
   "titleOfRumor": "📰 Breaking news!",
   "subtitleOfRumor": "{name}, read it out loud",
-  "labelOfNext": "What next?",
-  "lineOfNext": "Watch the others: who laughs the most?\nNow you must say who picked each bit.",
-  "buttonToAccuse": "Find the culprits",
+  "buttonToAccuse": "Find who chose what",
   "titleOfAccusation": "Who picked this?",
   "subtitleOfAccusation": "Piece {position} / {count}",
   "lineOfAccusation": "{name}, tap a name",
   "buttonToPointFirst": "Tap a name",
   "buttonToPoint": "It was {name}!",
   "titleOfReveal": "The truth!",
-  "labelOfFound": "Caught by {name}: {count} / {total}",
+  "labelOfFound": "Found by {name}: {count} / {total}",
   "labelOfAuthors": "Who picked what",
-  "labelOfAuthorFound": "{name} · caught",
+  "labelOfAuthorFound": "{name} · found",
   "labelOfAuthorMissed": "{name} · +1",
-  "buttonToNextRumor": "Next rumor",
+  "buttonToNextRumor": "Next story",
   "buttonToSeeResults": "See results"
 }

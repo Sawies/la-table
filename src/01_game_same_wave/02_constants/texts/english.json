@@ -2,30 +2,30 @@
   "name": "Aim for the Idea",
   "description": "One person gives a clue. The others find where the target hides. You all play together!",
   "goal": "A target hides on a line. Only one person knows where it is. They give a clue, and the others find the place.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtTarget": {
       "title": "Look at the target in secret",
-      "text": "Take the phone and do not show it. You see a line. At the left end and at the right end, there are two opposite words. The target is somewhere on the line.",
+      "text": "Take the phone and do not show it. You see a line between two opposite words. The target is somewhere on the line.",
       "example": "On the left: “Cold”. On the right: “Hot”. The target is very close to “Hot”."
     },
-    {
+    "giveClue": {
       "title": "Give a clue",
       "text": "Say one single thing out loud. This thing must belong at the same place as the target. Do not say a number.",
       "example": "The target is very close to “Hot”? Say “A volcano”. It is in the middle? Say “A lukewarm bath”."
     },
-    {
+    "hideTarget": {
       "title": "Hide the target",
       "text": "Tap “Hide the target”. Put the phone in the middle of the table. Now you stop talking."
     },
-    {
-      "title": "The others search",
-      "text": "They talk together. They slide the needle to the place where the target hides, in their opinion."
+    "searchTarget": {
+      "title": "Search for the target",
+      "text": "The others talk about the clue together. Slide the needle to the place where you think the target hides."
     },
-    {
+    "seeTarget": {
       "title": "See the target",
       "text": "Tap “Show the target”. The phone counts the points. Then it is the turn of the next person."
     }
-  ],
+  },
   "endings": [
     {
       "when": "The needle is in the middle of the target.",
@@ -55,16 +55,13 @@
     }
   },
   "labelOfTurn": "Clue {position} / {count}",
-  "hintOfPass": "You are about to see the target. Nobody else may look!",
   "buttonToSeeTarget": "See the target",
   "titleOfTarget": "Here is the target",
   "subtitleOfTarget": "Only you can see the target",
-  "lineOfClue": "Say one single thing out loud.\nIt must belong at the same place as the 4, between “{left}” and “{right}”.\nDo not say a number.",
   "buttonToChangeScale": "Other line",
   "buttonToHideTarget": "Hide the target",
   "titleOfGuess": "Where is the target?",
   "subtitleOfGuess": "Not a word from {name}!",
-  "lineOfGuess": "Put the phone in the middle.\nTalk about the clue.\nSlide the needle to the place where you think the target hides.",
   "labelOfNeedle": "Needle between “{left}” and “{right}”",
   "buttonToReveal": "Show the target",
   "titlesOfPoints": {

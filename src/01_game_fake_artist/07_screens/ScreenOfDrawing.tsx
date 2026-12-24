@@ -40,7 +40,7 @@ export function ScreenOfDrawing() {
 
   if (isFinished) {
     return (
-      <ScreenVote title={textsOfTable.titleOfVote}>
+      <ScreenVote title={textsOfTable.titleOfVote} endings={texts.endings}>
         <PictureOfDrawing strokes={strokes} label={texts.labelOfSheet} />
       </ScreenVote>
     );
@@ -50,7 +50,10 @@ export function ScreenOfDrawing() {
     <>
       <div className="screen-of-drawing">
         <SheetOfDrawing strokes={strokes} color={color} label={texts.labelOfSheet} onStroke={addStroke} />
-        <p className="screen-of-drawing__help">{strokes.length === 0 ? round.taskOfTurn : lineOfTheme}</p>
+        <div className="screen-of-drawing__help">
+          {lineOfTheme === null ? null : <p>{lineOfTheme}</p>}
+          {strokes.length === 0 ? <p>{texts.steps.drawPiece.text}</p> : null}
+        </div>
         <div className="screen-of-drawing__finish">
           <ButtonOfIcon
             picture={pictureOfCheck}

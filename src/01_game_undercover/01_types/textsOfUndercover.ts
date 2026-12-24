@@ -1,8 +1,12 @@
-import type { TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
+import type { StepOfGame, TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
 
 export type IdOfRoleOfUndercover = 'player' | 'wrongWord' | 'withoutWord';
 
+export type NameOfStepOfUndercover =
+  'lookAtCard' | 'giveClue' | 'listenToOthers' | 'vote' | 'leaveGame' | 'startAgain' | 'playWithoutWord';
+
 export interface TextsOfUndercover extends TextsOfGameOfRoles {
+  steps: Record<NameOfStepOfUndercover, StepOfGame>;
   roles: Record<IdOfRoleOfUndercover, TextsOfRole>;
   missionOfPlayer: string;
   missionWithoutWord: string;
@@ -22,4 +26,5 @@ export interface TextsOfUndercover extends TextsOfGameOfRoles {
   titleWhenIntrudersWin: string;
   titleWhenGuessIsRight: string;
   labelOfWinners: string;
+  labelOfWhoLeaves: string;
 }

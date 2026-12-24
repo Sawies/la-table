@@ -2,46 +2,46 @@
   "name": "Le Kem's",
   "description": "Un jeu de cartes par équipes de deux, avec un signe secret.",
   "goal": "Il faut un vrai jeu de 52 cartes. Vous jouez par équipes de deux. Réunis quatre cartes pareilles, puis fais un signe secret à ton partenaire. Il doit crier « Kem's ! ».",
-  "steps": [
-    {
+  "steps": {
+    "makeTeams": {
       "title": "Faites des équipes de deux",
       "text": "Il faut 4, 6 ou 8 joueurs. Assieds-toi en face de ton partenaire."
     },
-    {
+    "chooseSignal": {
       "title": "Choisissez un signe secret",
       "text": "Va un peu plus loin avec ton partenaire. Choisissez un signe que les autres ne connaissent pas.",
       "example": "Se toucher l'oreille."
     },
-    {
+    "dealCards": {
       "title": "Distribuez les cartes",
       "text": "Donnez 4 cartes à chaque joueur. Posez ensuite 4 cartes au milieu, face visible."
     },
-    {
+    "swapCards": {
       "title": "Échange tes cartes",
       "text": "Prends une carte du milieu et pose une de tes cartes à la place. Tout le monde joue en même temps. Tu dois toujours avoir 4 cartes."
     },
-    {
+    "changeMiddleCards": {
       "title": "Changez les cartes du milieu",
       "text": "Plus personne ne veut ces cartes ? Enlevez-les et posez 4 nouvelles cartes."
     },
-    {
+    "makeSignal": {
       "title": "Fais ton signe",
       "text": "Tu as quatre cartes pareilles ? Fais ton signe secret à ton partenaire.",
       "example": "Quatre rois, ou quatre 7."
     },
-    {
+    "shoutKems": {
       "title": "Crie « Kem's ! »",
       "text": "Ton partenaire fait le signe ? Crie « Kem's ! »."
     },
-    {
+    "shoutCounterKems": {
       "title": "Crie « Contre-Kem's ! »",
       "text": "Tu penses qu'une autre équipe a quatre cartes pareilles ? Montre cette équipe et crie « Contre-Kem's ! »."
     },
-    {
+    "startAgain": {
       "title": "Recommencez",
       "text": "Après chaque cri, regardez les cartes et comptez les points. Mélangez, puis distribuez encore."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Tu cries « Kem's ! » et ton partenaire a quatre cartes pareilles.",

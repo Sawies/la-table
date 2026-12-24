@@ -16,6 +16,8 @@ import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
+import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
+import { CardOfSteps } from '@/00_shared/07_screens/CardOfSteps.tsx';
 import type { StateOfDetectives } from '@/01_game_detectives/01_types/stateOfDetectives.ts';
 import type { TextsOfDetectives } from '@/01_game_detectives/01_types/textsOfDetectives.ts';
 import { TEXTS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/textsOfDetectives.ts';
@@ -104,11 +106,11 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
       <>
         <Panel
           key={keyOfStep}
-          title={texts.titleOfOwnCard}
+          title={texts.steps.playWithRealCards.title}
           subtitle={fillTemplate(textsOfTable.labelOfFirstPlayer, { name: names[turn.indexOfPlayer] })}>
           <CardOfText
             title={fillTemplate(texts.labelOfCountOfCards, { count: options.countOfLaps })}
-            text={texts.lineOfOwnCard}
+            text={texts.steps.playWithRealCards.text}
           />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
@@ -125,7 +127,6 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
           key={keyOfStep}
           title={fillTemplate(textsOfTable.titleOfTurn, { name: names[turn.indexOfPlayer] })}
           subtitle={fillTemplate(texts.labelOfProgress, { lap: turn.lap, countOfLaps: turn.countOfLaps })}>
-          <p>{round.taskOfTurn}</p>
           <HandOfPictures
             pictures={picturesWithLabels(state.hands[state.indexOfTurn], texts)}
             positionChosen={choice}
@@ -136,6 +137,7 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
               <GridOfPictures pictures={table} countOfColumns={3} />
             </Card>
           )}
+          <CardOfSteps steps={[texts.steps.choosePicture, texts.steps.chooseWithoutWord]} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button
@@ -151,14 +153,12 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
   if (state.phase === 'showing') {
     return (
       <>
-        <Panel
-          key={keyOfStep}
-          title={fillTemplate(texts.titleOfPicturePlayed, { name: names[turn.indexOfPlayer] })}
-          subtitle={texts.hintOfPicturePlayed}>
+        <Panel key={keyOfStep} title={fillTemplate(texts.titleOfPicturePlayed, { name: names[turn.indexOfPlayer] })}>
           <GridOfPictures
             pictures={picturesWithLabels([state.picturesPlayed[state.indexOfTurn].picture], texts)}
             countOfColumns={1}
           />
+          <CardOfText title={texts.steps.showPicture.title} text={texts.steps.showPicture.text} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={textsOfTable.buttonToNextTurn} onPress={() => moveTo(goToNextPicture(state))} />
@@ -176,12 +176,14 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
     return (
       <>
         <Panel key={keyOfStep} title={texts.titleOfExplanation} subtitle={labelOfWord}>
-          <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={texts.lineOfExplanation} />
           {pictures.length === 0 ? null : (
             <GridOfPictures pictures={pictures} countOfColumns={options.countOfLaps === 3 ? 3 : 2} />
           )}
-          <CardOfText title={textsOfTable.labelOfTaskOfVote} text={round.taskOfVote} />
-          <ButtonsOfPlayers buttons={buttons} onChoose={setChoice} />
+          <Card title={texts.labelOfWhoIsAccused}>
+            <ButtonsOfPlayers buttons={buttons} onChoose={setChoice} />
+          </Card>
+          <CardOfSteps steps={round.steps} />
+          <CardOfRoles rolesInPlay={round.rolesInPlay} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           {choice === null ? (

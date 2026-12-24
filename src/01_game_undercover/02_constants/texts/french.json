@@ -2,38 +2,38 @@
   "name": "Le Mot de Travers",
   "description": "Presque tout le monde a le même mot. Trouvez la personne qui a un autre mot !",
   "goal": "Presque tout le monde a le même mot secret. L'Imposteur a un mot un peu différent. Trouvez l'Imposteur et faites-le sortir du jeu.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Regarde ta carte",
       "text": "Regarde ton mot sans le montrer. Attention : tu es peut-être l'Imposteur. Ta carte ne te le dit pas !",
       "example": "Trois personnes ont le mot « Chat ». L'Imposteur a le mot « Chien »."
     },
-    {
+    "giveClue": {
       "title": "Donne un indice",
       "text": "À ton tour, dis un mot ou une petite phrase qui parle de ton mot. Ne dis pas ton mot.",
       "example": "Ton mot est « Chat » ? Dis « Il dort beaucoup »."
     },
-    {
+    "listenToOthers": {
       "title": "Écoute les autres",
       "text": "Leurs indices ne vont pas avec ton mot ? L'Imposteur, c'est toi. Ne le dis pas. Donne des indices qui ressemblent aux leurs."
     },
-    {
+    "vote": {
       "title": "Votez",
       "text": "Attendez que tout le monde ait donné un indice. Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre la personne qui a un autre mot, à ton avis."
     },
-    {
+    "leaveGame": {
       "title": "Une personne sort du jeu",
       "text": "Touche le prénom de la personne la plus montrée. Elle sort du jeu : elle ne donne plus d'indice et elle ne vote plus. Le téléphone montre son rôle."
     },
-    {
+    "startAgain": {
       "title": "Recommencez",
       "text": "Ceux qui restent donnent un nouvel indice, puis votent encore."
     },
-    {
-      "title": "Tu n'as pas de mot ?",
-      "text": "C'est possible si vous l'avez choisi dans les options. Ta carte te le dit. Invente un indice. Si tu sors du jeu, essaie de dire le mot des Joueurs : si c'est juste, tu gagnes."
+    "playWithoutWord": {
+      "title": "Tu n'as pas de mot ? (option)",
+      "text": "Ta carte te le dit. Invente un indice qui ressemble à ceux des autres. Si tu sors du jeu, essaie de dire le mot des Joueurs : si c'est juste, tu gagnes."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Tous les Imposteurs et tous les Sans mot sont sortis.",
@@ -79,15 +79,13 @@
       "goal": "Il invente des indices et essaie de deviner le mot des Joueurs."
     }
   },
-  "missionOfPlayer": "Donne un indice sur ton mot. Ne dis jamais ton mot.\nLes indices des autres vont avec ton mot ? Cherche qui a un autre mot.\nIls ne vont pas avec ton mot ? L'Imposteur, c'est toi : cache-toi !",
-  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nÉcoute les autres. Invente un indice qui ressemble aux leurs.\nTu gagnes s'il ne reste qu'un seul Joueur.\nTu sors du jeu ? Devine leur mot pour gagner.",
-  "taskOfTurn": "Chacun son tour, dites un mot ou une petite phrase qui parle de votre mot.\nNe dis pas ton mot.\nTu n'as pas de mot ? Invente un indice.",
-  "taskOfVote": "Tout le monde a donné un indice ? Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche le prénom de la personne la plus montrée.",
+  "missionOfPlayer": "À ton tour, dis un mot ou une petite phrase qui parle de ton mot. Ne dis pas ton mot.\nLes indices des autres vont avec ton mot ? Cherche qui a un autre mot.\nIls ne vont pas avec ton mot ? L'Imposteur, c'est toi. Ne le dis pas. Donne des indices qui ressemblent aux leurs.",
+  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nInvente un indice qui ressemble à ceux des autres.\nTu gagnes s'il ne reste qu'un seul Joueur.\nSi tu sors du jeu, essaie de dire le mot des Joueurs : si c'est juste, tu gagnes.",
   "labelOfLap": "Tour {lap}",
-  "buttonToEliminate": "Éliminer {name}",
+  "buttonToEliminate": "{name} sort du jeu",
   "buttonToKeepEveryone": "Égalité : personne ne sort",
   "titleOfRoleShown": "{name} : {role}",
-  "labelOfPlayerOut": "Éliminé",
+  "labelOfPlayerOut": "Cette personne sort du jeu",
   "labelOfNext": "La suite",
   "lineWhenRoundGoesOn": "La partie continue : il reste quelqu'un qui n'a pas le bon mot.",
   "buttonToGoOn": "Continuer",
@@ -98,5 +96,6 @@
   "titleWhenPlayersWin": "🏆 Les Joueurs gagnent !",
   "titleWhenIntrudersWin": "🏆 Les Joueurs ont perdu !",
   "titleWhenGuessIsRight": "🏆 Mot deviné !",
-  "labelOfWinners": "Gagné : {names}"
+  "labelOfWinners": "Gagné : {names}",
+  "labelOfWhoLeaves": "Qui sort du jeu ?"
 }

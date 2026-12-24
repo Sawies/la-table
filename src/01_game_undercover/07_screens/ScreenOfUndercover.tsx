@@ -6,11 +6,13 @@ import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
 import { ButtonsOfPlayers } from '@/00_shared/05_components/ButtonsOfPlayers.tsx';
+import { Card } from '@/00_shared/05_components/Card.tsx';
 import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
+import { CardOfSteps } from '@/00_shared/07_screens/CardOfSteps.tsx';
 import { ScreenOfWinners } from '@/00_shared/07_screens/ScreenOfWinners.tsx';
 import type { StateOfUndercover } from '@/01_game_undercover/01_types/stateOfUndercover.ts';
 import type { TextsOfUndercover } from '@/01_game_undercover/01_types/textsOfUndercover.ts';
@@ -63,12 +65,13 @@ function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
     return (
       <>
         <Panel key={keyOfBar + '-panel'} title={labelOfLap} subtitle={labelOfFirstPlayer}>
-          <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={round.taskOfTurn} />
-          <CardOfText title={textsOfTable.labelOfTaskOfVote} text={round.taskOfVote} />
-          <ButtonsOfPlayers
-            buttons={buttonsOfPlayers(state.playersLeft, names, indexOfSuspect === null ? [] : [indexOfSuspect])}
-            onChoose={(position) => setIndexOfSuspect(state.playersLeft[position])}
-          />
+          <Card title={texts.labelOfWhoLeaves}>
+            <ButtonsOfPlayers
+              buttons={buttonsOfPlayers(state.playersLeft, names, indexOfSuspect === null ? [] : [indexOfSuspect])}
+              onChoose={(position) => setIndexOfSuspect(state.playersLeft[position])}
+            />
+          </Card>
+          <CardOfSteps steps={round.steps} />
           <CardOfRoles rolesInPlay={round.rolesInPlay} />
         </Panel>
         <BarOfPlay key={keyOfBar}>

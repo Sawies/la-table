@@ -1,8 +1,12 @@
-import type { TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
+import type { StepOfGame, TextsOfGameOfRoles, TextsOfRole } from '@/00_shared/01_types/textsOfGame.ts';
 
 export type IdOfRoleOfWink = 'sandman' | 'player';
 
+export type NameOfStepOfWink =
+  'lookAtCard' | 'lookInTheEyes' | 'wink' | 'fallAsleep' | 'accuse' | 'seeAnswer' | 'accuseTogether';
+
 export interface TextsOfWink extends TextsOfGameOfRoles {
+  steps: Record<NameOfStepOfWink, StepOfGame>;
   roles: Record<IdOfRoleOfWink, TextsOfRole>;
   labelOfPower: string;
   powerOfSandman: string;

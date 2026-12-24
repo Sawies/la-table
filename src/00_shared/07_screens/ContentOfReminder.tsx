@@ -31,7 +31,6 @@ export function ContentOfReminder({ game, onHide }: PropertiesOfContentOfReminde
   if (indexOfPlayer === null) {
     return (
       <>
-        <CardOfText title={texts.labelOfTaskOfTurn} text={round.taskOfTurn} />
         <Card title={texts.titleOfForgottenCard}>
           <p>{texts.hintOfForgottenCard}</p>
           <ButtonsOfPlayers

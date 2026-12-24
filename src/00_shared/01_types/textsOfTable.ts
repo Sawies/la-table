@@ -58,12 +58,12 @@ export interface TextsOfTable {
   titleOfTurn: string;
   titleOfVote: string;
   buttonToNextTurn: string;
-  labelOfTaskOfTurn: string;
-  labelOfTaskOfVote: string;
   labelOfTopic: string;
   buttonToChangeTopic: string;
   labelOfRolesRevealed: string;
   buttonToRevealRoles: string;
+  buttonToWait: string;
+  buttonToConfirmReveal: string;
   labelOfPlayerRevealed: string;
   labelOfPlayerRevealedWithWord: string;
   buttonToStartTimer: string;
@@ -76,7 +76,6 @@ export interface TextsOfTable {
   labelOfDraw: string;
   buttonToLeaveResults: string;
   titleOfReminder: string;
-  labelToOpenReminder: string;
   titleOfForgottenCard: string;
   hintOfForgottenCard: string;
   lineBeforeCard: string;

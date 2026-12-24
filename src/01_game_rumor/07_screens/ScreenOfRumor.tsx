@@ -98,7 +98,7 @@ export function ScreenOfRumor() {
           title={textsOfTable.titleOfPass}
           subtitle={labelOfRumor}
           name={names[part.indexOfAuthor]}
-          hint={fillTemplate(texts.hintOfAuthor, { star })}
+          hint={texts.steps.choosePiece.text}
         />
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={texts.buttonToChoose} onPress={() => change(seeChoices)} />
@@ -138,7 +138,7 @@ export function ScreenOfRumor() {
           title={textsOfTable.titleOfPass}
           subtitle={labelOfRumor}
           name={star}
-          hint={texts.hintOfStar}
+          hint={texts.steps.readStory.text}
         />
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={texts.buttonToReadRumor} onPress={() => change(readRumor)} />
@@ -155,7 +155,7 @@ export function ScreenOfRumor() {
           title={texts.titleOfRumor}
           subtitle={fillTemplate(texts.subtitleOfRumor, { name: star })}>
           <StoryOfRumor lines={linesOfStory(state.pieces, star, texts)} />
-          <CardOfText title={texts.labelOfNext} text={texts.lineOfNext} />
+          <CardOfText title={texts.steps.findAuthors.title} text={texts.steps.findAuthors.text} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={texts.buttonToAccuse} onPress={() => change(startAccusing)} />

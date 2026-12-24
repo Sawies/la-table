@@ -61,7 +61,7 @@ export function ScreenOfSameWave() {
           title={textsOfTable.titleOfPass}
           subtitle={labelOfTurn}
           name={name}
-          hint={texts.hintOfPass}
+          hint={texts.steps.lookAtTarget.text}
         />
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={texts.buttonToSeeTarget} onPress={() => change(seeTarget)} />
@@ -75,7 +75,7 @@ export function ScreenOfSameWave() {
       <>
         <Panel key={keyOfStep} title={texts.titleOfTarget} subtitle={texts.subtitleOfTarget}>
           <LineOfOpposites left={left} right={right} label={labelOfNeedle} zones={zones} positionOfNeedle={null} />
-          <CardOfText title={textsOfTable.labelOfMission} text={fillTemplate(texts.lineOfClue, { left, right })} />
+          <CardOfText title={texts.steps.giveClue.title} text={texts.steps.giveClue.text} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button
@@ -101,7 +101,7 @@ export function ScreenOfSameWave() {
             positionOfNeedle={state.positionOfNeedle}
             onMove={(position) => change((current) => moveNeedle(current, position))}
           />
-          <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={texts.lineOfGuess} />
+          <CardOfText title={texts.steps.searchTarget.title} text={texts.steps.searchTarget.text} />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           <Button label={texts.buttonToReveal} onPress={() => change(revealTarget)} />

@@ -2,28 +2,28 @@
   "name": "Lightning Flags",
   "description": "A flag shows up. Say the name of the country before the others!",
   "goal": "A flag shows up. The first person who says the name of the country wins points.",
-  "steps": [
-    {
+  "steps": {
+    "putPhoneDown": {
       "title": "Put the phone in the middle",
       "text": "Everyone must see the screen well."
     },
-    {
+    "sayCountry": {
       "title": "Say the name of the country",
       "text": "You know the flag? Say the country out loud, right away. Everyone plays at the same time."
     },
-    {
+    "tapName": {
       "title": "Tap the right name",
-      "text": "Tap the name of the first person who said the right country. They win the points. You tapped the wrong name? Tap it again to remove it."
+      "text": "Tap the name of the first person who said the right country. They win the points. Two people said it at the same time? Tap both names. You made a mistake? Tap the name again to remove it."
     },
-    {
+    "showLetter": {
       "title": "Nobody knows?",
       "text": "Tap “+ 1 letter”. A letter of the name shows up. But the flag gives fewer points."
     },
-    {
+    "showAnswer": {
       "title": "Still nobody?",
       "text": "Tap “Answer” to see the country. Then tap “Next flag”."
     }
-  ],
+  },
   "endings": [
     {
       "when": "You find it without any letter.",
@@ -59,8 +59,6 @@
   "labelOfFlag": "Flag {position} / {count}",
   "labelOfWorth": "Worth {count} pts now",
   "labelOfNextLetter": "Next letter in {count} s",
-  "labelOfWho": "Who found it?",
-  "labelOfCorrection": "Who scores? Tap one or more names, or nobody.",
   "labelOfAnswer": "It was {country}",
   "labelOfSolvers": "Found by {name} · +{count}",
   "labelOfNobody": "Nobody found it",

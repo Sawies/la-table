@@ -22,7 +22,7 @@ export function CardOfRules({ game }: PropertiesOfCardOfRules) {
         <p>{goal}</p>
       </BlockFoldable>
       <BlockFoldable title={texts.labelOfSteps}>
-        <ListOfSteps steps={steps} labelOfExample={texts.labelOfExample} />
+        <ListOfSteps steps={Object.values(steps)} labelOfExample={texts.labelOfExample} />
       </BlockFoldable>
       <BlockFoldable title={texts.labelOfEndings}>
         <ListOfEndings endings={endings} />

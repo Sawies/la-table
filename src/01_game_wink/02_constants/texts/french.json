@@ -2,36 +2,36 @@
   "name": "Le Clin d'Œil qui Endort",
   "description": "Le Marchand de sable endort les gens avec un clin d'œil. Trouvez-le avant de tous dormir ! Idéal à 6 ou plus.",
   "goal": "Une personne est le Marchand de sable. Quand elle te fait un clin d'œil, tu t'endors. Trouvez cette personne avant que tout le monde dorme.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Regarde ta carte",
       "text": "Elle dit si tu es le Marchand de sable ou un Joueur. Ne le dis à personne."
     },
-    {
+    "lookInTheEyes": {
       "title": "Regardez-vous dans les yeux",
       "text": "Asseyez-vous en rond. Posez le téléphone au milieu et parlez du sujet affiché. Regarde les yeux des autres, pas tes pieds."
     },
-    {
+    "wink": {
       "title": "Tu es le Marchand de sable ?",
       "text": "Regarde une personne et fais-lui un clin d'œil. Les autres ne doivent pas te voir."
     },
-    {
+    "fallAsleep": {
       "title": "Tu reçois un clin d'œil ?",
       "text": "Compte jusqu'à 5 dans ta tête. Dis « Je m'endors ». Touche ton prénom sur le téléphone. Ne dis pas qui t'a fait le clin d'œil. Ensuite, tu ne parles plus."
     },
-    {
+    "accuse": {
       "title": "Accuse",
       "text": "Tu sais qui fait les clins d'œil ? Dis « J'accuse ! » et touche le bouton. Touche ton prénom, puis la personne que tu accuses."
     },
-    {
+    "seeAnswer": {
       "title": "Le téléphone répond",
       "text": "C'est juste : le Marchand de sable sort du jeu. C'est faux : c'est toi qui t'endors."
     },
-    {
-      "title": "Accuser à deux",
-      "text": "Si vous l'avez choisi dans les options, il faut être deux pour accuser. Si vous vous trompez, vous vous endormez tous les deux."
+    "accuseTogether": {
+      "title": "Accuser à deux (option)",
+      "text": "Il faut être deux pour accuser. Si vous vous trompez, vous vous endormez tous les deux."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Tous les Marchands de sable sont trouvés.",
@@ -69,8 +69,6 @@
   "powerOfPlayer": "Aucun",
   "missionOfSandman": "Fais un clin d'œil à une seule personne à la fois.\nLes autres ne doivent pas te voir.\nTu reçois un clin d'œil ? Ne t'endors pas.\nTu gagnes s'il ne reste qu'un seul Joueur réveillé.",
   "missionOfPlayer": "Regarde les autres dans les yeux. Ne fais jamais de clin d'œil.\nTu reçois un clin d'œil ? Compte jusqu'à 5, puis dis « Je m'endors ».\nTu vois qui fait les clins d'œil ? Dis « J'accuse ! ».\nTu gagnes si tous les Marchands de sable sont trouvés.",
-  "taskOfTurn": "Parlez du sujet et regardez-vous dans les yeux.\nTu reçois un clin d'œil ? Compte jusqu'à 5, dis « Je m'endors », puis touche ton prénom.",
-  "taskOfVote": "Montrez la personne qui fait les clins d'œil.",
   "titleOfTalk": "Gardez les yeux ouverts",
   "labelOfAwake": "Réveillés : {count}",
   "labelOfWhoSleeps": "Qui s'endort ?",

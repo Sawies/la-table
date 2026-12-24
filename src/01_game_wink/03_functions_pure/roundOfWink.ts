@@ -18,6 +18,7 @@ export function roundOfWink(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_WINK[language];
+  const { steps } = texts;
   const countOfSandmen = countOfRole(
     options.countOfSandmen,
     MINIMUM_COUNT_OF_SANDMEN,
@@ -52,8 +53,7 @@ export function roundOfWink(
 
   return {
     cards: shuffle(cards, random),
-    taskOfTurn: texts.taskOfTurn,
-    taskOfVote: texts.taskOfVote,
+    steps: [steps.lookInTheEyes, steps.fallAsleep, steps.accuse],
     rolesInPlay: rolesInPlayOfWink(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     namesSeenAfter: namesSeen,

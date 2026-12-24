@@ -1,24 +1,37 @@
 .tools-of-play {
   position: fixed;
-  top: calc(var(--safe-top) + var(--space-12));
-  right: calc(var(--safe-right) + var(--space-12));
+  bottom: calc(var(--space-12) + var(--safe-bottom) + var(--height-of-bar) + var(--space-8));
+  left: 50%;
   z-index: var(--z-tools);
   display: flex;
+  padding: 0 var(--space-8);
   align-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-rounded);
+  background: var(--glass-background);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  transform: translateX(-50%);
 }
 
 .tools-of-play__reminder {
   display: inline-flex;
-  width: var(--size-of-touch);
   height: var(--size-of-touch);
-  padding: 0;
+  padding: 0 var(--space-8);
   align-items: center;
-  justify-content: center;
+  gap: var(--space-6);
   border: none;
-  font-size: var(--font-size-l);
-  color: var(--muted-text-color);
+  font: inherit;
+  font-size: var(--font-size-m);
+  white-space: nowrap;
+  color: var(--text-color);
   background: none;
   cursor: pointer;
+}
+
+.tools-of-play__reminder .icon {
+  font-size: var(--font-size-l);
 }
 
 .tools-of-play__reminder:focus-visible {
@@ -27,5 +40,7 @@
 }
 
 .tools-of-play ~ .panel {
-  --space-for-tools: calc(var(--space-64) + var(--space-64) + var(--space-20));
+  --space-under-panel: calc(
+    var(--height-of-bar) + var(--safe-bottom) + var(--space-32) + var(--size-of-touch) + var(--space-8)
+  );
 }

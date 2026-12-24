@@ -64,7 +64,9 @@ test('Insider: the number of insiders follows the option, none, one or everyone'
 
 test('Insider: without any insider chosen, nobody is asked to look for one', () => {
   const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: 0 }, [], () => 0.5);
-  expect(round.taskOfVote).not.toContain('Impostor');
+  const { showMaster, askQuestions, findWord } = TEXTS_OF_INSIDER.english.steps;
+  expect(round.steps).toEqual([showMaster, askQuestions, findWord]);
+  expect(JSON.stringify(round.steps)).not.toContain('Impostor');
   for (const card of round.cards) {
     expect(card.mission).not.toContain('Impostor');
   }
@@ -73,7 +75,7 @@ test('Insider: without any insider chosen, nobody is asked to look for one', () 
 test('Insider: a count at random never tells what was drawn', () => {
   for (const number of [0, 0.5, 0.99]) {
     const round = roundOfInsider(5, 'english', { countOfInsiders: COUNT_AT_RANDOM }, [], () => number);
-    expect(round.taskOfVote).toBe(TEXTS_OF_INSIDER.english.taskOfVoteWhenCountIsSecret);
+    expect(round.steps).toContain(TEXTS_OF_INSIDER.english.steps.guessCountOfInsiders);
   }
 });
 
@@ -87,5 +89,5 @@ test('Insider: the game master never asks the first question', () => {
 test('Insider: when everyone is an impostor, the vote is told as with a count at random', () => {
   const everyone = roundOfInsider(5, 'french', { countOfInsiders: EVERY_PLAYER_IS_INSIDER }, [], () => 0.5);
   const atRandom = roundOfInsider(5, 'french', { countOfInsiders: COUNT_AT_RANDOM }, [], () => 0.5);
-  expect(everyone.taskOfVote).toBe(atRandom.taskOfVote);
+  expect(everyone.steps).toEqual(atRandom.steps);
 });

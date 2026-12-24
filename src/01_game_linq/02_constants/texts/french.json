@@ -2,34 +2,34 @@
   "name": "Complices Secrets",
   "description": "Des Complices ont le même mot secret. Trouve un Complice grâce aux indices !",
   "goal": "Quelques personnes ont le même mot secret : ce sont les Complices. Les autres n'ont pas de mot. À la fin, montre un Complice du doigt.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Regarde ta carte",
       "text": "Regarde ta carte sans la montrer. Tu vois un mot ? Tu es un Complice. Ta carte dit que tu n'as pas de mot ? Tu vas faire semblant. Dans les deux cas, ne le dis à personne."
     },
-    {
+    "giveClue": {
       "title": "Dis un seul mot",
       "text": "À ton tour, dis un seul mot qui fait penser à ton mot secret. C'est ton indice. Ne dis pas ton mot secret.",
       "example": "Ton mot secret est « Plage » ? Dis « Sable »."
     },
-    {
+    "inventClue": {
       "title": "Tu n'as pas de mot ? Invente",
       "text": "Dis le mot que tu veux, comme si c'était un vrai indice."
     },
-    {
+    "listenToOthers": {
       "title": "Écoute les indices",
       "text": "Deux indices vont bien ensemble ? Ces deux personnes sont peut-être des Complices.",
       "example": "« Sable » et « Vagues » vont bien ensemble."
     },
-    {
+    "vote": {
       "title": "Votez",
       "text": "Attendez que tout le monde ait parlé. Vous hésitez ? Faites encore un tour d'indices. Ensuite, comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre une personne qui est Complice, à ton avis. Tu ne peux pas te montrer toi-même."
     },
-    {
+    "seeTruth": {
       "title": "Regardez la vérité",
       "text": "Touche « Révéler les rôles à tous ». Le téléphone montre la carte de chacun."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Tu as montré un Complice.",
@@ -63,7 +63,5 @@
     }
   },
   "missionOfPartner": "Dis un seul mot qui fait penser à ton mot secret. Ne dis pas ton mot secret.\nQuelqu'un d'autre a le même mot que toi. Écoute bien pour trouver qui.\nTu gagnes si tu montres un autre Complice au vote.",
-  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nInvente un indice : un seul mot.\nÉcoute quels indices vont bien ensemble.\nTu gagnes si tu montres un Complice au vote.",
-  "taskOfTurn": "Chacun son tour, dites un seul mot : c'est votre indice.\nTu as un mot secret ? Dis un mot qui y fait penser.\nTu n'as pas de mot secret ? Invente.",
-  "taskOfVote": "Qui est Complice ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Tu ne peux pas te montrer toi-même.\nTouche ensuite « Révéler les rôles à tous »."
+  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nInvente un indice : un seul mot.\nÉcoute quels indices vont bien ensemble.\nTu gagnes si tu montres un Complice au vote."
 }

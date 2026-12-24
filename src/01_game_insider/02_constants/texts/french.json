@@ -2,41 +2,41 @@
   "name": "Le Souffleur",
   "description": "Trouvez un mot secret en posant des questions. Attention : quelqu'un le connaît déjà !",
   "goal": "Trouvez deux choses. D'abord, le mot secret. Ensuite, l'Imposteur : la personne qui connaissait déjà le mot et qui l'a caché.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Regarde ta carte",
       "text": "Le téléphone passe de main en main. Regarde ta carte sans la montrer. Elle dit si tu es le Maître du jeu, l'Imposteur ou un Joueur."
     },
-    {
+    "showMaster": {
       "title": "Le Maître du jeu se montre",
-      "text": "Il dit à tout le monde : « C'est moi. » Il connaît le mot secret. L'Imposteur connaît aussi le mot, mais il ne le dit à personne."
+      "text": "Il dit à tout le monde : « C'est moi le Maître du jeu. » Il connaît le mot secret."
     },
-    {
+    "askQuestions": {
       "title": "Posez des questions",
       "text": "Tout le monde pose des questions au Maître du jeu. Il répond seulement « oui », « non » ou « je ne sais pas ».",
       "example": "« Est-ce que c'est un animal ? » « Oui. » « Est-ce qu'il vole ? » « Non. »"
     },
-    {
+    "findWord": {
       "title": "Trouvez le mot",
       "text": "Tu penses savoir ? Dis le mot à voix haute. C'est faux : posez d'autres questions. C'est juste : les questions sont finies."
     },
-    {
+    "lookForInsider": {
       "title": "Cherchez l'Imposteur",
       "text": "Parlez ensemble. L'Imposteur connaissait le mot depuis le début. Il a peut-être posé des questions trop bonnes."
     },
-    {
-      "title": "Combien d'Imposteurs ?",
-      "text": "Vous le choisissez dans les options : 0, 1 ou tous. « Tous » veut dire tout le monde, sauf le Maître du jeu. Avec 🎲, le téléphone choisit et ne le dit à personne."
+    "guessCountOfInsiders": {
+      "title": "Combien d'Imposteurs ? (option)",
+      "text": "Avec « Tous » ou 🎲, c'est un secret : il y a 0 Imposteur, 1 Imposteur, ou tout le monde l'est, sauf le Maître du jeu. Tu crois qu'il n'y en a pas ? Au vote, ne montre personne. Maître du jeu, tu crois qu'ils le sont tous ? Dis « Vous êtes tous Imposteurs ! » avant le vote."
     },
-    {
+    "vote": {
       "title": "Votez",
       "text": "Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre la personne qui est l'Imposteur, à ton avis."
     },
-    {
+    "seeTruth": {
       "title": "Regardez la vérité",
       "text": "Touche « Révéler les rôles à tous ». Le téléphone montre la carte de chacun."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Personne ne trouve le mot.",
@@ -85,9 +85,5 @@
   "missionOfMaster": "Dis à tout le monde : « C'est moi le Maître du jeu. »\nRéponds seulement « oui », « non » ou « je ne sais pas ».\nNe mens pas. Ne dis pas le mot.",
   "missionOfInsider": "Ne dis à personne que tu connais le mot.\nPose des questions qui aident les autres à le trouver.\nTu gagnes si le mot est trouvé et si tu n'es pas la personne la plus montrée au vote.",
   "missionOfPlayer": "Pose des questions au Maître du jeu pour trouver le mot.\nEnsuite, cherche l'Imposteur : il connaissait déjà le mot.\nTu gagnes si vous trouvez le mot et l'Imposteur.",
-  "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot.\nTu gagnes si vous trouvez le mot.",
-  "taskOfTurn": "Le Maître du jeu dit : « C'est moi. »\nLes autres lui posent des questions pour trouver le mot.\nIl répond seulement « oui », « non » ou « je ne sais pas ».",
-  "taskOfVote": "Le mot est trouvé ? Cherchez maintenant l'Imposteur : la personne qui connaissait déjà le mot.\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche ensuite « Révéler les rôles à tous ».",
-  "taskOfVoteWithoutInsider": "Le mot est trouvé ? Vous avez tous gagné.\nVous ne trouvez pas et vous arrêtez ? Vous avez tous perdu.",
-  "taskOfVoteWhenCountIsSecret": "Le mot est trouvé ? Il y a peut-être 0 Imposteur, 1 Imposteur, ou que des Imposteurs.\nMaître du jeu, tu crois qu'ils connaissaient tous le mot ? Dis « Vous êtes tous Imposteurs ! ».\nEnsuite, comptez jusqu'à 3. À 3, montrez l'Imposteur du doigt. Tu crois qu'il n'y en a pas ? Ne montre personne.\nTouche ensuite « Révéler les rôles à tous »."
+  "missionOfPlayerWithoutInsider": "Pose des questions au Maître du jeu pour trouver le mot.\nTu gagnes si vous trouvez le mot."
 }

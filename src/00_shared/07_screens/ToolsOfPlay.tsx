@@ -24,12 +24,9 @@ export function ToolsOfPlay({ game }: PropertiesOfToolsOfPlay) {
     <>
       <div className="tools-of-play">
         {game.hasItsOwnClock === true ? null : <ClockOfTable />}
-        <button
-          type="button"
-          className="tools-of-play__reminder"
-          aria-label={texts.labelToOpenReminder}
-          onClick={() => setReminder('open')}>
+        <button type="button" className="tools-of-play__reminder" onClick={() => setReminder('open')}>
           <Icon picture={pictureOfDocument} />
+          {texts.titleOfReminder}
         </button>
       </div>
       {reminder === 'closed' ? null : (

@@ -2,51 +2,51 @@
   "name": "Le Pinceau Menteur",
   "description": "Faites un dessin tous ensemble, un petit bout chacun. Attention : quelqu'un n'a pas le bon mot !",
   "goal": "Presque tout le monde a le même mot secret. Vous le dessinez tous ensemble, sur le même dessin. L'Imposteur a un autre mot. Le Sans mot n'a pas de mot. Trouvez-les.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Regarde ta carte",
       "text": "Regarde ta carte sans la montrer. Tu vois un mot ? C'est le mot à dessiner. Ta carte dit que tu n'as pas de mot ? Tu es Sans mot : ne le dis à personne."
     },
-    {
+    "beTheImpostor": {
       "title": "Tu es peut-être l'Imposteur",
       "text": "L'Imposteur a un mot un peu différent. Sa carte ne le dit pas ! Le dessin des autres ne va pas avec ton mot ? L'Imposteur, c'est toi. Ne le dis pas. Dessine comme les autres.",
       "example": "Les autres ont le mot « Caméléon ». L'Imposteur a le mot « Lézard »."
     },
-    {
+    "readTheme": {
       "title": "Lis le thème",
       "text": "Le thème aide à deviner le mot. Tout le monde voit le même thème. Vous voulez un jeu plus dur ? Cachez le thème dans les options.",
       "example": "Thème : Animal. Mot secret : Caméléon."
     },
-    {
+    "putPhoneDown": {
       "title": "Posez le téléphone au milieu",
       "text": "Tout l'écran devient une feuille noire. Choisissez ensemble qui commence."
     },
-    {
+    "drawPiece": {
       "title": "Dessine un petit bout",
       "text": "À ton tour, choisis une couleur en bas de l'écran. Dessine un petit bout du mot avec ton doigt. Ensuite, c'est à la personne suivante.",
       "example": "Le mot est « Caméléon » ? Dessine seulement un œil, ou seulement la queue."
     },
-    {
+    "drawWithoutWord": {
       "title": "Tu n'as pas de mot ?",
       "text": "Regarde ce que les autres ont dessiné. Ajoute un petit bout qui va avec."
     },
-    {
+    "drawNotTooWell": {
       "title": "Ne dessine pas trop bien",
       "text": "Si ton dessin est trop facile, le Sans mot devine le mot. Si ton dessin est trop bizarre, les autres croient que tu n'as pas le bon mot."
     },
-    {
+    "finishDrawing": {
       "title": "Finissez le dessin",
-      "text": "Faites autant de tours que vous voulez. Quand le dessin est fini, touche ✓ en haut à gauche."
+      "text": "Faites autant de tours que vous voulez. Quand le dessin est fini, touche ✓ en haut à droite."
     },
-    {
+    "vote": {
       "title": "Votez",
       "text": "Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre la personne qui n'avait pas le bon mot, à ton avis."
     },
-    {
+    "seeTruth": {
       "title": "Regardez la vérité",
       "text": "Touche « Révéler les rôles à tous ». Le téléphone montre la carte de chacun."
     }
-  ],
+  },
   "endings": [
     {
       "when": "La personne la plus montrée est un Imposteur ou un Sans mot.",
@@ -94,12 +94,9 @@
   },
   "labelOfSheet": "Dessin commun",
   "labelOfPalette": "Couleur",
-  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nRegarde le dessin des autres. Ajoute un petit bout qui va avec.\nTu gagnes si tu n'es pas la personne la plus montrée au vote.",
-  "missionOfPlayer": "Dessine un petit bout de ton mot. Ne dis jamais ton mot.\nLe dessin des autres va avec ton mot ? Cherche qui dessine quelque chose de bizarre.\nIl ne va pas avec ton mot ? L'Imposteur, c'est toi : cache-toi !",
-  "taskOfTurn": "Thème : {theme}.\nChacun son tour, dessinez un petit bout du mot.",
-  "taskOfVote": "Qui n'avait pas le bon mot ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt.\nTouche ensuite « Révéler les rôles à tous ».",
+  "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nRegarde ce que les autres ont dessiné. Ajoute un petit bout qui va avec.\nTu gagnes si tu n'es pas la personne la plus montrée au vote.",
+  "missionOfPlayer": "À ton tour, dessine un petit bout du mot avec ton doigt. Ne dis pas ton mot.\nLe dessin des autres va avec ton mot ? Cherche qui n'a pas le bon mot.\nIl ne va pas avec ton mot ? L'Imposteur, c'est toi. Ne le dis pas. Dessine comme les autres.",
   "titleToFinish": "Le dessin est fini ?",
   "buttonToFinish": "Oui, on vote",
-  "buttonToKeepDrawing": "Non, on continue",
-  "taskOfTurnWithoutTheme": "Chacun son tour, dessinez un petit bout du mot."
+  "buttonToKeepDrawing": "Non, on continue"
 }

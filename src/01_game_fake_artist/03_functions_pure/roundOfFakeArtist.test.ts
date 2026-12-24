@@ -18,14 +18,16 @@ test('Fake Artist: one impostor, one player without a word, the others are playe
   expect(roles.sort()).toEqual([player.name, player.name, player.name, wrongWord.name, withoutWord.name].sort());
 });
 
-test('Fake Artist: the task of the turn tells the theme in the chosen language', () => {
+test('Fake Artist: every card tells the same theme', () => {
   const round = roundOfFakeArtist(4, 'french', OPTIONS, [], () => 0);
-  expect(round.taskOfTurn.startsWith('Thème : ')).toBe(true);
+  for (const card of round.cards) {
+    expect(card.theme).not.toBeNull();
+    expect(card.theme).toBe(round.cards[0].theme);
+  }
 });
 
 test('Fake Artist: a hidden theme shows nowhere', () => {
   const round = roundOfFakeArtist(4, 'french', { ...OPTIONS, themeOnScreen: THEME_HIDDEN }, [], () => 0);
-  expect(round.taskOfTurn).toBe(TEXTS_OF_FAKE_ARTIST.french.taskOfTurnWithoutTheme);
   for (const card of round.cards) {
     expect(card.theme).toBeNull();
   }

@@ -1,5 +1,6 @@
 import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
+import type { StepOfGame } from '@/00_shared/01_types/textsOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
@@ -13,11 +14,14 @@ import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.
 import { countOfInsiders } from '@/01_game_insider/03_functions_pure/countOfInsiders.ts';
 import { countToldToTheTable, rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesInPlayOfInsider.ts';
 
-function taskOfVoteFor(countChosen: number, texts: TextsOfInsider): string {
+function stepsToPlay(countChosen: number, { steps }: TextsOfInsider): StepOfGame[] {
   const countTold = countToldToTheTable(countChosen);
-  if (countTold === 0) return texts.taskOfVoteWithoutInsider;
-  if (countTold === COUNT_AT_RANDOM) return texts.taskOfVoteWhenCountIsSecret;
-  return texts.taskOfVote;
+  const stepsToFindWord = [steps.showMaster, steps.askQuestions, steps.findWord];
+  if (countTold === 0) return stepsToFindWord;
+  if (countTold === COUNT_AT_RANDOM) {
+    return [...stepsToFindWord, steps.lookForInsider, steps.guessCountOfInsiders, steps.vote, steps.seeTruth];
+  }
+  return [...stepsToFindWord, steps.lookForInsider, steps.vote, steps.seeTruth];
 }
 
 export function roundOfInsider(
@@ -66,8 +70,7 @@ export function roundOfInsider(
   const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
     cards: cardsOfPlayers,
-    taskOfTurn: texts.taskOfTurn,
-    taskOfVote: taskOfVoteFor(options.countOfInsiders, texts),
+    steps: stepsToPlay(options.countOfInsiders, texts),
     rolesInPlay: rolesInPlayOfInsider(language, options),
     orderOfPlayers: orderFromPlayerWho(orderOfPlayers, cardsOfPlayers, (card) => card !== cardOfMaster),
     namesSeenAfter,

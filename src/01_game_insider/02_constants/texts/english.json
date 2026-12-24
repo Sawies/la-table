@@ -2,41 +2,41 @@
   "name": "The Whisperer",
   "description": "Find a secret word by asking questions. Careful: someone knows it already!",
   "goal": "Find two things. First, the secret word. Then, the Impostor: the person who already knew the word and hid it.",
-  "steps": [
-    {
+  "steps": {
+    "lookAtCard": {
       "title": "Look at your card",
       "text": "The phone goes from hand to hand. Look at your card and do not show it. It says if you are the Game master, the Impostor or a Player."
     },
-    {
+    "showMaster": {
       "title": "The Game master speaks up",
-      "text": "They tell everyone: “It is me.” They know the secret word. The Impostor knows the word too, but tells nobody."
+      "text": "They tell everyone: “I am the Game master.” They know the secret word."
     },
-    {
+    "askQuestions": {
       "title": "Ask questions",
       "text": "Everyone asks the Game master questions. They only answer “yes”, “no” or “I do not know”.",
       "example": "“Is it an animal?” “Yes.” “Can it fly?” “No.”"
     },
-    {
+    "findWord": {
       "title": "Find the word",
       "text": "You think you know? Say the word out loud. It is wrong: ask more questions. It is right: the questions are over."
     },
-    {
+    "lookForInsider": {
       "title": "Look for the Impostor",
       "text": "Talk together. The Impostor knew the word from the start. Maybe their questions were too good."
     },
-    {
-      "title": "How many Impostors?",
-      "text": "You choose it in the options: 0, 1 or all. “All” means everyone except the Game master. With 🎲, the phone chooses and tells nobody."
+    "guessCountOfInsiders": {
+      "title": "How many Impostors? (option)",
+      "text": "With “All” or 🎲, it is a secret: there are 0 Impostors, 1 Impostor, or everyone is one, except the Game master. You think that there is none? In the vote, point at nobody. Game master, you think that they all are? Say “You are all Impostors!” before the vote."
     },
-    {
+    "vote": {
       "title": "Vote",
       "text": "Count to 3. On 3, everyone points at someone. Point at the person you think is the Impostor."
     },
-    {
+    "seeTruth": {
       "title": "See the truth",
       "text": "Tap “Reveal the roles to all”. The phone shows the card of each player."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Nobody finds the word.",
@@ -85,9 +85,5 @@
   "missionOfMaster": "Tell everyone: “I am the Game master.”\nOnly answer “yes”, “no” or “I do not know”.\nDo not lie. Do not say the word.",
   "missionOfInsider": "Tell nobody that you know the word.\nAsk questions that help the others find it.\nYou win if the word is found and you do not get the most fingers in the vote.",
   "missionOfPlayer": "Ask the Game master questions to find the word.\nThen look for the Impostor: they already knew the word.\nYou win if you all find the word and the Impostor.",
-  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word.\nYou win if you all find the word.",
-  "taskOfTurn": "The Game master says: “It is me.”\nThe others ask them questions to find the word.\nThey only answer “yes”, “no” or “I do not know”.",
-  "taskOfVote": "The word is found? Now look for the Impostor: the person who already knew the word.\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
-  "taskOfVoteWithoutInsider": "The word is found? You all win.\nYou cannot find it and you stop? You all lose.",
-  "taskOfVoteWhenCountIsSecret": "The word is found? Maybe there are 0 Impostors, 1 Impostor, or only Impostors.\nGame master, you think that they all knew the word? Say “You are all Impostors!”.\nThen count to 3. On 3, point at the Impostor. You think that there is none? Point at nobody.\nThen tap “Reveal the roles to all”."
+  "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word.\nYou win if you all find the word."
 }

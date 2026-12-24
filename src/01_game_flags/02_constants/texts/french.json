@@ -2,28 +2,28 @@
   "name": "Drapeaux Éclair",
   "description": "Un drapeau s'affiche. Dis le nom du pays avant les autres !",
   "goal": "Un drapeau s'affiche. La première personne qui dit le nom du pays gagne des points.",
-  "steps": [
-    {
+  "steps": {
+    "putPhoneDown": {
       "title": "Posez le téléphone au milieu",
       "text": "Tout le monde doit bien voir l'écran."
     },
-    {
+    "sayCountry": {
       "title": "Dis le nom du pays",
       "text": "Tu reconnais le drapeau ? Dis le pays à voix haute, tout de suite. Tout le monde joue en même temps."
     },
-    {
+    "tapName": {
       "title": "Touchez le bon prénom",
-      "text": "Touchez le prénom de la première personne qui a dit le bon pays. Elle gagne les points. Vous vous êtes trompés de prénom ? Touchez-le encore pour l'enlever."
+      "text": "Touchez le prénom de la première personne qui a dit le bon pays. Elle gagne les points. Deux personnes l'ont dit en même temps ? Touchez les deux prénoms. Vous vous êtes trompés ? Touchez encore le prénom pour l'enlever."
     },
-    {
+    "showLetter": {
       "title": "Personne ne trouve ?",
       "text": "Touchez « + 1 lettre ». Une lettre du nom s'affiche. Mais le drapeau donne moins de points."
     },
-    {
+    "showAnswer": {
       "title": "Toujours personne ?",
       "text": "Touchez « Réponse » pour voir le pays. Touchez ensuite « Drapeau suivant »."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Tu trouves sans aucune lettre.",
@@ -59,8 +59,6 @@
   "labelOfFlag": "Drapeau {position} / {count}",
   "labelOfWorth": "Vaut {count} pts maintenant",
   "labelOfNextLetter": "Prochaine lettre dans {count} s",
-  "labelOfWho": "Qui l’a trouvé ?",
-  "labelOfCorrection": "Qui marque ? Touchez un ou plusieurs prénoms, ou personne.",
   "labelOfAnswer": "Réponse : {country}",
   "labelOfSolvers": "Trouvé par {name} · +{count}",
   "labelOfNobody": "Personne ne l’a trouvé",

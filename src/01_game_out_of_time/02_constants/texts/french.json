@@ -2,42 +2,42 @@
   "name": "Dis-le, Mime-le",
   "description": "Deux équipes, un chrono et toujours les mêmes mots : tu parles, puis tu dis un seul mot, puis tu mimes.",
   "goal": "Il y a deux équipes. Fais deviner des mots à ton équipe avant la fin du chrono. L'équipe qui trouve le plus de mots gagne.",
-  "steps": [
-    {
+  "steps": {
+    "makeTeams": {
       "title": "Faites deux équipes",
       "text": "Le téléphone fait les équipes. Vous voulez changer ? Touchez « Mélanger »."
     },
-    {
+    "guessWord": {
       "title": "Fais deviner un mot",
       "text": "À ton tour, prends le téléphone et touche « Lancer le chrono ». Un mot s'affiche. Ne montre pas l'écran. Ton équipe doit trouver ce mot."
     },
-    {
+    "goToNextWord": {
       "title": "Passe au mot suivant",
       "text": "Ton équipe a trouvé ? Touche « Trouvé ! ». C'est trop dur ? Touche « Passer » : le mot reviendra plus tard."
     },
-    {
-      "title": "Le chrono est fini",
-      "text": "Regarde la liste. Il y a une erreur ? Touche le mot pour la corriger. Touche « Valider », puis donne le téléphone à l'autre équipe."
+    "checkWords": {
+      "title": "Vérifie les mots",
+      "text": "Regarde la liste sans la montrer. Il y a une erreur ? Touche le mot pour la corriger. Touche « Valider », puis donne le téléphone à l'autre équipe."
     },
-    {
+    "talk": {
       "title": "Manche 1 : parle",
       "text": "Dis tout ce que tu veux. Mais ne dis pas le mot écrit.",
       "example": "Le mot est « Pompier » ? Dis « Il éteint le feu »."
     },
-    {
+    "sayOneWord": {
       "title": "Manche 2 : dis un seul mot",
-      "text": "Les mots sont les mêmes que dans la manche 1. Cette fois, tu peux dire un seul mot.",
+      "text": "Les mots sont les mêmes que dans la manche 1. Cette fois, tu peux dire un seul mot. Ne fais pas de gestes.",
       "example": "Le mot est « Pompier » ? Dis « Feu »."
     },
-    {
+    "mime": {
       "title": "Manche 3 : mime",
       "text": "Les mots sont encore les mêmes. Cette fois, ne parle pas. Fais seulement des gestes."
     },
-    {
-      "title": "Manche 4 : fais des bruits",
-      "text": "Cette manche existe seulement si vous l'avez choisie dans les options. Les mots sont encore les mêmes. Ne parle pas et ne bouge pas. Fais seulement des bruits."
+    "makeNoises": {
+      "title": "Manche 4 : fais des bruits (option)",
+      "text": "Les mots sont encore les mêmes. Cette fois, ne parle pas et ne bouge pas. Fais seulement des bruits."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Ton équipe trouve un mot.",
@@ -67,38 +67,13 @@
     }
   },
   "namesOfTeams": ["🍋 Les Citrons", "🍒 Les Cerises"],
-  "rounds": [
-    {
-      "title": "Parlez !",
-      "rule": "Dis tout ce que tu veux pour faire deviner le mot. Mais ne dis pas le mot écrit.",
-      "reminder": "Parle, sans dire le mot"
-    },
-    {
-      "title": "Un seul mot !",
-      "rule": "Les mots sont les mêmes qu'avant. Cette fois, tu peux dire un seul mot. Ne fais pas de gestes.",
-      "reminder": "Dis un seul mot"
-    },
-    {
-      "title": "Mimez !",
-      "rule": "Les mots sont les mêmes qu'avant. Cette fois, ne parle pas. Fais seulement des gestes.",
-      "reminder": "Mime, sans un bruit"
-    },
-    {
-      "title": "Bruitages !",
-      "rule": "Les mots sont les mêmes qu'avant. Cette fois, ne parle pas et ne bouge pas. Fais seulement des bruits.",
-      "reminder": "Seulement des bruits"
-    }
-  ],
   "titleOfTeams": "Les deux équipes",
-  "subtitleOfTeams": "Pas d'accord ? Mélangez !",
   "buttonToShuffleTeams": "Mélanger",
   "buttonToKeepTeams": "C'est parti",
-  "labelOfRound": "Manche {position} / {count}",
-  "labelOfRule": "La règle de cette manche",
+  "labelOfRound": "{count} manches en tout",
   "labelOfScores": "Les points",
   "buttonToStartRound": "Commencer la manche",
   "labelOfTeamInTurn": "{team} jouent",
-  "hintOfPass": "Personne d'autre ne regarde l'écran. Le chrono part dès que tu touches le bouton !",
   "buttonToStartTurn": "Lancer le chrono",
   "titleOfTime": "⏳ {count} s",
   "labelOfTime": "Encore {count} secondes",
@@ -109,9 +84,7 @@
   "titleWhenTimeIsOver": "⏰ Temps écoulé !",
   "titleWhenPileIsEmpty": "🎉 Tous les mots sont trouvés !",
   "labelOfPointsOfTurn": "{team} : +{count}",
-  "labelOfCorrection": "Une erreur ? Touche le mot pour corriger.",
   "labelOfWordFound": "✓ Trouvé",
   "labelOfWordNotFound": "✗ Pas trouvé",
-  "lineOfSecret": "Ne montre pas cet écran : les mots pas trouvés vont revenir !",
   "buttonToValidate": "Valider"
 }

@@ -19,6 +19,7 @@ export function roundOfDetectives(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_DETECTIVES[language];
+  const { steps } = texts;
   const { countOfWrongWords, countOfPlayersWithoutWord } = countsOfHiddenRoles(options, countOfPlayers, random);
   const countOfWords = countOfWrongWords === 0 ? 1 : 2;
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(
@@ -59,8 +60,7 @@ export function roundOfDetectives(
   const orderOfPlayers = orderFromPlayerWithWord(orderFromRandomPlayer(countOfPlayers, random), cardsOfPlayers);
   return {
     cards: cardsOfPlayers,
-    taskOfTurn: texts.taskOfTurn,
-    taskOfVote: texts.taskOfVote,
+    steps: [steps.explainPictures, steps.vote],
     rolesInPlay: rolesInPlayOfDetectives(language, options, countOfPlayers),
     orderOfPlayers,
     namesSeenAfter,

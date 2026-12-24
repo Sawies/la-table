@@ -23,6 +23,7 @@ export function roundOfUndercover(
   random: () => number
 ): Round {
   const texts = TEXTS_OF_UNDERCOVER[language];
+  const { steps } = texts;
   const { picks, namesSeen: namesSeenAfter } = pickUnseen(
     PAIRS_OF_UNDERCOVER[language],
     nameOfPair,
@@ -66,8 +67,7 @@ export function roundOfUndercover(
   const cardsOfPlayers = shuffle(cards, random);
   return {
     cards: cardsOfPlayers,
-    taskOfTurn: texts.taskOfTurn,
-    taskOfVote: texts.taskOfVote,
+    steps: [steps.giveClue, steps.listenToOthers, steps.vote, steps.leaveGame],
     rolesInPlay: rolesInPlayOfUndercover(language, options, countOfPlayers),
     orderOfPlayers: orderFromPlayerWithWord(orderFromRandomPlayer(countOfPlayers, random), cardsOfPlayers),
     namesSeenAfter,

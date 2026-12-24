@@ -90,7 +90,8 @@ export function ScreenOfFlags() {
             label={fillTemplate(texts.labelOfNextLetter, { count: secondsBeforeNextHint(state) })}
           />
         )}
-        <Card title={isRevealed ? texts.labelOfCorrection : texts.labelOfWho}>
+        <Card title={texts.steps.tapName.title}>
+          {isRevealed ? <p>{texts.steps.tapName.text}</p> : null}
           <PlayersAfterWait
             key={state.indexOfFlag + '-' + state.phase}
             isWaitingAtStart={isRevealed}

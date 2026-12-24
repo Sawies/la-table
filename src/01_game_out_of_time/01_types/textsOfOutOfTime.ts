@@ -1,24 +1,18 @@
-import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
+import type { StepOfGame, TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
 
-export interface TextsOfRoundOfOutOfTime {
-  title: string;
-  rule: string;
-  reminder: string;
-}
+export type NameOfStepOfOutOfTime =
+  'makeTeams' | 'guessWord' | 'goToNextWord' | 'checkWords' | 'talk' | 'sayOneWord' | 'mime' | 'makeNoises';
 
 export interface TextsOfOutOfTime extends TextsOfGame {
+  steps: Record<NameOfStepOfOutOfTime, StepOfGame>;
   namesOfTeams: string[];
-  rounds: TextsOfRoundOfOutOfTime[];
   titleOfTeams: string;
-  subtitleOfTeams: string;
   buttonToShuffleTeams: string;
   buttonToKeepTeams: string;
   labelOfRound: string;
-  labelOfRule: string;
   labelOfScores: string;
   buttonToStartRound: string;
   labelOfTeamInTurn: string;
-  hintOfPass: string;
   buttonToStartTurn: string;
   titleOfTime: string;
   labelOfTime: string;
@@ -29,9 +23,7 @@ export interface TextsOfOutOfTime extends TextsOfGame {
   titleWhenTimeIsOver: string;
   titleWhenPileIsEmpty: string;
   labelOfPointsOfTurn: string;
-  labelOfCorrection: string;
   labelOfWordFound: string;
   labelOfWordNotFound: string;
-  lineOfSecret: string;
   buttonToValidate: string;
 }

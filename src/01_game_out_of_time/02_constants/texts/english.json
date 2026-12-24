@@ -2,42 +2,42 @@
   "name": "Say It, Mime It",
   "description": "Two teams, a clock and always the same words: you talk, then you say one word, then you mime.",
   "goal": "There are two teams. Make your team guess words before the clock runs out. The team that finds the most words wins.",
-  "steps": [
-    {
+  "steps": {
+    "makeTeams": {
       "title": "Make two teams",
       "text": "The phone makes the teams. You want to change them? Tap “Shuffle”."
     },
-    {
+    "guessWord": {
       "title": "Make them guess a word",
       "text": "On your turn, take the phone and tap “Start the clock”. A word shows up. Do not show the screen. Your team must find this word."
     },
-    {
+    "goToNextWord": {
       "title": "Go to the next word",
       "text": "Your team found it? Tap “Got it!”. It is too hard? Tap “Skip”: the word will come back later."
     },
-    {
-      "title": "The clock is over",
-      "text": "Look at the list. There is a mistake? Tap the word to correct it. Tap “Confirm”, then give the phone to the other team."
+    "checkWords": {
+      "title": "Check the words",
+      "text": "Look at the list and do not show it. There is a mistake? Tap the word to correct it. Tap “Confirm”, then give the phone to the other team."
     },
-    {
+    "talk": {
       "title": "Round 1: talk",
       "text": "Say anything you like. But do not say the written word.",
       "example": "The word is “Firefighter”? Say “They put out fires”."
     },
-    {
+    "sayOneWord": {
       "title": "Round 2: say one single word",
-      "text": "The words are the same as in round 1. This time, you may say one single word.",
+      "text": "The words are the same as in round 1. This time, you may say one single word. Do not make gestures.",
       "example": "The word is “Firefighter”? Say “Hose”."
     },
-    {
+    "mime": {
       "title": "Round 3: mime",
       "text": "The words are the same again. This time, do not talk. Only make gestures."
     },
-    {
-      "title": "Round 4: make noises",
-      "text": "This round only exists if you chose it in the options. The words are the same again. Do not talk and do not move. Only make noises."
+    "makeNoises": {
+      "title": "Round 4: make noises (option)",
+      "text": "The words are the same again. This time, do not talk and do not move. Only make noises."
     }
-  ],
+  },
   "endings": [
     {
       "when": "Your team finds a word.",
@@ -67,38 +67,13 @@
     }
   },
   "namesOfTeams": ["🍋 The Lemons", "🍒 The Cherries"],
-  "rounds": [
-    {
-      "title": "Talk!",
-      "rule": "Say anything you like to make them guess the word. But do not say the written word.",
-      "reminder": "Talk, but never say the word"
-    },
-    {
-      "title": "One word!",
-      "rule": "The words are the same as before. This time, you may say one single word. Do not make gestures.",
-      "reminder": "Say one single word"
-    },
-    {
-      "title": "Mime!",
-      "rule": "The words are the same as before. This time, do not talk. Only make gestures.",
-      "reminder": "Mime, without a sound"
-    },
-    {
-      "title": "Noises!",
-      "rule": "The words are the same as before. This time, do not talk and do not move. Only make noises.",
-      "reminder": "Noises only"
-    }
-  ],
   "titleOfTeams": "The two teams",
-  "subtitleOfTeams": "Not happy? Shuffle!",
   "buttonToShuffleTeams": "Shuffle",
   "buttonToKeepTeams": "Let's go",
-  "labelOfRound": "Round {position} / {count}",
-  "labelOfRule": "The rule of this round",
+  "labelOfRound": "{count} rounds in all",
   "labelOfScores": "The points",
   "buttonToStartRound": "Start the round",
   "labelOfTeamInTurn": "{team} play",
-  "hintOfPass": "Only you look at the screen. The clock starts as soon as you tap the button!",
   "buttonToStartTurn": "Start the clock",
   "titleOfTime": "⏳ {count} s",
   "labelOfTime": "{count} seconds left",
@@ -109,9 +84,7 @@
   "titleWhenTimeIsOver": "⏰ Out of time!",
   "titleWhenPileIsEmpty": "🎉 Every word is found!",
   "labelOfPointsOfTurn": "{team}: +{count}",
-  "labelOfCorrection": "A mistake? Tap the word to fix it.",
   "labelOfWordFound": "✓ Found",
   "labelOfWordNotFound": "✗ Not found",
-  "lineOfSecret": "Do not show this screen: the words not found will come back!",
   "buttonToValidate": "Confirm"
 }

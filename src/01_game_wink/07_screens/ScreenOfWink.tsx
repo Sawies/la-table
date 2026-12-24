@@ -14,6 +14,7 @@ import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
+import { CardOfSteps } from '@/00_shared/07_screens/CardOfSteps.tsx';
 import { ScreenOfWinners } from '@/00_shared/07_screens/ScreenOfWinners.tsx';
 import { CardOfTopic } from '@/00_shared/07_screens/CardOfTopic.tsx';
 import type { StateOfWink } from '@/01_game_wink/01_types/stateOfWink.ts';
@@ -154,7 +155,7 @@ function PlayOfWink({ round, countOfAccusers }: PropertiesOfPlayOfWink) {
             onChoose={(position) => setIndexOfPlayerChosen(state.playersAwake[position])}
           />
         </Card>
-        <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={round.taskOfTurn} />
+        <CardOfSteps steps={round.steps} />
         <CardOfRoles rolesInPlay={round.rolesInPlay} />
       </Panel>
       <BarOfPlay key={'talk-' + state.playersAwake.length + '-' + indexOfPlayerChosen}>

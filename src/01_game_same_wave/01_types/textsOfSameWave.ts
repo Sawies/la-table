@@ -1,17 +1,17 @@
-import type { TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
+import type { StepOfGame, TextsOfGame } from '@/00_shared/01_types/textsOfGame.ts';
+
+export type NameOfStepOfSameWave = 'lookAtTarget' | 'giveClue' | 'hideTarget' | 'searchTarget' | 'seeTarget';
 
 export interface TextsOfSameWave extends TextsOfGame {
+  steps: Record<NameOfStepOfSameWave, StepOfGame>;
   labelOfTurn: string;
-  hintOfPass: string;
   buttonToSeeTarget: string;
   titleOfTarget: string;
   subtitleOfTarget: string;
-  lineOfClue: string;
   buttonToChangeScale: string;
   buttonToHideTarget: string;
   titleOfGuess: string;
   subtitleOfGuess: string;
-  lineOfGuess: string;
   labelOfNeedle: string;
   buttonToReveal: string;
   titlesOfPoints: Record<string, string>;
