@@ -1,137 +1,48 @@
 import { useState } from 'react';
 import type { Round } from '@/00_shared/01_types/round.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
-import { buttonsOfPlayers, namesJoined } from '@/00_shared/03_functions_pure/buttonsOfPlayers.ts';
+import { namesJoined } from '@/00_shared/03_functions_pure/buttonsOfPlayers.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
-import { Button } from '@/00_shared/05_components/Button.tsx';
-import { ButtonsOfPlayers } from '@/00_shared/05_components/ButtonsOfPlayers.tsx';
-import { Card } from '@/00_shared/05_components/Card.tsx';
-import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
-import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
-import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
-import { CardOfSteps } from '@/00_shared/07_screens/CardOfSteps.tsx';
 import { ScreenOfWinners } from '@/00_shared/07_screens/ScreenOfWinners.tsx';
-import type { StateOfUndercover } from '@/01_game_undercover/01_types/stateOfUndercover.ts';
-import type { TextsOfUndercover } from '@/01_game_undercover/01_types/textsOfUndercover.ts';
 import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUndercover.ts';
 import {
-  eliminatePlayer,
-  goOn,
   indexesOfWinners,
-  keepEveryone,
   makeStateOfUndercover,
   rolesOfCards,
-  winWithRightGuess,
 } from '@/01_game_undercover/03_functions_pure/stateOfUndercover.ts';
+import { titleOfEnd } from '@/01_game_undercover/03_functions_pure/titlesOfUndercover.ts';
+import { ScreenOfPlayerOut } from '@/01_game_undercover/07_screens/ScreenOfPlayerOut.tsx';
+import { ScreenToGuessWord } from '@/01_game_undercover/07_screens/ScreenToGuessWord.tsx';
+import { ScreenToVote } from '@/01_game_undercover/07_screens/ScreenToVote.tsx';
 
 interface PropertiesOfPlayOfUndercover {
   round: Round;
 }
 
-function titleOfEnd(state: StateOfUndercover, texts: TextsOfUndercover): string {
-  if (state.winners === 'guesser') return texts.titleWhenGuessIsRight;
-  if (state.winners === 'players') return texts.titleWhenPlayersWin;
-  return texts.titleWhenIntrudersWin;
-}
-
 function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
-  const textsOfTable = TEXTS_OF_TABLE[language];
   const texts = TEXTS_OF_UNDERCOVER[language];
   const [state, setState] = useState(() =>
     makeStateOfUndercover(rolesOfCards(round.cards, texts), round.orderOfPlayers)
   );
-  const [indexOfSuspect, setIndexOfSuspect] = useState<number | null>(null);
-  const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
-  const labelOfLap = fillTemplate(texts.labelOfLap, { lap: state.lap });
-  const labelOfFirstPlayer = fillTemplate(textsOfTable.labelOfFirstPlayer, { name: names[state.playersLeft[0]] });
-  const keyOfBar = state.phase + '-' + state.lap;
-
-  function eliminateSuspect(indexOfPlayer: number) {
-    setState(eliminatePlayer(state, indexOfPlayer));
-    setIndexOfSuspect(null);
-  }
-
-  function keepEveryoneAtTheTable() {
-    setState(keepEveryone(state));
-    setIndexOfSuspect(null);
-  }
+  const names = namesOfPlayersFilledIn(namesOfPlayers, TEXTS_OF_TABLE[language].nameOfPlayerByDefault);
+  const keyOfStep = state.phase + '-' + state.lap;
 
   if (state.phase === 'vote') {
-    return (
-      <>
-        <Panel key={keyOfBar + '-panel'} title={labelOfLap} subtitle={labelOfFirstPlayer}>
-          <Card title={texts.labelOfWhoLeaves}>
-            <ButtonsOfPlayers
-              buttons={buttonsOfPlayers(state.playersLeft, names, indexOfSuspect === null ? [] : [indexOfSuspect])}
-              onChoose={(position) => setIndexOfSuspect(state.playersLeft[position])}
-            />
-          </Card>
-          <CardOfSteps steps={round.steps} />
-          <CardOfRoles rolesInPlay={round.rolesInPlay} />
-        </Panel>
-        <BarOfPlay key={keyOfBar}>
-          {indexOfSuspect === null ? (
-            <Button label={texts.buttonToKeepEveryone} look="quiet" onPress={keepEveryoneAtTheTable} />
-          ) : (
-            <Button
-              label={fillTemplate(texts.buttonToEliminate, { name: names[indexOfSuspect] })}
-              onPress={() => eliminateSuspect(indexOfSuspect)}
-            />
-          )}
-        </BarOfPlay>
-      </>
-    );
+    return <ScreenToVote key={keyOfStep} state={state} round={round} names={names} onChange={setState} />;
   }
-
-  if (state.phase === 'finished') {
-    return (
-      <ScreenOfWinners
-        round={round}
-        names={names}
-        title={titleOfEnd(state, texts)}
-        labelOfWinners={fillTemplate(texts.labelOfWinners, { names: namesJoined(indexesOfWinners(state), names) })}
-      />
-    );
-  }
-
-  const nameOfPlayerOut = names[state.indexOfPlayerOut ?? 0];
-  const roleOfPlayerOut = texts.roles[state.roles[state.indexOfPlayerOut ?? 0]].name;
-  const titleOfRoleShown = fillTemplate(texts.titleOfRoleShown, { name: nameOfPlayerOut, role: roleOfPlayerOut });
-
   if (state.phase === 'guess') {
-    return (
-      <>
-        <Panel title={titleOfRoleShown} subtitle={texts.labelOfPlayerOut}>
-          <CardOfText
-            title={texts.labelOfLastChance}
-            text={fillTemplate(texts.lineOfLastChance, { name: nameOfPlayerOut })}
-          />
-        </Panel>
-        <BarOfPlay key={keyOfBar}>
-          <Button label={texts.buttonWhenGuessIsWrong} look="quiet" onPress={() => setState(goOn(state))} />
-          <Button label={texts.buttonWhenGuessIsRight} onPress={() => setState(winWithRightGuess(state))} />
-        </BarOfPlay>
-      </>
-    );
+    return <ScreenToGuessWord key={keyOfStep} state={state} names={names} onChange={setState} />;
   }
-
+  if (state.phase === 'roleShown') {
+    return <ScreenOfPlayerOut key={keyOfStep} state={state} names={names} onChange={setState} />;
+  }
+  const labelOfWinners = fillTemplate(texts.labelOfWinners, { names: namesJoined(indexesOfWinners(state), names) });
   return (
-    <>
-      <Panel title={titleOfRoleShown} subtitle={texts.labelOfPlayerOut}>
-        <CardOfText
-          title={texts.labelOfNext}
-          text={state.winners === null ? texts.lineWhenRoundGoesOn : titleOfEnd(state, texts)}
-        />
-      </Panel>
-      <BarOfPlay key={keyOfBar}>
-        <Button label={texts.buttonToGoOn} onPress={() => setState(goOn(state))} />
-      </BarOfPlay>
-    </>
+    <ScreenOfWinners round={round} names={names} title={titleOfEnd(state, texts)} labelOfWinners={labelOfWinners} />
   );
 }
 

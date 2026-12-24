@@ -25,7 +25,6 @@ export interface TextsOfWink extends TextsOfGameOfRoles {
   titleOfSuspect: string;
   lineOfSuspect: string;
   buttonToChooseSuspect: string;
-  buttonToGoBack: string;
   buttonToCheck: string;
   titleWhenRight: string;
   titleWhenWrong: string;

@@ -74,7 +74,7 @@ src/
 │   │   ├── assets/            fonts/ (Lexend Deca), icons/ (svg)
 │   │   └── styles/            variablesColor, variablesFont, variablesSpace, variablesRadius, variablesShadow, materials, layout, basics, transitions
 │   ├── 06_stores/             storeOfTable (language, background, players, regulars, game, options, panel, round, turn, screen)
-│   └── 07_screens/            ScreenSetup (RailOfPanels, NavigationOfPanels, ContentOfGames, ContentOfRound, ContentOfPlayers, CardOfRegulars, CardOfOptions, CardOfRules, CardOfRoles, ButtonOfStart, ButtonOfSettings), ToolsOfPlay (ClockOfTable, ContentOfReminder), CardOfPlayer, CardOfSteps, BarAfterWait, BarOfPlay, ButtonsOfEnd, ScreenPass, ScreenReveal, ScreenEnd, ScreenVote, ScreenOfWinners, CardOfTopic, ScreenOfScores
+│   └── 07_screens/            ScreenSetup (RailOfPanels, NavigationOfPanels, ContentOfGames, ContentOfRound, ContentOfPlayers, CardOfRegulars, CardOfOptions, CardOfRules, CardOfRoles, ButtonOfStart, ButtonOfSettings), ToolsOfPlay (ClockOfTable, ContentOfReminder), CardOfPlayer, CardOfSteps, BarAfterWait, BarOfPlay, ButtonsOfEnd, ScreenToPassPhone, ScreenPass, ScreenReveal, ScreenEnd, ScreenVote, ScreenOfWinners, CardOfTopic, ScreenOfScores
 ├── 01_game_insider/           01_types (textsOfInsider), 02_constants (texts/, words/, textsOfInsider, wordsOfInsider, optionsOfInsider, rulesOfInsider), 03_functions_pure (roundOfInsider, rolesInPlayOfInsider)
 ├── 01_game_cactus/            played without the phone: only its texts and rulesOfCactus
 ├── 01_game_detectives/        the same slots; paintings, namesOfPaintings, handsOfPictures, stateOfDetectives, keepPicturesReady, addressesOfPaintings, assets/paintings/, Painting, GridOfPictures, HandOfPictures, ScreenOfDetectives
@@ -101,6 +101,7 @@ src/
 | `06_stores` | live state: one zustand store per subject | state |
 | `07_screens` | React with state or effects: reads stores, composes components | screen |
 
+- **A screen of play is one file per step**: `ScreenOf<Game>.tsx` only picks the step from the state; each step has its own file, `ScreenTo…` when someone acts (`ScreenToChoosePiece`), `ScreenOf…` when it shows a result (`ScreenOfVerdict`). Passing the phone to someone is `ScreenToPassPhone`, the same in every game.
 - **`00_shared` has its 8 slots, always, even empty**: it is the model and the toolbox of every game. What serves more than one game goes there.
 - **One game = one group `01_game_<game>`**, with only the slots it needs. A game knows only `00_shared`, never another game. Every game gets the same screens for free: panels, rules, roles, vote.
 - `99_app` assembles: the list of games, the screen shown, the background. At its root, only `main.tsx`.
