@@ -69,12 +69,12 @@ export interface TextsOfTable {
   buttonToStartTimer: string;
   buttonToPauseTimer: string;
   buttonToRestartTimer: string;
-  buttonToStartNewRound: string;
+  buttonToPlayAgain: string;
+  buttonToChangeGame: string;
   labelOfPoints: string;
   titleOfResults: string;
   labelOfWinner: string;
   labelOfDraw: string;
-  buttonToLeaveResults: string;
   titleOfReminder: string;
   titleOfForgottenCard: string;
   hintOfForgottenCard: string;

@@ -1,16 +1,19 @@
 import { expect, test } from 'bun:test';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
+import { INDEX_OF_PANEL_OF_GAMES } from '@/00_shared/02_constants/rail.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
-import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
-import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
+import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
 
-const OPTIONS = valuesOfOptionsCompleted(OPTIONS_OF_INSIDER, undefined);
+function insider() {
+  const game = GAMES_OF_TABLE[0];
+  if (game.kind !== 'roles') throw new Error('the first game deals roles');
+  return game;
+}
 
 test('a round goes from player to player, then ends', () => {
   const store = useStoreOfTable.getState();
   const countOfPlayers = store.namesOfPlayers.length;
-  store.startRound(roundOfInsider(countOfPlayers, store.language, OPTIONS, [], () => 0.5));
+  store.startGame(insider());
   expect(useStoreOfTable.getState().screen).toBe('pass');
 
   for (let position = 0; position < countOfPlayers; position += 1) {
@@ -23,6 +26,23 @@ test('a round goes from player to player, then ends', () => {
 
   useStoreOfTable.getState().backToSetup();
   expect(useStoreOfTable.getState().screen).toBe('setup');
+});
+
+test('playing again deals a new round of the same game', () => {
+  useStoreOfTable.getState().startGame(insider());
+  const countBefore = useStoreOfTable.getState().countOfRoundsStarted;
+  useStoreOfTable.getState().startGame(insider());
+  expect(useStoreOfTable.getState().countOfRoundsStarted).toBe(countBefore + 1);
+  expect(useStoreOfTable.getState().gameInPlay?.id).toBe('insider');
+  expect(useStoreOfTable.getState().screen).toBe('pass');
+});
+
+test('changing game goes back to the list of games', () => {
+  useStoreOfTable.getState().choosePanel(2);
+  useStoreOfTable.getState().startGame(insider());
+  useStoreOfTable.getState().backToGames();
+  expect(useStoreOfTable.getState().screen).toBe('setup');
+  expect(useStoreOfTable.getState().indexOfPanel).toBe(INDEX_OF_PANEL_OF_GAMES);
 });
 
 test('the table never goes below 2 players', () => {
@@ -48,7 +68,7 @@ test('the chosen background stays chosen', () => {
 
 test('the chosen panel survives a round', () => {
   useStoreOfTable.getState().choosePanel(1);
-  useStoreOfTable.getState().startRound(roundOfInsider(4, 'english', OPTIONS, [], () => 0.5));
+  useStoreOfTable.getState().startGame(insider());
   useStoreOfTable.getState().backToSetup();
   expect(useStoreOfTable.getState().indexOfPanel).toBe(1);
 });

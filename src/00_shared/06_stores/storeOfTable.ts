@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { GameOfPlay, GameOfRoles } from '@/00_shared/01_types/game.ts';
 import type { Language } from '@/00_shared/01_types/language.ts';
 import type { NameOfBackground } from '@/00_shared/01_types/nameOfBackground.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
@@ -7,7 +8,9 @@ import type { Round } from '@/00_shared/01_types/round.ts';
 import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds.ts';
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
 import { INDEX_OF_PANEL_OF_GAMES } from '@/00_shared/02_constants/rail.ts';
+import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { namesWithFreeSeat, namesWithRegular, regularsWithPlayers } from '@/00_shared/03_functions_pure/regulars.ts';
+import { dealGame } from '@/00_shared/04_functions_external/dealGame.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
 import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
@@ -31,6 +34,8 @@ interface StoreOfTable {
   optionsOfGames: Record<string, ValuesOfOptions>;
   indexOfPanel: number;
   screen: NameOfScreen;
+  gameInPlay: GameOfRoles | GameOfPlay | null;
+  countOfRoundsStarted: number;
   round: Round | null;
   indexOfPlayer: number;
   chooseLanguage: (language: Language) => void;
@@ -43,11 +48,11 @@ interface StoreOfTable {
   chooseGame: (idOfGame: string) => void;
   chooseOption: (idOfGame: string, idOfOption: string, value: number) => void;
   choosePanel: (indexOfPanel: number) => void;
-  startRound: (round: Round) => void;
-  startPlay: () => void;
+  startGame: (game: GameOfRoles | GameOfPlay) => void;
   revealCard: () => void;
   passToNextPlayer: () => void;
   backToSetup: () => void;
+  backToGames: () => void;
 }
 
 function saveNames(namesOfPlayers: string[]): { namesOfPlayers: string[] } {
@@ -61,7 +66,7 @@ function saveRegulars(regulars: string[]): { regulars: string[] } {
   return { regulars };
 }
 
-export const useStoreOfTable = create<StoreOfTable>((set) => ({
+export const useStoreOfTable = create<StoreOfTable>((set, get) => ({
   language: readSavedLanguage() ?? readLanguageOfBrowser(),
   namesOfPlayers: readSavedNamesOfPlayers() ?? Array<string>(DEFAULT_COUNT_OF_PLAYERS).fill(''),
   regulars: readSavedRegulars() ?? [],
@@ -70,6 +75,8 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   optionsOfGames: readSavedOptions() ?? {},
   indexOfPanel: INDEX_OF_PANEL_OF_GAMES,
   screen: 'setup',
+  gameInPlay: null,
+  countOfRoundsStarted: 0,
   round: null,
   indexOfPlayer: 0,
 
@@ -109,14 +116,15 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
 
   choosePanel: (indexOfPanel) => set({ indexOfPanel }),
 
-  startRound: (round) => {
+  startGame: (game) => {
     set((store) => saveRegulars(regularsWithPlayers(store.regulars, store.namesOfPlayers)));
-    changeScreenSmoothly('to_game', () => set({ round, screen: 'pass', indexOfPlayer: 0 }));
-  },
-
-  startPlay: () => {
-    set((store) => saveRegulars(regularsWithPlayers(store.regulars, store.namesOfPlayers)));
-    changeScreenSmoothly('to_game', () => set({ round: null, screen: 'play', indexOfPlayer: 0 }));
+    changeScreenSmoothly('to_game', () => {
+      const { namesOfPlayers, language, optionsOfGames, countOfRoundsStarted } = get();
+      const options = valuesOfOptionsCompleted(game.options, optionsOfGames[game.id]);
+      const round = dealGame(game, namesOfPlayers.length, language, options);
+      const screen = game.kind === 'roles' ? 'pass' : 'play';
+      set({ gameInPlay: game, countOfRoundsStarted: countOfRoundsStarted + 1, round, screen, indexOfPlayer: 0 });
+    });
   },
 
   revealCard: () => set({ screen: 'reveal' }),
@@ -129,4 +137,9 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
     }),
 
   backToSetup: () => changeScreenSmoothly('to_setup', () => set({ screen: 'setup', round: null })),
+
+  backToGames: () =>
+    changeScreenSmoothly('to_setup', () =>
+      set({ screen: 'setup', round: null, indexOfPanel: INDEX_OF_PANEL_OF_GAMES })
+    ),
 }));

@@ -11,6 +11,7 @@ import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
+import { ButtonsOfEnd } from '@/00_shared/07_screens/ButtonsOfEnd.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
 import { CardOfSteps } from '@/00_shared/07_screens/CardOfSteps.tsx';
 
@@ -27,7 +28,6 @@ export function ScreenVote({ title, subtitle, endings, children }: PropertiesOfS
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
   const round = useStoreOfTable((store) => store.round);
-  const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const [stateOfRoles, setStateOfRoles] = useState<StateOfRoles>('secret');
   const texts = TEXTS_OF_TABLE[language];
 
@@ -46,9 +46,7 @@ export function ScreenVote({ title, subtitle, endings, children }: PropertiesOfS
           </Card>
           {children}
         </Panel>
-        <BarAfterWait key="revealed-bar">
-          <Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />
-        </BarAfterWait>
+        <ButtonsOfEnd key="revealed-bar" />
       </>
     );
   }

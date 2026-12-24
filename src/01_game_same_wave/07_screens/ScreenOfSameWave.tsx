@@ -10,8 +10,8 @@ import { ListOfScores } from '@/00_shared/05_components/ListOfScores.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { PanelOfPass } from '@/00_shared/05_components/PanelOfPass.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
+import { ButtonsOfEnd } from '@/00_shared/07_screens/ButtonsOfEnd.tsx';
 import { SCALES_OF_SAME_WAVE } from '@/01_game_same_wave/02_constants/scalesOfSameWave.ts';
 import { TEXTS_OF_SAME_WAVE } from '@/01_game_same_wave/02_constants/textsOfSameWave.ts';
 import {
@@ -34,7 +34,6 @@ import { useStoreOfSameWave } from '@/01_game_same_wave/06_stores/storeOfSameWav
 export function ScreenOfSameWave() {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
-  const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const state = useStoreOfSameWave((store) => store.state);
   const change = useStoreOfSameWave((store) => store.change);
   const textsOfTable = TEXTS_OF_TABLE[language];
@@ -147,9 +146,7 @@ export function ScreenOfSameWave() {
           <ListOfScores rows={rowsOfScores(names, pointsOfPlayers(state, names.length), textsOfTable.labelOfPoints)} />
         </Card>
       </Panel>
-      <BarAfterWait key={keyOfStep + '-bar'}>
-        <Button label={textsOfTable.buttonToLeaveResults} look="success" onPress={backToSetup} />
-      </BarAfterWait>
+      <ButtonsOfEnd key={keyOfStep + '-bar'} />
     </>
   );
 }

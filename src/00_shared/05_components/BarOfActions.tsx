@@ -3,12 +3,16 @@ import './BarOfActions.css';
 
 interface PropertiesOfBarOfActions {
   isAsleep?: boolean;
+  isBare?: boolean;
   children: ReactNode;
 }
 
-export function BarOfActions({ isAsleep = false, children }: PropertiesOfBarOfActions) {
+export function BarOfActions({ isAsleep = false, isBare = false, children }: PropertiesOfBarOfActions) {
+  const classOfSleep = isAsleep ? ' bar-of-actions--asleep' : '';
+  const classOfLook = isBare ? ' bar-of-actions--bare' : '';
+
   return (
-    <nav className={isAsleep ? 'bar-of-actions bar-of-actions--asleep' : 'bar-of-actions'}>
+    <nav className={'bar-of-actions' + classOfSleep + classOfLook}>
       <div className="bar-of-actions__pill">{children}</div>
     </nav>
   );

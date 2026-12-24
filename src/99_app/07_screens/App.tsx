@@ -72,6 +72,7 @@ export function App() {
   const idOfGame = useStoreOfTable((store) => store.idOfGame);
   const indexOfGame = indexOfGameWithId(GAMES_OF_TABLE, idOfGame);
   const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
+  const countOfRoundsStarted = useStoreOfTable((store) => store.countOfRoundsStarted);
 
   const isPlaying = screen !== 'setup';
   const areToolsShown = screen === 'end' || screen === 'play';
@@ -96,8 +97,8 @@ export function App() {
       )}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />
       <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
-      {areToolsShown ? <ToolsOfPlay game={GAMES_OF_TABLE[indexOfGame]} /> : null}
-      {screenOf(screen, screen + '-' + indexOfPlayer, indexOfGame)}
+      {areToolsShown ? <ToolsOfPlay key={countOfRoundsStarted} game={GAMES_OF_TABLE[indexOfGame]} /> : null}
+      {screenOf(screen, screen + '-' + countOfRoundsStarted + '-' + indexOfPlayer, indexOfGame)}
     </>
   );
 }

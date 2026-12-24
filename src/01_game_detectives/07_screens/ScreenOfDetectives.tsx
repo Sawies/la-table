@@ -14,10 +14,10 @@ import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
 import { ListNumbered } from '@/00_shared/05_components/ListNumbered.tsx';
 import { Panel } from '@/00_shared/05_components/Panel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { BarAfterWait } from '@/00_shared/07_screens/BarAfterWait.tsx';
 import { BarOfPlay } from '@/00_shared/07_screens/BarOfPlay.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
 import { CardOfSteps } from '@/00_shared/07_screens/CardOfSteps.tsx';
+import { ButtonsOfEnd } from '@/00_shared/07_screens/ButtonsOfEnd.tsx';
 import type { StateOfDetectives } from '@/01_game_detectives/01_types/stateOfDetectives.ts';
 import type { TextsOfDetectives } from '@/01_game_detectives/01_types/textsOfDetectives.ts';
 import { TEXTS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/textsOfDetectives.ts';
@@ -83,7 +83,6 @@ function startState(round: Round, options: ValuesOfOptions): StateOfDetectives {
 function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
-  const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const textsOfTable = TEXTS_OF_TABLE[language];
   const texts = TEXTS_OF_DETECTIVES[language];
   const [state, setState] = useState(() => startState(round, options));
@@ -216,9 +215,7 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
           <ListNumbered lines={linesOfPlayers(round, names, textsOfTable)} />
         </Card>
       </Panel>
-      <BarAfterWait key={keyOfStep + '-bar'}>
-        <Button label={textsOfTable.buttonToStartNewRound} look="success" onPress={backToSetup} />
-      </BarAfterWait>
+      <ButtonsOfEnd key={keyOfStep + '-bar'} />
     </>
   );
 }

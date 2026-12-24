@@ -30,3 +30,13 @@
 .bar-of-actions--asleep .bar-of-actions__pill {
   pointer-events: none;
 }
+
+.bar-of-actions--bare .bar-of-actions__pill {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: var(--shadow-behind-glow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
