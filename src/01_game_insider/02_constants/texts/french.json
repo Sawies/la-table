@@ -1,6 +1,6 @@
 {
   "name": "Le Souffleur",
-  "description": "Trouvez un mot secret en posant des questions. Attention : quelqu'un le connaît déjà !",
+  "description": "Devinez le mot. Qui le savait déjà ?",
   "goal": "Trouvez deux choses. D'abord, le mot secret. Ensuite, l'Imposteur : la personne qui connaissait déjà le mot et qui l'a caché.",
   "steps": {
     "lookAtCard": {

@@ -1,6 +1,6 @@
 {
   "name": "Suspicious Paintings",
-  "description": "Choose pictures that go with a secret word. Careful: someone does not have the right word!",
+  "description": "Pick a painting. Who has the wrong word?",
   "goal": "Almost everyone has the same secret word. Each player chooses pictures that go with their word. The player with No word has none. The Impostor has another word. Find them.",
   "steps": {
     "lookAtCard": {

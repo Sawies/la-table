@@ -1,6 +1,6 @@
 {
   "name": "Say It, Mime It",
-  "description": "Two teams, a clock and always the same words: you talk, then you say one word, then you mime.",
+  "description": "Two teams: talk, one word, then mime!",
   "goal": "There are two teams. Make your team guess words before the clock runs out. The team that finds the most words wins.",
   "steps": {
     "makeTeams": {

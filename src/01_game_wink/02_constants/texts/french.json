@@ -1,7 +1,7 @@
 {
   "name": "Le Clin d'Œil qui Endort",
-  "description": "Le Marchand de sable endort les gens avec un clin d'œil. Trouvez-le avant de tous dormir ! Idéal à 6 ou plus.",
-  "goal": "Une personne est le Marchand de sable. Quand elle te fait un clin d'œil, tu t'endors. Trouvez cette personne avant que tout le monde dorme.",
+  "description": "Un clin d'œil endort. Trouvez le coupable !",
+  "goal": "Une personne est le Marchand de sable. Quand elle te fait un clin d'œil, tu t'endors. Trouvez cette personne avant que tout le monde dorme. Le jeu est meilleur à 6 joueurs ou plus.",
   "steps": {
     "lookAtCard": {
       "title": "Regarde ta carte",

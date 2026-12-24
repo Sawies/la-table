@@ -1,5 +1,13 @@
+import type { ReactNode } from 'react';
 import { Badge } from '@/00_shared/05_components/Badge.tsx';
 import './CardOfGame.css';
+
+interface PropertiesOfFaceOfCard {
+  emoji: string;
+  mark: ReactNode;
+  name: string;
+  description: string;
+}
 
 interface PropertiesOfCardOfGame {
   emoji: string;
@@ -10,23 +18,52 @@ interface PropertiesOfCardOfGame {
   onChoose: () => void;
 }
 
+interface PropertiesOfCardOfLink {
+  emoji: string;
+  name: string;
+  description: string;
+  address: string;
+}
+
+function FaceOfCard({ emoji, mark, name, description }: PropertiesOfFaceOfCard) {
+  return (
+    <>
+      <span className="card-of-game__head">
+        <span className="card-of-game__emoji" aria-hidden="true">
+          {emoji}
+        </span>
+        {mark}
+      </span>
+      <span className="card-of-game__name">{name}</span>
+      <span className="card-of-game__description">{description}</span>
+    </>
+  );
+}
+
 export function CardOfGame({ emoji, name, badge, description, isChosen, onChoose }: PropertiesOfCardOfGame) {
+  const mark = badge === undefined ? null : <Badge label={badge} />;
+
   return (
     <button
       type="button"
       aria-pressed={isChosen}
       className={'card-of-game' + (isChosen ? ' card-of-game--chosen glow-of-choice' : '')}
       onClick={onChoose}>
-      <span className="card-of-game__emoji" aria-hidden="true">
-        {emoji}
-      </span>
-      <span className="card-of-game__texts">
-        <span className="card-of-game__name">
-          {name}
-          {badge === undefined ? null : <Badge label={badge} />}
-        </span>
-        <span className="card-of-game__description">{description}</span>
-      </span>
+      <FaceOfCard emoji={emoji} mark={mark} name={name} description={description} />
     </button>
+  );
+}
+
+export function CardOfLink({ emoji, name, description, address }: PropertiesOfCardOfLink) {
+  const mark = (
+    <span className="card-of-game__arrow" aria-hidden="true">
+      ↗
+    </span>
+  );
+
+  return (
+    <a className="card-of-game" href={address} target="_blank" rel="noopener noreferrer">
+      <FaceOfCard emoji={emoji} mark={mark} name={name} description={description} />
+    </a>
   );
 }

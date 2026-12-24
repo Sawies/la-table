@@ -1,6 +1,6 @@
 {
   "name": "Drapeaux Éclair",
-  "description": "Un drapeau s'affiche. Dis le nom du pays avant les autres !",
+  "description": "Nommez le drapeau avant les autres !",
   "goal": "Un drapeau s'affiche. La première personne qui dit le nom du pays gagne des points.",
   "steps": {
     "putPhoneDown": {

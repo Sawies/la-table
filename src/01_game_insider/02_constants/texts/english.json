@@ -1,6 +1,6 @@
 {
   "name": "The Whisperer",
-  "description": "Find a secret word by asking questions. Careful: someone knows it already!",
+  "description": "Guess the word. Who knew it already?",
   "goal": "Find two things. First, the secret word. Then, the Impostor: the person who already knew the word and hid it.",
   "steps": {
     "lookAtCard": {

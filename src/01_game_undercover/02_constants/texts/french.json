@@ -1,6 +1,6 @@
 {
   "name": "Le Mot de Travers",
-  "description": "Presque tout le monde a le même mot. Trouvez la personne qui a un autre mot !",
+  "description": "Parlez de votre mot. Qui en a un autre ?",
   "goal": "Presque tout le monde a le même mot secret. L'Imposteur a un mot un peu différent. Trouvez l'Imposteur et faites-le sortir du jeu.",
   "steps": {
     "lookAtCard": {

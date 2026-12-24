@@ -1,6 +1,6 @@
 {
   "name": "The Lying Brush",
-  "description": "Make one drawing together, a small piece each. Careful: someone does not have the right word!",
+  "description": "Draw together. Who has the wrong word?",
   "goal": "Almost everyone has the same secret word. You all draw it together, on the same drawing. The Impostor has another word. The player with No word has none. Find them.",
   "steps": {
     "lookAtCard": {

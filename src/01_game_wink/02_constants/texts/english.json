@@ -1,7 +1,7 @@
 {
   "name": "The Sleepy Wink",
-  "description": "The Sandman puts people to sleep with a wink. Find them before you all sleep! Best with 6 or more.",
-  "goal": "One person is the Sandman. When they wink at you, you fall asleep. Find this person before everyone is asleep.",
+  "description": "A wink puts you to sleep. Catch the Sandman!",
+  "goal": "One person is the Sandman. When they wink at you, you fall asleep. Find this person before everyone is asleep. The game is best with 6 players or more.",
   "steps": {
     "lookAtCard": {
       "title": "Look at your card",

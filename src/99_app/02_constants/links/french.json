@@ -1,18 +1,18 @@
 {
   "worldGuessr": {
     "name": "WorldGuessr",
-    "description": "Devinez où vous êtes dans le monde. Site en français."
+    "description": "Où êtes-vous dans le monde ? En français."
   },
   "ethnoGuessr": {
     "name": "EthnoGuessr",
-    "description": "Devinez l'origine d'un visage. Site en anglais."
+    "description": "Devinez l'origine d'un visage. En anglais."
   },
   "makeItMeme": {
     "name": "Make it Meme",
-    "description": "Inventez des mèmes et votez. Un téléphone chacun."
+    "description": "Des mèmes et des votes. Un téléphone chacun."
   },
   "citronRapide": {
     "name": "Citron Rapide",
-    "description": "Répondez aux questions, puis notez les réponses avec des citrons."
+    "description": "Répondez, puis notez avec des citrons !"
   }
 }

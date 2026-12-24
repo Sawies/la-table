@@ -1,6 +1,6 @@
 {
   "name": "Cactus",
-  "description": "A game of cards and memory: keep as few points as you can.",
+  "description": "Remember your cards, score very few points!",
   "goal": "You need a real deck of 52 cards, without the jokers. You have cards in front of you, face down. Remember your cards. At the end, you must have the fewest points.",
   "steps": {
     "dealCards": {

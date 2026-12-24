@@ -1,6 +1,6 @@
 {
   "name": "Le Kem's",
-  "description": "Un jeu de cartes par équipes de deux, avec un signe secret.",
+  "description": "Cartes en duo, avec un signe secret.",
   "goal": "Il faut un vrai jeu de 52 cartes. Vous jouez par équipes de deux. Réunis quatre cartes pareilles, puis fais un signe secret à ton partenaire. Il doit crier « Kem's ! ».",
   "steps": {
     "makeTeams": {

@@ -1,6 +1,6 @@
 {
   "name": "Complices Secrets",
-  "description": "Des Complices ont le même mot secret. Trouve un Complice grâce aux indices !",
+  "description": "Retrouvez qui partage votre mot secret !",
   "goal": "Quelques personnes ont le même mot secret : ce sont les Complices. Les autres n'ont pas de mot. À la fin, montre un Complice du doigt.",
   "steps": {
     "lookAtCard": {

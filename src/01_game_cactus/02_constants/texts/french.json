@@ -1,6 +1,6 @@
 {
   "name": "Le Cactus",
-  "description": "Un jeu de cartes et de mémoire : garde le moins de points possible.",
+  "description": "Mémorisez vos cartes, faites peu de points !",
   "goal": "Il faut un vrai jeu de 52 cartes, sans joker. Tu as des cartes posées devant toi, face cachée. Souviens-toi de tes cartes. À la fin, il faut avoir le moins de points.",
   "steps": {
     "dealCards": {

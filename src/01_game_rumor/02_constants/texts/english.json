@@ -1,6 +1,6 @@
 {
   "name": "The Wild Rumor",
-  "description": "Make up a funny, false story about someone. This person must find who wrote what!",
+  "description": "Make up a rumor. Who said what?",
   "goal": "You make up a funny, false story about one person: the star. Everyone chooses a piece of the story in secret. The star must find who chose each piece.",
   "steps": {
     "findStar": {

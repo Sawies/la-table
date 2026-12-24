@@ -1,6 +1,6 @@
 {
   "name": "Lightning Flags",
-  "description": "A flag shows up. Say the name of the country before the others!",
+  "description": "Name the flag before the others!",
   "goal": "A flag shows up. The first person who says the name of the country wins points.",
   "steps": {
     "putPhoneDown": {

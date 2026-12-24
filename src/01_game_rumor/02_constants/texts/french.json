@@ -1,6 +1,6 @@
 {
   "name": "La Folle Rumeur",
-  "description": "Inventez une histoire drôle et fausse sur quelqu'un. Cette personne doit trouver qui a écrit quoi !",
+  "description": "Inventez une rumeur. Qui a dit quoi ?",
   "goal": "Vous inventez une histoire drôle et fausse sur une personne : la star. Chacun choisit un morceau de l'histoire en secret. La star doit trouver qui a choisi chaque morceau.",
   "steps": {
     "findStar": {

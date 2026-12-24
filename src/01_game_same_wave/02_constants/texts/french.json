@@ -1,6 +1,6 @@
 {
   "name": "Vise l'Idée",
-  "description": "Une personne donne un indice. Les autres trouvent où est la cible cachée. Vous jouez tous ensemble !",
+  "description": "Un indice, et vous visez la cible cachée !",
   "goal": "Une cible est cachée sur une ligne. Une seule personne sait où elle est. Elle donne un indice, et les autres trouvent l'endroit.",
   "steps": {
     "lookAtTarget": {

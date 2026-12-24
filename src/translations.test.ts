@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { LANGUAGES } from '@/00_shared/02_constants/languages.ts';
 
 const FOLDER_OF_SOURCES = import.meta.dir;
+const LONGEST_DESCRIPTION_OF_A_CARD = 46;
 
 function namesOfFilesOfLanguages(): string[] {
   const names: string[] = [];
@@ -72,6 +73,31 @@ function listProblemsOfFolder(folder: string, names: string[]): string[] {
   }
   return problems;
 }
+
+function descriptionsIn(value: unknown): string[] {
+  const descriptions: string[] = [];
+  if (typeof value !== 'object' || value === null) return descriptions;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'description' && typeof child === 'string') descriptions.push(child);
+    else descriptions.push(...descriptionsIn(child));
+  }
+  return descriptions;
+}
+
+test('every description of a card is short enough for its three lines', () => {
+  const problems: string[] = [];
+  for (const folder of listFoldersBelow('')) {
+    const names = readdirSync(join(FOLDER_OF_SOURCES, folder));
+    if (!isFolderOfTranslations(names)) continue;
+    for (const name of FILES_OF_LANGUAGES) {
+      const value: unknown = JSON.parse(readFileSync(join(FOLDER_OF_SOURCES, folder, name), 'utf8'));
+      for (const description of descriptionsIn(value)) {
+        if (description.length > LONGEST_DESCRIPTION_OF_A_CARD) problems.push(`src/${folder}/${name}: ${description}`);
+      }
+    }
+  }
+  expect(problems).toEqual([]);
+});
 
 test('every folder of translations has one file per language, with the same keys and no repeated word', () => {
   const problems: string[] = [];

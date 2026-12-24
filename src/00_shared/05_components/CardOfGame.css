@@ -1,21 +1,19 @@
 .card-of-game {
   display: flex;
-  width: 100%;
-  padding: var(--space-12) var(--space-16);
-  align-items: center;
-  gap: var(--space-16);
+  min-width: 0;
+  padding: var(--space-12);
+  flex-direction: column;
+  gap: var(--space-8);
   border: 1px solid var(--border-color-layer-1);
   border-radius: var(--radius-block);
   font: inherit;
   text-align: left;
+  text-decoration: none;
   color: var(--text-color);
   background: var(--material-card-background);
   box-shadow: var(--material-card-shadow);
   cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.3s var(--easing-of-bounce);
+  transition: transform 0.3s var(--easing-of-bounce);
 }
 
 .card-of-game:active {
@@ -27,11 +25,16 @@
   outline-offset: 3px;
 }
 
+.card-of-game__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
 .card-of-game__emoji {
   display: flex;
-  flex: none;
-  width: var(--space-48);
-  height: var(--space-48);
+  width: var(--space-40);
+  height: var(--space-40);
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-rounded);
@@ -43,16 +46,16 @@
   background: var(--accent-background);
 }
 
-.card-of-game__texts {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: var(--space-2);
+.card-of-game__arrow {
+  color: var(--muted-text-color);
 }
 
 .card-of-game__name {
+  min-height: 2.5em;
   font-size: var(--font-size-l);
   font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  overflow-wrap: break-word;
 }
 
 .card-of-game--chosen .card-of-game__name {
@@ -60,7 +63,13 @@
 }
 
 .card-of-game__description {
+  display: -webkit-box;
+  min-height: 4.2em;
+  overflow: hidden;
   font-size: var(--font-size-s);
   line-height: 1.4;
   color: var(--muted-text-color);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }

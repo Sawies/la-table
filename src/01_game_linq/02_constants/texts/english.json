@@ -1,6 +1,6 @@
 {
   "name": "Secret Partners",
-  "description": "Some Partners have the same secret word. Find a Partner with the clues!",
+  "description": "Find who shares your secret word!",
   "goal": "A few people have the same secret word: they are the Partners. The others have no word. At the end, point at a Partner.",
   "steps": {
     "lookAtCard": {

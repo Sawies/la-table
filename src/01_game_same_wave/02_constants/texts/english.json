@@ -1,6 +1,6 @@
 {
   "name": "Aim for the Idea",
-  "description": "One person gives a clue. The others find where the target hides. You all play together!",
+  "description": "One clue, and you aim at the hidden target!",
   "goal": "A target hides on a line. Only one person knows where it is. They give a clue, and the others find the place.",
   "steps": {
     "lookAtTarget": {
