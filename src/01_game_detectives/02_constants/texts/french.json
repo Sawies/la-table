@@ -1,6 +1,6 @@
 {
   "name": "Tableaux Suspects",
-  "description": "Un tableau chacun. Qui n'a pas le bon mot ?",
+  "description": "Un tableau chacun. Qui n'a pas le mot ?",
   "goal": "Presque tout le monde a le même mot secret. Chacun choisit des images qui vont avec son mot. Le Sans mot n'a pas de mot. L'Imposteur a un autre mot. Trouvez-les.",
   "steps": {
     "lookAtCard": {

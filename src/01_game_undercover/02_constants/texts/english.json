@@ -1,6 +1,6 @@
 {
   "name": "The Odd Word",
-  "description": "Talk about your word. Who has another one?",
+  "description": "Describe your word. Whose is different?",
   "goal": "Almost everyone has the same secret word. The Impostor has a slightly different word. Find the Impostor and send them out of the game.",
   "steps": {
     "lookAtCard": {

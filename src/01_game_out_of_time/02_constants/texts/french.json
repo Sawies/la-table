@@ -1,6 +1,6 @@
 {
   "name": "Dis-le, Mime-le",
-  "description": "Deux équipes : parlez, un mot, mimez !",
+  "description": "Faites deviner : parlez, puis mimez !",
   "goal": "Il y a deux équipes. Fais deviner des mots à ton équipe avant la fin du chrono. L'équipe qui trouve le plus de mots gagne.",
   "steps": {
     "makeTeams": {

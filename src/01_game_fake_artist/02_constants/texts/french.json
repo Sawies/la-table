@@ -1,6 +1,6 @@
 {
   "name": "Le Pinceau Menteur",
-  "description": "Dessinez ensemble. Qui n'a pas le bon mot ?",
+  "description": "Dessinez ensemble. Qui n'a pas le mot ?",
   "goal": "Presque tout le monde a le même mot secret. Vous le dessinez tous ensemble, sur le même dessin. L'Imposteur a un autre mot. Le Sans mot n'a pas de mot. Trouvez-les.",
   "steps": {
     "lookAtCard": {

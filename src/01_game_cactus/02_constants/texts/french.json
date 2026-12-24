@@ -1,6 +1,6 @@
 {
   "name": "Le Cactus",
-  "description": "Mémorisez vos cartes, faites peu de points !",
+  "description": "Retenez vos cartes, visez zéro point !",
   "goal": "Il faut un vrai jeu de 52 cartes, sans joker. Tu as des cartes posées devant toi, face cachée. Souviens-toi de tes cartes. À la fin, il faut avoir le moins de points. La fiche « Points des cartes » dit ce que vaut chaque carte.",
   "steps": {
     "dealCards": {

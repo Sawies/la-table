@@ -2,9 +2,9 @@
   display: flex;
   position: relative;
   min-width: 0;
-  padding: var(--space-12) var(--space-10);
+  padding: var(--space-8) var(--space-8) var(--space-10);
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-6);
   border: 1px solid var(--border-color-layer-1);
   border-radius: var(--radius-block);
   font: inherit;
@@ -26,8 +26,32 @@
   outline-offset: 3px;
 }
 
+.card-of-game__head {
+  display: flex;
+  min-height: calc(2 * 1.25 * var(--font-size-m));
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.card-of-game__emoji {
+  display: flex;
+  flex: none;
+  width: var(--space-32);
+  height: var(--space-32);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-rounded);
+  font-size: var(--font-size-reading);
+  background: var(--material-raised);
+}
+
+.card-of-game--chosen .card-of-game__emoji {
+  background: var(--accent-background);
+}
+
 .card-of-game__name {
-  font-size: var(--font-size-l);
+  min-width: 0;
+  font-size: min(var(--font-size-m), 3.9vw);
   font-weight: var(--font-weight-bold);
   line-height: 1.25;
   overflow-wrap: break-word;
@@ -39,15 +63,10 @@
 }
 
 .card-of-game__description {
-  display: -webkit-box;
-  overflow: hidden;
+  min-height: calc(2 * 1.35em);
   font-size: var(--font-size-s);
   line-height: 1.35;
   color: var(--muted-text-color);
-  text-wrap: pretty;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
 }
 
 .card-of-game__mark {

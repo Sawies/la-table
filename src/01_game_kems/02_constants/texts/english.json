@@ -1,6 +1,6 @@
 {
   "name": "Kemps",
-  "description": "A card game for pairs, with a secret signal.",
+  "description": "Cards in pairs, with a secret signal.",
   "goal": "You need a real deck of 52 cards. You play in teams of two. Collect four matching cards, then make a secret signal to your partner. They must shout “Kemps!”.",
   "steps": {
     "makeTeams": {

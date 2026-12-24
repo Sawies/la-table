@@ -1,6 +1,6 @@
 {
   "name": "Cactus",
-  "description": "Remember your cards, score very few points!",
+  "description": "Remember your cards, aim for zero!",
   "goal": "You need a real deck of 52 cards, without the jokers. You have cards in front of you, face down. Remember your cards. At the end, you must have the fewest points. The “Card points” list says what each card is worth.",
   "steps": {
     "dealCards": {
