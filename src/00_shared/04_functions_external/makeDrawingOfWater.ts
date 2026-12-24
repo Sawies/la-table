@@ -12,7 +12,7 @@ import {
   GLINT_MAXIMUM,
   GLINT_THRESHOLD,
   OPACITY_OF_CRUMB,
-  RGB_OF_CRUMB,
+  CHANNELS_OF_CRUMB,
   SECONDS_OF_CRUMB_LIFE,
   SECONDS_OF_FISH_BOUNCE,
   SHARE_OF_ACCENT_AT_REST,
@@ -27,7 +27,7 @@ import {
   type ColorsOfWater,
 } from '@/00_shared/03_functions_pure/water.ts';
 import { glintsOfWaves } from '@/00_shared/03_functions_pure/waves.ts';
-import { readRgbOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
+import { readChannelsOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
 import { makeReaderOfColorEverySecond } from '@/00_shared/04_functions_external/readerOfColorEverySecond.ts';
 
 function softKnee(value: number, threshold: number, knee: number): number {
@@ -107,7 +107,7 @@ function drawCrumb(context: CanvasRenderingContext2D, crumb: Crumb): void {
   context.save();
   context.translate(crumb.x, crumb.y);
   context.rotate(Math.PI / 4);
-  context.fillStyle = 'rgba(' + RGB_OF_CRUMB + ', ' + OPACITY_OF_CRUMB * life + ')';
+  context.fillStyle = 'rgba(' + CHANNELS_OF_CRUMB + ', ' + OPACITY_OF_CRUMB * life + ')';
   context.fillRect(-size / 2, -size / 2, size, size);
   context.restore();
 }
@@ -121,7 +121,7 @@ export function makeDrawingOfWater(
   let field = makeFieldOfWater(width, height, random);
   const { columns, rows } = field.waves;
   const readColors = makeReaderOfColorEverySecond(() =>
-    colorsOfWater(readRgbOfPage('--color-layer-0'), readRgbOfPage('--accent-color'))
+    colorsOfWater(readChannelsOfPage('--color-layer-0'), readChannelsOfPage('--accent-color'))
   );
 
   const surface = document.createElement('canvas');

@@ -1,5 +1,5 @@
 import type { Crumb, FieldOfWater, Fish } from '@/00_shared/01_types/fieldOfWater.ts';
-import type { Rgb } from '@/00_shared/01_types/rgb.ts';
+import type { ChannelsOfColor } from '@/00_shared/01_types/channelsOfColor.ts';
 import {
   COUNT_OF_FISH,
   ENERGY_PER_TAP,
@@ -20,15 +20,15 @@ import { makeFish, scareFish, swimFish } from '@/00_shared/03_functions_pure/fis
 import { dropOnWaves, makeWaves, mixOfColors, propagateWaves } from '@/00_shared/03_functions_pure/waves.ts';
 
 export interface ColorsOfWater {
-  base: Rgb;
-  accent: Rgb;
-  highlight: Rgb;
-  water: Rgb;
+  base: ChannelsOfColor;
+  accent: ChannelsOfColor;
+  highlight: ChannelsOfColor;
+  water: ChannelsOfColor;
 }
 
-export function colorsOfWater(base: Rgb, accent: Rgb): ColorsOfWater {
-  const white: Rgb = { red: 255, green: 255, blue: 255 };
-  const teal: Rgb = { red: TEAL_RED, green: TEAL_GREEN, blue: TEAL_BLUE };
+export function colorsOfWater(base: ChannelsOfColor, accent: ChannelsOfColor): ColorsOfWater {
+  const white: ChannelsOfColor = { red: 255, green: 255, blue: 255 };
+  const teal: ChannelsOfColor = { red: TEAL_RED, green: TEAL_GREEN, blue: TEAL_BLUE };
   return {
     base,
     accent,

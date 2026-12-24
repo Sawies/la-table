@@ -39,5 +39,5 @@ export const AMOUNT_OF_FISH_BOUNCE = 0.35;
 export const SECONDS_OF_CRUMB_LIFE = 2.5;
 export const SIZE_OF_CRUMB = 6;
 export const COLOR_OF_FISH = 'rgba(211, 47, 47, 0.35)';
-export const RGB_OF_CRUMB = '160, 160, 160';
+export const CHANNELS_OF_CRUMB = '160, 160, 160';
 export const OPACITY_OF_CRUMB = 0.2;

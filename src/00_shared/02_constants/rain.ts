@@ -12,8 +12,8 @@ export const ROUGHNESS_OF_BRANCH = 0.8;
 export const WANDER_OF_BOLT_START = 100;
 
 export const HSL_OF_DROP = '205, 45%, 78%';
-export const RGB_OF_BOLT = '226, 240, 255';
+export const CHANNELS_OF_BOLT = '226, 240, 255';
 export const COLOR_OF_BOLT_GLOW = 'rgba(180, 210, 255, 0.9)';
-export const RGB_OF_FLASH = '210, 225, 255';
+export const CHANNELS_OF_FLASH = '210, 225, 255';
 export const OPACITY_OF_FLASH = 0.16;
 export const BLUR_OF_BOLT_GLOW = 14;

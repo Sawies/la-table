@@ -7,7 +7,7 @@ export interface BodyOfSpace {
   velocityY: number;
   mass: number;
   radius: number;
-  rgb: string;
+  channels: string;
   trail: Point[];
 }
 
@@ -16,7 +16,7 @@ export interface BlobOfSpace {
   shareOfHeight: number;
   speed: number;
   phase: number;
-  rgb: string;
+  channels: string;
   squishX: number;
   squishY: number;
 }

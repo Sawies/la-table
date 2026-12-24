@@ -8,8 +8,8 @@ import {
   HSL_OF_DROP,
   LENGTH_OF_WIND_SLANT,
   OPACITY_OF_FLASH,
-  RGB_OF_BOLT,
-  RGB_OF_FLASH,
+  CHANNELS_OF_BOLT,
+  CHANNELS_OF_FLASH,
   SECONDS_OF_BOLT,
   SECONDS_OF_FLASH,
   SHARE_OF_BOLT_AT_FULL_LIGHT,
@@ -34,7 +34,7 @@ function strokePath(context: CanvasRenderingContext2D, points: Point[], opacity:
   for (const point of points) {
     context.lineTo(point.x, point.y);
   }
-  context.strokeStyle = 'rgba(' + RGB_OF_BOLT + ', ' + opacity + ')';
+  context.strokeStyle = 'rgba(' + CHANNELS_OF_BOLT + ', ' + opacity + ')';
   context.lineWidth = lineWidth;
   context.lineCap = 'round';
   context.lineJoin = 'round';
@@ -77,7 +77,7 @@ function drawField(
   }
   for (const flash of field.flashes) {
     const remaining = 1 - flash.seconds / SECONDS_OF_FLASH;
-    context.fillStyle = 'rgba(' + RGB_OF_FLASH + ', ' + remaining * remaining * OPACITY_OF_FLASH + ')';
+    context.fillStyle = 'rgba(' + CHANNELS_OF_FLASH + ', ' + remaining * remaining * OPACITY_OF_FLASH + ')';
     context.fillRect(0, 0, width, height);
   }
 }

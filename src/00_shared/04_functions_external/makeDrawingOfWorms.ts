@@ -20,9 +20,9 @@ import { addAppleAt, makeFieldOfWorms, stepFieldOfWorms } from '@/00_shared/03_f
 import { readColorOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
 
 function colorOfApple(apple: Apple): string {
-  const rgb = apple.kind === 'green' ? COLOR_OF_GREEN_APPLE : COLOR_OF_RED_APPLE;
+  const channels = apple.kind === 'green' ? COLOR_OF_GREEN_APPLE : COLOR_OF_RED_APPLE;
   const opacity = OPACITY_OF_APPLE * Math.min(1, apple.secondsLeft / SECONDS_OF_APPLE_FADE);
-  return 'rgba(' + rgb + ', ' + opacity + ')';
+  return 'rgba(' + channels + ', ' + opacity + ')';
 }
 
 function scaleOfBounce(worm: Worm): number {
@@ -34,8 +34,8 @@ function scaleOfBounce(worm: Worm): number {
 
 function colorOfHead(worm: Worm): string {
   if (worm.kindOfBounce === null) return COLORS_OF_WORMS[worm.indexOfColor].head;
-  const rgb = worm.kindOfBounce === 'green' ? COLOR_OF_GREEN_APPLE : COLOR_OF_RED_APPLE;
-  return 'rgba(' + rgb + ', 0.5)';
+  const channels = worm.kindOfBounce === 'green' ? COLOR_OF_GREEN_APPLE : COLOR_OF_RED_APPLE;
+  return 'rgba(' + channels + ', 0.5)';
 }
 
 function drawWorm(context: CanvasRenderingContext2D, worm: Worm, progress: number): void {

@@ -1,4 +1,4 @@
-import type { Rgb } from '@/00_shared/01_types/rgb.ts';
+import type { ChannelsOfColor } from '@/00_shared/01_types/channelsOfColor.ts';
 
 let pixelOfColors: CanvasRenderingContext2D | null = null;
 
@@ -15,7 +15,7 @@ export function readColorOfPage(nameOfVariable: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(nameOfVariable).trim();
 }
 
-export function readRgbOfPage(nameOfVariable: string): Rgb {
+export function readChannelsOfPage(nameOfVariable: string): ChannelsOfColor {
   const context = readPixelContext();
   if (context === null) return { red: 0, green: 0, blue: 0 };
   context.clearRect(0, 0, 1, 1);

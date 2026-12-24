@@ -21,7 +21,7 @@ export const MAXIMUM_LENGTH_OF_TRAIL = 26;
 export const MINIMUM_KICK = 90;
 export const MAXIMUM_KICK = 240;
 
-export const RGB_OF_BODIES = [
+export const CHANNELS_OF_BODIES = [
   '94, 200, 255',
   '255, 111, 174',
   '255, 184, 77',
@@ -31,13 +31,21 @@ export const RGB_OF_BODIES = [
 ];
 
 export const BLOBS_OF_SPACE: BlobOfSpace[] = [
-  { shareOfWidth: 0.12, shareOfHeight: 0.85, speed: 0.021, phase: 0, rgb: '94, 200, 255', squishX: 1.3, squishY: 0.75 },
+  {
+    shareOfWidth: 0.12,
+    shareOfHeight: 0.85,
+    speed: 0.021,
+    phase: 0,
+    channels: '94, 200, 255',
+    squishX: 1.3,
+    squishY: 0.75,
+  },
   {
     shareOfWidth: 0.9,
     shareOfHeight: 0.12,
     speed: 0.017,
     phase: 2.4,
-    rgb: '143, 107, 255',
+    channels: '143, 107, 255',
     squishX: 0.85,
     squishY: 1.2,
   },
@@ -46,7 +54,7 @@ export const BLOBS_OF_SPACE: BlobOfSpace[] = [
     shareOfHeight: 0.68,
     speed: 0.014,
     phase: 4.1,
-    rgb: '255, 111, 174',
+    channels: '255, 111, 174',
     squishX: 1.1,
     squishY: 0.9,
   },

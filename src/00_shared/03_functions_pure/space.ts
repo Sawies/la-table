@@ -15,7 +15,7 @@ import {
   PULL_BACK_LINEAR,
   PULL_BACK_QUADRATIC,
   RATE_OF_STAR_FOLLOW,
-  RGB_OF_BODIES,
+  CHANNELS_OF_BODIES,
   SHARE_OF_SCREEN_FOR_ORBIT,
   SOFTENING_OF_BODIES,
   SOFTENING_OF_STAR,
@@ -45,7 +45,7 @@ export function makeFieldOfSpace(width: number, height: number, random: () => nu
       velocityY: Math.cos(angle) * speed,
       mass,
       radius: 2.5 + mass * 0.11,
-      rgb: RGB_OF_BODIES[position % RGB_OF_BODIES.length],
+      channels: CHANNELS_OF_BODIES[position % CHANNELS_OF_BODIES.length],
       trail: [],
     });
   }

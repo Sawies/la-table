@@ -1,5 +1,5 @@
 import type { Waves } from '@/00_shared/01_types/fieldOfWater.ts';
-import type { Rgb } from '@/00_shared/01_types/rgb.ts';
+import type { ChannelsOfColor } from '@/00_shared/01_types/channelsOfColor.ts';
 import {
   DAMPING_OF_WAVES,
   MAXIMUM_AMPLITUDE_OF_WAVES,
@@ -92,7 +92,7 @@ export function glintsOfWaves(waves: Waves, angleOfLight: number): Float32Array 
   return smooth;
 }
 
-export function mixOfColors(first: Rgb, second: Rgb, shareOfSecond: number): Rgb {
+export function mixOfColors(first: ChannelsOfColor, second: ChannelsOfColor, shareOfSecond: number): ChannelsOfColor {
   return {
     red: first.red + (second.red - first.red) * shareOfSecond,
     green: first.green + (second.green - first.green) * shareOfSecond,

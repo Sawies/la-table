@@ -19,8 +19,8 @@ import {
 } from '@/00_shared/03_functions_pure/space.ts';
 import { readColorOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
 
-function colorOf(rgb: string, opacity: number): string {
-  return 'rgba(' + rgb + ', ' + opacity + ')';
+function colorOf(channels: string, opacity: number): string {
+  return 'rgba(' + channels + ', ' + opacity + ')';
 }
 
 function drawBlobs(context: CanvasRenderingContext2D, field: FieldOfSpace): void {
@@ -37,8 +37,8 @@ function drawBlobs(context: CanvasRenderingContext2D, field: FieldOfSpace): void
     context.translate(centerX, centerY);
     context.scale(blob.squishX, blob.squishY);
     const gradient = context.createRadialGradient(0, 0, 0, 0, 0, radius);
-    gradient.addColorStop(0, colorOf(blob.rgb, OPACITY_OF_BLOB));
-    gradient.addColorStop(1, colorOf(blob.rgb, 0));
+    gradient.addColorStop(0, colorOf(blob.channels, OPACITY_OF_BLOB));
+    gradient.addColorStop(1, colorOf(blob.channels, 0));
     context.fillStyle = gradient;
     context.fillRect(-radius, -radius, radius * 2, radius * 2);
     context.restore();
@@ -49,19 +49,19 @@ function drawBlobs(context: CanvasRenderingContext2D, field: FieldOfSpace): void
 function drawBody(context: CanvasRenderingContext2D, body: BodyOfSpace): void {
   for (let position = 0; position < body.trail.length; position++) {
     const point = body.trail[position];
-    context.fillStyle = colorOf(body.rgb, (position / body.trail.length) * OPACITY_OF_TRAIL);
+    context.fillStyle = colorOf(body.channels, (position / body.trail.length) * OPACITY_OF_TRAIL);
     context.fillRect(point.x, point.y, SIZE_OF_TRAIL_DOT, SIZE_OF_TRAIL_DOT);
   }
   const radiusOfGlow = body.radius * SCALE_OF_GLOW;
   const glow = context.createRadialGradient(body.x, body.y, 0, body.x, body.y, radiusOfGlow);
-  glow.addColorStop(0, colorOf(body.rgb, OPACITY_OF_GLOW));
-  glow.addColorStop(1, colorOf(body.rgb, 0));
+  glow.addColorStop(0, colorOf(body.channels, OPACITY_OF_GLOW));
+  glow.addColorStop(1, colorOf(body.channels, 0));
   context.fillStyle = glow;
   context.beginPath();
   context.arc(body.x, body.y, radiusOfGlow, 0, Math.PI * 2);
   context.fill();
 
-  context.fillStyle = colorOf(body.rgb, 0.95);
+  context.fillStyle = colorOf(body.channels, 0.95);
   context.beginPath();
   context.arc(body.x, body.y, body.radius, 0, Math.PI * 2);
   context.fill();

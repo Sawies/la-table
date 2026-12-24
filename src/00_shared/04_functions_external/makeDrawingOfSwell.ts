@@ -1,7 +1,7 @@
 import type { DrawingOfCanvas } from '@/00_shared/01_types/drawingOfCanvas.ts';
 import type { FieldOfSwell, LayerOfSwell } from '@/00_shared/01_types/fieldOfSwell.ts';
 import type { Point } from '@/00_shared/01_types/point.ts';
-import type { Rgb } from '@/00_shared/01_types/rgb.ts';
+import type { ChannelsOfColor } from '@/00_shared/01_types/channelsOfColor.ts';
 import { SECONDS_PER_FRAME } from '@/00_shared/02_constants/canvas.ts';
 import { MARGIN_OF_SWELL, OPACITIES_OF_LAYERS, OPACITY_OF_GLOSS } from '@/00_shared/02_constants/swell.ts';
 import {
@@ -10,11 +10,11 @@ import {
   pointsOfLayerOfSwell,
   stepFieldOfSwell,
 } from '@/00_shared/03_functions_pure/swell.ts';
-import { readColorOfPage, readRgbOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
+import { readColorOfPage, readChannelsOfPage } from '@/00_shared/04_functions_external/colorsOfPage.ts';
 import { makeReaderOfColorEverySecond } from '@/00_shared/04_functions_external/readerOfColorEverySecond.ts';
 
-function colorOf(rgb: Rgb, opacity: number): string {
-  return 'rgba(' + rgb.red + ', ' + rgb.green + ', ' + rgb.blue + ', ' + opacity + ')';
+function colorOf(channels: ChannelsOfColor, opacity: number): string {
+  return 'rgba(' + channels.red + ', ' + channels.green + ', ' + channels.blue + ', ' + opacity + ')';
 }
 
 function traceCurve(context: CanvasRenderingContext2D, points: Point[]): void {
@@ -53,19 +53,19 @@ function drawLayer(
 
 export function makeDrawingOfSwell(context: CanvasRenderingContext2D, width: number, height: number): DrawingOfCanvas {
   const colorOfPage = readColorOfPage('--color-layer-0');
-  const readRgbOfAccent = makeReaderOfColorEverySecond(() => readRgbOfPage('--accent-color'));
+  const readChannelsOfAccent = makeReaderOfColorEverySecond(() => readChannelsOfPage('--accent-color'));
   let field = makeFieldOfSwell(width, height);
 
   return {
     drawFrame: () => {
-      const rgbOfAccent = readRgbOfAccent();
+      const channelsOfAccent = readChannelsOfAccent();
       field = stepFieldOfSwell(field, SECONDS_PER_FRAME);
       context.globalAlpha = 1;
       context.fillStyle = colorOfPage;
       context.fillRect(0, 0, width, height);
-      const colorOfGloss = colorOf(rgbOfAccent, OPACITY_OF_GLOSS);
+      const colorOfGloss = colorOf(channelsOfAccent, OPACITY_OF_GLOSS);
       for (let position = 0; position < field.layers.length; position++) {
-        const colorOfFill = colorOf(rgbOfAccent, OPACITIES_OF_LAYERS[position]);
+        const colorOfFill = colorOf(channelsOfAccent, OPACITIES_OF_LAYERS[position]);
         drawLayer(context, field, field.layers[position], colorOfFill, colorOfGloss);
       }
     },
