@@ -9,4 +9,5 @@ export interface TextsOfInsider extends TextsOfGameOfRoles {
   missionOfPlayer: string;
   missionOfPlayerWithoutInsider: string;
   taskOfVoteWithoutInsider: string;
+  taskOfVoteWhenCountIsSecret: string;
 }

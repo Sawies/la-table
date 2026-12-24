@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { OPTIONS_OF_INSIDER } from '@/01_game_insider/02_constants/optionsOfInsider.ts';
+import { EVERY_PLAYER_IS_INSIDER } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
 import { roundOfInsider } from '@/01_game_insider/03_functions_pure/roundOfInsider.ts';
@@ -43,12 +44,12 @@ test('Insider: the secret word comes from the list of the chosen language', () =
   }
 });
 
-test('Insider: the number of insiders follows the option, from none to three at random', () => {
+test('Insider: the number of insiders follows the option, none, one or everyone', () => {
   const cases = [
     { chosen: 0, number: 0.99, expected: 0 },
-    { chosen: 2, number: 0, expected: 2 },
+    { chosen: EVERY_PLAYER_IS_INSIDER, number: 0, expected: 4 },
     { chosen: COUNT_AT_RANDOM, number: 0, expected: 0 },
-    { chosen: COUNT_AT_RANDOM, number: 0.99, expected: 3 },
+    { chosen: COUNT_AT_RANDOM, number: 0.99, expected: 4 },
   ];
   for (const { chosen, number, expected } of cases) {
     const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: chosen }, [], () => number);
@@ -69,9 +70,11 @@ test('Insider: without any insider chosen, nobody is asked to look for one', () 
   }
 });
 
-test('Insider: a count at random never tells that there is no insider', () => {
-  const round = roundOfInsider(5, 'english', { ...OPTIONS, countOfInsiders: COUNT_AT_RANDOM }, [], () => 0);
-  expect(round.taskOfVote).toBe(TEXTS_OF_INSIDER.english.taskOfVote);
+test('Insider: a count at random never tells what was drawn', () => {
+  for (const number of [0, 0.5, 0.99]) {
+    const round = roundOfInsider(5, 'english', { countOfInsiders: COUNT_AT_RANDOM }, [], () => number);
+    expect(round.taskOfVote).toBe(TEXTS_OF_INSIDER.english.taskOfVoteWhenCountIsSecret);
+  }
 });
 
 test('Insider: the game master never asks the first question', () => {
@@ -79,4 +82,10 @@ test('Insider: the game master never asks the first question', () => {
     const { cards, orderOfPlayers } = roundOfInsider(5, 'english', OPTIONS, [], () => number);
     expect(cards[orderOfPlayers[0]].role).not.toBe(TEXTS_OF_INSIDER.english.roles.master.name);
   }
+});
+
+test('Insider: when everyone is an impostor, the vote is told as with a count at random', () => {
+  const everyone = roundOfInsider(5, 'french', { countOfInsiders: EVERY_PLAYER_IS_INSIDER }, [], () => 0.5);
+  const atRandom = roundOfInsider(5, 'french', { countOfInsiders: COUNT_AT_RANDOM }, [], () => 0.5);
+  expect(everyone.taskOfVote).toBe(atRandom.taskOfVote);
 });

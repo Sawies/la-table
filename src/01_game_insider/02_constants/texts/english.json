@@ -25,6 +25,10 @@
       "text": "Talk together. The Impostor knew the word from the start. Maybe their questions were too good."
     },
     {
+      "title": "How many Impostors?",
+      "text": "You choose it in the options: 0, 1 or all. “All” means everyone except the Game master. With 🎲, the phone chooses and tells nobody."
+    },
+    {
       "title": "Vote",
       "text": "Count to 3. On 3, everyone points at someone. Point at the person you think is the Impostor."
     },
@@ -39,16 +43,20 @@
       "result": "Everyone loses."
     },
     {
-      "when": "The word is found. The person with the most fingers is the Impostor.",
+      "when": "The word is found. There was one Impostor, and they got the most fingers.",
       "result": "The Impostor loses. All the others win."
     },
     {
-      "when": "The word is found. The person with the most fingers is not the Impostor, or two people are tied.",
+      "when": "The word is found. There was one Impostor, but they did not get the most fingers, or two people are tied.",
       "result": "The Impostor wins."
     },
     {
       "when": "The word is found. There was no Impostor, and you pointed at nobody.",
       "result": "Everyone wins."
+    },
+    {
+      "when": "They were all Impostors, except the Game master.",
+      "result": "The Game master wins if they said “You are all Impostors!” before the vote. If not, all the Impostors win."
     }
   ],
   "roles": {
@@ -71,7 +79,7 @@
   "options": {
     "countOfInsiders": {
       "label": "Impostors (know the word)",
-      "values": ["0", "1", "2", "3", "🎲 0 to 3"]
+      "values": ["0", "1", "All", "🎲 0, 1 or all"]
     }
   },
   "missionOfMaster": "Tell everyone: “I am the Game master.”\nOnly answer “yes”, “no” or “I do not know”.\nDo not lie. Do not say the word.",
@@ -80,5 +88,6 @@
   "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word.\nYou win if you all find the word.",
   "taskOfTurn": "The Game master says: “It is me.”\nThe others ask them questions to find the word.\nThey only answer “yes”, “no” or “I do not know”.",
   "taskOfVote": "The word is found? Now look for the Impostor: the person who already knew the word.\nCount to 3. On 3, everyone points at someone.\nThen tap “Reveal the roles to all”.",
-  "taskOfVoteWithoutInsider": "The word is found? You all win.\nYou cannot find it and you stop? You all lose."
+  "taskOfVoteWithoutInsider": "The word is found? You all win.\nYou cannot find it and you stop? You all lose.",
+  "taskOfVoteWhenCountIsSecret": "The word is found? Maybe there are 0 Impostors, 1 Impostor, or only Impostors.\nGame master, you think that they all knew the word? Say “You are all Impostors!”.\nThen count to 3. On 3, point at the Impostor. You think that there is none? Point at nobody.\nThen tap “Reveal the roles to all”."
 }

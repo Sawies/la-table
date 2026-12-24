@@ -2,16 +2,23 @@ import type { Language } from '@/00_shared/01_types/language.ts';
 import type { ValuesOfOptions } from '@/00_shared/01_types/optionOfGame.ts';
 import type { RoleCard } from '@/00_shared/01_types/roleCard.ts';
 import type { Round } from '@/00_shared/01_types/round.ts';
-import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
+import { COUNT_AT_RANDOM } from '@/00_shared/02_constants/options.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
 import { orderFromPlayerWho, orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
-import { MINIMUM_COUNT_OF_INSIDERS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
+import type { TextsOfInsider } from '@/01_game_insider/01_types/textsOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
-import { maximumOfInsiders } from '@/01_game_insider/03_functions_pure/maximumOfInsiders.ts';
-import { rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesInPlayOfInsider.ts';
+import { countOfInsiders } from '@/01_game_insider/03_functions_pure/countOfInsiders.ts';
+import { countToldToTheTable, rolesInPlayOfInsider } from '@/01_game_insider/03_functions_pure/rolesInPlayOfInsider.ts';
+
+function taskOfVoteFor(countChosen: number, texts: TextsOfInsider): string {
+  const countTold = countToldToTheTable(countChosen);
+  if (countTold === 0) return texts.taskOfVoteWithoutInsider;
+  if (countTold === COUNT_AT_RANDOM) return texts.taskOfVoteWhenCountIsSecret;
+  return texts.taskOfVote;
+}
 
 export function roundOfInsider(
   countOfPlayers: number,
@@ -46,10 +53,9 @@ export function roundOfInsider(
     mission: isWithoutInsider ? texts.missionOfPlayerWithoutInsider : texts.missionOfPlayer,
   };
 
-  const maximum = maximumOfInsiders(countOfPlayers);
-  const countOfInsiders = countOfRole(options.countOfInsiders, MINIMUM_COUNT_OF_INSIDERS, maximum, random);
+  const countOfCardsWithInsiders = 1 + countOfInsiders(options.countOfInsiders, countOfPlayers, random);
   const cards = [cardOfMaster];
-  while (cards.length < 1 + countOfInsiders) {
+  while (cards.length < countOfCardsWithInsiders) {
     cards.push(cardOfInsider);
   }
   while (cards.length < countOfPlayers) {
@@ -61,8 +67,8 @@ export function roundOfInsider(
   return {
     cards: cardsOfPlayers,
     taskOfTurn: texts.taskOfTurn,
-    taskOfVote: isWithoutInsider ? texts.taskOfVoteWithoutInsider : texts.taskOfVote,
-    rolesInPlay: rolesInPlayOfInsider(language, options, countOfPlayers),
+    taskOfVote: taskOfVoteFor(options.countOfInsiders, texts),
+    rolesInPlay: rolesInPlayOfInsider(language, options),
     orderOfPlayers: orderFromPlayerWho(orderOfPlayers, cardsOfPlayers, (card) => card !== cardOfMaster),
     namesSeenAfter,
   };
