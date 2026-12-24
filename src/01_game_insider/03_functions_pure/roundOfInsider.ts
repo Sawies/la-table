@@ -6,7 +6,7 @@ import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
+import { orderFromPlayerWho, orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { MINIMUM_COUNT_OF_INSIDERS } from '@/01_game_insider/02_constants/rulesOfInsider.ts';
 import { TEXTS_OF_INSIDER } from '@/01_game_insider/02_constants/textsOfInsider.ts';
 import { WORDS_OF_INSIDER } from '@/01_game_insider/02_constants/wordsOfInsider.ts';
@@ -56,13 +56,14 @@ export function roundOfInsider(
     cards.push(cardOfPlayer);
   }
 
+  const cardsOfPlayers = shuffle(cards, random);
+  const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
-    cards: shuffle(cards, random),
+    cards: cardsOfPlayers,
     taskOfTurn: texts.taskOfTurn,
     taskOfVote: isWithoutInsider ? texts.taskOfVoteWithoutInsider : texts.taskOfVote,
     rolesInPlay: rolesInPlayOfInsider(language, options, countOfPlayers),
-    orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
-    turns: [],
+    orderOfPlayers: orderFromPlayerWho(orderOfPlayers, cardsOfPlayers, (card) => card !== cardOfMaster),
     namesSeenAfter,
   };
 }

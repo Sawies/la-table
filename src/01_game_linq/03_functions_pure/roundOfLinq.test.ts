@@ -18,11 +18,6 @@ test('Linq: two partners share the same word, the others get a neutral card', ()
   expect(WORDS_OF_LINQ.english).toContain(secretWords[0]);
 });
 
-test('Linq: one clue each by default, without a timer', () => {
-  const round = roundOfLinq(4, 'french', OPTIONS, [], () => 0);
-  expect(round.turns.length).toBe(4);
-});
-
 test('a word that was seen comes back only after the others', () => {
   const first = roundOfLinq(4, 'english', OPTIONS, [], () => 0);
   const second = roundOfLinq(4, 'english', OPTIONS, first.namesSeenAfter, () => 0);

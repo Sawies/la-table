@@ -1,0 +1,31 @@
+.tools-of-play {
+  position: fixed;
+  top: calc(var(--safe-top) + var(--space-12));
+  right: calc(var(--safe-right) + var(--space-12));
+  z-index: var(--z-tools);
+  display: flex;
+  align-items: center;
+}
+
+.tools-of-play__reminder {
+  display: inline-flex;
+  width: var(--size-of-touch);
+  height: var(--size-of-touch);
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: var(--font-size-l);
+  color: var(--muted-text-color);
+  background: none;
+  cursor: pointer;
+}
+
+.tools-of-play__reminder:focus-visible {
+  outline: 2px solid var(--accent-color);
+  border-radius: var(--radius-rounded);
+}
+
+.tools-of-play ~ .panel {
+  --space-for-tools: calc(var(--space-64) + var(--space-64) + var(--space-20));
+}

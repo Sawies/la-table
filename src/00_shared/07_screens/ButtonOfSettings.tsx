@@ -53,7 +53,7 @@ export function ButtonOfSettings() {
       {isOpen ? (
         <Modal
           title={texts.titleOfSettings}
-          labelToClose={texts.labelToCloseSettings}
+          labelToClose={texts.labelToClose}
           isClosing={isClosing}
           onClose={() => setIsClosing(true)}
           onClosed={closeSettings}>

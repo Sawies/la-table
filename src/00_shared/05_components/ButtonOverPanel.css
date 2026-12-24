@@ -1,0 +1,8 @@
+.button-over-panel {
+  position: sticky;
+  bottom: var(--space-under-panel);
+  z-index: var(--z-content);
+  margin-top: auto;
+  border-radius: var(--radius-rounded);
+  box-shadow: var(--shadow-behind-glow);
+}

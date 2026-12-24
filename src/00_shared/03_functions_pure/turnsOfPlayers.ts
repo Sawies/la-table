@@ -10,20 +10,17 @@ export function orderFromRandomPlayer(countOfPlayers: number, random: () => numb
   return order;
 }
 
-export function orderFromPlayerWithWord(orderOfPlayers: number[], cards: RoleCard[]): number[] {
-  const positionOfFirst = orderOfPlayers.findIndex((indexOfPlayer) => cards[indexOfPlayer].secretWord !== null);
+export function orderFromPlayerWho(
+  orderOfPlayers: number[],
+  cards: RoleCard[],
+  canStart: (card: RoleCard) => boolean
+): number[] {
+  const positionOfFirst = orderOfPlayers.findIndex((indexOfPlayer) => canStart(cards[indexOfPlayer]));
   return [...orderOfPlayers.slice(positionOfFirst), ...orderOfPlayers.slice(0, positionOfFirst)];
 }
 
-export function turnsWithOneMoreLap(turns: TurnOfPlayer[]): TurnOfPlayer[] {
-  const countOfLaps = (turns.at(-1)?.countOfLaps ?? 0) + 1;
-  const allTurns: TurnOfPlayer[] = [];
-  const turnsOfNewLap: TurnOfPlayer[] = [];
-  for (const turn of turns) {
-    allTurns.push({ ...turn, countOfLaps });
-    if (turn.lap === 1) turnsOfNewLap.push({ ...turn, lap: countOfLaps, countOfLaps });
-  }
-  return [...allTurns, ...turnsOfNewLap];
+export function orderFromPlayerWithWord(orderOfPlayers: number[], cards: RoleCard[]): number[] {
+  return orderFromPlayerWho(orderOfPlayers, cards, (card) => card.secretWord !== null);
 }
 
 export function turnsOfPlayers(orderOfPlayers: number[], countOfLaps: number): TurnOfPlayer[] {

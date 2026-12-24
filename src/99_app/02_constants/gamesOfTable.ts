@@ -123,6 +123,7 @@ export const GAMES_OF_TABLE: Game[] = [
     id: 'out_of_time',
     kind: 'play',
     isInTest: true,
+    hasItsOwnClock: true,
     minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_OUT_OF_TIME,
     emoji: '⏳',
     accentHue: 330,

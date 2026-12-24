@@ -35,7 +35,7 @@
     },
     {
       "title": "Vous avez de vraies cartes ?",
-      "text": "Si vous avez un jeu avec de belles images, choisissez « Nos vraies cartes » dans les options. Donnez 6 cartes à chacun. À ton tour, pose une carte sur la table."
+      "text": "Si vous avez un jeu avec de belles images, choisissez « Nos vraies cartes » dans les options. Donnez 6 cartes à chacun. À ton tour, pose une carte sur la table. À la fin, touchez « Toutes les cartes sont posées »."
     }
   ],
   "endings": [
@@ -100,18 +100,19 @@
   "labelOfPicturesPlayed": "Déjà posées",
   "buttonToPlayPicture": "Poser cette image",
   "labelToChoosePicture": "Touche une image",
-  "titleOfOwnCard": "Pose une de tes cartes",
-  "lineOfOwnCard": "Tu as un mot ? Pose sur la table une carte qui va avec.\nTu n'as pas de mot ? Pose une carte qui ressemble à celles des autres.\nNe parle pas.",
-  "buttonAfterOwnCard": "Carte posée",
+  "titleOfOwnCard": "Posez vos cartes",
+  "lineOfOwnCard": "Chacun son tour, pose une carte sur la table.\nTu as un mot ? Pose une carte qui va avec.\nTu n'as pas de mot ? Pose une carte qui ressemble à celles des autres.\nNe parle pas.",
+  "buttonAfterOwnCard": "Toutes les cartes sont posées",
   "titleOfPicturePlayed": "L'image de {name}",
   "hintOfPicturePlayed": "Montre-la à tous. Ne l'explique pas encore.",
-  "titleOfExplanation": "{name}, explique !",
+  "titleOfExplanation": "Expliquez vos images",
   "labelOfWordRevealed": "Le mot était : {word}",
-  "lineOfExplanation": "Dis pourquoi tes images vont avec le mot.\nLes autres peuvent te poser des questions.",
+  "lineOfExplanation": "Chacun son tour, dis pourquoi tes images vont avec le mot.\nLes autres peuvent te poser des questions.",
   "buttonToAccuse": "Accuser {name}",
   "buttonForTie": "Égalité : personne n'est accusé",
   "titleWhenPlayersWin": "🏆 Les Joueurs gagnent !",
   "titleWhenPlayersLose": "🏆 Les Joueurs ont perdu !",
   "labelOfAccused": "Accusé : {name}",
-  "labelOfNobodyAccused": "Personne n'est accusé"
+  "labelOfNobodyAccused": "Personne n'est accusé",
+  "labelOfCountOfCards": "Cartes à poser par joueur : {count}"
 }

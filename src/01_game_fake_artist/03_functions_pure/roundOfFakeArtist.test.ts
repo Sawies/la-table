@@ -18,10 +18,6 @@ test('Fake Artist: one impostor, one player without a word, the others are playe
   expect(roles.sort()).toEqual([player.name, player.name, player.name, wrongWord.name, withoutWord.name].sort());
 });
 
-test('Fake Artist: no turns are imposed, the table draws as it likes', () => {
-  expect(roundOfFakeArtist(5, 'english', OPTIONS, [], () => 0).turns).toEqual([]);
-});
-
 test('Fake Artist: the task of the turn tells the theme in the chosen language', () => {
   const round = roundOfFakeArtist(4, 'french', OPTIONS, [], () => 0);
   expect(round.taskOfTurn.startsWith('Thème : ')).toBe(true);

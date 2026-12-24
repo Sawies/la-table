@@ -23,7 +23,7 @@
     },
     {
       "title": "Vote",
-      "text": "Wait until everyone has spoken. Count to 3. On 3, everyone points at someone. Point at a person you think is a Partner. You cannot point at yourself."
+      "text": "Wait until everyone has spoken. You are not sure? Do one more lap of clues. Then count to 3. On 3, everyone points at someone. Point at a person you think is a Partner. You cannot point at yourself."
     },
     {
       "title": "See the truth",
@@ -60,14 +60,10 @@
     "countOfSpies": {
       "label": "Partners (same word)",
       "values": ["2", "3", "4", "🎲 2 to 4"]
-    },
-    "countOfLaps": {
-      "label": "Clues per player",
-      "values": ["1", "2", "3"]
     }
   },
   "missionOfPartner": "Say one single word that makes people think of your secret word. Do not say your secret word.\nSomeone else has the same word as you. Listen well to find who.\nYou win if you point at another Partner in the vote.",
   "missionWithoutWord": "Tell nobody that you have no word.\nMake up a clue: one single word.\nListen for clues that go well together.\nYou win if you point at a Partner in the vote.",
-  "taskOfTurn": "Say one single word: it is your clue.\nYou have a secret word? Say a word that makes people think of it.\nYou have no secret word? Make one up.",
+  "taskOfTurn": "In turn, say one single word: it is your clue.\nYou have a secret word? Say a word that makes people think of it.\nYou have no secret word? Make one up.",
   "taskOfVote": "Who is a Partner?\nCount to 3. On 3, everyone points at someone. You cannot point at yourself.\nThen tap “Reveal the roles to all”."
 }

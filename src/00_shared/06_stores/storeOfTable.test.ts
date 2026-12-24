@@ -25,15 +25,6 @@ test('a round goes from player to player, then ends', () => {
   expect(useStoreOfTable.getState().screen).toBe('setup');
 });
 
-test('a new round starts from the first turn', () => {
-  const store = useStoreOfTable.getState();
-  store.goToNextTurn();
-  expect(useStoreOfTable.getState().indexOfTurn).toBe(1);
-  store.startRound(roundOfInsider(4, 'english', OPTIONS, [], () => 0.5));
-  expect(useStoreOfTable.getState().indexOfTurn).toBe(0);
-  store.backToSetup();
-});
-
 test('the table never goes below 2 players', () => {
   for (let attempt = 0; attempt < 10; attempt += 1) {
     useStoreOfTable.getState().freeSeat(0);

@@ -4,7 +4,6 @@ import {
   orderFromPlayerWithWord,
   orderFromRandomPlayer,
   turnsOfPlayers,
-  turnsWithOneMoreLap,
 } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 
 test('the order starts from a random player and goes around the table', () => {
@@ -27,9 +26,4 @@ test('each lap gives one turn to each player', () => {
     { indexOfPlayer: 1, lap: 2, countOfLaps: 2 },
     { indexOfPlayer: 0, lap: 2, countOfLaps: 2 },
   ]);
-});
-
-test('one more lap gives the same turns as if it was chosen from the start', () => {
-  expect(turnsWithOneMoreLap(turnsOfPlayers([2, 0, 1], 1))).toEqual(turnsOfPlayers([2, 0, 1], 2));
-  expect(turnsWithOneMoreLap(turnsOfPlayers([2, 0, 1], 2))).toEqual(turnsOfPlayers([2, 0, 1], 3));
 });

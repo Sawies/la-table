@@ -5,18 +5,17 @@ import { linesOfPlayers } from '@/00_shared/03_functions_pure/linesOfPlayers.ts'
 
 const ROUND: Round = {
   cards: [
-    { theme: null, role: 'Player', trueRole: 'Wrong word', secretWord: 'Dog', mission: '' },
+    { theme: null, role: 'Player', trueRole: 'Impostor', secretWord: 'Dog', mission: '' },
     { theme: null, role: 'No word', trueRole: 'No word', secretWord: null, mission: '' },
   ],
   taskOfTurn: '',
   taskOfVote: '',
   rolesInPlay: [],
   orderOfPlayers: [1, 0],
-  turns: [],
   namesSeenAfter: [],
 };
 
 test('the players come in their order, with their true role', () => {
   const texts = TEXTS_OF_TABLE.english;
-  expect(linesOfPlayers(ROUND, ['Ann', 'Bob'], texts)).toEqual(['Bob: No word', 'Ann: Wrong word, “Dog”']);
+  expect(linesOfPlayers(ROUND, ['Ann', 'Bob'], texts)).toEqual(['Bob: No word', 'Ann: Impostor, “Dog”']);
 });

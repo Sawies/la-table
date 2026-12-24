@@ -15,10 +15,9 @@ export function rolesOfCards(cards: RoleCard[], texts: TextsOfUndercover): IdOfR
 export function makeStateOfUndercover(roles: IdOfRoleOfUndercover[], orderOfPlayers: number[]): StateOfUndercover {
   return {
     roles,
-    phase: 'clue',
+    phase: 'vote',
     lap: 1,
     playersLeft: orderOfPlayers,
-    indexOfTurn: 0,
     indexOfPlayerOut: null,
     winners: null,
   };
@@ -35,14 +34,7 @@ function winnersAmong(playersLeft: number[], roles: IdOfRoleOfUndercover[]): Win
 }
 
 function startNextLap(state: StateOfUndercover): StateOfUndercover {
-  return { ...state, phase: 'clue', lap: state.lap + 1, indexOfTurn: 0, indexOfPlayerOut: null };
-}
-
-export function goToNextClue(state: StateOfUndercover): StateOfUndercover {
-  if (state.phase !== 'clue') return state;
-  const indexOfNextTurn = state.indexOfTurn + 1;
-  if (indexOfNextTurn >= state.playersLeft.length) return { ...state, phase: 'vote' };
-  return { ...state, indexOfTurn: indexOfNextTurn };
+  return { ...state, phase: 'vote', lap: state.lap + 1, indexOfPlayerOut: null };
 }
 
 export function keepEveryone(state: StateOfUndercover): StateOfUndercover {

@@ -35,7 +35,7 @@
     },
     {
       "title": "Do you have real cards?",
-      "text": "If you own a game with beautiful pictures, choose “Our own cards” in the options. Give 6 cards to each player. On your turn, put one card on the table."
+      "text": "If you own a game with beautiful pictures, choose “Our own cards” in the options. Give 6 cards to each player. On your turn, put one card on the table. At the end, tap “All the cards are placed”."
     }
   ],
   "endings": [
@@ -100,18 +100,19 @@
   "labelOfPicturesPlayed": "Already played",
   "buttonToPlayPicture": "Play this picture",
   "labelToChoosePicture": "Tap a picture",
-  "titleOfOwnCard": "Play one of your cards",
-  "lineOfOwnCard": "You have a word? Put a card that goes with it on the table.\nYou have no word? Put a card that looks like those of the others.\nDo not talk.",
-  "buttonAfterOwnCard": "Card played",
+  "titleOfOwnCard": "Place your cards",
+  "lineOfOwnCard": "In turn, put one card on the table.\nYou have a word? Put a card that goes with it.\nYou have no word? Put a card that looks like those of the others.\nDo not talk.",
+  "buttonAfterOwnCard": "All the cards are placed",
   "titleOfPicturePlayed": "The picture of {name}",
   "hintOfPicturePlayed": "Show it to all. Do not explain it yet.",
-  "titleOfExplanation": "{name}, explain!",
+  "titleOfExplanation": "Explain your pictures",
   "labelOfWordRevealed": "The word was: {word}",
-  "lineOfExplanation": "Say why your pictures go with the word.\nThe others may ask you questions.",
+  "lineOfExplanation": "In turn, say why your pictures go with the word.\nThe others may ask you questions.",
   "buttonToAccuse": "Accuse {name}",
   "buttonForTie": "Tie: nobody is accused",
   "titleWhenPlayersWin": "🏆 The Players win!",
   "titleWhenPlayersLose": "🏆 The Players have lost!",
   "labelOfAccused": "Accused: {name}",
-  "labelOfNobodyAccused": "Nobody is accused"
+  "labelOfNobodyAccused": "Nobody is accused",
+  "labelOfCountOfCards": "Cards to place per player: {count}"
 }

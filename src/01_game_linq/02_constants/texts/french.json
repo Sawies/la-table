@@ -23,7 +23,7 @@
     },
     {
       "title": "Votez",
-      "text": "Attendez que tout le monde ait parlé. Comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre une personne qui est Complice, à ton avis. Tu ne peux pas te montrer toi-même."
+      "text": "Attendez que tout le monde ait parlé. Vous hésitez ? Faites encore un tour d'indices. Ensuite, comptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Montre une personne qui est Complice, à ton avis. Tu ne peux pas te montrer toi-même."
     },
     {
       "title": "Regardez la vérité",
@@ -60,14 +60,10 @@
     "countOfSpies": {
       "label": "Complices (même mot)",
       "values": ["2", "3", "4", "🎲 2 à 4"]
-    },
-    "countOfLaps": {
-      "label": "Indices par joueur",
-      "values": ["1", "2", "3"]
     }
   },
   "missionOfPartner": "Dis un seul mot qui fait penser à ton mot secret. Ne dis pas ton mot secret.\nQuelqu'un d'autre a le même mot que toi. Écoute bien pour trouver qui.\nTu gagnes si tu montres un autre Complice au vote.",
   "missionWithoutWord": "Ne dis à personne que tu n'as pas de mot.\nInvente un indice : un seul mot.\nÉcoute quels indices vont bien ensemble.\nTu gagnes si tu montres un Complice au vote.",
-  "taskOfTurn": "Dis un seul mot : c'est ton indice.\nTu as un mot secret ? Dis un mot qui y fait penser.\nTu n'as pas de mot secret ? Invente.",
+  "taskOfTurn": "Chacun son tour, dites un seul mot : c'est votre indice.\nTu as un mot secret ? Dis un mot qui y fait penser.\nTu n'as pas de mot secret ? Invente.",
   "taskOfVote": "Qui est Complice ?\nComptez jusqu'à 3. À 3, tout le monde montre quelqu'un du doigt. Tu ne peux pas te montrer toi-même.\nTouche ensuite « Révéler les rôles à tous »."
 }

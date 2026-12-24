@@ -4,6 +4,7 @@ import type { Round } from '@/00_shared/01_types/round.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { linesOfPlayers } from '@/00_shared/03_functions_pure/linesOfPlayers.ts';
+import { turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { randomNumber } from '@/00_shared/04_functions_external/randomNumber.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
@@ -23,11 +24,10 @@ import { handsOfPictures } from '@/01_game_detectives/03_functions_pure/handsOfP
 import {
   accuse,
   arePlayersRight,
-  goToNextExplanation,
+  finishPlacing,
   goToNextPicture,
   makeStateOfDetectives,
   picturesOfPlayer,
-  playOwnCard,
   playPicture,
   secretWordOfPlayers,
 } from '@/01_game_detectives/03_functions_pure/stateOfDetectives.ts';
@@ -61,9 +61,21 @@ function picturesOnTheTable(state: StateOfDetectives, names: string[], texts: Te
   return pictures;
 }
 
-function dealHands(round: Round, options: ValuesOfOptions): string[][] {
-  if (options.kindOfPictures === CARDS_OF_TABLE) return [];
-  return handsOfPictures(round.turns.length, options.countOfPicturesInHand, randomNumber);
+function picturesToExplain(state: StateOfDetectives, orderOfPlayers: number[], names: string[]) {
+  const pictures = [];
+  for (const indexOfPlayer of orderOfPlayers) {
+    const name = names[indexOfPlayer];
+    for (const picture of picturesOfPlayer(state, indexOfPlayer)) {
+      pictures.push({ picture, label: name, caption: name });
+    }
+  }
+  return pictures;
+}
+
+function startState(round: Round, options: ValuesOfOptions): StateOfDetectives {
+  const turns = turnsOfPlayers(round.orderOfPlayers, options.countOfLaps);
+  if (options.kindOfPictures === CARDS_OF_TABLE) return makeStateOfDetectives(turns, []);
+  return makeStateOfDetectives(turns, handsOfPictures(turns.length, options.countOfPicturesInHand, randomNumber));
 }
 
 function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
@@ -72,10 +84,10 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
   const backToSetup = useStoreOfTable((store) => store.backToSetup);
   const textsOfTable = TEXTS_OF_TABLE[language];
   const texts = TEXTS_OF_DETECTIVES[language];
-  const [state, setState] = useState(() => makeStateOfDetectives(round.turns, dealHands(round, options)));
+  const [state, setState] = useState(() => startState(round, options));
   const [choice, setChoice] = useState<number | null>(null);
   const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
-  const keyOfStep = state.phase + '-' + state.indexOfTurn + '-' + state.indexOfExplanation;
+  const keyOfStep = state.phase + '-' + state.indexOfTurn;
   const turn = state.turns[state.indexOfTurn];
   const table = picturesOnTheTable(state, names, texts);
 
@@ -87,17 +99,20 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
     setChoice(null);
   }
 
-  if (state.phase === 'choosing' && hands.length === 0) {
+  if (state.phase === 'placing') {
     return (
       <>
         <Panel
           key={keyOfStep}
-          title={fillTemplate(textsOfTable.titleOfTurn, { name: names[turn.indexOfPlayer] })}
-          subtitle={fillTemplate(texts.labelOfProgress, { lap: turn.lap, countOfLaps: turn.countOfLaps })}>
-          <CardOfText title={texts.titleOfOwnCard} text={texts.lineOfOwnCard} />
+          title={texts.titleOfOwnCard}
+          subtitle={fillTemplate(textsOfTable.labelOfFirstPlayer, { name: names[turn.indexOfPlayer] })}>
+          <CardOfText
+            title={fillTemplate(texts.labelOfCountOfCards, { count: options.countOfLaps })}
+            text={texts.lineOfOwnCard}
+          />
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
-          <Button label={texts.buttonAfterOwnCard} onPress={() => moveTo(playOwnCard(state))} />
+          <Button label={texts.buttonAfterOwnCard} onPress={() => moveTo(finishPlacing(state))} />
         </BarOfPlay>
       </>
     );
@@ -155,40 +170,18 @@ function PlayOfDetectives({ round, options }: PropertiesOfPlayOfDetectives) {
   const nameOfPlayer = texts.roles.player.name;
   const labelOfWord = fillTemplate(texts.labelOfWordRevealed, { word: secretWordOfPlayers(round.cards, nameOfPlayer) });
 
-  if (state.phase === 'explaining') {
-    const indexOfPlayer = round.orderOfPlayers[state.indexOfExplanation];
-    const pictures = picturesOfPlayer(state, indexOfPlayer);
-    return (
-      <>
-        <Panel key={keyOfStep} title={fillTemplate(texts.titleOfExplanation, { name: names[indexOfPlayer] })}>
-          <CardOfText title={labelOfWord} text={texts.lineOfExplanation} />
-          <GridOfPictures
-            pictures={picturesWithLabels(pictures, texts)}
-            countOfColumns={pictures.length === 1 ? 1 : 2}
-          />
-        </Panel>
-        <BarOfPlay key={keyOfStep + '-bar'}>
-          <Button
-            label={textsOfTable.buttonToNextTurn}
-            onPress={() => moveTo(goToNextExplanation(state, names.length))}
-          />
-        </BarOfPlay>
-      </>
-    );
-  }
-
   if (state.phase === 'voting') {
+    const pictures = picturesToExplain(state, round.orderOfPlayers, names);
     const buttons = names.map((name, index) => ({ name, isHighlighted: index === choice }));
     return (
       <>
-        <Panel key={keyOfStep} title={textsOfTable.titleOfVote} subtitle={labelOfWord}>
+        <Panel key={keyOfStep} title={texts.titleOfExplanation} subtitle={labelOfWord}>
+          <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={texts.lineOfExplanation} />
+          {pictures.length === 0 ? null : (
+            <GridOfPictures pictures={pictures} countOfColumns={options.countOfLaps === 3 ? 3 : 2} />
+          )}
           <CardOfText title={textsOfTable.labelOfTaskOfVote} text={round.taskOfVote} />
           <ButtonsOfPlayers buttons={buttons} onChoose={setChoice} />
-          {table.length === 0 ? null : (
-            <Card title={texts.labelOfPicturesPlayed}>
-              <GridOfPictures pictures={table} countOfColumns={3} />
-            </Card>
-          )}
         </Panel>
         <BarOfPlay key={keyOfStep + '-bar'}>
           {choice === null ? (

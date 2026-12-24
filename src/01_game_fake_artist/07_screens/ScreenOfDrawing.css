@@ -7,9 +7,9 @@
 
 .screen-of-drawing__help {
   position: absolute;
-  top: calc(var(--safe-top) + var(--space-16));
-  right: var(--space-64);
-  left: var(--space-64);
+  top: calc(var(--safe-top) + var(--space-64));
+  right: var(--space-16);
+  left: var(--space-16);
   text-align: center;
   white-space: pre-line;
   color: var(--muted-text-color);
@@ -19,7 +19,7 @@
 .screen-of-drawing__finish {
   position: absolute;
   top: calc(var(--safe-top) + var(--space-8));
-  right: calc(var(--safe-right) + var(--space-8));
+  left: calc(var(--safe-left) + var(--space-8));
 }
 
 .screen-of-drawing__palette {

@@ -6,7 +6,7 @@ import { countOfRole } from '@/00_shared/03_functions_pure/countOfRole.ts';
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import { orderFromRandomPlayer, turnsOfPlayers } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
+import { orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { MINIMUM_COUNT_OF_PARTNERS } from '@/01_game_linq/02_constants/rulesOfLinq.ts';
 import { TEXTS_OF_LINQ } from '@/01_game_linq/02_constants/textsOfLinq.ts';
 import { WORDS_OF_LINQ } from '@/01_game_linq/02_constants/wordsOfLinq.ts';
@@ -47,14 +47,12 @@ export function roundOfLinq(
     cards.push(cardWithoutWord);
   }
 
-  const orderOfPlayers = orderFromRandomPlayer(countOfPlayers, random);
   return {
     cards: shuffle(cards, random),
     taskOfTurn: texts.taskOfTurn,
     taskOfVote: texts.taskOfVote,
     rolesInPlay: rolesInPlayOfLinq(language, options, countOfPlayers),
-    orderOfPlayers,
-    turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
+    orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
     namesSeenAfter,
   };
 }

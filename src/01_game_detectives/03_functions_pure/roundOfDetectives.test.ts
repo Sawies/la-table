@@ -37,11 +37,10 @@ test('Detectives: a second word is used up only when there is an impostor', () =
   expect(roundOfDetectives(5, 'english', options, [], () => 0.5).namesSeenAfter.length).toBe(2);
 });
 
-test('Detectives: a player without a word never plays first, and everyone plays two pictures', () => {
+test('Detectives: a player without a word never plays first', () => {
   for (const number of [0, 0.3, 0.6, 0.99]) {
-    const { cards, turns } = roundOfDetectives(5, 'english', OPTIONS, [], () => number);
-    expect(cards[turns[0].indexOfPlayer].secretWord).not.toBeNull();
-    expect(turns.length).toBe(10);
+    const { cards, orderOfPlayers } = roundOfDetectives(5, 'english', OPTIONS, [], () => number);
+    expect(cards[orderOfPlayers[0]].secretWord).not.toBeNull();
   }
 });
 

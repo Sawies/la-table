@@ -6,11 +6,10 @@ import { handsOfPictures } from '@/01_game_detectives/03_functions_pure/handsOfP
 import {
   accuse,
   arePlayersRight,
-  goToNextExplanation,
+  finishPlacing,
   goToNextPicture,
   makeStateOfDetectives,
   picturesOfPlayer,
-  playOwnCard,
   playPicture,
   secretWordOfPlayers,
 } from '@/01_game_detectives/03_functions_pure/stateOfDetectives.ts';
@@ -34,9 +33,6 @@ function stateAtVote(): StateOfDetectives {
   while (state.phase === 'choosing') {
     state = goToNextPicture(playPicture(state, 1));
   }
-  while (state.phase === 'explaining') {
-    state = goToNextExplanation(state, CARDS.length);
-  }
   return state;
 }
 
@@ -49,21 +45,18 @@ test('Detectives: a chosen picture is shown to all before the next player', () =
   expect(next.indexOfTurn).toBe(1);
 });
 
-test('Detectives: everyone plays, everyone explains, then the table votes', () => {
+test('Detectives: everyone plays, then the table explains and votes', () => {
   const state = stateAtVote();
   expect(state.phase).toBe('voting');
   expect(state.picturesPlayed.length).toBe(8);
   expect(picturesOfPlayer(state, 0).length).toBe(2);
 });
 
-test('Detectives: with real cards, everyone plays then the explanations start', () => {
-  let state = makeStateOfDetectives(turnsOfPlayers(ORDER, 2), []);
-  for (let turn = 0; turn < 8; turn += 1) {
-    expect(state.phase).toBe('choosing');
-    state = playOwnCard(state);
-  }
-  expect(state.phase).toBe('explaining');
-  expect(state.picturesPlayed).toEqual([]);
+test('Detectives: with real cards, the table places them all, then explains and votes', () => {
+  const state = makeStateOfDetectives(turnsOfPlayers(ORDER, 2), []);
+  expect(state.phase).toBe('placing');
+  expect(finishPlacing(state).phase).toBe('voting');
+  expect(finishPlacing(state).picturesPlayed).toEqual([]);
 });
 
 test('Detectives: the players win when they accuse someone who did not have the right word', () => {

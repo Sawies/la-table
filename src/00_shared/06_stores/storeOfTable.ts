@@ -8,7 +8,6 @@ import { DEFAULT_NAME_OF_BACKGROUND } from '@/00_shared/02_constants/backgrounds
 import { DEFAULT_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS } from '@/00_shared/02_constants/players.ts';
 import { INDEX_OF_PANEL_OF_GAMES } from '@/00_shared/02_constants/rail.ts';
 import { namesWithFreeSeat, namesWithRegular, regularsWithPlayers } from '@/00_shared/03_functions_pure/regulars.ts';
-import { turnsWithOneMoreLap } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { readLanguageOfBrowser } from '@/00_shared/04_functions_external/languageOfPage.ts';
 import { readSavedIdOfGame, writeSavedIdOfGame } from '@/00_shared/04_functions_external/storageOfGame.ts';
 import { readSavedBackground, writeSavedBackground } from '@/00_shared/04_functions_external/storageOfBackground.ts';
@@ -34,7 +33,6 @@ interface StoreOfTable {
   screen: NameOfScreen;
   round: Round | null;
   indexOfPlayer: number;
-  indexOfTurn: number;
   chooseLanguage: (language: Language) => void;
   chooseBackground: (background: NameOfBackground) => void;
   renamePlayer: (position: number, name: string) => void;
@@ -49,8 +47,6 @@ interface StoreOfTable {
   startPlay: () => void;
   revealCard: () => void;
   passToNextPlayer: () => void;
-  goToNextTurn: () => void;
-  playOneMoreLap: () => void;
   backToSetup: () => void;
 }
 
@@ -76,7 +72,6 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
   screen: 'setup',
   round: null,
   indexOfPlayer: 0,
-  indexOfTurn: 0,
 
   chooseLanguage: (language) => {
     writeSavedLanguage(language);
@@ -116,7 +111,7 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
 
   startRound: (round) => {
     set((store) => saveRegulars(regularsWithPlayers(store.regulars, store.namesOfPlayers)));
-    changeScreenSmoothly('to_game', () => set({ round, screen: 'pass', indexOfPlayer: 0, indexOfTurn: 0 }));
+    changeScreenSmoothly('to_game', () => set({ round, screen: 'pass', indexOfPlayer: 0 }));
   },
 
   startPlay: () => {
@@ -131,14 +126,6 @@ export const useStoreOfTable = create<StoreOfTable>((set) => ({
       const indexOfNextPlayer = store.indexOfPlayer + 1;
       if (indexOfNextPlayer >= store.namesOfPlayers.length) return { screen: 'end' };
       return { indexOfPlayer: indexOfNextPlayer, screen: 'pass' };
-    }),
-
-  goToNextTurn: () => set((store) => ({ indexOfTurn: store.indexOfTurn + 1 })),
-
-  playOneMoreLap: () =>
-    set((store) => {
-      if (store.round === null) return store;
-      return { round: { ...store.round, turns: turnsWithOneMoreLap(store.round.turns) } };
     }),
 
   backToSetup: () => changeScreenSmoothly('to_setup', () => set({ screen: 'setup', round: null })),

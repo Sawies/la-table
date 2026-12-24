@@ -74,7 +74,9 @@ test('Insider: a count at random never tells that there is no insider', () => {
   expect(round.taskOfVote).toBe(TEXTS_OF_INSIDER.english.taskOfVote);
 });
 
-test('Insider: no turns are imposed, the table plays as it likes', () => {
-  const round = roundOfInsider(4, 'english', OPTIONS, [], () => 0);
-  expect(round.turns).toEqual([]);
+test('Insider: the game master never asks the first question', () => {
+  for (const number of [0, 0.2, 0.4, 0.6, 0.8, 0.99]) {
+    const { cards, orderOfPlayers } = roundOfInsider(5, 'english', OPTIONS, [], () => number);
+    expect(cards[orderOfPlayers[0]].role).not.toBe(TEXTS_OF_INSIDER.english.roles.master.name);
+  }
 });

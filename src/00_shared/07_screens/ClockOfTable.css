@@ -1,30 +1,29 @@
 .clock-of-table {
   display: flex;
-  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-16);
+}
+
+.clock-of-table__button {
+  display: inline-flex;
+  min-width: var(--size-of-touch);
+  height: var(--size-of-touch);
+  padding: 0 var(--space-6);
   align-items: center;
-  gap: var(--space-8);
-  border: 1px solid var(--border-color-layer-1);
-  border-radius: var(--radius-rounded);
-  color: var(--muted-text-color);
-  background: var(--material-card-background);
-  transition:
-    border-color 0.3s ease,
-    color 0.3s ease;
-}
-
-.clock-of-table.is-running {
-  border-color: var(--accent-color);
-  color: var(--text-color);
-}
-
-.clock-of-table__label {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--font-size-m);
-}
-
-.clock-of-table__time {
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  justify-content: center;
+  border: none;
+  font: inherit;
+  font-size: var(--font-size-l);
   font-variant-numeric: tabular-nums;
+  color: var(--muted-text-color);
+  background: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.clock-of-table__button.is-running {
+  color: var(--accent-color);
+}
+
+.clock-of-table__button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  border-radius: var(--radius-rounded);
 }

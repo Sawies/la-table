@@ -6,11 +6,7 @@ import { countsOfHiddenRoles } from '@/00_shared/03_functions_pure/countsOfHidde
 import { nameOfWord } from '@/00_shared/03_functions_pure/nameOfWord.ts';
 import { pickUnseen } from '@/00_shared/03_functions_pure/pickUnseen.ts';
 import { shuffle } from '@/00_shared/03_functions_pure/shuffle.ts';
-import {
-  orderFromPlayerWithWord,
-  orderFromRandomPlayer,
-  turnsOfPlayers,
-} from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
+import { orderFromPlayerWithWord, orderFromRandomPlayer } from '@/00_shared/03_functions_pure/turnsOfPlayers.ts';
 import { TEXTS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/textsOfDetectives.ts';
 import { WORDS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/wordsOfDetectives.ts';
 import { rolesInPlayOfDetectives } from '@/01_game_detectives/03_functions_pure/rolesInPlayOfDetectives.ts';
@@ -67,7 +63,6 @@ export function roundOfDetectives(
     taskOfVote: texts.taskOfVote,
     rolesInPlay: rolesInPlayOfDetectives(language, options, countOfPlayers),
     orderOfPlayers,
-    turns: turnsOfPlayers(orderOfPlayers, options.countOfLaps),
     namesSeenAfter,
   };
 }

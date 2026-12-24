@@ -68,7 +68,6 @@ export function roundOfFakeArtist(
     taskOfVote: texts.taskOfVote,
     rolesInPlay: rolesInPlayOfFakeArtist(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
-    turns: [],
     namesSeenAfter,
   };
 }

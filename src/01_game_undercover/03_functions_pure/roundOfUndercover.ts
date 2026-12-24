@@ -70,7 +70,6 @@ export function roundOfUndercover(
     taskOfVote: texts.taskOfVote,
     rolesInPlay: rolesInPlayOfUndercover(language, options, countOfPlayers),
     orderOfPlayers: orderFromPlayerWithWord(orderFromRandomPlayer(countOfPlayers, random), cardsOfPlayers),
-    turns: [],
     namesSeenAfter,
   };
 }

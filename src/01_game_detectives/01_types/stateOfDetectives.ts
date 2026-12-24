@@ -6,11 +6,10 @@ export interface PicturePlayed {
 }
 
 export interface StateOfDetectives {
-  phase: 'choosing' | 'showing' | 'explaining' | 'voting' | 'finished';
+  phase: 'choosing' | 'showing' | 'placing' | 'voting' | 'finished';
   turns: TurnOfPlayer[];
   hands: string[][];
   picturesPlayed: PicturePlayed[];
   indexOfTurn: number;
-  indexOfExplanation: number;
   indexOfAccused: number | null;
 }

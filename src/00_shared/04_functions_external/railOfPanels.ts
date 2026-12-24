@@ -10,6 +10,7 @@ import { prefersReducedMotion } from '@/00_shared/04_functions_external/prefersR
 export interface OptionsOfRail {
   getIndexOfPanel: () => number;
   onChoose: (indexOfPanel: number) => void;
+  onMeasure: (sizeOfWindow: number) => void;
 }
 
 export interface ControllerOfRail {
@@ -38,6 +39,7 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     const widthOfPanel = panels[0].offsetWidth;
     const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
     sizeOfCurrentGroup = sizeOfGroup(rail.clientWidth, widthOfPanel, panels.length, gap);
+    options.onMeasure(sizeOfCurrentGroup);
     const widthOfGroup = sizeOfCurrentGroup * widthOfPanel + (sizeOfCurrentGroup - 1) * gap;
     edgeInPixels = Math.max(0, (rail.clientWidth - widthOfGroup) / 2);
     rail.classList.toggle('rail-of-panels--groups', sizeOfCurrentGroup > 1);

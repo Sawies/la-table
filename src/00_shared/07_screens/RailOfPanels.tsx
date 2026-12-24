@@ -5,11 +5,12 @@ import './RailOfPanels.css';
 interface PropertiesOfRailOfPanels {
   indexOfPanel: number;
   onSettle: (indexOfPanel: number) => void;
+  onMeasure: (sizeOfWindow: number) => void;
   onMount: (rail: HTMLElement | null) => void;
   children: ReactNode;
 }
 
-export function RailOfPanels({ indexOfPanel, onSettle, onMount, children }: PropertiesOfRailOfPanels) {
+export function RailOfPanels({ indexOfPanel, onSettle, onMeasure, onMount, children }: PropertiesOfRailOfPanels) {
   const referenceOfRail = useRef<HTMLElement | null>(null);
   const referenceOfController = useRef<ControllerOfRail | null>(null);
   const referenceOfIndex = useRef(indexOfPanel);
@@ -37,13 +38,14 @@ export function RailOfPanels({ indexOfPanel, onSettle, onMount, children }: Prop
     const controller = startSyncingRail(referenceOfRail.current, {
       getIndexOfPanel: () => referenceOfIndex.current,
       onChoose: onSettle,
+      onMeasure,
     });
     referenceOfController.current = controller;
     return () => {
       controller.stop();
       referenceOfController.current = null;
     };
-  }, [onSettle]);
+  }, [onSettle, onMeasure]);
 
   return (
     <nav ref={attachRail} className="rail-of-panels">

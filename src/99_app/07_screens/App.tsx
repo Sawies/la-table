@@ -10,6 +10,7 @@ import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
 import { ScreenEnd } from '@/00_shared/07_screens/ScreenEnd.tsx';
 import { ScreenPass } from '@/00_shared/07_screens/ScreenPass.tsx';
 import { ScreenReveal } from '@/00_shared/07_screens/ScreenReveal.tsx';
+import { ToolsOfPlay } from '@/00_shared/07_screens/ToolsOfPlay.tsx';
 import { ScreenSetup } from '@/00_shared/07_screens/ScreenSetup.tsx';
 import { GAMES_OF_TABLE } from '@/99_app/02_constants/gamesOfTable.ts';
 import { LINKS_OF_TABLE } from '@/99_app/02_constants/linksOfTable.ts';
@@ -73,6 +74,7 @@ export function App() {
   const indexOfPlayer = useStoreOfTable((store) => store.indexOfPlayer);
 
   const isPlaying = screen !== 'setup';
+  const areToolsShown = screen === 'end' || screen === 'play';
   const isOnBlackSheet = screen === 'end' && idOfGame === ID_OF_GAME_ON_BLACK_SHEET;
 
   useEffect(() => {
@@ -94,6 +96,7 @@ export function App() {
       )}
       <div className="edge-fade edge-fade--top" aria-hidden="true" />
       <div className="edge-fade edge-fade--bottom" aria-hidden="true" />
+      {areToolsShown ? <ToolsOfPlay game={GAMES_OF_TABLE[indexOfGame]} /> : null}
       {screenOf(screen, screen + '-' + indexOfPlayer, indexOfGame)}
     </>
   );

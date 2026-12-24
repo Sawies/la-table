@@ -9,6 +9,7 @@ interface GameOfAnyKind {
   emoji: string;
   accentHue: number;
   isInTest?: boolean;
+  hasItsOwnClock?: boolean;
   minimumCountOfPlayers: number;
   options: OptionOfGame[];
   texts: Record<Language, TextsOfGame>;

@@ -1,13 +1,3 @@
-.button-of-start {
-  position: sticky;
-  bottom: var(--space-under-panel);
-}
-
-.button-of-start--ready {
-  border-radius: var(--radius-rounded);
-  box-shadow: var(--shadow-behind-glow);
-}
-
 .button-of-start__missing {
   text-align: center;
   color: var(--muted-text-color);

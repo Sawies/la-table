@@ -13,11 +13,11 @@ import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
 
 interface PropertiesOfScreenVote {
   title: string;
-  buttonBeforeReveal?: ReactNode;
+  subtitle?: string;
   children?: ReactNode;
 }
 
-export function ScreenVote({ title, buttonBeforeReveal, children }: PropertiesOfScreenVote) {
+export function ScreenVote({ title, subtitle, children }: PropertiesOfScreenVote) {
   const language = useStoreOfTable((store) => store.language);
   const namesOfPlayers = useStoreOfTable((store) => store.namesOfPlayers);
   const round = useStoreOfTable((store) => store.round);
@@ -30,7 +30,7 @@ export function ScreenVote({ title, buttonBeforeReveal, children }: PropertiesOf
 
   return (
     <>
-      <Panel title={title}>
+      <Panel title={title} subtitle={subtitle}>
         {children}
         <CardOfText title={texts.labelOfTaskOfVote} text={round.taskOfVote} />
         <Card title={texts.labelOfRolesRevealed}>
@@ -43,7 +43,6 @@ export function ScreenVote({ title, buttonBeforeReveal, children }: PropertiesOf
         {areRolesShown ? null : <CardOfRoles rolesInPlay={round.rolesInPlay} />}
       </Panel>
       <BarAfterWait>
-        {areRolesShown ? null : buttonBeforeReveal}
         <Button label={texts.buttonToStartNewRound} look="success" onPress={backToSetup} />
       </BarAfterWait>
     </>

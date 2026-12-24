@@ -11,7 +11,7 @@ export interface TextsOfTable {
   titleOfBonus: string;
   titleOfSettings: string;
   labelToOpenSettings: string;
-  labelToCloseSettings: string;
+  labelToClose: string;
   labelOfRules: string;
   labelOfGoal: string;
   labelOfSteps: string;
@@ -33,6 +33,9 @@ export interface TextsOfTable {
   labelToForget: string;
   buttonToForget: string;
   buttonToStopForgetting: string;
+  buttonToGames: string;
+  buttonToRound: string;
+  buttonToRules: string;
   buttonToStartRound: string;
   labelOfMissingPlayers: string;
   labelOfGameWithoutPhone: string;
@@ -51,11 +54,10 @@ export interface TextsOfTable {
   labelOfNoWord: string;
   labelOfMission: string;
   titleOfStart: string;
+  labelOfFirstPlayer: string;
   titleOfTurn: string;
   titleOfVote: string;
-  labelOfLap: string;
   buttonToNextTurn: string;
-  buttonToPlayOneMoreLap: string;
   labelOfTaskOfTurn: string;
   labelOfTaskOfVote: string;
   labelOfTopic: string;
@@ -64,7 +66,6 @@ export interface TextsOfTable {
   buttonToRevealRoles: string;
   labelOfPlayerRevealed: string;
   labelOfPlayerRevealedWithWord: string;
-  labelOfClockOfTable: string;
   buttonToStartTimer: string;
   buttonToPauseTimer: string;
   buttonToRestartTimer: string;
@@ -74,4 +75,11 @@ export interface TextsOfTable {
   labelOfWinner: string;
   labelOfDraw: string;
   buttonToLeaveResults: string;
+  titleOfReminder: string;
+  labelToOpenReminder: string;
+  titleOfForgottenCard: string;
+  hintOfForgottenCard: string;
+  lineBeforeCard: string;
+  buttonToGoBack: string;
+  buttonToHideCard: string;
 }

@@ -18,7 +18,6 @@ import { TEXTS_OF_UNDERCOVER } from '@/01_game_undercover/02_constants/textsOfUn
 import {
   eliminatePlayer,
   goOn,
-  goToNextClue,
   indexesOfWinners,
   keepEveryone,
   makeStateOfUndercover,
@@ -47,7 +46,8 @@ function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
   const [indexOfSuspect, setIndexOfSuspect] = useState<number | null>(null);
   const names = namesOfPlayersFilledIn(namesOfPlayers, textsOfTable.nameOfPlayerByDefault);
   const labelOfLap = fillTemplate(texts.labelOfLap, { lap: state.lap });
-  const keyOfBar = state.phase + '-' + state.lap + '-' + state.indexOfTurn;
+  const labelOfFirstPlayer = fillTemplate(textsOfTable.labelOfFirstPlayer, { name: names[state.playersLeft[0]] });
+  const keyOfBar = state.phase + '-' + state.lap;
 
   function eliminateSuspect(indexOfPlayer: number) {
     setState(eliminatePlayer(state, indexOfPlayer));
@@ -59,30 +59,17 @@ function PlayOfUndercover({ round }: PropertiesOfPlayOfUndercover) {
     setIndexOfSuspect(null);
   }
 
-  if (state.phase === 'clue') {
-    const name = names[state.playersLeft[state.indexOfTurn]];
-    return (
-      <>
-        <Panel title={fillTemplate(textsOfTable.titleOfTurn, { name })} subtitle={labelOfLap}>
-          <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={round.taskOfTurn} />
-          <CardOfRoles rolesInPlay={round.rolesInPlay} />
-        </Panel>
-        <BarOfPlay key={keyOfBar}>
-          <Button label={textsOfTable.buttonToNextTurn} onPress={() => setState(goToNextClue(state))} />
-        </BarOfPlay>
-      </>
-    );
-  }
-
   if (state.phase === 'vote') {
     return (
       <>
-        <Panel title={textsOfTable.titleOfVote} subtitle={labelOfLap}>
+        <Panel key={keyOfBar + '-panel'} title={labelOfLap} subtitle={labelOfFirstPlayer}>
+          <CardOfText title={textsOfTable.labelOfTaskOfTurn} text={round.taskOfTurn} />
           <CardOfText title={textsOfTable.labelOfTaskOfVote} text={round.taskOfVote} />
           <ButtonsOfPlayers
             buttons={buttonsOfPlayers(state.playersLeft, names, indexOfSuspect === null ? [] : [indexOfSuspect])}
             onChoose={(position) => setIndexOfSuspect(state.playersLeft[position])}
           />
+          <CardOfRoles rolesInPlay={round.rolesInPlay} />
         </Panel>
         <BarOfPlay key={keyOfBar}>
           {indexOfSuspect === null ? (

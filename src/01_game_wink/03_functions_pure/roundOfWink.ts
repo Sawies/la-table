@@ -56,7 +56,6 @@ export function roundOfWink(
     taskOfVote: texts.taskOfVote,
     rolesInPlay: rolesInPlayOfWink(language, options, countOfPlayers),
     orderOfPlayers: orderFromRandomPlayer(countOfPlayers, random),
-    turns: [],
     namesSeenAfter: namesSeen,
   };
 }
