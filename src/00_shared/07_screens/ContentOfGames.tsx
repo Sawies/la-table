@@ -48,6 +48,7 @@ export function ContentOfGames({ games, links, indexOfPanelAfterChoice }: Proper
             key={game.id}
             emoji={game.emoji}
             name={game.texts[language].name}
+            badge={game.isInTest ? texts.labelOfTest : undefined}
             description={game.texts[language].description}
             isChosen={game.id === idOfChosenGame}
             onChoose={() => chooseGameAndMoveOn(game.id)}

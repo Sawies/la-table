@@ -1,0 +1,72 @@
+{
+  "name": "Cactus",
+  "description": "A game of cards and memory: keep as few points as you can.",
+  "goal": "You need a real deck of 52 cards, without the jokers. You have cards in front of you, face down. Remember your cards. At the end, you must have the fewest points.",
+  "steps": {
+    "dealCards": {
+      "title": "Deal the cards",
+      "text": "Give 4 cards to each player, face down. Put them in front of you in a square and do not look at them. The rest of the cards is the draw pile, in the middle."
+    },
+    "memorizeCards": {
+      "title": "Look at two cards",
+      "text": "At the start, look at 2 of your 4 cards, only once. Remember them and put them back in the same place."
+    },
+    "countPoints": {
+      "title": "Learn the points",
+      "text": "The ace is worth 1 point. The cards from 2 to 10 are worth their number. The jack is worth 11 and the queen is worth 12. The black king is worth 0: keep it! The red king is worth 25: throw it away fast!"
+    },
+    "drawCard": {
+      "title": "Draw a card",
+      "text": "On your turn, take the first card of the draw pile. Look at it and do not show it. You want it? Put it in the place of one of your cards, and throw away your old card. You do not want it? Throw it away.",
+      "example": "You draw a 2 and you know that you have a 9. Keep the 2 and throw away the 9."
+    },
+    "useQueen": {
+      "title": "Queen: look at a card",
+      "text": "You draw a queen and throw it away at once? Look at one of your cards, then put it back."
+    },
+    "useJack": {
+      "title": "Jack: swap two cards",
+      "text": "You draw a jack and throw it away at once? Swap one of your cards with a card of another player. Nobody looks at these two cards."
+    },
+    "throwSameCard": {
+      "title": "Throw the same card, very fast",
+      "text": "Someone throws a card and you have the same one in front of you? Throw yours on top, even if it is not your turn. Only the first person may do it. You now have one card less.",
+      "example": "Someone throws a 7. You know where your 7 is: throw it too."
+    },
+    "payMistake": {
+      "title": "You threw the wrong card?",
+      "text": "Take your card back. Take a card from the draw pile too, and put it in front of you, face down. Nobody looks at it. You now have one more card."
+    },
+    "sayCactus": {
+      "title": "Say “Cactus!”",
+      "text": "You think that you have the fewest points? At the start of your turn, say “Cactus!” and do not draw. The others play one more time. Then everyone shows their cards and counts their points."
+    },
+    "throwCardOfAnother": {
+      "title": "Throw the card of another player (variant)",
+      "text": "Someone throws a card, and you know that another player has the same one? Throw theirs, then give them one of your cards, face down. You are wrong? Put their card back and take a card from the draw pile."
+    },
+    "useMorePowers": {
+      "title": "More powers (variant)",
+      "text": "You draw one of these cards and throw it away at once. With a 7 or an 8, look at one of your cards. With a 9 or a 10, look at a card of another player."
+    },
+    "waitForFivePoints": {
+      "title": "Cactus at 5 points (variant)",
+      "text": "You may say “Cactus!” only if you have 5 points or fewer. You have more than 5 points? Add 10 points to your score."
+    }
+  },
+  "endings": [
+    {
+      "when": "You said “Cactus!” and you have the fewest points.",
+      "result": "You score 0 points. The others score the points of their cards."
+    },
+    {
+      "when": "You said “Cactus!”, but someone has fewer points than you, or as many.",
+      "result": "You score the points of your cards, plus 10 points."
+    },
+    {
+      "when": "One person gets to 100 points.",
+      "result": "The game is over. The person with the fewest points wins."
+    }
+  ],
+  "options": {}
+}

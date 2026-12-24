@@ -1,0 +1,72 @@
+{
+  "name": "Le Cactus",
+  "description": "Un jeu de cartes et de mémoire : garde le moins de points possible.",
+  "goal": "Il faut un vrai jeu de 52 cartes, sans joker. Tu as des cartes posées devant toi, face cachée. Souviens-toi de tes cartes. À la fin, il faut avoir le moins de points.",
+  "steps": {
+    "dealCards": {
+      "title": "Distribuez les cartes",
+      "text": "Donnez 4 cartes à chaque joueur, face cachée. Pose-les devant toi en carré, sans les regarder. Le reste des cartes fait la pioche, au milieu."
+    },
+    "memorizeCards": {
+      "title": "Regarde deux cartes",
+      "text": "Au début, regarde 2 de tes 4 cartes, une seule fois. Souviens-toi d'elles et repose-les au même endroit."
+    },
+    "countPoints": {
+      "title": "Apprends les points",
+      "text": "L'as vaut 1 point. Les cartes de 2 à 10 valent leur chiffre. Le valet vaut 11 et la dame vaut 12. Le roi noir vaut 0 : garde-le ! Le roi rouge vaut 25 : jette-le vite !"
+    },
+    "drawCard": {
+      "title": "Pioche une carte",
+      "text": "À ton tour, prends la première carte de la pioche. Regarde-la sans la montrer. Tu la veux ? Pose-la à la place d'une de tes cartes, et jette ton ancienne carte. Tu ne la veux pas ? Jette-la.",
+      "example": "Tu pioches un 2 et tu sais que tu as un 9. Garde le 2 et jette le 9."
+    },
+    "useQueen": {
+      "title": "Dame : regarde une carte",
+      "text": "Tu pioches une dame et tu la jettes tout de suite ? Regarde une de tes cartes, puis repose-la."
+    },
+    "useJack": {
+      "title": "Valet : échange deux cartes",
+      "text": "Tu pioches un valet et tu le jettes tout de suite ? Échange une de tes cartes avec une carte d'un autre joueur. Personne ne regarde ces deux cartes."
+    },
+    "throwSameCard": {
+      "title": "Jette la même carte, très vite",
+      "text": "Quelqu'un jette une carte et tu as la même devant toi ? Jette la tienne par-dessus, même si ce n'est pas ton tour. Seule la première personne a le droit. Tu as maintenant une carte de moins.",
+      "example": "Quelqu'un jette un 7. Tu sais où est ton 7 : jette-le aussi."
+    },
+    "payMistake": {
+      "title": "Tu te trompes de carte ?",
+      "text": "Reprends ta carte. Prends aussi une carte de la pioche et pose-la devant toi, face cachée. Personne ne la regarde. Tu as maintenant une carte de plus."
+    },
+    "sayCactus": {
+      "title": "Dis « Cactus ! »",
+      "text": "Tu penses avoir le moins de points ? Au début de ton tour, dis « Cactus ! » et ne pioche pas. Les autres jouent encore une fois. Ensuite, tout le monde montre ses cartes et compte ses points."
+    },
+    "throwCardOfAnother": {
+      "title": "Jeter la carte d'un autre (variante)",
+      "text": "Quelqu'un jette une carte, et tu sais qu'un autre joueur a la même ? Jette la sienne, puis donne-lui une de tes cartes, face cachée. Tu te trompes ? Remets sa carte et prends une carte de la pioche."
+    },
+    "useMorePowers": {
+      "title": "Plus de pouvoirs (variante)",
+      "text": "Tu pioches une de ces cartes et tu la jettes tout de suite. Avec un 7 ou un 8, regarde une de tes cartes. Avec un 9 ou un 10, regarde une carte d'un autre joueur."
+    },
+    "waitForFivePoints": {
+      "title": "Cactus à 5 points (variante)",
+      "text": "Tu peux dire « Cactus ! » seulement si tu as 5 points ou moins. Tu as plus de 5 points ? Ajoute 10 points à ton score."
+    }
+  },
+  "endings": [
+    {
+      "when": "Tu as dit « Cactus ! » et tu as le moins de points.",
+      "result": "Tu marques 0 point. Les autres marquent les points de leurs cartes."
+    },
+    {
+      "when": "Tu as dit « Cactus ! », mais quelqu'un a moins de points que toi, ou autant.",
+      "result": "Tu marques les points de tes cartes, plus 10 points."
+    },
+    {
+      "when": "Une personne arrive à 100 points.",
+      "result": "La partie est finie. La personne qui a le moins de points gagne."
+    }
+  ],
+  "options": {}
+}

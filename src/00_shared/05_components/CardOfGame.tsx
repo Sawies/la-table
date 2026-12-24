@@ -1,3 +1,4 @@
+import { Badge } from '@/00_shared/05_components/Badge.tsx';
 import './CardOfGame.css';
 
 interface PropertiesOfCardOfGame {
@@ -22,7 +23,7 @@ export function CardOfGame({ emoji, name, badge, description, isChosen, onChoose
       <span className="card-of-game__texts">
         <span className="card-of-game__name">
           {name}
-          {badge === undefined ? null : <span className="card-of-game__badge">{badge}</span>}
+          {badge === undefined ? null : <Badge label={badge} />}
         </span>
         <span className="card-of-game__description">{description}</span>
       </span>

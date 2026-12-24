@@ -1,5 +1,7 @@
 import type { Game } from '@/00_shared/01_types/game.ts';
 import { MINIMUM_COUNT_OF_PLAYERS, MINIMUM_COUNT_OF_PLAYERS_OF_ROLES } from '@/00_shared/02_constants/players.ts';
+import { MINIMUM_COUNT_OF_PLAYERS_OF_CACTUS } from '@/01_game_cactus/02_constants/rulesOfCactus.ts';
+import { TEXTS_OF_CACTUS } from '@/01_game_cactus/02_constants/textsOfCactus.ts';
 import { OPTIONS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/optionsOfDetectives.ts';
 import { TEXTS_OF_DETECTIVES } from '@/01_game_detectives/02_constants/textsOfDetectives.ts';
 import { rolesInPlayOfDetectives } from '@/01_game_detectives/03_functions_pure/rolesInPlayOfDetectives.ts';
@@ -162,5 +164,15 @@ export const GAMES_OF_TABLE: Game[] = [
     accentHue: 145,
     options: [],
     texts: TEXTS_OF_KEMS,
+  },
+  {
+    id: 'cactus',
+    kind: 'without_phone',
+    isInTest: true,
+    minimumCountOfPlayers: MINIMUM_COUNT_OF_PLAYERS_OF_CACTUS,
+    emoji: '🌵',
+    accentHue: 95,
+    options: [],
+    texts: TEXTS_OF_CACTUS,
   },
 ];
