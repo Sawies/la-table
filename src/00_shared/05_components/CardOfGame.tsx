@@ -28,14 +28,13 @@ interface PropertiesOfCardOfLink {
 function FaceOfCard({ emoji, mark, name, description }: PropertiesOfFaceOfCard) {
   return (
     <>
-      <span className="card-of-game__head">
-        <span className="card-of-game__emoji" aria-hidden="true">
-          {emoji}
-        </span>
-        {mark}
+      <span className="card-of-game__name">
+        <span aria-hidden="true">{emoji}</span>
+        {'\u00a0'}
+        {name}
       </span>
-      <span className="card-of-game__name">{name}</span>
       <span className="card-of-game__description">{description}</span>
+      {mark === null ? null : <span className="card-of-game__mark">{mark}</span>}
     </>
   );
 }
@@ -56,8 +55,8 @@ export function CardOfGame({ emoji, name, badge, description, isChosen, onChoose
 
 export function CardOfLink({ emoji, name, description, address }: PropertiesOfCardOfLink) {
   const mark = (
-    <span className="card-of-game__arrow" aria-hidden="true">
-      ↗
+    <span aria-hidden="true">
+      <Badge label="↗" />
     </span>
   );
 
