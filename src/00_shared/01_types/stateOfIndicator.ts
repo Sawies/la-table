@@ -8,43 +8,27 @@ export interface LayoutOfNavigation {
 export interface StateOfIndicator {
   layout: LayoutOfNavigation | null;
   sizeOfGroup: number;
-  position: number;
-  mode: 'idle' | 'following';
+  positionOfIndicator: number;
+  startOfRest: number;
+  countAtRest: number;
+  startOfActiveItems: number;
+  countOfActiveItems: number;
+  indexOfCenterItem: number;
+  isFollowing: boolean;
   isGestureSettled: boolean;
-  identifierOfFrame: number;
-  identifierOfIdleTimeout: ReturnType<typeof setTimeout> | null;
-  indexesCoveredBefore: number[] | null;
-  startOfActiveWindow: number;
-  sizeOfActiveGroup: number;
-  indexOfActiveCenter: number;
-  startOfRestWindow: number;
-  sizeOfRestGroup: number;
+  isScrollFromTap: boolean;
+  indexesCoveredBefore: number[];
   scrollLeftBefore: number;
   timeOfLastScroll: number;
-  isScrollFromClick: boolean;
-  isClickWaitingForSnap: boolean;
-  isFollowPending: boolean;
-  identifierOfClickTimeout: ReturnType<typeof setTimeout> | null;
+  identifierOfStartFrame: number;
+  identifierOfFollowFrame: number;
+  identifierOfSettleTimeout: ReturnType<typeof setTimeout> | null;
+  identifierOfTapTimeout: ReturnType<typeof setTimeout> | null;
 }
 
-export interface RuntimeOfIndicator {
+export interface PartsOfIndicator {
   pill: HTMLElement;
   indicator: HTMLElement;
   rail: HTMLElement;
   state: StateOfIndicator;
-  measure: () => LayoutOfNavigation;
-  currentSizeOfGroup: () => number;
-  drawPill: () => void;
-  updateActiveItems: (centerIndex: number) => void;
-  visibleCenterOfPanels: () => number;
-  fractionalStart: (centerIndex: number) => number;
-  snappedStart: (centerIndex: number) => number;
-  indexesCoveredNow: () => number[];
-  clearClickState: () => void;
-}
-
-export interface FollowerOfRail {
-  onRailScroll: () => void;
-  onUserGesture: () => void;
-  onRailScrollEnd: () => void;
 }

@@ -3,8 +3,8 @@ import {
   MILLISECONDS_OF_QUIET_BEFORE_SETTLED,
   MILLISECONDS_OF_SMOOTH_SCROLL,
 } from '@/00_shared/02_constants/rail.ts';
-import { sizeOfGroup, startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
-import { panelsOfRail } from '@/00_shared/04_functions_external/measureOfNavigation.ts';
+import { startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
+import { measureGroupOfRail, panelsOfRail } from '@/00_shared/04_functions_external/measureOfNavigation.ts';
 import { prefersReducedMotion } from '@/00_shared/04_functions_external/prefersReducedMotion.ts';
 
 export interface OptionsOfRail {
@@ -34,16 +34,14 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
   }
 
   function measureGroup(): void {
-    const panels = panelsOfRail(rail);
-    if (panels.length === 0 || panels[0].offsetWidth === 0) return;
-    const widthOfPanel = panels[0].offsetWidth;
-    const gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
-    sizeOfCurrentGroup = sizeOfGroup(rail.clientWidth, widthOfPanel, panels.length, gap);
+    const group = measureGroupOfRail(rail);
+    if (group === null) return;
+    sizeOfCurrentGroup = group.sizeOfGroup;
     options.onMeasure(sizeOfCurrentGroup);
-    const widthOfGroup = sizeOfCurrentGroup * widthOfPanel + (sizeOfCurrentGroup - 1) * gap;
+    const widthOfGroup = sizeOfCurrentGroup * group.widthOfPanel + (sizeOfCurrentGroup - 1) * group.gap;
     edgeInPixels = Math.max(0, (rail.clientWidth - widthOfGroup) / 2);
     rail.classList.toggle('rail-of-panels--groups', sizeOfCurrentGroup > 1);
-    rail.classList.toggle('rail-of-panels--all', sizeOfCurrentGroup >= panels.length);
+    rail.classList.toggle('rail-of-panels--all', sizeOfCurrentGroup >= countOfPanels());
     rail.style.setProperty('--edge-of-rail', 'max(env(safe-area-inset-left, 0px), ' + edgeInPixels + 'px)');
   }
 

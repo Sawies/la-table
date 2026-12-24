@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { MILLISECONDS_OF_SCROLL_FROM_NAVIGATION } from '@/00_shared/02_constants/rail.ts';
 import {
   startIndicatorOfNavigation,
-  type IndicatorOfNavigation,
+  type ControllerOfIndicator,
 } from '@/00_shared/04_functions_external/indicatorOfNavigation.ts';
 import { NavBar } from '@/00_shared/05_components/NavBar.tsx';
 
@@ -22,7 +22,7 @@ export function NavigationOfPanels({ rail, items, indexOfPanel, onChoose }: Prop
   const referenceOfPill = useRef<HTMLDivElement>(null);
   const referenceOfIndicator = useRef<HTMLDivElement>(null);
   const referenceOfIndex = useRef(indexOfPanel);
-  const referenceOfIndicatorEngine = useRef<IndicatorOfNavigation | null>(null);
+  const referenceOfController = useRef<ControllerOfIndicator | null>(null);
   const referenceOfHandledIndex = useRef<number | null>(null);
 
   useEffect(() => {
@@ -33,16 +33,16 @@ export function NavigationOfPanels({ rail, items, indexOfPanel, onChoose }: Prop
     const pill = referenceOfPill.current;
     const indicator = referenceOfIndicator.current;
     if (pill === null || indicator === null || rail === null) return;
-    const indicatorOfNavigation = startIndicatorOfNavigation({
+    const controller = startIndicatorOfNavigation({
       pill,
       indicator,
       rail,
       getIndexOfPanel: () => referenceOfIndex.current,
     });
-    referenceOfIndicatorEngine.current = indicatorOfNavigation;
+    referenceOfController.current = controller;
     return () => {
-      indicatorOfNavigation.stop();
-      referenceOfIndicatorEngine.current = null;
+      controller.stop();
+      referenceOfController.current = null;
     };
   }, [rail]);
 
@@ -53,11 +53,11 @@ export function NavigationOfPanels({ rail, items, indexOfPanel, onChoose }: Prop
     }
     if (referenceOfHandledIndex.current === indexOfPanel) return;
     referenceOfHandledIndex.current = indexOfPanel;
-    const indicatorOfNavigation = referenceOfIndicatorEngine.current;
-    if (indicatorOfNavigation === null) return;
-    const isFromScroll = Date.now() - indicatorOfNavigation.timeOfLastScroll() < MILLISECONDS_OF_SCROLL_FROM_NAVIGATION;
+    const controller = referenceOfController.current;
+    if (controller === null) return;
+    const isFromScroll = Date.now() - controller.timeOfLastScroll() < MILLISECONDS_OF_SCROLL_FROM_NAVIGATION;
     if (isFromScroll) return;
-    const identifierOfFrame = requestAnimationFrame(() => indicatorOfNavigation.landOn(indexOfPanel));
+    const identifierOfFrame = requestAnimationFrame(() => controller.landOn(indexOfPanel));
     return () => cancelAnimationFrame(identifierOfFrame);
   }, [indexOfPanel]);
 
