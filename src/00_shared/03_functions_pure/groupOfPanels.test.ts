@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { sizeOfGroup, startOfWindow, canBeLastOnTheRight } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
+import { sizeOfGroup, startOfNearestWindow, startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
 
 test('a narrow screen shows one panel', () => {
   expect(sizeOfGroup(390, 390, 2, 0)).toBe(1);
@@ -31,17 +31,18 @@ test('two panels side by side keep the one on the left of the focus', () => {
   expect(startOfWindow(2, 2, 3)).toBe(1);
 });
 
-test('one panel on screen: each panel keeps its button', () => {
-  for (const indexOfPanel of [0, 1, 2]) {
-    expect(canBeLastOnTheRight(indexOfPanel, 1, 1, 3)).toBe(true);
-  }
+test('one panel on screen: the panel in view changes halfway through a swipe', () => {
+  const lefts = [0, 400, 800];
+  expect(startOfNearestWindow(lefts, 0, 1)).toBe(0);
+  expect(startOfNearestWindow(lefts, 190, 1)).toBe(0);
+  expect(startOfNearestWindow(lefts, 210, 1)).toBe(1);
+  expect(startOfNearestWindow(lefts, 610, 1)).toBe(2);
+  expect(startOfNearestWindow(lefts, 900, 1)).toBe(2);
 });
 
-test('several panels on screen: only the last one on the right has its button', () => {
-  expect(canBeLastOnTheRight(0, 1, 2, 3)).toBe(false);
-  expect(canBeLastOnTheRight(1, 1, 2, 3)).toBe(true);
-  expect(canBeLastOnTheRight(1, 2, 2, 3)).toBe(false);
-  expect(canBeLastOnTheRight(2, 2, 2, 3)).toBe(true);
-  expect(canBeLastOnTheRight(1, 1, 3, 3)).toBe(false);
-  expect(canBeLastOnTheRight(2, 1, 3, 3)).toBe(true);
+test('several panels on screen: the group never starts too far on the right', () => {
+  const lefts = [0, 400, 800];
+  expect(startOfNearestWindow(lefts, 390, 2)).toBe(1);
+  expect(startOfNearestWindow(lefts, 800, 2)).toBe(1);
+  expect(startOfNearestWindow(lefts, 800, 3)).toBe(0);
 });

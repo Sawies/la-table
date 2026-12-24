@@ -3,12 +3,13 @@ import './ButtonOverPanel.css';
 
 interface PropertiesOfButtonOverPanel {
   label: string;
+  isShown?: boolean;
   onPress: () => void;
 }
 
-export function ButtonOverPanel({ label, onPress }: PropertiesOfButtonOverPanel) {
+export function ButtonOverPanel({ label, isShown = true, onPress }: PropertiesOfButtonOverPanel) {
   return (
-    <div className="button-over-panel">
+    <div className={'button-over-panel' + (isShown ? '' : ' button-over-panel--hidden')}>
       <Button label={label} onPress={onPress} />
     </div>
   );

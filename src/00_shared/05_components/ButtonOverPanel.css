@@ -5,4 +5,14 @@
   margin-top: auto;
   border-radius: var(--radius-rounded);
   box-shadow: var(--shadow-behind-glow);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--easing-of-bounce),
+    visibility 0.2s;
+}
+
+.button-over-panel--hidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.9);
 }

@@ -42,6 +42,7 @@
   "buttonToForget": "Forget some names",
   "buttonToStopForgetting": "Done",
   "buttonToGames": "🎲 Pick a game",
+  "buttonToAnotherGame": "🎲 Pick another game",
   "buttonToRound": "🚀 Set up the round",
   "buttonToRules": "📖 Read the rules",
   "buttonToStartRound": "Start the round · {count} players",

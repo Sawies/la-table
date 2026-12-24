@@ -1,9 +1,9 @@
 import type { GameOfPlay, GameOfRoles } from '@/00_shared/01_types/game.ts';
-import { INDEX_OF_PANEL_OF_PLAYERS } from '@/00_shared/02_constants/rail.ts';
+import { INDEX_OF_PANEL_OF_PLAYERS, INDEX_OF_PANEL_OF_ROUND } from '@/00_shared/02_constants/rail.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
-import { ButtonOverPanel } from '@/00_shared/05_components/ButtonOverPanel.tsx';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
+import { ButtonOfPanel } from '@/00_shared/07_screens/ButtonOfPanel.tsx';
 
 interface PropertiesOfButtonOfStart {
   game: GameOfRoles | GameOfPlay;
@@ -24,7 +24,8 @@ export function ButtonOfStart({ game }: PropertiesOfButtonOfStart) {
 
   if (countOfPlayers < game.minimumCountOfPlayers) {
     return (
-      <ButtonOverPanel
+      <ButtonOfPanel
+        indexOfPanel={INDEX_OF_PANEL_OF_ROUND}
         label={fillTemplate(texts.buttonToAddMissingPlayers, { count: game.minimumCountOfPlayers })}
         onPress={seatMissingPlayers}
       />
@@ -32,7 +33,8 @@ export function ButtonOfStart({ game }: PropertiesOfButtonOfStart) {
   }
 
   return (
-    <ButtonOverPanel
+    <ButtonOfPanel
+      indexOfPanel={INDEX_OF_PANEL_OF_ROUND}
       label={fillTemplate(texts.buttonToStartRound, { count: countOfPlayers })}
       onPress={() => startGame(game)}
     />

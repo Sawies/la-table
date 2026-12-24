@@ -3,7 +3,6 @@ import type { Game } from '@/00_shared/01_types/game.ts';
 import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { valuesOfOptionsCompleted } from '@/00_shared/03_functions_pure/optionsOfGame.ts';
 import { useStoreOfTable } from '@/00_shared/06_stores/storeOfTable.ts';
-import { ButtonOfStart } from '@/00_shared/07_screens/ButtonOfStart.tsx';
 import { CardOfOptions } from '@/00_shared/07_screens/CardOfOptions.tsx';
 import { CardOfPoints } from '@/00_shared/07_screens/CardOfPoints.tsx';
 import { CardOfRoles } from '@/00_shared/07_screens/CardOfRoles.tsx';
@@ -33,7 +32,6 @@ export function ContentOfRound({ game }: PropertiesOfContentOfRound) {
       {game.kind === 'roles' ? (
         <CardOfRoles rolesInPlay={game.rolesInPlay(language, options, countOfPlayersOfRound)} />
       ) : null}
-      {game.kind === 'without_phone' ? null : <ButtonOfStart game={game} />}
     </Fragment>
   );
 }

@@ -35,6 +35,7 @@ export interface TextsOfTable {
   buttonToForget: string;
   buttonToStopForgetting: string;
   buttonToGames: string;
+  buttonToAnotherGame: string;
   buttonToRound: string;
   buttonToRules: string;
   buttonToStartRound: string;

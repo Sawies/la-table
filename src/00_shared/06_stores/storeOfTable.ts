@@ -38,6 +38,7 @@ interface StoreOfTable {
   idOfGame: string;
   optionsOfGames: Record<string, ValuesOfOptions>;
   indexOfPanel: number;
+  indexOfLastPanelInView: number;
   screen: NameOfScreen;
   gameInPlay: GameOfRoles | GameOfPlay | null;
   countOfRoundsStarted: number;
@@ -54,6 +55,7 @@ interface StoreOfTable {
   chooseGame: (idOfGame: string) => void;
   chooseOption: (idOfGame: string, idOfOption: string, value: number) => void;
   choosePanel: (indexOfPanel: number) => void;
+  noticeLastPanelInView: (indexOfPanel: number) => void;
   startGame: (game: GameOfRoles | GameOfPlay) => void;
   revealCard: () => void;
   passToNextPlayer: () => void;
@@ -80,6 +82,7 @@ export const useStoreOfTable = create<StoreOfTable>((set, get) => ({
   idOfGame: readSavedIdOfGame() ?? '',
   optionsOfGames: readSavedOptions() ?? {},
   indexOfPanel: INDEX_OF_PANEL_OF_GAMES,
+  indexOfLastPanelInView: INDEX_OF_PANEL_OF_GAMES,
   screen: 'setup',
   gameInPlay: null,
   countOfRoundsStarted: 0,
@@ -123,6 +126,8 @@ export const useStoreOfTable = create<StoreOfTable>((set, get) => ({
     }),
 
   choosePanel: (indexOfPanel) => set({ indexOfPanel }),
+
+  noticeLastPanelInView: (indexOfPanel) => set({ indexOfLastPanelInView: indexOfPanel }),
 
   startGame: (game) => {
     set((store) => saveRegulars(regularsWithPlayers(store.regulars, store.namesOfPlayers)));

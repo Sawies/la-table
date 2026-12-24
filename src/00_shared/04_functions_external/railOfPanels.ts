@@ -3,14 +3,14 @@ import {
   MILLISECONDS_OF_QUIET_BEFORE_SETTLED,
   MILLISECONDS_OF_SMOOTH_SCROLL,
 } from '@/00_shared/02_constants/rail.ts';
-import { startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
+import { startOfNearestWindow, startOfWindow } from '@/00_shared/03_functions_pure/groupOfPanels.ts';
 import { measureGroupOfRail, panelsOfRail } from '@/00_shared/04_functions_external/measureOfNavigation.ts';
 import { prefersReducedMotion } from '@/00_shared/04_functions_external/prefersReducedMotion.ts';
 
 export interface OptionsOfRail {
   getIndexOfPanel: () => number;
   onChoose: (indexOfPanel: number) => void;
-  onMeasure: (sizeOfWindow: number) => void;
+  onView: (indexOfLastPanelInView: number) => void;
 }
 
 export interface ControllerOfRail {
@@ -23,6 +23,7 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
   let edgeInPixels = 0;
   let timeToStopSuppressing = 0;
   let indexChosenByScroll: number | null = null;
+  let indexOfLastPanelInView: number | null = null;
   let isPlaced = false;
   let identifierOfSettle: ReturnType<typeof setTimeout> | undefined;
   let identifierOfFrame = 0;
@@ -37,7 +38,6 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     const group = measureGroupOfRail(rail);
     if (group === null) return;
     sizeOfCurrentGroup = group.sizeOfGroup;
-    options.onMeasure(sizeOfCurrentGroup);
     const widthOfGroup = sizeOfCurrentGroup * group.widthOfPanel + (sizeOfCurrentGroup - 1) * group.gap;
     edgeInPixels = Math.max(0, (rail.clientWidth - widthOfGroup) / 2);
     rail.classList.toggle('rail-of-panels--groups', sizeOfCurrentGroup > 1);
@@ -54,23 +54,29 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
     if (panel !== undefined) panel.scrollIntoView({ inline: 'start', block: 'nearest', behavior });
   }
 
-  function indexOfSnappedStart(): number {
-    const target = rail.scrollLeft + edgeInPixels;
-    let indexOfBest = 0;
-    let distanceOfBest = Infinity;
-    const panels = panelsOfRail(rail);
-    for (let start = 0; start <= panels.length - sizeOfCurrentGroup; start++) {
-      const distance = Math.abs(panels[start].offsetLeft - target);
-      if (distance < distanceOfBest) {
-        distanceOfBest = distance;
-        indexOfBest = start;
-      }
+  function startOfWindowInView(): number {
+    const leftsOfPanels: number[] = [];
+    for (const panel of panelsOfRail(rail)) {
+      leftsOfPanels.push(panel.offsetLeft);
     }
-    return indexOfBest;
+    return startOfNearestWindow(leftsOfPanels, rail.scrollLeft + edgeInPixels, sizeOfCurrentGroup);
+  }
+
+  function reportView(): void {
+    const indexOfLastPanel = startOfWindowInView() + sizeOfCurrentGroup - 1;
+    if (indexOfLastPanel === indexOfLastPanelInView) return;
+    indexOfLastPanelInView = indexOfLastPanel;
+    options.onView(indexOfLastPanel);
+  }
+
+  function placeWindow(): void {
+    measureGroup();
+    centerWindow(options.getIndexOfPanel(), false);
+    reportView();
   }
 
   function settleAfterScroll(): void {
-    const start = indexOfSnappedStart();
+    const start = startOfWindowInView();
     const count = countOfPanels();
     if (startOfWindow(options.getIndexOfPanel(), sizeOfCurrentGroup, count) === start) return;
     const indexOfRepresentative = start + Math.floor(sizeOfCurrentGroup / 2);
@@ -80,6 +86,7 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
   }
 
   function onScroll(): void {
+    reportView();
     if (Date.now() < timeToStopSuppressing) return;
     clearTimeout(identifierOfSettle);
     identifierOfSettle = setTimeout(settleAfterScroll, MILLISECONDS_OF_QUIET_BEFORE_SETTLED);
@@ -91,8 +98,7 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
       identifierOfFrame = requestAnimationFrame(placeWhenMeasurable);
       return;
     }
-    measureGroup();
-    centerWindow(options.getIndexOfPanel(), false);
+    placeWindow();
     isPlaced = true;
   }
 
@@ -102,8 +108,7 @@ export function startSyncingRail(rail: HTMLElement, options: OptionsOfRail): Con
       identifierOfResize = 0;
       if (rail.clientWidth === 0 || rail.clientWidth === widthBefore) return;
       widthBefore = rail.clientWidth;
-      measureGroup();
-      centerWindow(options.getIndexOfPanel(), false);
+      placeWindow();
     });
   }
 

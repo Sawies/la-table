@@ -42,6 +42,7 @@
   "buttonToForget": "Oublier des prénoms",
   "buttonToStopForgetting": "Terminé",
   "buttonToGames": "🎲 Choisir un jeu",
+  "buttonToAnotherGame": "🎲 Choisir un autre jeu",
   "buttonToRound": "🚀 Préparer la partie",
   "buttonToRules": "📖 Lire les règles",
   "buttonToStartRound": "Lancer la manche · {count} joueurs",

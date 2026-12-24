@@ -14,12 +14,14 @@ export function startOfWindow(indexOfFocus: number, sizeOfWindow: number, countO
   return Math.max(0, Math.min(countOfPanels - sizeOfWindow, start));
 }
 
-export function canBeLastOnTheRight(
-  indexOfPanel: number,
-  indexOfFocus: number,
-  sizeOfWindow: number,
-  countOfPanels: number
-): boolean {
-  if (sizeOfWindow === 1) return true;
-  return indexOfPanel >= startOfWindow(indexOfFocus, sizeOfWindow, countOfPanels) + sizeOfWindow - 1;
+export function startOfNearestWindow(leftsOfPanels: number[], leftOfView: number, sizeOfWindow: number): number {
+  let startOfNearest = 0;
+  let distanceOfNearest = Infinity;
+  for (let start = 0; start <= leftsOfPanels.length - sizeOfWindow; start++) {
+    const distance = Math.abs(leftsOfPanels[start] - leftOfView);
+    if (distance >= distanceOfNearest) continue;
+    distanceOfNearest = distance;
+    startOfNearest = start;
+  }
+  return startOfNearest;
 }
