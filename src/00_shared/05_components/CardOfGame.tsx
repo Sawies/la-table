@@ -15,7 +15,7 @@ export function CardOfGame({ emoji, name, badge, description, isChosen, onChoose
     <button
       type="button"
       aria-pressed={isChosen}
-      className={'card-of-game' + (isChosen ? ' card-of-game--chosen pinned-glow' : '')}
+      className={'card-of-game' + (isChosen ? ' card-of-game--chosen glow-of-choice' : '')}
       onClick={onChoose}>
       <span className="card-of-game__emoji" aria-hidden="true">
         {emoji}

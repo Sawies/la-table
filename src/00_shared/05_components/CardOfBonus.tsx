@@ -44,7 +44,7 @@ export function CardOfBonus({ emoji, name, badge, description, isChosen, onChoos
     <button
       type="button"
       aria-pressed={isChosen}
-      className={'card-of-bonus' + (isChosen ? ' card-of-bonus--chosen pinned-glow' : '')}
+      className={'card-of-bonus' + (isChosen ? ' card-of-bonus--chosen glow-of-choice' : '')}
       onClick={onChoose}>
       <TextsOfCard emoji={emoji} name={name} badge={badge} description={description} />
     </button>

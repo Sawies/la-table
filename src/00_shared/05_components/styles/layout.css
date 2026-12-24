@@ -33,12 +33,42 @@
   background: linear-gradient(to top, var(--color-layer-0) 0%, transparent 100%);
 }
 
-.pinned-glow {
-  border-color: var(--accent-color);
+.glow-of-choice {
+  position: relative;
+  z-index: 1;
+  animation: breathOfChoice 2s ease-in-out infinite alternate;
+}
+
+.glow-of-choice::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border-radius: inherit;
   box-shadow:
-    0 0 0 1px var(--accent-color),
-    0 0 14px 2px var(--accent-background),
-    inset 0 0 14px 0 var(--accent-background);
+    0 0 0 2px var(--accent-color),
+    0 0 20px 2px var(--accent-color),
+    inset 0 0 20px 1px var(--accent-color);
+  pointer-events: none;
+  animation: shineOfChoice 2s ease-in-out infinite alternate;
+}
+
+@keyframes breathOfChoice {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(0.99);
+  }
+}
+
+@keyframes shineOfChoice {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes fadeIn {
