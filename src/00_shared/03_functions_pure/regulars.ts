@@ -1,4 +1,4 @@
-export function positionOfName(names: string[], name: string): number {
+function positionOfName(names: string[], name: string): number {
   const nameSought = name.trim().toLowerCase();
   return names.findIndex((candidate) => candidate.trim().toLowerCase() === nameSought);
 }
