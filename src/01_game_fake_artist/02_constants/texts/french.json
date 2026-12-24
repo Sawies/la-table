@@ -59,6 +59,10 @@
     {
       "when": "Tout le monde avait le bon mot, et vous n'avez montré personne.",
       "result": "Tout le monde gagne."
+    },
+    {
+      "when": "Tout le monde avait le bon mot, mais vous avez montré quelqu'un.",
+      "result": "Tout le monde perd."
     }
   ],
   "roles": {

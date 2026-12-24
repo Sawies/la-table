@@ -5,11 +5,11 @@
   "steps": {
     "findStar": {
       "title": "The phone chooses the star",
-      "text": "Their name is written at the top of the screen. The story is about this person. The star does not look at the screen."
+      "text": "Their name is written at the top of the screen. The story is about this person. The star doesn't look at the screen."
     },
     "choosePiece": {
       "title": "Choose a piece of the story",
-      "text": "The others pass the phone around. On your turn, tap a piece, then hide the screen. Do not say what you chose."
+      "text": "The others pass the phone around. On your turn, tap a piece, then hide the screen. Don't say what you chose."
     },
     "readStory": {
       "title": "The star reads the story",

@@ -22,7 +22,7 @@
     },
     "seeWord": {
       "title": "Le téléphone montre le mot",
-      "text": "Il attend que toutes les images soient choisies. Maintenant, tout le monde connaît le mot. Ce n'est pas le mot de ta carte ? L'Imposteur, c'est toi. Ne le dis pas."
+      "text": "Quand toutes les images sont choisies, le téléphone montre le mot à tout le monde. Ce n'est pas le mot de ta carte ? L'Imposteur, c'est toi. Ne le dis pas."
     },
     "explainPictures": {
       "title": "Explique tes images",
@@ -50,6 +50,10 @@
     {
       "when": "Tout le monde avait le bon mot, et vous n'avez accusé personne.",
       "result": "Tout le monde gagne."
+    },
+    {
+      "when": "Tout le monde avait le bon mot, mais vous avez accusé quelqu'un.",
+      "result": "Tout le monde perd."
     }
   ],
   "options": {
@@ -104,7 +108,7 @@
   "labelOfWordRevealed": "Le mot était : {word}",
   "buttonToAccuse": "Accuser {name}",
   "buttonForTie": "Égalité : personne n'est accusé",
-  "titleWhenPlayersLose": "🏆 Les Joueurs ont perdu !",
+  "titleWhenPlayersLose": "😈 Les Joueurs ont perdu !",
   "labelOfAccused": "Accusé : {name}",
   "labelOfNobodyAccused": "Personne n'est accusé",
   "labelOfCountOfCards": "Cartes à poser par joueur : {count}",

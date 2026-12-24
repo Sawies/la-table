@@ -5,12 +5,12 @@
   "steps": {
     "lookAtTarget": {
       "title": "Look at the target in secret",
-      "text": "Take the phone and do not show it. You see a line between two opposite words. The target is somewhere on the line.",
+      "text": "Take the phone and don't show it. You see a line between two opposite words. The target is somewhere on the line.",
       "example": "On the left: “Cold”. On the right: “Hot”. The target is very close to “Hot”."
     },
     "giveClue": {
       "title": "Give a clue",
-      "text": "Say one single thing out loud. This thing must belong at the same place as the target. Do not say a number.",
+      "text": "Find one thing that fits that spot between the two words, and say it out loud. Don't say a number.",
       "example": "The target is very close to “Hot”? Say “A volcano”. It is in the middle? Say “A lukewarm bath”."
     },
     "hideTarget": {

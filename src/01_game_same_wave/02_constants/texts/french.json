@@ -10,7 +10,7 @@
     },
     "giveClue": {
       "title": "Donne un indice",
-      "text": "Dis une seule chose à voix haute. Cette chose doit aller au même endroit que la cible. Ne dis pas de chiffre.",
+      "text": "Trouve une chose qui va à cet endroit entre les deux mots, et dis-la à voix haute. Ne dis pas de chiffre.",
       "example": "La cible est tout près de « Chaud » ? Dis « Un volcan ». Elle est au milieu ? Dis « Un bain tiède »."
     },
     "hideTarget": {
@@ -57,7 +57,7 @@
   "labelOfTurn": "Indice {position} / {count}",
   "buttonToSeeTarget": "Voir la cible",
   "titleOfTarget": "Voici la cible",
-  "subtitleOfTarget": "Toi seul vois la cible",
+  "subtitleOfTarget": "Personne d'autre ne doit voir la cible",
   "buttonToChangeScale": "Autre ligne",
   "buttonToHideTarget": "Cacher la cible",
   "titleOfGuess": "Où est la cible ?",

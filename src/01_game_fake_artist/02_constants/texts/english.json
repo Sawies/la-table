@@ -5,11 +5,11 @@
   "steps": {
     "lookAtCard": {
       "title": "Look at your card",
-      "text": "Look at your card and do not show it. You see a word? It is the word to draw. Your card says that you have no word? Then you are No word: tell nobody."
+      "text": "Look at your card and don't show it. You see a word? It is the word to draw. Your card says that you have no word? Then you are No word: tell nobody."
     },
     "beTheImpostor": {
       "title": "Maybe you are the Impostor",
-      "text": "The Impostor has a slightly different word. Their card does not say so! The drawing of the others does not go with your word? You are the Impostor. Do not say so. Draw like the others.",
+      "text": "The Impostor has a slightly different word. Their card doesn't say so! The drawing of the others doesn't go with your word? You are the Impostor. Don't say so. Draw like the others.",
       "example": "The others have the word “Chameleon”. The Impostor has the word “Lizard”."
     },
     "readTheme": {
@@ -31,8 +31,8 @@
       "text": "Look at what the others drew. Add a small piece that goes with it."
     },
     "drawNotTooWell": {
-      "title": "Do not draw too well",
-      "text": "If your drawing is too easy, the player with No word guesses the word. If your drawing is too odd, the others think that you do not have the right word."
+      "title": "Don't draw too well",
+      "text": "If your drawing is too easy, the player with No word guesses the word. If your drawing is too odd, the others think that you don't have the right word."
     },
     "finishDrawing": {
       "title": "Finish the drawing",
@@ -40,7 +40,7 @@
     },
     "vote": {
       "title": "Vote",
-      "text": "Count to 3. On 3, everyone points at someone. Point at the person who did not have the right word, in your opinion."
+      "text": "Count to 3. On 3, everyone points at someone. Point at the person you think did not have the right word."
     },
     "seeTruth": {
       "title": "See the truth",
@@ -49,27 +49,31 @@
   },
   "endings": [
     {
-      "when": "The person with the most fingers is an Impostor, or has No word.",
+      "when": "The person with the most votes is an Impostor, or has No word.",
       "result": "All the Players win."
     },
     {
-      "when": "The person with the most fingers is a Player, or two people are tied.",
+      "when": "The person with the most votes is a Player, or two people are tied.",
       "result": "The Impostors and those with No word win."
     },
     {
       "when": "Everyone had the right word, and you pointed at nobody.",
       "result": "Everyone wins."
+    },
+    {
+      "when": "Everyone had the right word, but you pointed at someone.",
+      "result": "Everyone loses."
     }
   ],
   "roles": {
     "player": {
       "name": "Player",
       "knows": "Sees the right word.",
-      "goal": "Draws a small piece of the word. Then looks for who does not have the right word."
+      "goal": "Draws a small piece of the word. Then looks for who doesn't have the right word."
     },
     "wrongWord": {
       "name": "Impostor",
-      "knows": "Sees a slightly different word, like “Lizard” instead of “Chameleon”. Their card does not say so!",
+      "knows": "Sees a slightly different word, like “Lizard” instead of “Chameleon”. Their card doesn't say so!",
       "goal": "Looks at the drawing of the others to understand that their word is different. Then hides it."
     },
     "withoutWord": {
@@ -94,9 +98,9 @@
   },
   "labelOfSheet": "Shared drawing",
   "labelOfPalette": "Color",
-  "missionWithoutWord": "Tell nobody that you have no word.\nLook at what the others drew. Add a small piece that goes with it.\nYou win if you do not get the most fingers in the vote.",
-  "missionOfPlayer": "On your turn, draw a small piece of the word with your finger. Do not say your word.\nThe drawing of the others goes with your word? Look for who does not have the right word.\nIt does not go with your word? You are the Impostor. Do not say so. Draw like the others.",
+  "missionWithoutWord": "Tell nobody that you have no word.\nLook at what the others drew. Add a small piece that goes with it.\nYou win if you don't get the most votes in the vote.",
+  "missionOfPlayer": "On your turn, draw a small piece of the word with your finger. Don't say your word.\nThe drawing of the others goes with your word? Look for who doesn't have the right word.\nIt doesn't go with your word? You are the Impostor. Don't say so. Draw like the others.",
   "titleToFinish": "Is the drawing finished?",
-  "buttonToFinish": "Yes, let us vote",
+  "buttonToFinish": "Yes, let's vote",
   "buttonToKeepDrawing": "No, keep drawing"
 }

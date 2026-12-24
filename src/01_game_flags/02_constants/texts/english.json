@@ -30,8 +30,8 @@
       "result": "You win 3 points."
     },
     {
-      "when": "You find it with some letters.",
-      "result": "You win fewer points: 3, 2 or 1."
+      "when": "You find it when letters are shown.",
+      "result": "The more letters, the fewer points: from 3 down to 1."
     },
     {
       "when": "All the flags are done.",
@@ -48,8 +48,8 @@
       "values": ["Whole", "A small piece"]
     },
     "secondsBetweenHints": {
-      "label": "Timer between letters",
-      "values": ["None", "5 s", "10 s", "15 s"]
+      "label": "A letter on its own after",
+      "values": ["Never", "5 s", "10 s", "15 s"]
     },
     "multiplierOfLastFlag": {
       "label": "Points of the last flag",

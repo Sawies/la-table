@@ -89,5 +89,5 @@
   "lineWhenWrong": "{suspect} n'est pas Marchand de sable. Bonne nuit, {names} !",
   "buttonToGoOn": "Continuer",
   "titleWhenSandmenWin": "💤 Tout le monde dort !",
-  "labelOfWinners": "Gagné : {names}"
+  "labelOfWinners": "Gagnants : {names}"
 }

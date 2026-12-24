@@ -5,7 +5,7 @@
   "steps": {
     "lookAtCard": {
       "title": "Look at your card",
-      "text": "Look at your card and do not show it. You see a word? Keep it in mind. Your card says that you have no word? Then you are No word. Either way, tell nobody."
+      "text": "Look at your card and don't show it. You see a word? Keep it in mind. Your card says that you have no word? Then you are No word. Either way, tell nobody."
     },
     "choosePicture": {
       "title": "Choose a picture",
@@ -18,11 +18,11 @@
     },
     "showPicture": {
       "title": "Show your picture",
-      "text": "Show it to everyone, then give the phone to the next person. Do not say the word. Do not say why you chose this picture: you will explain it later."
+      "text": "Show it to everyone, then give the phone to the next person. Don't say the word. Don't say why you chose this picture: you will explain it later."
     },
     "seeWord": {
       "title": "The phone shows the word",
-      "text": "It waits until all the pictures are chosen. Now everyone knows the word. It is not the word of your card? You are the Impostor. Do not say so."
+      "text": "Once all the pictures are chosen, the phone shows the word to everyone. It is not the word on your card? You are the Impostor. Don't say so."
     },
     "explainPictures": {
       "title": "Explain your pictures",
@@ -31,7 +31,7 @@
     },
     "vote": {
       "title": "Vote",
-      "text": "Count to 3. On 3, everyone points at someone. Point at the person who made up their reason, in your opinion. Then tap the name of the person with the most fingers."
+      "text": "Count to 3. On 3, everyone points at someone. Point at the person you think made up their reason. Then tap the name of the person with the most votes."
     },
     "playWithRealCards": {
       "title": "Play with your own cards (option)",
@@ -40,16 +40,20 @@
   },
   "endings": [
     {
-      "when": "The person with the most fingers is an Impostor, or has No word.",
+      "when": "The person with the most votes is an Impostor, or has No word.",
       "result": "All the Players win."
     },
     {
-      "when": "The person with the most fingers is a Player, or two people are tied.",
+      "when": "The person with the most votes is a Player, or two people are tied.",
       "result": "The Impostors and those with No word win."
     },
     {
       "when": "Everyone had the right word, and you accused nobody.",
       "result": "Everyone wins."
+    },
+    {
+      "when": "Everyone had the right word, but you accused someone.",
+      "result": "Everyone loses."
     }
   ],
   "options": {
@@ -82,7 +86,7 @@
     },
     "wrongWord": {
       "name": "Impostor",
-      "knows": "Sees another word. Their card does not say so! They find out when the phone shows the word.",
+      "knows": "Sees another word. Their card doesn't say so! They find out when the phone shows the word.",
       "goal": "Chooses pictures that go with their word. At the end, makes up a reason."
     },
     "withoutWord": {
@@ -91,8 +95,8 @@
       "goal": "Chooses pictures that look like those of the others. At the end, makes up a reason."
     }
   },
-  "missionOfPlayer": "On your turn, tap the picture that goes best with the word. Do not say the word.\nAt the end, the phone shows the word to everyone.\nIt is your word? Explain your pictures, then look for who made up their reason.\nIt is not your word? You are the Impostor. Do not say so. Make up a reason.",
-  "missionWithoutWord": "Tell nobody that you have no word.\nChoose a picture that looks like those of the others.\nWhen the phone shows the word, make up a reason for your pictures.\nYou win if a Player gets the most fingers in the vote.",
+  "missionOfPlayer": "On your turn, tap the picture that goes best with the word. Don't say the word.\nAt the end, the phone shows the word to everyone.\nIt is your word? Explain your pictures, then look for who made up their reason.\nIt is not your word? You are the Impostor. Don't say so. Make up a reason.",
+  "missionWithoutWord": "Tell nobody that you have no word.\nChoose a picture that looks like those of the others.\nWhen the phone shows the word, make up a reason for your pictures.\nYou win if a Player gets the most votes in the vote.",
   "labelOfProgress": "Picture {lap} / {countOfLaps}",
   "labelOfPicture": "Picture {position}",
   "labelOfPicturesPlayed": "Already played",
@@ -104,7 +108,7 @@
   "labelOfWordRevealed": "The word was: {word}",
   "buttonToAccuse": "Accuse {name}",
   "buttonForTie": "Tie: nobody is accused",
-  "titleWhenPlayersLose": "🏆 The Players have lost!",
+  "titleWhenPlayersLose": "😈 The Players have lost!",
   "labelOfAccused": "Accused: {name}",
   "labelOfNobodyAccused": "Nobody is accused",
   "labelOfCountOfCards": "Cards to place per player: {count}",

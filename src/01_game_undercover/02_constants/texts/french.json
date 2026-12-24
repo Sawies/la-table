@@ -49,7 +49,7 @@
     },
     {
       "when": "Au vote, deux personnes sont à égalité.",
-      "result": "Personne ne sort. Faites un nouveau tour. Si tout le monde a le même mot, la partie est finie : les Joueurs gagnent."
+      "result": "Personne ne sort. Faites un nouveau tour. S'il n'y a ni Imposteur ni Sans mot, la partie est finie : les Joueurs gagnent."
     }
   ],
   "options": {
@@ -89,11 +89,11 @@
   "lineWhenRoundGoesOn": "La partie continue : il reste quelqu'un qui n'a pas le bon mot.",
   "buttonToGoOn": "Continuer",
   "labelOfLastChance": "Dernière chance",
-  "lineOfLastChance": "{name}, dis le mot des Joueurs, à ton avis. Les autres disent si c'est juste.",
+  "lineOfLastChance": "{name}, devine le mot des Joueurs et dis-le à voix haute. Les autres disent si c'est juste.",
   "buttonWhenGuessIsWrong": "C'est faux",
   "buttonWhenGuessIsRight": "C'est juste",
-  "titleWhenIntrudersWin": "🏆 Les Joueurs ont perdu !",
+  "titleWhenIntrudersWin": "😈 Les Joueurs ont perdu !",
   "titleWhenGuessIsRight": "🏆 Mot deviné !",
-  "labelOfWinners": "Gagné : {names}",
+  "labelOfWinners": "Gagnants : {names}",
   "labelOfWhoLeaves": "Qui sort du jeu ?"
 }

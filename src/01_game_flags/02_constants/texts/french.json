@@ -30,8 +30,8 @@
       "result": "Tu gagnes 3 points."
     },
     {
-      "when": "Tu trouves avec des lettres.",
-      "result": "Tu gagnes moins de points : 3, 2 ou 1."
+      "when": "Tu trouves quand des lettres sont affichées.",
+      "result": "Plus il y a de lettres, moins tu gagnes : de 3 points à 1 point."
     },
     {
       "when": "Tous les drapeaux sont passés.",
@@ -48,8 +48,8 @@
       "values": ["Entier", "Un petit bout"]
     },
     "secondsBetweenHints": {
-      "label": "Chrono entre les lettres",
-      "values": ["Sans", "5 s", "10 s", "15 s"]
+      "label": "Lettre toute seule après",
+      "values": ["Jamais", "5 s", "10 s", "15 s"]
     },
     "multiplierOfLastFlag": {
       "label": "Points du dernier drapeau",

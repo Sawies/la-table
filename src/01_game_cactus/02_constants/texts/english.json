@@ -5,7 +5,7 @@
   "steps": {
     "dealCards": {
       "title": "Deal the cards",
-      "text": "Give 4 cards to each player, face down. Put them in front of you in a square and do not look at them. The rest of the cards is the draw pile, in the middle."
+      "text": "Give 4 cards to each player, face down. Put them in front of you in a square and don't look at them. The rest of the cards is the draw pile, in the middle."
     },
     "memorizeCards": {
       "title": "Look at two cards",
@@ -17,7 +17,7 @@
     },
     "drawCard": {
       "title": "Draw a card",
-      "text": "On your turn, take the first card of the draw pile. Look at it and do not show it. You want it? Put it in the place of one of your cards, and throw away your old card. You do not want it? Throw it away.",
+      "text": "On your turn, take the first card of the draw pile. Look at it and don't show it. You want it? Put it in the place of one of your cards, and throw away your old card. You don't want it? Throw it away.",
       "example": "You draw a 2 and you know that you have a 9. Keep the 2 and throw away the 9."
     },
     "useQueen": {
@@ -30,7 +30,7 @@
     },
     "throwSameCard": {
       "title": "Throw the same card, very fast",
-      "text": "Someone throws a card and you have the same one in front of you? Throw yours on top, even if it is not your turn. Only the first person may do it. You now have one card less.",
+      "text": "Someone throws a card and you have the same one in front of you? Throw yours on top, even if it is not your turn. Only the first person may do it. You now have one card fewer.",
       "example": "Someone throws a 7. You know where your 7 is: throw it too."
     },
     "payMistake": {
@@ -39,7 +39,7 @@
     },
     "sayCactus": {
       "title": "Say “Cactus!”",
-      "text": "You think that you have the fewest points? At the start of your turn, say “Cactus!” and do not draw. The others play one more time. Then everyone shows their cards and counts their points."
+      "text": "You think that you have the fewest points? At the start of your turn, say “Cactus!” and don't draw. The others play one more time. Then everyone shows their cards and counts their points."
     },
     "throwCardOfAnother": {
       "title": "Throw the card of another player (variant)",
@@ -47,7 +47,7 @@
     },
     "useMorePowers": {
       "title": "More powers (variant)",
-      "text": "You draw one of these cards and throw it away at once. With a 7 or an 8, look at one of your cards. With a 9 or a 10, look at a card of another player."
+      "text": "You draw a 7, an 8, a 9 or a 10 and throw it away at once? With a 7 or an 8, look at one of your cards. With a 9 or a 10, look at a card of another player."
     },
     "waitForFivePoints": {
       "title": "Cactus at 5 points (variant)",

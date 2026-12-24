@@ -17,7 +17,7 @@
     },
     "fallAsleep": {
       "title": "Someone winks at you?",
-      "text": "Count to 5 in your head. Say “I am falling asleep”. Tap your name on the phone. Do not say who winked at you. Then you stop talking."
+      "text": "Count to 5 in your head. Say “I am falling asleep”. Tap your name on the phone. Don't say who winked at you. Then you stop talking."
     },
     "accuse": {
       "title": "Accuse",
@@ -67,7 +67,7 @@
   "labelOfPower": "Your power",
   "powerOfSandman": "Wink",
   "powerOfPlayer": "None",
-  "missionOfSandman": "Wink at one single person at a time.\nThe others must not see you.\nSomeone winks at you? Do not fall asleep.\nYou win if only one Player is still awake.",
+  "missionOfSandman": "Wink at one single person at a time.\nThe others must not see you.\nSomeone winks at you? Don't fall asleep.\nYou win if only one Player is still awake.",
   "missionOfPlayer": "Look the others in the eye. Never wink.\nSomeone winks at you? Count to 5, then say “I am falling asleep”.\nYou see who is winking? Say “I accuse!”.\nYou win if every Sandman is found.",
   "titleOfTalk": "Keep your eyes open",
   "labelOfAwake": "Awake: {count}",
@@ -89,5 +89,5 @@
   "lineWhenWrong": "{suspect} is not a Sandman. Good night, {names}!",
   "buttonToGoOn": "Continue",
   "titleWhenSandmenWin": "💤 Everyone is asleep!",
-  "labelOfWinners": "Won: {names}"
+  "labelOfWinners": "Winners: {names}"
 }

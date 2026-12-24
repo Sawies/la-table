@@ -5,25 +5,25 @@
   "steps": {
     "lookAtCard": {
       "title": "Look at your card",
-      "text": "Look at your word and do not show it. Careful: maybe you are the Impostor. Your card does not tell you!",
+      "text": "Look at your word and don't show it. Careful: maybe you are the Impostor. Your card doesn't tell you!",
       "example": "Three people have the word “Cat”. The Impostor has the word “Dog”."
     },
     "giveClue": {
       "title": "Give a clue",
-      "text": "On your turn, say one word or a short sentence about your word. Do not say your word.",
+      "text": "On your turn, say one word or a short sentence about your word. Don't say your word.",
       "example": "Your word is “Cat”? Say “It sleeps a lot”."
     },
     "listenToOthers": {
       "title": "Listen to the others",
-      "text": "Their clues do not fit your word? You are the Impostor. Do not say so. Give clues that look like theirs."
+      "text": "Their clues don't fit your word? You are the Impostor. Don't say so. Give clues that look like theirs."
     },
     "vote": {
       "title": "Vote",
-      "text": "Wait until everyone has given a clue. Count to 3. On 3, everyone points at someone. Point at the person who has another word, in your opinion."
+      "text": "Wait until everyone has given a clue. Count to 3. On 3, everyone points at someone. Point at the person you think has another word."
     },
     "leaveGame": {
       "title": "One person leaves the game",
-      "text": "Tap the name of the person with the most fingers. They leave the game: no more clues and no more votes. The phone shows their role."
+      "text": "Tap the name of the person with the most votes. They leave the game: no more clues and no more votes. The phone shows their role."
     },
     "startAgain": {
       "title": "Start again",
@@ -49,7 +49,7 @@
     },
     {
       "when": "In the vote, two people are tied.",
-      "result": "Nobody leaves. Do a new lap. If everyone has the same word, the game is over: the Players win."
+      "result": "Nobody leaves. Play another lap. If there is no Impostor and nobody with No word, the game is over: the Players win."
     }
   ],
   "options": {
@@ -70,7 +70,7 @@
     },
     "wrongWord": {
       "name": "Impostor",
-      "knows": "Sees a slightly different word. Their card does not say so!",
+      "knows": "Sees a slightly different word. Their card doesn't say so!",
       "goal": "Listens to the clues to understand that their word is different. Then hides it."
     },
     "withoutWord": {
@@ -79,21 +79,21 @@
       "goal": "Makes up clues and tries to guess the word of the Players."
     }
   },
-  "missionOfPlayer": "On your turn, say one word or a short sentence about your word. Do not say your word.\nThe clues of the others fit your word? Look for who has another word.\nThey do not fit your word? You are the Impostor. Do not say so. Give clues that look like theirs.",
+  "missionOfPlayer": "On your turn, say one word or a short sentence about your word. Don't say your word.\nThe clues of the others fit your word? Look for who has another word.\nThey don't fit your word? You are the Impostor. Don't say so. Give clues that look like theirs.",
   "missionWithoutWord": "Tell nobody that you have no word.\nMake up a clue that looks like those of the others.\nYou win if only one Player is left.\nIf you leave the game, try to say the word of the Players: if it is right, you win.",
   "labelOfLap": "Lap {lap}",
   "buttonToEliminate": "{name} leaves the game",
   "buttonToKeepEveryone": "Tie: nobody leaves",
   "labelOfPlayerOut": "This person leaves the game",
   "labelOfNext": "What comes next",
-  "lineWhenRoundGoesOn": "The game goes on: someone who does not have the right word is still here.",
+  "lineWhenRoundGoesOn": "The game goes on: someone who doesn't have the right word is still here.",
   "buttonToGoOn": "Go on",
   "labelOfLastChance": "Last chance",
-  "lineOfLastChance": "{name}, say what you think is the word of the Players. The others say if it is right.",
+  "lineOfLastChance": "{name}, guess the word of the Players and say it out loud. The others say if it is right.",
   "buttonWhenGuessIsWrong": "It is wrong",
   "buttonWhenGuessIsRight": "It is right",
-  "titleWhenIntrudersWin": "🏆 The Players have lost!",
+  "titleWhenIntrudersWin": "😈 The Players have lost!",
   "titleWhenGuessIsRight": "🏆 Word guessed!",
-  "labelOfWinners": "Won: {names}",
+  "labelOfWinners": "Winners: {names}",
   "labelOfWhoLeaves": "Who leaves the game?"
 }

@@ -9,7 +9,7 @@
     },
     "guessWord": {
       "title": "Make them guess a word",
-      "text": "On your turn, take the phone and tap “Start the clock”. A word shows up. Do not show the screen. Your team must find this word."
+      "text": "On your turn, take the phone and tap “Start the clock”. A word shows up. Don't show the screen. Your team must find this word."
     },
     "goToNextWord": {
       "title": "Go to the next word",
@@ -17,25 +17,25 @@
     },
     "checkWords": {
       "title": "Check the words",
-      "text": "Look at the list and do not show it. There is a mistake? Tap the word to correct it. Tap “Confirm”, then give the phone to the other team."
+      "text": "Look at the list and don't show it. There is a mistake? Tap the word to correct it. Tap “Confirm”, then give the phone to the other team."
     },
     "talk": {
       "title": "Round 1: talk",
-      "text": "Say anything you like. But do not say the written word.",
+      "text": "Say anything you like. But don't say the written word.",
       "example": "The word is “Firefighter”? Say “They put out fires”."
     },
     "sayOneWord": {
       "title": "Round 2: say one single word",
-      "text": "The words are the same as in round 1. This time, you may say one single word. Do not make gestures.",
+      "text": "The words are the same as in round 1. This time, you may say one single word. Don't make gestures.",
       "example": "The word is “Firefighter”? Say “Hose”."
     },
     "mime": {
       "title": "Round 3: mime",
-      "text": "The words are the same again. This time, do not talk. Only make gestures."
+      "text": "The words are the same again. This time, don't talk. Only make gestures."
     },
     "makeNoises": {
       "title": "Round 4: make noises (option)",
-      "text": "The words are the same again. This time, do not talk and do not move. Only make noises."
+      "text": "The words are the same again. This time, don't talk and don't move. Only make noises."
     }
   },
   "endings": [

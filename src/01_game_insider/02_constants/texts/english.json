@@ -5,7 +5,7 @@
   "steps": {
     "lookAtCard": {
       "title": "Look at your card",
-      "text": "The phone goes from hand to hand. Look at your card and do not show it. It says if you are the Game master, the Impostor or a Player."
+      "text": "The phone goes from hand to hand. Look at your card and don't show it. It says if you are the Game master, the Impostor or a Player."
     },
     "showMaster": {
       "title": "The Game master speaks up",
@@ -13,20 +13,20 @@
     },
     "askQuestions": {
       "title": "Ask questions",
-      "text": "Everyone asks the Game master questions. They only answer “yes”, “no” or “I do not know”.",
+      "text": "Everyone asks the Game master questions. They only answer “yes”, “no” or “I don't know”.",
       "example": "“Is it an animal?” “Yes.” “Can it fly?” “No.”"
     },
     "findWord": {
       "title": "Find the word",
-      "text": "You think you know? Say the word out loud. It is wrong: ask more questions. It is right: the questions are over."
+      "text": "You think you know it? Say the word out loud. If it is wrong, the questions go on. If it is right, the questions stop."
     },
     "lookForInsider": {
       "title": "Look for the Impostor",
-      "text": "Talk together. The Impostor knew the word from the start. Maybe their questions were too good."
+      "text": "Talk together: who asked questions that were too good? Maybe that is the Impostor: they knew the word from the start."
     },
     "guessCountOfInsiders": {
       "title": "How many Impostors? (option)",
-      "text": "With “All” or 🎲, it is a secret: there are 0 Impostors, 1 Impostor, or everyone is one, except the Game master. You think that there is none? In the vote, point at nobody. Game master, you think that they all are? Say “You are all Impostors!” before the vote."
+      "text": "With “All” or 🎲, the number of Impostors is secret: none, just one, or everyone except the Game master. You think there is none? In the vote, point at nobody. Game master, you think they all are? Before the vote, say “You are all Impostors!”."
     },
     "vote": {
       "title": "Vote",
@@ -43,16 +43,20 @@
       "result": "Everyone loses."
     },
     {
-      "when": "The word is found. There was one Impostor, and they got the most fingers.",
+      "when": "The word is found. There was one Impostor, and they got the most votes.",
       "result": "The Impostor loses. All the others win."
     },
     {
-      "when": "The word is found. There was one Impostor, but they did not get the most fingers, or two people are tied.",
+      "when": "The word is found. There was one Impostor, but they did not get the most votes, or two people are tied.",
       "result": "The Impostor wins."
     },
     {
       "when": "The word is found. There was no Impostor, and you pointed at nobody.",
       "result": "Everyone wins."
+    },
+    {
+      "when": "The word is found. There was no Impostor, but you pointed at someone.",
+      "result": "Everyone loses."
     },
     {
       "when": "They were all Impostors, except the Game master.",
@@ -72,7 +76,7 @@
     },
     "player": {
       "name": "Player",
-      "knows": "Does not see the word.",
+      "knows": "Doesn't see the word.",
       "goal": "Asks questions to find the word. Then looks for the Impostor."
     }
   },
@@ -82,8 +86,8 @@
       "values": ["0", "1", "All", "🎲 0, 1 or all"]
     }
   },
-  "missionOfMaster": "Tell everyone: “I am the Game master.”\nOnly answer “yes”, “no” or “I do not know”.\nDo not lie. Do not say the word.",
-  "missionOfInsider": "Tell nobody that you know the word.\nAsk questions that help the others find it.\nYou win if the word is found and you do not get the most fingers in the vote.",
+  "missionOfMaster": "Tell everyone: “I am the Game master.”\nOnly answer “yes”, “no” or “I don't know”.\nDon't lie. Don't say the word.",
+  "missionOfInsider": "Tell nobody that you know the word.\nAsk questions that help the others find it.\nYou win if the word is found and you don't get the most votes in the vote.",
   "missionOfPlayer": "Ask the Game master questions to find the word.\nThen look for the Impostor: they already knew the word.\nYou win if you all find the word and the Impostor.",
   "missionOfPlayerWithoutInsider": "Ask the Game master questions to find the word.\nYou win if you all find the word."
 }

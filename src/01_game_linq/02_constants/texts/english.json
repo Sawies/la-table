@@ -5,11 +5,11 @@
   "steps": {
     "lookAtCard": {
       "title": "Look at your card",
-      "text": "Look at your card and do not show it. You see a word? You are a Partner. Your card says that you have no word? You will pretend. Either way, tell nobody."
+      "text": "Look at your card and don't show it. You see a word? You are a Partner. Your card says that you have no word? You will pretend. Either way, tell nobody."
     },
     "giveClue": {
       "title": "Say one single word",
-      "text": "On your turn, say one single word that makes people think of your secret word. It is your clue. Do not say your secret word.",
+      "text": "On your turn, say one single word that makes people think of your secret word. It is your clue. Don't say your secret word.",
       "example": "Your secret word is “Beach”? Say “Sand”."
     },
     "inventClue": {
@@ -23,7 +23,7 @@
     },
     "vote": {
       "title": "Vote",
-      "text": "Wait until everyone has spoken. You are not sure? Do one more lap of clues. Then count to 3. On 3, everyone points at someone. Point at a person you think is a Partner. You cannot point at yourself."
+      "text": "Wait until everyone has spoken. You are not sure? Do one more lap of clues. Then count to 3. On 3, everyone points at someone. Point at a person you think is a Partner. You can't point at yourself."
     },
     "seeTruth": {
       "title": "See the truth",
@@ -47,7 +47,7 @@
   "roles": {
     "partner": {
       "name": "Partner",
-      "knows": "Sees the secret word. Does not know who the other Partners are.",
+      "knows": "Sees the secret word. Doesn't know who the other Partners are.",
       "goal": "Gives a clue, then looks for another Partner."
     },
     "withoutWord": {
@@ -62,6 +62,6 @@
       "values": ["2", "3", "4", "🎲 2 to 4"]
     }
   },
-  "missionOfPartner": "Say one single word that makes people think of your secret word. Do not say your secret word.\nSomeone else has the same word as you. Listen well to find who.\nYou win if you point at another Partner in the vote.",
+  "missionOfPartner": "Say one single word that makes people think of your secret word. Don't say your secret word.\nSomeone else has the same word as you. Listen well to find who.\nYou win if you point at another Partner in the vote.",
   "missionWithoutWord": "Tell nobody that you have no word.\nMake up a clue: one single word.\nListen for clues that go well together.\nYou win if you point at a Partner in the vote."
 }

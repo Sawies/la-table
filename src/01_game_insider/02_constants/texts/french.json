@@ -18,15 +18,15 @@
     },
     "findWord": {
       "title": "Trouvez le mot",
-      "text": "Tu penses savoir ? Dis le mot à voix haute. C'est faux : posez d'autres questions. C'est juste : les questions sont finies."
+      "text": "Tu crois avoir trouvé ? Dis le mot à voix haute. Si c'est faux, les questions continuent. Si c'est juste, les questions s'arrêtent."
     },
     "lookForInsider": {
       "title": "Cherchez l'Imposteur",
-      "text": "Parlez ensemble. L'Imposteur connaissait le mot depuis le début. Il a peut-être posé des questions trop bonnes."
+      "text": "Discutez ensemble : qui a posé des questions trop bonnes ? C'est peut-être l'Imposteur : il connaissait le mot depuis le début."
     },
     "guessCountOfInsiders": {
       "title": "Combien d'Imposteurs ? (option)",
-      "text": "Avec « Tous » ou 🎲, c'est un secret : il y a 0 Imposteur, 1 Imposteur, ou tout le monde l'est, sauf le Maître du jeu. Tu crois qu'il n'y en a pas ? Au vote, ne montre personne. Maître du jeu, tu crois qu'ils le sont tous ? Dis « Vous êtes tous Imposteurs ! » avant le vote."
+      "text": "Avec « Tous » ou 🎲, le nombre d'Imposteurs est secret : aucun, un seul, ou tout le monde sauf le Maître du jeu. Tu crois qu'il n'y en a aucun ? Au vote, ne montre personne. Maître du jeu, tu crois qu'ils le sont tous ? Avant le vote, dis « Vous êtes tous Imposteurs ! »."
     },
     "vote": {
       "title": "Votez",
@@ -53,6 +53,10 @@
     {
       "when": "Le mot est trouvé. Il n'y avait pas d'Imposteur, et vous n'avez montré personne.",
       "result": "Tout le monde gagne."
+    },
+    {
+      "when": "Le mot est trouvé. Il n'y avait pas d'Imposteur, mais vous avez montré quelqu'un.",
+      "result": "Tout le monde perd."
     },
     {
       "when": "Ils étaient tous Imposteurs, sauf le Maître du jeu.",
