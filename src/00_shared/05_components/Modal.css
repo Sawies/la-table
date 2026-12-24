@@ -61,6 +61,7 @@
 }
 
 .modal__body {
+  --space-under-panel: 0px;
   display: flex;
   flex: 1;
   padding: var(--space-16);

@@ -4,6 +4,7 @@ import { TEXTS_OF_TABLE } from '@/00_shared/02_constants/textsOfTable.ts';
 import { fillTemplate } from '@/00_shared/03_functions_pure/fillTemplate.ts';
 import { namesOfPlayersFilledIn } from '@/00_shared/03_functions_pure/namesOfPlayers.ts';
 import { Button } from '@/00_shared/05_components/Button.tsx';
+import { ButtonOverPanel } from '@/00_shared/05_components/ButtonOverPanel.tsx';
 import { ButtonsOfPlayers } from '@/00_shared/05_components/ButtonsOfPlayers.tsx';
 import { Card } from '@/00_shared/05_components/Card.tsx';
 import { CardOfText } from '@/00_shared/05_components/CardOfText.tsx';
@@ -60,7 +61,7 @@ export function ContentOfReminder({ game, onHide }: PropertiesOfContentOfReminde
   return (
     <>
       <CardOfPlayer card={round.cards[indexOfPlayer]} />
-      <Button label={texts.buttonToHideCard} onPress={onHide} />
+      <ButtonOverPanel label={texts.buttonToHideCard} onPress={onHide} />
     </>
   );
 }
